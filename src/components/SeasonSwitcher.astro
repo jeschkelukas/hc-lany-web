@@ -8,9 +8,11 @@ const hrefOf = (s: { id: string; href?: string }) => s.href ?? `${base}${s.id}/`
 ---
 <div class="hl-season">
   <label for={id}>{label}</label>
-  <select id={id} data-season-select>
-    {[...seasons].reverse().map((s) => <option value={hrefOf(s)} selected={s.id === current}>{s.label}</option>)}
-  </select>
+  <span class="hl-select">
+    <select id={id} data-season-select>
+      {[...seasons].reverse().map((s) => <option value={hrefOf(s)} selected={s.id === current}>{s.label}</option>)}
+    </select>
+  </span>
   <noscript><ul class="hl-season__links">{[...seasons].reverse().map((s) => <li><a href={hrefOf(s)}>{s.label}</a></li>)}</ul></noscript>
 </div>
 <style>

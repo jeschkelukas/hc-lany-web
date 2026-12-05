@@ -26,7 +26,7 @@ const context: Record<string, string> = {
   <div class="hl-header__bar hl-container">
     <a class="hl-header__brand" href="/" aria-label="HC Lány – úvodní stránka">
       <span class="hl-header__logo"><Image src={logo} alt="" width={88} height={85} loading="eager" /></span>
-      <span class="hl-header__name">HC LÁNY<small>OD ROKU 1934</small></span>
+      <span class="hl-header__name">HC LÁNY<small>OD ROKU 1934</small><span class="hl-tricolor hl-header__tri" aria-hidden="true"></span></span>
     </a>
     <nav class="hl-nav" aria-label="Hlavní navigace">
       {NAV.map((item) => <a href={item.href} aria-current={isActive(item.href, item.also) ? "page" : undefined}>{item.label}</a>)}
@@ -46,7 +46,6 @@ const context: Record<string, string> = {
       <div class="hl-drawer__theme"><span>Režim</span><ThemeSwitch variant="band" /></div>
     </nav>
   </div>
-  <div class="hl-tricolor" aria-hidden="true"></div>
   {ticker && <Ticker />}
 </header>
 
@@ -78,7 +77,9 @@ const context: Record<string, string> = {
   .hl-drawer a[aria-current="page"] { color: var(--accent); }
   .hl-drawer small { font-family: var(--font-text); font-size: 14px; font-weight: 500; color: var(--on-band-muted); text-transform: none; text-align: right; }
   .hl-drawer__theme { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-4); color: var(--on-band-muted); font-size: 14px; }
-  .hl-header .hl-tricolor { width: 100%; height: 3px; border-radius: 0; }
+  /* The tricolour is a small accent under the club name; the header itself ends with a hairline. */
+  .hl-header { border-bottom: 1px solid rgb(255 255 255 / .08); }
+  .hl-header__tri { display: block; width: 40px; height: 3px; margin-top: 4px; }
   @media (min-width: 900px) {
     .hl-nav { display: flex; }
     .hl-menu-btn, .hl-drawer { display: none !important; }

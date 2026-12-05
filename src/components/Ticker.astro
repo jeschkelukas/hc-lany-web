@@ -1,17 +1,21 @@
 ---
-// Results strip under the header (home page and Zápasy): newest first, home – away.
+// Results strip under the header (home page and Zápasy): newest on the left, labelled "Naposledy",
+// separators between games, small V/R/P badges and aligned scores.
 import { recentResults } from "../lib/site";
 import ResultBadge from "./ResultBadge.astro";
+import { formatDate } from "../lib/format";
 const items = recentResults(8);
 ---
 {items.length > 0 && (
-  <div class="hl-ticker" aria-label="Poslední výsledky">
+  <div class="hl-ticker" aria-label="Poslední výsledky, nejnovější první">
     <ul class="hl-container">
-      {items.map((m) => (
-        <li>
-          <a href={m.slug ? `/zapas/${m.slug}/` : "/zapasy/"}>
-            {m.status === "live" ? <span class="hl-badge hl-badge--live">Live</span> : <ResultBadge result={m.result} size="s" />}
-            <span>{m.home} – {m.away}</span> <b>{m.score![0]}:{m.score![1]}</b>
+      {items.map((m, i) => (
+        <li class:list={{ first: i === 0 }}>
+          {i === 0 && <span class="hl-ticker__lead">Naposledy</span>}
+          <a href={m.slug ? `/zapas/${m.slug}/` : "/zapasy/"} title={m.date ? formatDate(m.date) : undefined}>
+            {m.status === "live" ? <span class="hl-badge hl-badge--live">Live</span> : <ResultBadge result={m.result} size="xs" />}
+            <span class="hl-ticker__teams">{m.home} – {m.away}</span>
+            <b class="hl-ticker__score">{m.score![0]}:{m.score![1]}</b>
           </a>
         </li>
       ))}
@@ -19,10 +23,13 @@ const items = recentResults(8);
   </div>
 )}
 <style>
-  .hl-ticker { background: var(--surface-sunken); color: var(--ink); font-size: 14px; }
-  .hl-ticker ul { position: relative; display: flex; gap: var(--space-5); overflow-x: auto; list-style: none; margin: 0; padding-block: var(--space-2); scrollbar-width: thin; }
-  .hl-ticker li { flex: none; }
+  .hl-ticker { background: var(--surface-sunken); color: var(--ink); font-size: 14px; border-bottom: 1px solid var(--line); }
+  .hl-ticker ul { position: relative; display: flex; align-items: center; overflow-x: auto; list-style: none; margin: 0; padding-block: var(--space-2); scrollbar-width: thin; }
+  .hl-ticker li { flex: none; display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-4); }
+  .hl-ticker li + li { border-left: 1px solid var(--line-strong); }
+  .hl-ticker li.first { padding-left: 0; }
+  .hl-ticker__lead { font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); }
   .hl-ticker a { color: var(--ink); text-decoration: none; display: inline-flex; gap: var(--space-2); align-items: center; white-space: nowrap; min-height: 28px; }
-  .hl-ticker a:hover span:not(.hl-result):not(.hl-badge) { text-decoration: underline; }
-  .hl-ticker b { font-family: var(--font-display); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .hl-ticker a:hover .hl-ticker__teams, .hl-ticker a:focus-visible .hl-ticker__teams { text-decoration: underline; }
+  .hl-ticker__score { font-family: var(--font-display); font-size: 16px; font-variant-numeric: tabular-nums; min-width: 3.2ch; text-align: right; }
 </style>

@@ -87,7 +87,7 @@ a { color: var(--link); }
 .hl-badge--accent { background: var(--accent); color: var(--on-accent); }
 .hl-badge--outline { border: 1px solid var(--line-strong); color: var(--ink-muted); }
 .hl-badge--on-band { border: 1px solid var(--on-band-muted); color: var(--on-band); }
-.hl-result { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 4px; border-radius: var(--radius-sm); font-family: var(--font-display); font-weight: 800; font-size: 14px; color: var(--on-result); }
+.hl-result { display: inline-grid; place-items: center; line-height: 1; min-width: 24px; height: 24px; padding: 0 4px; border-radius: var(--radius-sm); font-family: var(--font-display); font-weight: 800; font-size: 14px; color: var(--on-result); }
 .hl-result--w { background: var(--win); } .hl-result--l { background: var(--loss); } .hl-result--d { background: var(--draw); }
 .hl-form { display: inline-flex; gap: 3px; }
 .hl-form .hl-result { min-width: 20px; height: 20px; font-size: 12px; }
@@ -95,7 +95,10 @@ a { color: var(--link); }
 /* Team crest (logo or initials) */
 .hl-crest { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--surface-sunken); color: var(--ink-muted); font-family: var(--font-display); font-weight: 700; font-size: 13px; overflow: hidden; }
 .hl-crest img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
-.hl-tricolor { height: 4px; width: 96px; border-radius: 2px; background: linear-gradient(90deg, #ffffff 0 33%, var(--crest-red) 33% 66%, var(--jersey-blue) 66%); }
+.hl-tricolor { --tri-white: #ffffff; height: 4px; width: 96px; border-radius: 2px; background: linear-gradient(90deg, var(--tri-white) 0 33.333%, var(--crest-red) 33.333% 66.667%, var(--jersey-blue) 66.667% 100%); }
+/* Static brand accent (never tied to scroll); the white third is toned down in the dark theme. */
+[data-theme="dark"] .hl-tricolor { --tri-white: var(--on-band-muted); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hl-tricolor { --tri-white: var(--on-band-muted); } }
 
 /* Tables */
 .hl-table-wrap { position: relative; width: 100%; overflow-x: auto; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); overscroll-behavior-x: contain; }
@@ -130,7 +133,13 @@ a { color: var(--link); }
 /* Season switcher and filter chips */
 .hl-season { display: inline-flex; align-items: center; gap: var(--space-2); }
 .hl-season label { font-size: 14px; color: var(--ink-muted); }
-.hl-season select { appearance: none; min-height: 44px; padding: 0 40px 0 var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--line-strong); background: var(--surface-raised) linear-gradient(45deg, transparent 50%, var(--ink-muted) 50%) no-repeat right 18px center / 6px 6px; color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 17px; cursor: pointer; }
+.hl-season select { appearance: none; min-height: 44px; padding: 0 40px 0 var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 17px; cursor: pointer; }
+.hl-select { position: relative; display: inline-flex; }
+/* Chevron drawn with a mask so it takes the theme's colour. */
+.hl-select::after { content: ""; position: absolute; right: 14px; top: 50%; width: 14px; height: 14px; margin-top: -7px; pointer-events: none; background: var(--ink-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.hl-select:focus-within::after { background: var(--ink); }
 .hl-chips { position: relative; display: flex; gap: var(--space-2); overflow-x: auto; padding: 2px; scrollbar-width: none; }
 .hl-chip { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-4); border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 16px; cursor: pointer; text-decoration: none; }
 .hl-chip[aria-pressed="true"], .hl-chip[aria-current="page"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }

@@ -200,16 +200,35 @@ export const goalieLine = (g: NonNullable<Lineup["players"][number]["goalie"]>):
 
 export interface StandingRow {
   rank: number | null; team: string; gp: number | null; w: number | null; otw: number | null; d: number | null; otl: number | null; l: number | null;
-  gf: number | null; ga: number | null; pts: number | null; scoreText: string; form: ("w" | "d" | "l")[]; logo: string | null; ours: boolean;
+  gf: number | null; ga: number | null; pts: number | null; scoreText: string; form: FormItem[]; logo: string | null; ours: boolean;
 }
 
 const leagueMatches: RawMatch[] = snapshot.leagueMatches ?? [];
-/** A team's last five results across the league, oldest first. */
-export const formOf = (team: string, n = 5): ("w" | "d" | "l")[] => leagueMatches
+export interface FormItem {
+  result: "w" | "d" | "l";
+  opponent: string;
+  score: Score; // from this team's point of view
+  home: boolean; // this team played at home
+  date: string | null;
+  href: string | null; // match detail page (our games only)
+}
+/** A team's last five results across the league, NEWEST FIRST (rendered left to right). */
+export const formOf = (team: string, n = 5): FormItem[] => leagueMatches
   .filter((m) => m.score && m.kickoff && (m.home === team || m.away === team))
-  .sort((a, b) => (a.kickoff ?? "").localeCompare(b.kickoff ?? ""))
-  .slice(-n)
-  .map((m) => resultOf(m.score, m.home === team ? "home" : "away")!);
+  .sort((a, b) => (b.kickoff ?? "").localeCompare(a.kickoff ?? ""))
+  .slice(0, n)
+  .map((m) => {
+    const home = m.home === team;
+    const ours = m.home === TEAM || m.away === TEAM;
+    return {
+      result: resultOf(m.score, home ? "home" : "away")!,
+      opponent: home ? m.away : m.home,
+      score: (home ? m.score : [m.score![1], m.score![0]]) as Score,
+      home,
+      date: m.kickoff?.slice(0, 10) ?? null,
+      href: ours ? `/zapas/${kickoffSlug(m.kickoff!, m.home, m.away)}/` : null,
+    };
+  });
 
 export const currentStandings: StandingRow[] = (snapshot.standings?.teams ?? []).map((t: any) => {
   const [gf, ga] = String(t.score).split(":").map((x: string) => Number.parseInt(x, 10));

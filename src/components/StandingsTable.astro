@@ -1,6 +1,7 @@
 ---
 // League table: #, Tým, Z, V, VP, R, PP, P, Skóre, B (+ Forma from 720 px). Our row highlighted,
 // sticky header, first column pinned, sortable. Archive seasons pass their own columns.
+import { formatDate } from "../lib/format";
 import Crest from "./Crest.astro";
 import { RESULT_LETTER, RESULT_WORD } from "../lib/model";
 import type { StandingRow } from "../lib/current";
@@ -20,7 +21,7 @@ const cols: [string, string][] = [["Z", "Zápasy"], ["V", "Výhry"], ...(ot ? [[
         {cols.map(([c, t]) => <th scope="col" title={t}>{sortable ? <button type="button">{c}</button> : c}</th>)}
         <th scope="col" title="Skóre (vstřelené:obdržené)">{sortable ? <button type="button">Skóre</button> : "Skóre"}</th>
         <th scope="col" title="Body" aria-sort={sortable ? "descending" : undefined}>{sortable ? <button type="button">B</button> : "B"}</th>
-        {anyForm && !compact && <th scope="col" class="hl-l standings__form">Forma</th>}
+        {anyForm && !compact && <th scope="col" class="hl-l standings__form">Forma <span class="form-hint" aria-hidden="true">← nejnovější</span><span class="visually-hidden">, nejnovější zápas vlevo</span></th>}
       </tr>
     </thead>
     <tbody>
@@ -32,7 +33,13 @@ const cols: [string, string][] = [["Z", "Zápasy"], ["V", "Výhry"], ...(ot ? [[
           <td class="hl-strong">{n(r.pts)}</td>
           {anyForm && !compact && (
             <td class="hl-l standings__form">
-              <span class="hl-form" aria-label={`Forma: ${r.form.map((f) => RESULT_WORD[f]).join(", ")}`}>{r.form.map((f) => <span class={`hl-result hl-result--${f}`} aria-hidden="true">{RESULT_LETTER[f]}</span>)}</span>
+              <span class="hl-form standings__formrow">{r.form.map((f, i) => {
+                const label = `${RESULT_WORD[f.result]} ${f.score[0]}:${f.score[1]} – ${f.home ? "doma" : "venku"}, soupeř ${f.opponent}${f.date ? `, ${formatDate(f.date, { weekday: false, year: false })}` : ""}${i === 0 ? " (nejnovější)" : ""}`;
+                const cls = `hl-result hl-result--${f.result} fb fb--${i}`;
+                return f.href
+                  ? <a class={cls} href={f.href} title={label} aria-label={label}>{RESULT_LETTER[f.result]}</a>
+                  : <span class={cls} title={label} role="img" aria-label={label}>{RESULT_LETTER[f.result]}</span>;
+              })}</span>
             </td>
           )}
         </tr>
@@ -40,11 +47,25 @@ const cols: [string, string][] = [["Z", "Zápasy"], ["V", "Výhry"], ...(ot ? [[
     </tbody>
   </table>
 </div>
+{anyForm && !compact && <p class="hl-table-note standings__legend">Forma: posledních 5 zápasů, nejnovější vlevo. V výhra, R remíza, P prohra; po najetí nebo kliknutí soupeř, skóre a datum.</p>}
 <style>
   .standings td:first-child { min-width: 150px; max-width: 46vw; }
   .standings__rank { width: 2ch; text-align: right; color: var(--ink-muted); flex: none; }
   .standings__name { overflow: hidden; text-overflow: ellipsis; }
   .standings__form { display: none; }
   @media (min-width: 720px) { .standings__form { display: table-cell; } }
+  .standings__legend { display: none; }
+  @media (min-width: 720px) { .standings__legend { display: block; } }
+  .form-hint { font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--ink-muted); margin-left: 4px; }
+  .standings__formrow { display: inline-flex; align-items: center; gap: 4px; }
+  .standings__formrow .fb, .standings__formrow a.fb:visited { color: var(--on-result); }
+  .standings__formrow .fb { text-decoration: none; min-width: 20px; height: 20px; font-size: 12px; }
+  .standings__formrow a.fb:hover, .standings__formrow a.fb:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+  /* Newest: a little bigger with a ring; older ones step back by size and saturation. */
+  .standings__formrow .fb--0 { min-width: 24px; height: 24px; font-size: 13px; margin-right: 2px; }
+  .standings__formrow .fb--0 { box-shadow: 0 0 0 2px var(--surface-raised), 0 0 0 3.5px var(--ink); }
+  .standings__formrow .fb--2 { filter: saturate(.85); }
+  .standings__formrow .fb--3 { filter: saturate(.7); }
+  .standings__formrow .fb--4 { filter: saturate(.55); }
 </style>
 <script>import "../scripts/sortable";</script>
