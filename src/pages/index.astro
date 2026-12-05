@@ -24,7 +24,8 @@ const live = liveMatch();
 const next = nextMatch();
 const last = lastResult();
 const featured = live ?? next;
-const after = upcomingMatches(4).filter((m) => m !== featured).slice(0, last ? 2 : 3);
+// Chronological strip: last result → next game (main card) → later games.
+const after = upcomingMatches(5).filter((m) => m !== featured).slice(0, last ? 2 : 3);
 const winterClassic = currentMatches.find((m) => m.exhibition);
 
 const eyebrow = featured
@@ -56,12 +57,11 @@ const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
 
     <section class="hl-section" aria-labelledby="match-center">
       <div class="hl-section-head"><h2 class="hl-h2" id="match-center">Zápasy</h2><a class="hl-btn hl-btn--ghost" href="/zapasy/">Celý rozpis<Icon name="arrow" size={18} /></a></div>
-      <div class="hl-grid" style="--min: 260px">
-        {live && <MatchCard match={live} eyebrow="Právě se hraje" />}
-        {!live && next && <MatchCard match={next} eyebrow={`Příští zápas · ${next.round ?? next.exhibition?.label ?? ""}`} />}
-        {last && <MatchCard match={last} eyebrow={`Poslední výsledek · ${last.round ?? ""}`} />}
-        {after.map((m) => <MatchCard match={m} />)}
-      </div>
+      <ol class="mc" data-mc style={`--after: ${after.length}`}>
+        {last && <li class="mc__item mc__item--past"><span class="mc__lbl">Naposledy</span><MatchCard match={last} variant="past" /></li>}
+        {featured && <li class="mc__item mc__item--next" data-mc-next><span class="mc__lbl mc__lbl--now">{live ? "Právě teď" : "Příště"}</span><MatchCard match={featured} variant="featured" eyebrow={live ? "Právě se hraje" : undefined} /></li>}
+        {after.map((m, i) => <li class="mc__item"><span class="mc__lbl" aria-hidden={i > 0 ? "true" : undefined}>{i === 0 ? "Dál" : "\u00a0"}</span><MatchCard match={m} /></li>)}
+      </ol>
     </section>
 
     <div class="home__two hl-section">
@@ -109,12 +109,34 @@ const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
     </section>
   </div>
 </BaseLayout>
+<script>
+  // Open the mobile strip on the next game (the last result stays one swipe to the left).
+  const strip = document.querySelector<HTMLElement>("[data-mc]");
+  const next = strip?.querySelector<HTMLElement>("[data-mc-next]");
+  if (strip && next && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = next.offsetLeft - 4; // offsetLeft is relative to the strip (position: relative)
+</script>
 <style>
   .home { padding-top: var(--space-4); }
   .home__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
   .home__two { display: grid; gap: var(--space-7); grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 900px) { .home__two { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-6); } }
   .home__news { --min: 260px; }
+  /* Match strip: a timeline left to right. Mobile: a horizontal scroll-snap strip that opens on
+     the next game; desktop: one row, the next game wider. */
+  .mc { list-style: none; margin: 0; padding: 0 0 var(--space-2); display: flex; gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-1); position: relative; scrollbar-width: thin; }
+  .mc__item { flex: 0 0 min(84%, 340px); scroll-snap-align: start; display: flex; flex-direction: column; gap: var(--space-2); position: relative; }
+  .mc__item--next { flex-basis: min(88%, 380px); }
+  .mc__item > :global(.hl-match) { flex: 1; }
+  /* The timeline: a line with a dot above each card, labels on it. */
+  .mc__lbl { font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); padding-left: 18px; position: relative; border-top: 2px solid var(--line-strong); padding-top: var(--space-2); }
+  .mc__lbl::before { content: ""; position: absolute; left: 0; top: -7px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-strong); }
+  .mc__item:not(:last-child) .mc__lbl { margin-right: calc(-1 * var(--space-4)); }
+  .mc__lbl--now { color: var(--ink); }
+  .mc__lbl--now::before { background: var(--accent); border-color: var(--accent); }
+  @media (min-width: 900px) {
+    .mc { display: grid; overflow: visible; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) repeat(var(--after), minmax(0, 1fr)); }
+    .mc__item, .mc__item--next { flex-basis: auto; }
+  }
   .wc { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); background: var(--surface-band); color: var(--on-band); border-radius: var(--radius-lg); padding: var(--space-5) var(--space-4); }
   @media (min-width: 720px) { .wc { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); padding: var(--space-6); align-items: center; } }
   .wc__text { display: flex; flex-direction: column; gap: var(--space-3); }
