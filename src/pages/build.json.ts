@@ -1,5 +1,5 @@
-// /build.json: what this build knows about the current season, read by the cron worker's gate
-// (workers/cron/index.js → scripts/gamestats/plan.mjs) to decide whether a rebuild is due.
+// /build.json: when this build was made and which results it knows (a quick way to check what is
+// deployed; the data update itself compares with the snapshot in git, scripts/gate.mjs).
 import type { APIRoute } from "astro";
 import snapshot from "../../data/gamestats/snapshot.json";
 

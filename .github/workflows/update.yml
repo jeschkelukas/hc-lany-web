@@ -1,0 +1,77 @@
+name: Update data
+
+# Data of the current season from the public GameStats pages, versioned in git. A data commit to
+# main is built and deployed by Cloudflare Pages (Git integration) – no deploy hook, no Cloudflare
+# token here. Everything comes from public pages: no login, no secrets.
+on:
+  schedule:
+    # Backup only: GitHub runs schedules best effort (often late). The regular runs every 15 minutes
+    # (:02, :17, :32, :47) are started by cron-job.org through workflow_dispatch (README "Automation");
+    # :40 keeps the backup clear of them.
+    - cron: "40 * * * *"
+  workflow_dispatch:
+    inputs:
+      refresh_games:
+        description: "Re-read every played game's public GameStats match page, also those older than two weeks"
+        type: boolean
+        default: false
+      force:
+        description: "Run the full update even if nothing changed"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+# Runs queue instead of cancelling each other, so a quick check never kills an update in progress.
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # Quick check: the public schedule against the committed snapshot (scripts/gamestats/plan.mjs).
+      - id: gate
+        run: node scripts/gate.mjs
+        env:
+          FORCE: ${{ inputs.force }}
+          REFRESH_GAMES: ${{ inputs.refresh_games }}
+      - if: steps.gate.outputs.full == 'true'
+        run: npm ci --no-audit --no-fund
+      - if: steps.gate.outputs.full == 'true'
+        run: npm run data:update
+        env:
+          REFRESH_GAMES: ${{ inputs.refresh_games == true && '1' || '' }}
+          DAILY: ${{ steps.gate.outputs.daily == 'true' && '1' || '' }}
+      # Commit only real changes (not just a new timestamp); git history is the backup of every state.
+      - id: changed
+        if: steps.gate.outputs.full == 'true'
+        run: node scripts/data-changed.mjs
+      - name: Commit data
+        if: steps.changed.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gamestats src/assets/gamestats
+          git commit -m "data: GameStats $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --quiet && git push --quiet || echo "::warning::data push failed, the next run will try again"
+
+  keepalive:
+    needs: update
+    runs-on: ubuntu-latest
+    # GitHub disables scheduled workflows after 60 days without repo activity; re-enabling resets
+    # that timer. Allowed to fail without affecting the data.
+    continue-on-error: true
+    steps:
+      - run: gh workflow enable update.yml --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,6 +1,5 @@
-// /data/snapshot.json: the GameStats snapshot this build was made from. The next Cloudflare build
-// starts from it (SNAPSHOT_URL in scripts/update.mjs), `npm run data:pull` copies it into git, and
-// the cron worker keeps a daily copy in KV.
+// /data/snapshot.json: the GameStats snapshot this build was made from (the same file as
+// data/gamestats/snapshot.json in git), public for anyone who wants the data.
 import type { APIRoute } from "astro";
 import snapshot from "../../../data/gamestats/snapshot.json";
 

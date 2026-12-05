@@ -7,8 +7,10 @@ club history, documents and a photo gallery.
 
 - **Astro 7** static site (`output: "static"`), TypeScript, no UI framework – small vanilla-JS islands
   only (theme switch, menu, sortable tables, countdowns, live score, photo viewer, hero animation).
-- **Cloudflare-first**: Cloudflare Pages (static files + one Pages Function `/api/live`) and a small
-  Cron Worker that decides when to rebuild. Everything also runs locally without any account.
+- **Data in git, built by Cloudflare Pages**: GitHub Actions refreshes the GameStats data and commits
+  it when it changed; every push to `main` is built and deployed by Cloudflare Pages (Git
+  integration), which also runs one Pages Function, `/api/live`. Everything also runs locally without
+  any account.
 - Design system "HC Lány", direction A – *Dres*; tokens in `src/styles/design/tokens.json`,
   generated into CSS custom properties (`npm run tokens`).
 - Site text is Czech; code, comments and this README are English.
@@ -31,17 +33,20 @@ npm run preview        # serve dist/ locally
 | `npm run preview` | Serves the built `dist/`. |
 | `npm run check` | `astro check` (TypeScript and template diagnostics). |
 | `npm run data:update` | Downloads the current season from GameStats into `data/gamestats/snapshot.json` and player photos / team logos into `src/assets/gamestats/`. |
-| `npm run data:pull` | Copies the deployed site's `/data/snapshot.json` into `data/gamestats/snapshot.json` (to commit the live data into git). |
-| `npm run build:cf` | The Cloudflare Pages build command: soft `data:update` (a GameStats outage only warns), then `build`. |
+| `npm run data:gate` | The quick check of the workflow: would a data update run now? (prints the reason) |
 | `npm run cf:dev` | `wrangler pages dev dist` – the built site plus the Pages Function `/api/live` on http://localhost:8788. |
-| `npm run cron:dev` | The cron worker locally (`wrangler dev --test-scheduled`); trigger a run with `curl "http://localhost:8787/__scheduled"`, see the gate decision with `curl http://localhost:8787/`. |
+| `npm run preview:live` | `build`, then `cf:dev`. |
+| `npm run bench:fixtures`, `npm run bench:cpu` | Save real GameStats pages and measure the CPU time of `/api/live` (see *CPU budget*). |
 | `npm run migrate` | Re-runs the migration from the old website (see *Migration*). Slow and polite; not needed for normal work. |
 | `npm run links:external` | Checks every external link in `dist/` (redirects, dead links) and prints a summary; `--out file.json` for details. |
 | `npm run links:fix` | Writes the fixes from `data/manual/external-links.json` (redirect targets, https) into the migrated files and lists dead links in `data/migration-report.md`. Runs at the end of `npm run migrate`. |
 | `npm run players` | Rebuilds `data/players/needs-review.json` (player identities to check). |
 | `npm run tokens` | Regenerates `src/styles/tokens.css` from the design tokens. |
 
-`wrangler` is a dev dependency, so `cf:dev` and `cron:dev` need no global install and no login.
+`wrangler` is a dev dependency, so `cf:dev` needs no global install and no login.
+
+Typical local loop: `npm run data:update` (fresh GameStats data) → `npm run dev` → `npm run build` →
+`npm run preview` (or `npm run cf:dev` to try `/api/live` too).
 
 ## Project layout
 
@@ -63,12 +68,14 @@ src/
   styles/                  tokens.css (generated) and global.css
 scripts/
   update.mjs               npm run data:update
-  gamestats/               GameStats parsers, guards, build plan (shared with the cron worker)
+  gamestats/               GameStats parsers, guards, gate rules (plan.mjs), lean reader for /api/live
+  gate.mjs                 quick check before the data update (GitHub Actions)
+  data-changed.mjs         commit only real data changes (GitHub Actions)
   migrate/                 migration from hclany.estranky.cz
   players.mjs              identity review
   check-links.mjs          internal link checker
 functions/api/live.js      Pages Function: live score of today's game
-workers/cron/              Cron Worker: the rebuild gate (+ its own wrangler.toml)
+.github/workflows/         update.yml: the data update (gate → data:update → commit)
 public/                    files served as they are (documents, favicon, live.js)
 ```
 
@@ -103,77 +110,123 @@ automation and keeps its rules:
   (seasons, game log incl. penalty minutes).
 - **Guards** (`scripts/gamestats/snapshot.mjs`): within one season numbers never go down (games
   played, goals, points, a finished score); thinner data than the previous snapshot is treated as a
-  GameStats glitch and the previous values are kept. Daily copies in `data/gamestats/archive/`.
+  GameStats glitch and the previous values are kept. Every state is in git history.
 - **Periods are 15 minutes**: GameStats shows a running clock (23:46), the site shows the time
   within the period (2nd period 8:46) – `scripts/gamestats/clock.mjs`.
 - **Hand-edited extras**: penalties and notes per game (`data/manual/match-extras.json`),
   exhibition games such as Winter Classic (`data/manual/season-2026-27.json`).
 
-### How it runs on Cloudflare
+### How it runs (GitHub Actions + Cloudflare Pages)
 
 ```
-Cron Worker (every 15 min) ──reads──▶ GameStats schedule + deployed /build.json
-        │  plan.mjs decides: new result → rebuild now; live game → hourly; otherwise every 6 h
-        ▼
-Pages deploy hook ──▶ Pages build: npm run build:cf
-                         1. data:update (baseline = deployed /data/snapshot.json, guards)
-                         2. astro build + link check
-                         3. dist/ deployed, incl. /build.json and /data/snapshot.json
+cron-job.org (every 15 min) ──workflow_dispatch──▶ GitHub Actions "Update data" (.github/workflows/update.yml)
+   (+ backup schedule :40)                           1. gate: public GameStats schedule vs. committed snapshot
+                                                     2. only when needed: npm run data:update (guards)
+                                                     3. only when the data really changed: commit to main
+                                                        (github-actions[bot], git pull --rebase, push)
+                                                               │
+every push to main (code or data) ──Git integration──▶ Cloudflare Pages build: npm run build → dist/ deployed
 
 Browser on match day ──polls──▶ /api/live (Pages Function, cached 30 s) ──▶ GameStats
 ```
 
-- The **gate** keeps the number of builds well under the Pages free limit (500 builds / month):
-  roughly 120 scheduled builds a month plus one per result and a few during live games. The
-  running score of a live game never needs a build – the match page polls `/api/live`
-  (`public/live.js`: every 30 s while live, every 2 min otherwise, only on match day) and reloads
-  itself once the game is final.
-- **Data persistence**: the Pages build starts from the deployed `/data/snapshot.json`
-  (`SNAPSHOT_URL`), so the guards always compare with what is live, even though git holds an older
-  snapshot. With the optional KV namespace the worker also keeps a daily copy of the snapshot for 90
-  days. Run `npm run data:pull` now and then to commit the live data into git.
-- If anything in the gate fails, it rebuilds (a broken check never freezes the site); if GameStats
-  is down during a build, `build:cf` keeps the previous data and still builds.
+- **Data are versioned in git.** `data/gamestats/snapshot.json` and the photos/logos in
+  `src/assets/gamestats/` are committed by the workflow; git history is the backup of every state, and
+  the committed snapshot is the baseline of the guards. No secrets anywhere: GameStats pages are public,
+  the workflow pushes with its own `GITHUB_TOKEN`, Cloudflare builds through its GitHub app. No deploy
+  hook, no Cloudflare token on GitHub, no cron worker, no KV.
+- **Gate** (`scripts/gate.mjs`, rules in `scripts/gamestats/plan.mjs`): the full update runs when a
+  result is new or changed, a game of ours was added / moved / removed, a new season started, at the
+  daily refresh (first run after 04:00 Prague time: late corrections, rosters, player pages) or when
+  forced (workflow inputs `force`, `refresh_games`). Any error in the gate means "update".
+- **Commit only on change** (`scripts/data-changed.mjs`): every update stamps a new `updatedAt`; if
+  nothing else changed the committed snapshot is restored and nothing is pushed. So Cloudflare builds
+  only when the data changed (and on code pushes).
+- **Live games** never need a build: the match page and the home page poll `/api/live`
+  (`public/live.js`: every 30 s while live, every 2 min otherwise, only on match day) and reload once
+  the game is final; the final result then comes with the next data commit (within 15 minutes).
+- If GameStats is down, `data:update` fails, nothing is committed and the site keeps the last data.
 
-### Deploying to Cloudflare (not done yet – needs the club's account)
+**Expected usage** (free plans): GitHub Actions is free for public repositories; a quiet run (gate
+only) takes about 20 s, a full update 1–2 min. Data commits, and therefore Cloudflare Pages builds:
+about 2–3 per game week (result, corrections, daily refresh when something changed) plus code
+pushes – roughly 15–40 builds a month against the free limit of 500 builds a month. `/api/live` is
+requested only on match days and cached for 30 s: a few hundred function requests per game, far below
+the free 100,000 requests a day.
 
-Nothing has been created or deployed. When the club decides to go live:
+### CPU budget (`/api/live`)
 
-1. Push this repository to GitHub/GitLab and create a **Cloudflare Pages** project from it
-   (Workers & Pages → Create → Pages → Connect to Git).
-   - Build command: `npm run build:cf`
+Pages Functions on the free plan get **10 ms of CPU per request** (waiting for the network does not
+count). `/api/live` therefore stays lean: it reads the schedule with `leanSchedule()`
+(`scripts/gamestats/lean.mjs`: `indexOf` to our league section and only our ~20 rows, no DOM parser,
+no pass over the whole page; the full parser is only the fallback), parses one match page, computes the
+Prague date without `Intl` (expensive on first use in a fresh isolate) and caches the answer 30 s at
+the edge. Everything heavy (all match pages, rosters, player pages, the archive) runs in GitHub
+Actions and in the Pages build, where no such limit applies.
+
+Measured on 5 Dec 2026 with real GameStats pages (130 kB schedule, 30 kB match page), Node 22 on an
+Apple M-series laptop, mocked network (`npm run bench:fixtures && npm run bench:cpu`, CPU time from
+`process.cpuUsage`):
+
+| Request | first (cold isolate) | later (median) |
+| --- | --- | --- |
+| `/api/live`, cache miss on match day (schedule + match page) | 3–5.5 ms | 1.4 ms |
+| `/api/live`, cache miss on other days (schedule only) | 2–3.5 ms | 0.9 ms |
+| `/api/live`, cache hit | 0.2 ms | 0.1 ms |
+
+Cold parsers alone: lean schedule 1.1 ms, a match page 1.2 ms; warm: 0.11 ms, 0.18 ms (the full
+`parseSchedule` would be 0.35 ms). The match page is parsed only for a game that is live or today –
+other games are in the static pages already. Cloud CPUs can be slower than a laptop: the first
+request of a fresh isolate on match day is the only case that could come near 10 ms; every request
+within 30 s after it is a cache hit. After launch, the real numbers are in the Cloudflare dashboard
+(Workers & Pages → the project → Functions → Metrics → CPU time); check them on the first match day.
+If it ever stopped fitting, the fallback is to serve `/api/live` from a precomputed JSON or to switch
+to Workers Paid (USD 5 a month, 30 s CPU).
+
+### Going live – what the club does (nothing has been created yet)
+
+Nothing has been created, pushed or deployed. Steps, in order:
+
+1. **GitHub**: create a public repository and push this one to `main` (Claude does this only after
+   the club agrees). In the repo: Settings → Actions → General → Workflow permissions → *Read and
+   write permissions* (the workflow commits data).
+2. **Cloudflare account** (free) → Workers & Pages → Create → Pages → **Connect to Git** → choose the
+   repository → production branch `main`.
+   - Framework preset: Astro (or none)
+   - Build command: `npm run build`
    - Build output directory: `dist`
-   - Environment variables (Production):
-     - `NODE_VERSION` = `22` (or rely on `.nvmrc`)
-     - `SITE_URL` = the public URL, e.g. `https://hc-lany-web.pages.dev` or the club's domain (canonical URLs, RSS)
-     - `SNAPSHOT_URL` = `<SITE_URL>/data/snapshot.json`
-   - The Pages Function in `functions/` is picked up automatically; `wrangler.toml` holds its vars.
-2. In the Pages project create a **deploy hook** (Settings → Builds → Deploy hooks). Its URL is a
-   secret: do not commit it and do not paste it into logs or issues.
-3. Deploy the **cron worker** with its own config:
-   ```sh
-   npx wrangler login
-   npx wrangler secret put DEPLOY_HOOK_URL -c workers/cron/wrangler.toml   # paste the hook URL
-   # optional: npx wrangler kv namespace create GATE  → paste the id into workers/cron/wrangler.toml
-   npx wrangler deploy -c workers/cron/wrangler.toml
-   ```
-   Set `SITE_URL` in `workers/cron/wrangler.toml` to the real site URL first.
-4. Check: `https://<worker>.workers.dev/` shows the gate decision as JSON (dry run).
+   - Environment variable: `NODE_VERSION` = `22` (`.nvmrc` says the same); optionally `SITE_URL` =
+     the public address (canonical URLs, RSS), e.g. `https://hc-lany.pages.dev` or the club's domain.
+   - The Pages Function in `functions/` (`/api/live`) is picked up automatically; `wrangler.toml`
+     holds its variables. `public/_redirects` keeps the old URLs (/novinky/, /tym/, /archiv/) working.
+   - Optional: Settings → Builds → *Build watch paths* can skip builds for commits that touch only
+     docs.
+3. **cron-job.org**: create a job every 15 minutes at :02, :17, :32, :47 that starts the workflow:
+   - URL: `https://api.github.com/repos/<owner>/<repo>/actions/workflows/update.yml/dispatches`
+   - Method `POST`, body `{"ref":"main"}`
+   - Headers: `Accept: application/vnd.github+json`, `Authorization: Bearer <token>`,
+     `X-GitHub-Api-Version: 2022-11-28`
+   - Token: a fine-grained personal access token limited to this repository with *Actions: Read and
+     write*. The club creates it and enters it only in cron-job.org – never into the repository, an
+     issue or a chat. Disable the old job of the previous widget repository when the new site is live.
+4. **Check**: Actions → *Update data* → *Run workflow* (with `force`) – it should commit data and
+   Cloudflare should build that commit; `https://<site>/api/live` answers with JSON.
+5. **Domain** (optional): Pages project → Custom domains.
 
 ### Secrets and environment variables
 
 | Name | Where | Secret | Purpose |
 | --- | --- | --- | --- |
-| `DEPLOY_HOOK_URL` | cron worker (`wrangler secret put`) | **yes** | Pages deploy hook the gate calls. Without it the worker only logs (dry run). |
-| `SITE_URL` | Pages env, cron worker vars, local shell | no | Public URL: canonical links, RSS, where the worker reads `/build.json`, `data:pull` source. |
-| `SNAPSHOT_URL` | Pages env | no | Deployed `/data/snapshot.json`, the baseline of `data:update`. |
-| `GAMESTATS_URL` | `wrangler.toml` vars | no | GameStats league URL (live endpoint, gate). |
-| `GATE` | cron worker KV binding | no | Optional: debounce and daily snapshot backups. |
-| `UPDATE_SOFT` | `build:cf` | no | `1` = GameStats errors are warnings, the build continues with the previous data. |
-| `REFRESH_GAMES` | local shell | no | `1` = re-download all match pages, not only new ones. |
+| `SITE_URL` | Pages env, local shell | no | Public URL: canonical links and RSS. |
+| `GAMESTATS_URL` | `wrangler.toml` vars | no | GameStats league URL read by `/api/live`. |
+| `REFRESH_GAMES` | workflow input, local shell | no | `1` = re-download all match pages, not only those of the last two weeks. |
+| `DAILY` | set by the gate | no | `1` = daily refresh: read player pages even if nothing changed. |
+| `FORCE` | workflow input | no | Run the full update even if the gate sees nothing new. |
 
-Local values for `wrangler dev` go to `.dev.vars` / `workers/cron/.dev.vars` – both are in
-`.gitignore`. No token, hook URL or other secret belongs in the repository or in log output.
+There are no secrets in this project. The only token – the one cron-job.org uses to start the
+workflow – lives in cron-job.org and is entered there by the club. Local values for `wrangler pages
+dev` would go to `.dev.vars` (in `.gitignore`). No token or other secret belongs in the repository or
+in log output.
 
 ## Editing data
 

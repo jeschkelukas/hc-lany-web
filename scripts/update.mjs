@@ -2,17 +2,16 @@
 // (https://mini.gamestats.cz/i/bnb-cup, no login) into data/gamestats/snapshot.json and the player
 // photos and team logos into src/assets/gamestats/. The Astro build turns the snapshot into pages.
 //
-// Runs locally and in the Cloudflare Pages build (see README "Automation"). The previous snapshot is
-// the baseline for the guards below: the local file, or, when SNAPSHOT_URL is set (the deployed
-// site's /data/snapshot.json), whichever of the two is newer.
+// Runs locally and in GitHub Actions (workflow "Update data", after the quick check scripts/gate.mjs);
+// the workflow commits the snapshot when it really changed and Cloudflare Pages builds the push.
+// The committed snapshot is the baseline for the guards below.
 //
 // Safeguards (unchanged from the old widgets): within one season points, played games and recorded
 // scorers never go down; a player's season line with more games than HC Lány has played is a misread
 // page and is dropped; columns are looked up by header. If GameStats cannot be read or parsed at all
-// the script fails, and the build keeps the previous snapshot (UPDATE_SOFT=1 turns the failure into
-// a warning, so a Pages build still deploys with the committed data).
+// the script fails and the committed data stays as it is.
 
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { TEAM, download, matchSlug } from "./gamestats/util.mjs";
 import { GOALIE, SOURCE, parseTeamScoring, playerUrl } from "./gamestats/scoring.mjs";
 import { STANDINGS_SOURCE, parseStandings } from "./gamestats/standings.mjs";
@@ -21,9 +20,9 @@ import { fetchGames } from "./gamestats/game.mjs";
 import { fetchPlayerPages, playerMatchesFromArchive, scorersByMatch } from "./gamestats/player.mjs";
 import { gameDue } from "./gamestats/plan.mjs";
 import { imageDownloads, saveImage } from "./gamestats/images.mjs";
-import { guardSchedule, guardScoring, guardStandings, loadSnapshot, mergeMatchScorers, pragueDate, saveSnapshot } from "./gamestats/snapshot.mjs";
+import { guardSchedule, guardScoring, guardStandings, loadSnapshot, mergeMatchScorers, saveSnapshot } from "./gamestats/snapshot.mjs";
 
-const soft = process.env.UPDATE_SOFT === "1";
+const daily = process.env.DAILY === "1";
 const refreshGames = process.env.REFRESH_GAMES === "1" || process.argv.includes("--refresh-games");
 
 const goalsOf = (events) => {
@@ -33,24 +32,6 @@ const goalsOf = (events) => {
     before = e.score;
     return { ...e, side };
   });
-};
-
-// The newer of the local snapshot and the deployed one (SNAPSHOT_URL).
-const loadBaseline = async () => {
-  const local = loadSnapshot();
-  const url = process.env.SNAPSHOT_URL;
-  if (!url) return local;
-  try {
-    const res = await fetch(url, { headers: { "Cache-Control": "no-cache" } });
-    if (!res.ok) throw new Error(String(res.status));
-    const remote = await res.json();
-    const newer = (remote.updatedAt ?? "") > (local?.updatedAt ?? "") ? remote : local;
-    console.log(`baseline: ${newer === remote ? "deployed" : "local"} snapshot (${newer?.updatedAt ?? "unknown"})`);
-    return newer;
-  } catch (error) {
-    console.warn(`baseline: ${url} unavailable (${error.message}), using the local snapshot`);
-    return local;
-  }
 };
 
 const main = async () => {
@@ -65,7 +46,7 @@ const main = async () => {
   if (!freshSchedule) throw new Error(`${TEAM} not found in GameStats schedule`);
 
   // Thinner data than the archived snapshot (same season) is treated as a GameStats glitch.
-  const archive = await loadBaseline();
+  const archive = loadSnapshot();
   const sameSeason = archive?.league === freshScoring.league;
   const scoring = guardScoring(freshScoring, archive?.scoring, sameSeason);
   const standings = guardStandings(freshStandings, archive?.standings, sameSeason);
@@ -103,7 +84,7 @@ const main = async () => {
   const rosterChanged = JSON.stringify(roster) !== JSON.stringify(archive?.rosterIds ?? null);
 
   // Player pages are read only when something may have changed: a player's season line, a new
-  // result, a new season, a new player, or the first update of the day (late line-up edits).
+  // result, a new season, a new player, or the daily refresh (DAILY=1 from the gate; late edits).
   const lineOf = (p) => `${p.gp}|${p.g}|${p.a}|${p.pts}`;
   const archivedLine = new Map((sameSeason ? archive?.scoring?.players ?? [] : []).map((p) => [p.name, lineOf(p)]));
   const scoredGames = (s) => s?.matches?.filter((m) => m.score && !m.live).length ?? -1;
@@ -111,7 +92,7 @@ const main = async () => {
   const refreshPlayers = !sameSeason || !archive?.roster || rosterChanged
     || scoring.players.some((p) => archivedLine.get(p.name) !== lineOf(p))
     || scoredGames(schedule) !== scoredGames(archive?.schedule)
-    || !existsSync(`data/gamestats/archive/${pragueDate(updatedAt)}.json`)
+    || daily
     || Object.values(archive?.roster ?? {}).some((s) => (s.position === GOALIE && !s.games) || s.gp > playedSoFar || !s.seasons);
   const pages = refreshPlayers ? await fetchPlayerPages(roster.map((r) => ({ name: r.name, url: playerUrl(r.id) }))) : new Map();
 
@@ -162,17 +143,13 @@ const main = async () => {
     matchScorers: Object.fromEntries([...scorers].sort()),
     matchGames: Object.fromEntries(Object.entries(games).sort()),
     images: { photos, logos },
-  }, updatedAt);
+  });
 
   console.log(`data:update ${scoring.league}: ${scoring.players.length} scorers, ${standings.teams.length} teams, ${schedule.matches.length} matches, `
     + `${roster.length} players (${pages.size} pages read), ${fetchedGames.size} game pages read, ${imageDownloads()} images downloaded`);
 };
 
 main().catch((error) => {
-  if (soft) {
-    console.warn(`data:update failed (${error.message}); building with the existing snapshot`);
-    return;
-  }
   console.error(error);
   process.exit(1);
 });

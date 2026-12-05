@@ -1,11 +1,11 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-// The last good GameStats data is kept in data/gamestats/ (committed when the update runs locally,
-// and published with every deploy at /data/snapshot.json), so a fresh download that came back thinner
+// The last good GameStats data is kept in data/gamestats/snapshot.json, versioned in git (the
+// "Update data" workflow commits it; git history is the backup of every state) and published with
+// every deploy at /data/snapshot.json, so a fresh download that came back thinner
 // than what we already had cannot wipe the site. Within one season points, played matches and
 // recorded scorers only ever grow; a new season (different league label) starts from scratch.
 export const SNAPSHOT_PATH = "data/gamestats/snapshot.json";
-const ARCHIVE_DIR = "data/gamestats/archive";
 
 export const loadSnapshot = (path = SNAPSHOT_PATH) => {
   if (!existsSync(path)) return null;
@@ -17,22 +17,12 @@ export const loadSnapshot = (path = SNAPSHOT_PATH) => {
   }
 };
 
-// Besides the current snapshot, keep one dated copy per day (the day's latest state) for the
-// last ARCHIVE_DAYS days. Older days are deleted from the folder but stay in git history.
-const ARCHIVE_DAYS = 30;
-const DAY_MS = 86_400_000;
 export const pragueDate = (date) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
 
-export const saveSnapshot = (snapshot, date = new Date()) => {
-  const json = `${JSON.stringify(snapshot, null, 2)}\n`;
-  mkdirSync(ARCHIVE_DIR, { recursive: true });
-  writeFileSync(SNAPSHOT_PATH, json);
-  writeFileSync(`${ARCHIVE_DIR}/${pragueDate(date)}.json`, json);
-  const oldest = pragueDate(new Date(date.getTime() - (ARCHIVE_DAYS - 1) * DAY_MS));
-  for (const file of readdirSync(ARCHIVE_DIR)) {
-    if (/^\d{4}-\d{2}-\d{2}\.json$/.test(file) && file.slice(0, 10) < oldest) rmSync(`${ARCHIVE_DIR}/${file}`);
-  }
+export const saveSnapshot = (snapshot) => {
+  mkdirSync("data/gamestats", { recursive: true });
+  writeFileSync(SNAPSHOT_PATH, `${JSON.stringify(snapshot, null, 2)}\n`);
 };
 
 const sum = (items, pick) => items.reduce((total, item) => total + pick(item), 0);

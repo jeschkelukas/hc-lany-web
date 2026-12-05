@@ -3,16 +3,18 @@
 // game without rebuilding the site. Returns the game that is live, or else today's / the next one.
 //   { updatedAt, match: { slug, kickoff, home, away, score, live, period, url, periods, goals } | null }
 // ?slug=2026-12-04-rynholec asks for one game (any date) instead.
+// CPU: lean schedule read + one match page, ~0.3 ms in a warm isolate (README → "CPU budget"); the
+// answer is cached for 30 s at the edge, so a busy match page costs one GameStats read per 30 s.
 
 import { SCHEDULE_SOURCE, parseSchedule } from "../../scripts/gamestats/schedule.mjs";
+import { leanSchedule, pragueDay } from "../../scripts/gamestats/lean.mjs";
 import { parseGame } from "../../scripts/gamestats/game.mjs";
 import { TEAM, matchSlug } from "../../scripts/gamestats/util.mjs";
 import { timeInPeriod } from "../../scripts/gamestats/clock.mjs";
 
 const TTL_S = 30;
 
-const pragueToday = () =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const pragueToday = () => pragueDay(new Date());
 
 const get = async (url) => {
   const res = await fetch(url, { headers: { "User-Agent": "hc-lany-web live" }, cf: { cacheTtl: TTL_S, cacheEverything: true } });
@@ -22,7 +24,9 @@ const get = async (url) => {
 
 const build = async (env, wanted) => {
   const base = env.GAMESTATS_URL ?? SCHEDULE_SOURCE.replace(/\/schedule$/, "");
-  const schedule = parseSchedule(await get(`${base}/schedule`), TEAM);
+  // Lean read of our rows only (see scripts/gamestats/lean.mjs); full parser as the fallback.
+  const html = await get(`${base}/schedule`);
+  const schedule = leanSchedule(html, TEAM) ?? parseSchedule(html, TEAM);
   if (!schedule) throw new Error("schedule not parsed");
   const today = pragueToday();
   const matches = schedule.matches.filter((m) => m.kickoff);
@@ -33,7 +37,10 @@ const build = async (env, wanted) => {
       ?? matches.filter((m) => !m.score).sort((a, b) => a.kickoff.localeCompare(b.kickoff))[0];
   if (!match) return { updatedAt: new Date().toISOString(), league: schedule.league, match: null };
   let detail = null;
-  if (match.url && match.score) detail = parseGame(await get(match.url));
+  // The match page (goals, periods) only for a game that is live or today: other games are in the
+  // static pages already, and skipping the parse keeps a cold request well inside 10 ms CPU.
+  const current = match.live || match.kickoff.startsWith(today);
+  if (match.url && match.score && current) detail = parseGame(await get(match.url));
   const goals = (detail?.events ?? []).filter((e) => e.type === "goal").map((e) => ({
     period: e.period, time: timeInPeriod(e.time, e.period), clock: e.time, team: e.team, score: e.score, scorer: e.scorer, assists: e.assists,
   }));
