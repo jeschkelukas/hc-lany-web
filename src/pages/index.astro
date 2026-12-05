@@ -8,7 +8,7 @@ import StandingsTable from "../components/StandingsTable.astro";
 import ScorerList from "../components/ScorerList.astro";
 import Card from "../components/Card.astro";
 import Icon from "../components/Icon.astro";
-import heroImage from "../assets/photos/winter-classic/hero-zada-dres-hc-lany-20.jpg";
+import heroImage from "../assets/photos/winter-classic/hero-dres-zepredu-logo.jpg";
 import wcImage from "../assets/photos/winter-classic/tymove-foto-winter-classic.jpg";
 import rajceImage from "../assets/photos/winter-classic/akce-033.jpg";
 import ytImage from "../assets/photos/dark-jerseys/akce-tmave-021.jpg";
@@ -38,7 +38,7 @@ const heroTitle = featured ? `${featured.home} – ${featured.away}` : "Hokej v 
 const heroText = featured
   ? featured.exhibition
     ? `${featured.exhibition.edition ? `${featured.exhibition.edition}. ročník zápasu pod širým nebem` : "Zápas pod širým nebem"}, ${featured.exhibition.venue}${featured.exhibition.ice ? `, led ${featured.exhibition.ice}` : ""}.`
-    : `${featured.ours === "home" ? "Hrajeme doma" : "Hrajeme venku"}, ${featured.venue ?? "Zimní stadion Rakovník"}.`
+    : `${featured.venue ?? "Zimní stadion Rakovník"}.`
   : "Sezóna skončila. Výsledky, tabulky a statistiky najdete v minulých sezónách.";
 
 const ours = currentStandings.findIndex((t) => t.ours);
@@ -48,7 +48,9 @@ const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
 ---
 <BaseLayout title="HC Lány" ticker>
   <div class="hl-container home">
-    <Hero image={heroImage} alt="Záda žlutého dresu HC Lány s číslem 20" eyebrow={eyebrow} title={heroTitle} flutter={HERO_FLUTTER} position="50% 45%">
+    <Hero image={heroImage} alt="Hráč HC Lány ve žlutém dresu s logem klubu na Winter Classic" eyebrow={eyebrow} title={heroTitle} flutter={HERO_FLUTTER}
+      layout="right" position="30% 95%" mobilePosition="45% 60%"
+      flutterMask={{ x0: 0.22, x1: 0.8, y0: 0.47, face: { x: 0.53, y: 0.31, rx: 0.17, ry: 0.27 } }}>
       <p>{heroText}</p>
       <div class="home__cta">
         {featured?.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${featured.slug}/`}>{live ? "Sledovat zápas" : "Detail zápasu"}</a>}

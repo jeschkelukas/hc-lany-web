@@ -5,9 +5,16 @@
 //   and the browser is idle, so it never delays loading;
 // - skipped with prefers-reduced-motion, without WebGL, on Save-Data, or if the image fails;
 // - paused when the hero is off screen or the tab is hidden.
+// - `mask` limits the waves to the cloth: a box in photo coordinates (0–1) minus an ellipse around
+//   the face, so the jersey waves and the face and the background stay still.
 // To remove it: set HERO_FLUTTER = false in src/lib/nav.ts (or delete this component).
+export interface FlutterMask { x0: number; x1: number; y0: number; face?: { x: number; y: number; rx: number; ry: number } }
+interface Props { mask?: FlutterMask }
+const { mask } = Astro.props;
+const m = { x0: 0, x1: 1, y0: 0, face: { x: -1, y: -1, rx: 0.01, ry: 0.01 }, ...mask };
+const maskAttr = [m.x0, m.x1, m.y0, m.face?.x ?? -1, m.face?.y ?? -1, m.face?.rx ?? 0.01, m.face?.ry ?? 0.01].join(",");
 ---
-<canvas class="hl-flutter" aria-hidden="true" data-flutter></canvas>
+<canvas class="hl-flutter" aria-hidden="true" data-flutter data-mask={maskAttr}></canvas>
 <style>
   .hl-flutter { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
   .hl-flutter.is-on { opacity: 1; }
@@ -17,6 +24,7 @@
   // Cover-fit the texture like object-fit: cover (with the same object-position), then displace.
   const FRAG = `precision mediump float;
     varying vec2 v; uniform sampler2D t; uniform float time; uniform vec2 res; uniform vec2 img; uniform vec2 pos;
+    uniform vec3 box; uniform vec4 face;
     float wave(vec2 q, float tm){
       return sin(q.x * 5.0 + tm * 1.1 + sin(q.y * 2.6 + tm * 0.6) * 1.4) * 0.55
            + sin(q.y * 7.0 - tm * 1.5 + q.x * 3.2) * 0.3
@@ -31,17 +39,21 @@
       float e = 0.002;
       float dx = (wave(uv + vec2(e, 0.0), tm) - w) / e;
       float dy = (wave(uv + vec2(0.0, e), tm) - w) / e;
-      // Stronger toward the edges and the bottom, calmer in the middle where the number is.
-      float amp = 0.0035 + 0.003 * smoothstep(0.15, 0.6, abs(uv.x - 0.5)) + 0.002 * uv.y;
+      // Only on the cloth: inside the box, outside the face ellipse, with soft edges.
+      float inBox = smoothstep(box.x - 0.05, box.x + 0.05, uv.x) * (1.0 - smoothstep(box.y - 0.05, box.y + 0.05, uv.x))
+                  * smoothstep(box.z - 0.06, box.z + 0.06, uv.y);
+      float fd = length(vec2((uv.x - face.x) / face.z, (uv.y - face.y) / face.w));
+      float mask = inBox * smoothstep(1.0, 1.35, fd);
+      float amp = (0.0045 + 0.002 * uv.y) * mask;
       vec2 d = vec2(dx, dy) * amp * 0.12 + vec2(w * amp * 0.5, w * amp * 0.35);
       vec3 c = texture2D(t, clamp(uv + d, 0.001, 0.999)).rgb;
-      float shade = 1.0 + clamp(dx * 0.006 - dy * 0.004, -0.08, 0.08);
+      float shade = 1.0 + clamp(dx * 0.006 - dy * 0.004, -0.08, 0.08) * mask;
       gl_FragColor = vec4(c * shade, 1.0);
     }`;
 
   const start = () => {
     const canvas = document.querySelector<HTMLCanvasElement>("[data-flutter]");
-    const hero = canvas?.closest<HTMLElement>("[data-hero]");
+    const hero = canvas?.closest<HTMLElement>("[data-hero-media]");
     const imgEl = hero?.querySelector<HTMLImageElement>("[data-hero-img]");
     if (!canvas || !hero || !imgEl) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -72,6 +84,9 @@
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const u = (n: string) => gl.getUniformLocation(prog, n);
     const uTime = u("time"), uRes = u("res"), uImg = u("img"), uPos = u("pos");
+    const [x0, x1, y0, fx, fy, frx, fry] = (canvas.dataset.mask ?? "0,1,0,-1,-1,0.01,0.01").split(",").map(Number);
+    gl.uniform3f(u("box"), x0!, x1!, y0!);
+    gl.uniform4f(u("face"), fx!, fy!, frx!, fry!);
 
     // The same (already cached) file the <picture> chose.
     const tex = new Image();
