@@ -18,6 +18,20 @@ export const albums: AlbumView[] = read<Album[]>("albums", []).map((a) => {
   return { ...a, images, cover: images[0]?.image ?? null };
 }).filter((a) => a.images.length > 0).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.title.localeCompare(b.title, "cs"));
 
+/** Albums grouped by the top-level folders of the old website (HC Lány – žáci, HC Lány A, …), in
+ *  the original order; each section holds the folder's own photos and all nested albums, newest first. */
+const raw = read<Album[]>("albums", []);
+const topOf = (a: Album): Album => {
+  let x = a;
+  for (let i = 0; i < 10 && x.parent; i += 1) x = raw.find((y) => y.slug === x.parent) ?? x;
+  return x;
+};
+export const albumSections = raw.filter((a) => !a.parent).map((top) => ({
+  slug: top.slug,
+  title: top.title,
+  albums: albums.filter((a) => topOf(a).slug === top.slug),
+})).filter((s) => s.albums.length > 0);
+
 export interface ExternalView extends ExternalAlbum { image: ImageMetadata | null }
 const external: ExternalView[] = read<ExternalAlbum[]>("external", []).map((e) => ({ ...e, url: fixUrl(e.url), image: assetOrNull(e.thumbnail ? `gallery/external/${e.thumbnail}` : null) }));
 const byDate = (a: ExternalView, b: ExternalView) => (b.date ?? "").localeCompare(a.date ?? "") || b.title.localeCompare(a.title, "cs");

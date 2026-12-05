@@ -21,7 +21,8 @@
     "preview:live": "npm run build && wrangler pages dev dist",
     "tokens": "node scripts/tokens.mjs",
     "links:fix": "node scripts/fix-links.mjs",
-    "links:external": "node scripts/check-external.mjs"
+    "links:external": "node scripts/check-external.mjs",
+    "gallery:check": "node scripts/migrate/verify-gallery.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",

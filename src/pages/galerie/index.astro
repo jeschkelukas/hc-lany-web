@@ -3,7 +3,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Card from "../../components/Card.astro";
 import Icon from "../../components/Icon.astro";
-import { albums, rajceAlbums, youtubeLists } from "../../lib/gallery";
+import { albums, albumSections, rajceAlbums, youtubeLists } from "../../lib/gallery";
 import { LINKS } from "../../lib/nav";
 import { formatDate, plural } from "../../lib/format";
 
@@ -27,9 +27,18 @@ const rajce = rajceAlbums.filter((e) => e !== rajceAll);
     {albums.length > 0 && (
       <section id="alba" class="part" aria-labelledby="h-alba">
         <h2 class="hl-h2" id="h-alba">Alba z klubového webu</h2>
-        <div class="hl-grid" style="--min: 260px">
-          {albums.map((a) => <Card href={`/galerie/${a.slug}/`} title={a.title} eyebrow={[a.date && formatDate(a.date, { weekday: false }), photos(a.images.length)].filter(Boolean).join(" · ")} text={a.description} image={a.cover} kind="album" />)}
-        </div>
+        <p class="hl-muted">{albums.length} alb, {albums.reduce((s, a) => s + a.images.length, 0)} fotek ze starého webu klubu, rozdělených jako tam.</p>
+        <nav class="hl-chips sections" aria-label="Sekce alb">
+          {albumSections.map((s) => <a class="hl-chip" href={`#sekce-${s.slug}`}>{s.title}</a>)}
+        </nav>
+        {albumSections.map((s) => (
+          <section class="section" aria-labelledby={`sekce-${s.slug}`}>
+            <h3 class="hl-h3" id={`sekce-${s.slug}`}>{s.title} <span class="hl-muted count">{photos(s.albums.reduce((n, a) => n + a.images.length, 0))}</span></h3>
+            <div class="hl-grid" style="--min: 240px">
+              {s.albums.map((a) => <Card href={`/galerie/${a.slug}/`} title={a.slug === s.slug || a.title === s.title ? `${a.title} – úvod` : a.title} eyebrow={[a.date && formatDate(a.date, { weekday: false }), photos(a.images.length)].filter(Boolean).join(" · ")} text={a.description} image={a.cover} kind="album" />)}
+            </div>
+          </section>
+        ))}
       </section>
     )}
 
@@ -70,4 +79,7 @@ const rajce = rajceAlbums.filter((e) => e !== rajceAll);
   .gallery { padding-bottom: var(--space-7); }
   .part { margin-top: var(--space-7); scroll-margin-top: 90px; display: flex; flex-direction: column; gap: var(--space-4); }
   .part .hl-section-head { margin-bottom: 0; }
+  .section { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-5); }
+  .section .count { font-family: var(--font-text); font-size: 14px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+  .sections { margin-top: var(--space-2); }
 </style>
