@@ -1,5 +1,6 @@
 // Club data migrated from the old website (data/club/*.json, written by scripts/migrate). Files are
 // read through import.meta.glob so a missing file means "no data" instead of a broken build.
+import { fixUrl } from "./external-links.mjs";
 import type { CommitteeMember, DocumentItem, LinkItem, MinutesItem, Partner } from "./schema";
 
 const files = import.meta.glob<{ default: unknown }>("../../data/club/*.json", { eager: true });
@@ -18,24 +19,24 @@ export const contact: Contact = {
 contact.address = contact.address.replace(/(,\s*)+,/g, ",").replace(/\s+/g, " ").trim();
 
 const FALLBACK_PARTNERS: Partner[] = [
-  { name: "Obec Lány", url: "http://www.obec-lany.cz/", main: true },
-  { name: "Hospoda Narpa Lány", url: "http://www.narpa.cz/" },
-  { name: "Renesance s.r.o.", url: "http://zbrane.renesancecz.cz/" },
-  { name: "Stekostav", url: "http://www.steko-stav.cz/" },
-  { name: "Hořejší interiéry", url: "http://www.horejsi-interiery.cz/" },
-  { name: "Autotreid spol. s r.o.", url: "http://www.autotreid.cz/" },
-  { name: "Open solution s.r.o.", url: "http://www.opensolution.cz/" },
+  { name: "Obec Lány", url: "https://www.obec-lany.cz/", main: true },
+  { name: "Hospoda Narpa Lány", url: "https://restaurace-narpa.cz/" },
+  { name: "Renesance s.r.o.", url: "https://www.renesancecz.cz/" },
+  { name: "Stekostav", url: "https://steko-stav.cz/" },
+  { name: "Hořejší interiéry", url: "https://www.horejsi-interiery.cz/" },
+  { name: "Autotreid spol. s r.o.", url: "https://www.autotreid.cz/" },
+  { name: "Open solution s.r.o.", url: "https://www.opensolution.cz/" },
   { name: "Ludvík Hnízdil – zemní a výkopové práce Beroun", url: null },
-  { name: "Destro spol. s r.o.", url: "http://destro.cz/" },
-  { name: "Pa & Ha s.r.o.", url: "http://www.pa-ha.cz/" },
+  { name: "Destro spol. s r.o.", url: "https://www.destro.cz/" },
+  { name: "Pa & Ha s.r.o.", url: "https://www.pa-ha.cz/" },
 ];
 
-export const partners: Partner[] = read<Partner[]>("partners", FALLBACK_PARTNERS);
+export const partners: Partner[] = read<Partner[]>("partners", FALLBACK_PARTNERS).map((p) => ({ ...p, url: p.url ? fixUrl(p.url) : null }));
 export const committee: CommitteeMember[] = read<CommitteeMember[]>("committee", []);
 // A group heading without letters (a "_____" separator on the old page) is no heading.
 export const documents: DocumentItem[] = read<DocumentItem[]>("documents", []).map((d) => ({ ...d, group: d.group && /\p{L}/u.test(d.group) ? d.group : undefined }));
 export const minutes: MinutesItem[] = read<MinutesItem[]>("minutes", []);
-export const links: LinkItem[] = read<LinkItem[]>("links", []);
+export const links: LinkItem[] = read<LinkItem[]>("links", []).map((l) => ({ ...l, url: fixUrl(l.url) }));
 export const historyImages: { file: string; caption?: string }[] = read("history-images", []);
 
 export const VENUES = {

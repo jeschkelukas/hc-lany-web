@@ -36,6 +36,8 @@ npm run preview        # serve dist/ locally
 | `npm run cf:dev` | `wrangler pages dev dist` – the built site plus the Pages Function `/api/live` on http://localhost:8788. |
 | `npm run cron:dev` | The cron worker locally (`wrangler dev --test-scheduled`); trigger a run with `curl "http://localhost:8787/__scheduled"`, see the gate decision with `curl http://localhost:8787/`. |
 | `npm run migrate` | Re-runs the migration from the old website (see *Migration*). Slow and polite; not needed for normal work. |
+| `npm run links:external` | Checks every external link in `dist/` (redirects, dead links) and prints a summary; `--out file.json` for details. |
+| `npm run links:fix` | Writes the fixes from `data/manual/external-links.json` (redirect targets, https) into the migrated files and lists dead links in `data/migration-report.md`. Runs at the end of `npm run migrate`. |
 | `npm run players` | Rebuilds `data/players/needs-review.json` (player identities to check). |
 | `npm run tokens` | Regenerates `src/styles/tokens.css` from the design tokens. |
 
@@ -185,6 +187,7 @@ Local values for `wrangler dev` go to `.dev.vars` / `workers/cron/.dev.vars` –
   `excerpt` and `match` (slug of the game the article is about).
 - **Club** – `data/club/*.json` (committee, documents, minutes, partners, contact, links) and
   `data/club/historie.md`. Documents live in `public/dokumenty/`.
+- **External links** – `data/manual/external-links.json`: `replace` (old URL → current URL), `unlink`, `broken`. Partner URLs there were verified by the club. After a change run `npm run links:fix`.
 - **Player identities** – see below.
 
 After editing, `npm run build` must pass (it fails on a broken internal link).

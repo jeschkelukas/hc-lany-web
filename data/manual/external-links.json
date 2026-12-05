@@ -1,0 +1,154 @@
+{
+  "_comment": "External link fixes applied at build time (src/lib/external-links.mjs): `replace` maps an old URL to its current target (redirects resolved, http→https), `unlink` lists hrefs that are not links at all (rendered as plain text). `broken` documents dead links that are kept as they were (see data/migration-report.md). Partner URLs were verified by the club. Re-check with `npm run links:external` after `npm run build`.",
+  "checkedAt": "2026-12-05",
+  "replace": {
+    "http://bezi49.rajce.idnes.cz/20101211_hokej_solopisky_lany/": "https://www.rajce.idnes.cz/bezi49/album/20101211-hokej-solopisky-lany",
+    "http://choz.rajce.idnes.cz/Meziokresni_prebor_SK_Cernosice_B_-_HC_Lany/": "https://www.rajce.idnes.cz/choz/album/meziokresni-prebor-sk-cernosice-b-hc-lany",
+    "http://destro.cz/": "https://www.destro.cz/",
+    "http://destro.cz/new/index.html": "https://www.destro.cz/",
+    "http://gimax.rajce.idnes.cz/2013-11-10_-_MOP_-_HC_Lany_-_TJ_Sokol_Mnisek_pod_Brdy/": "https://www.rajce.idnes.cz/gimax/album/2013-11-10-mop-hc-lany-tj-sokol-mnisek-pod-brdy",
+    "http://gimax.rajce.idnes.cz/2013-11-24_-_MOP_-_HC_Lany_-_HC_Dul_Kladno/": "https://www.rajce.idnes.cz/gimax/album/2013-11-24-mop-hc-lany-hc-dul-kladno",
+    "http://gimax.rajce.idnes.cz/2014-01-11_-_MOP_-_HC_Lany_-_HC_1988_Kladno/": "https://www.rajce.idnes.cz/gimax/album/2014-01-11-mop-hc-lany-hc-1988-kladno",
+    "http://gimax.rajce.idnes.cz/2014-01-25_-_MOP_-_HC_Lany_-_SK_Viktorie_1935_Nove_Straseci/": "https://www.rajce.idnes.cz/gimax/album/2014-01-25-mop-hc-lany-sk-viktorie-1935-nove-straseci",
+    "http://gimax.rajce.idnes.cz/2015-10-25_-_MOP_-_HC_Lany_-_TJ_Sokol_Cerhovice/": "https://www.rajce.idnes.cz/gimax/album/2015-10-25-mop-hc-lany-tj-sokol-cerhovice",
+    "http://gimax.rajce.idnes.cz/2015-11-15_-_MOP_-_HC_Lany_-_TJ_Slavoj_Obecnice/": "https://www.rajce.idnes.cz/gimax/album/2015-11-15-mop-hc-lany-tj-slavoj-obecnice",
+    "http://hclany-dorost.rajce.idnes.cz/II._rocnik_turnaje_O_putovni_pohar_Antonina_Bechyne_25.2.2012_ZS_Rakovnik/": "https://www.rajce.idnes.cz/hclany-dorost/album/ii-rocnik-turnaje-o-putovni-pohar-antonina-bechyne-25-2-2012-zs-",
+    "http://hclany.rajce.idnes.cz/11.3.12_Lany_-_Chomutov/": "https://www.rajce.idnes.cz/hclany/album/11-3-12-lany-chomutov",
+    "http://hclany.rajce.idnes.cz/2017_12_02_HC_Lany_B_-_HC_Rowing/": "https://www.rajce.idnes.cz/hclany/album/2017-12-02-hc-lany-b-hc-rowing",
+    "http://hclany.rajce.idnes.cz/2017_12_17_HC_Lany_B_-_HC_Blue_Stredokluky/": "https://www.rajce.idnes.cz/hclany/album/2017-12-17-hc-lany-b-hc-blue-stredokluky",
+    "http://hclany.rajce.idnes.cz/2018_01_07_HC_Lany_B_-_HC_Eternal/": "https://www.rajce.idnes.cz/hclany/album/2018-01-07-hc-lany-b-hc-eternal",
+    "http://hclany.rajce.idnes.cz/2018_01_14_HC_Lany_B_-_HC_SKI_Cnes/": "https://www.rajce.idnes.cz/hclany/album/2018-01-14-hc-lany-b-hc-ski-cnes",
+    "http://hclany.rajce.idnes.cz/2018_01_28_HC_Lany_B_-_HC_Jenec/": "https://www.rajce.idnes.cz/hclany/album/2018-01-28-hc-lany-b-hc-jenec",
+    "http://hclany.rajce.idnes.cz/HC_Lany_-_SK_Velc_Zilina_5.11.2016/?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-sk-velc-zilina-5-11-2016",
+    "http://hclany.rajce.idnes.cz/HC_Lany_A_-_HK_Pribram_99_-_21.10.2017/": "https://www.rajce.idnes.cz/hclany/album/hc-lany-a-hk-pribram-99-21-10-2017",
+    "http://hclany.rajce.idnes.cz/HC_Lany_A_-_HK_Pribram_99_-_6.11.2016/?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-a-hk-pribram-99-6-11-2016",
+    "http://hclany.rajce.idnes.cz/HC_Lany_A_-_SK_Viktoria_Nove_Straseci_-_4.12.2016////?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-a-sk-viktoria-nove-straseci-4-12-2016",
+    "http://hclany.rajce.idnes.cz/HC_Lany_A_-_SK_Viktoria_Nove_Straseci_5.2.2017//?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-a-sk-viktoria-nove-straseci-5-2-2017",
+    "http://hclany.rajce.idnes.cz/HC_Lany_A_-_Sokol_Cerhovice_-_25.10.2015": "https://www.rajce.idnes.cz/hclany/album/hc-lany-a-sokol-cerhovice-25-10-2015",
+    "http://hclany.rajce.idnes.cz/HC_Lany_A_-_Sokol_Cerhovice_11.11.2016//?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-a-sokol-cerhovice-11-11-2016",
+    "http://hclany.rajce.idnes.cz/HC_Lany_A_-_Solopisky_-_5.11.2017/": "https://www.rajce.idnes.cz/hclany/album/hc-lany-a-solopisky-5-11-2017",
+    "http://hclany.rajce.idnes.cz/HC_Lany_A_-_TJ_Sokol_Solopisky_20.11.2016///?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-a-tj-sokol-solopisky-20-11-2016",
+    "http://hclany.rajce.idnes.cz/HC_Lany_A_-_TJ_Sokol_Solopisky_21.1.2017///?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-a-tj-sokol-solopisky-21-1-2017",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_Blue_Stredokluky_-_11.12.2016//?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-blue-stredokluky-11-12-2016",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_Blue_Stredokluky_29.10.2016/?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-blue-stredokluky-29-10-2016",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_Jenec_-_28.10.2017/": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-jenec-28-10-2017",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_Nove_Straseci_4_6_10.10.2009/": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-nove-straseci-4-6-10-10-2009",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_Ovce_13.11.2016///?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-ovce-13-11-2016",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_ROWING_-_1.12.2013/": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-rowing-1-12-2013",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_Rowing_-_19.10.2013/": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-rowing-19-10-2013",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_Rowing_-_5.11.2017/": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-rowing-5-11-2017",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_Rowing_4.2.2017//?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-rowing-4-2-2017",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_Rowing_Kladno_21.10.2012/": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-rowing-kladno-21-10-2012",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_SKI_Cnes_-_14.1.2017//?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-ski-cnes-14-1-2017",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_SKI_Cnes_-_23.11.2013/": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-ski-cnes-23-11-2013",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_SKI_Cnes_-_3.12.2016///?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-ski-cnes-3-12-2016",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_Ski_Cnes_-_19.11.2017/": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-ski-cnes-19-11-2017",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_Ski_Cnes_22.10.2016/?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-ski-cnes-22-10-2016",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_HC_Slavia_Praha_18.7.2012/": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-hc-slavia-praha-18-7-2012",
+    "http://hclany.rajce.idnes.cz/HC_Lany_B_-_SK_Velc_Zilina_-_17.12.2016//?iframe=1": "https://www.rajce.idnes.cz/hclany/album/hc-lany-b-sk-velc-zilina-17-12-2016",
+    "http://hclany.rajce.idnes.cz/HC_Strix_Chomutov_-_HC_Lany_B_6.3.2010/": "https://www.rajce.idnes.cz/hclany/album/hc-strix-chomutov-hc-lany-b-6-3-2010",
+    "http://hclany.rajce.idnes.cz/INLINE_29.5.2011/": "https://www.rajce.idnes.cz/hclany/album/inline-29-5-2011",
+    "http://hclany.rajce.idnes.cz/In_line_15.4.2012/": "https://www.rajce.idnes.cz/hclany/album/in-line-15-4-2012",
+    "http://hclany.rajce.idnes.cz/Mezinarodni_turnaj_na_HASE_15.9._-_16.9.2012/": "https://www.rajce.idnes.cz/hclany/album/mezinarodni-turnaj-na-hase-15-9-16-9-2012",
+    "http://hclany.rajce.idnes.cz/PRAGUE_HOBBY_CUP_2011/?iframe=1": "https://www.rajce.idnes.cz/hclany/album/prague-hobby-cup-2011",
+    "http://hclany.rajce.idnes.cz/PRATELSKE_UTKANI_S_HC_SLAVIA_PRAHA_-_14.7.2010/?iframe=1": "https://www.rajce.idnes.cz/hclany/album/pratelske-utkani-s-hc-slavia-praha-14-7-2010",
+    "http://hclany.rajce.idnes.cz/Slaca_Cup_2011_-_16.4.2011_ZS_BILINA/": "https://www.rajce.idnes.cz/hclany/album/slaca-cup-2011-16-4-2011-zs-bilina",
+    "http://hclany.rajce.idnes.cz/Turnaj_dorostencu_O_putovni_pohar_Antonina_Bechyne_-_27.2.2011/": "https://www.rajce.idnes.cz/hclany/album/turnaj-dorostencu-o-putovni-pohar-antonina-bechyne-27-2-2011",
+    "http://hclany.rajce.idnes.cz/Zbecno_2010/?iframe=1": "https://www.rajce.idnes.cz/hclany/album/zbecno-2010",
+    "http://hk99.webnode.cz/": "https://hk99.webnode.cz/",
+    "http://hokej-obecnice.webnode.cz/": "https://hokej-obecnice.webnode.cz/",
+    "http://tomatosupporter.rajce.idnes.cz/HC_Lany/": "https://www.rajce.idnes.cz/tomatosupporter/album/hc-lany",
+    "http://tomatosupporter.rajce.idnes.cz/HC_Lany_II./": "https://www.rajce.idnes.cz/tomatosupporter/album/hc-lany-ii",
+    "http://www.amhl.estranky.cz/": "https://amhl.estranky.cz/",
+    "http://www.autotreid.cz/": "https://www.autotreid.cz/",
+    "http://www.hc-kladno.cz/": "https://www.hc-kladno.cz/",
+    "http://www.hokej.cz/": "https://www.hokej.cz/",
+    "http://www.hokejzebrak.cz/": "https://hokejzebrak.cz/",
+    "http://www.horejsi-interiery.cz/": "https://www.horejsi-interiery.cz/",
+    "http://www.narpa.cz/": "https://restaurace-narpa.cz/",
+    "http://www.obec-lany.cz/": "https://www.obec-lany.cz/",
+    "http://www.opensolution.cz/": "https://www.opensolution.cz/",
+    "http://www.pa-ha.cz/": "https://www.pa-ha.cz/",
+    "http://www.steko-stav.cz/": "https://steko-stav.cz/",
+    "http://www.youtube.com/watch?v=U0wmX743hAI": "https://www.youtube.com/watch?v=U0wmX743hAI",
+    "http://www.youtube.com/watch?v=XZEs1qztdbY": "https://www.youtube.com/watch?v=XZEs1qztdbY",
+    "http://zbrane.renesancecz.cz/": "https://www.renesancecz.cz/",
+    "https://hclany.rajce.idnes.cz/2017_12_03_HC_Lany_A_-_SK_Cernosice_B": "https://www.rajce.idnes.cz/hclany/album/2017-12-03-hc-lany-a-sk-cernosice-b",
+    "https://hclany.rajce.idnes.cz/2018_02_03_HC_Lany_A_-_HT_Mnisek_pod_Brdy": "https://www.rajce.idnes.cz/hclany/album/2018-02-03-hc-lany-a-ht-mnisek-pod-brdy",
+    "https://hclany.rajce.idnes.cz/2018_02_03_HC_Lany_B_-_SK_Viktoria_Nove_Straseci": "https://www.rajce.idnes.cz/hclany/album/2018-02-03-hc-lany-b-sk-viktoria-nove-straseci",
+    "https://hclany.rajce.idnes.cz/2019_10_20_-_HC_Ski_Cnes_-_HC_Lany/": "https://www.rajce.idnes.cz/hclany/album/2019-10-20-hc-ski-cnes-hc-lany",
+    "https://hclany.rajce.idnes.cz/2019_10_27_-_HC_Lany_-_HC_Stredokluky/": "https://www.rajce.idnes.cz/hclany/album/2019-10-27-hc-lany-hc-stredokluky",
+    "https://hclany.rajce.idnes.cz/2019_11_03_-_HC_Lany_-_HC_Eternal/": "https://www.rajce.idnes.cz/hclany/album/2019-11-03-hc-lany-hc-eternal",
+    "https://hclany.rajce.idnes.cz/2019_11_17_-_Lany_-_SKI/": "https://www.rajce.idnes.cz/hclany/album/2019-11-17-lany-ski",
+    "https://hclany.rajce.idnes.cz/2019_12_01_HC_Lany_-_HC_Stredokluky/": "https://www.rajce.idnes.cz/hclany/album/2019-12-01-hc-lany-hc-stredokluky",
+    "https://hclany.rajce.idnes.cz/2019_12_08_-_HC_Lany_-_HC_Eternal/": "https://www.rajce.idnes.cz/hclany/album/2019-12-08-hc-lany-hc-eternal",
+    "https://hclany.rajce.idnes.cz/2020_01_19_-_HC_Lany_-_HC_Stredokluky/": "https://www.rajce.idnes.cz/hclany/album/2020-01-19-hc-lany-hc-stredokluky",
+    "https://hclany.rajce.idnes.cz/2020_02_09_-_HC_Lany_-_HC_Eternal/": "https://www.rajce.idnes.cz/hclany/album/2020-02-09-hc-lany-hc-eternal",
+    "https://hclany.rajce.idnes.cz/2020_02_23_-_Lany_-_SKI/": "https://www.rajce.idnes.cz/hclany/album/2020-02-23-lany-ski"
+  },
+  "unlink": [
+    "http://HT%20Mn%C3%AD%C5%A1ek%20p.%20Brdy%20-%20HC%20L%C3%A1ny%20A%20%2014:8%20%20T%C5%99etiny:%206:0,%204:5,%204:3"
+  ],
+  "broken": {
+    "http://rakovnicky.denik.cz/multimedia/galerie/2815432.html": {
+      "status": "404 (stránka neexistuje)",
+      "pages": [
+        "/archiv/2010-11/"
+      ]
+    },
+    "http://www.sklany.estranky.cz/": {
+      "status": "404 (stránka neexistuje)",
+      "pages": [
+        "/klub/"
+      ]
+    },
+    "http://cerstva-t.rajce.idnes.cz/Turnaj_Plzen-_27.4.2013/#": {
+      "status": "403 (album je soukromé nebo smazané)",
+      "pages": [
+        "/novinky/czech-open-hobby-cup-pilsen-2013/"
+      ]
+    },
+    "http://hcdulkladno.cz/match/detail/39": {
+      "status": "doména neexistuje",
+      "pages": [
+        "/novinky/hc-dul-kladno-hc-lany-a-6-3/"
+      ]
+    },
+    "http://gimax.rajce.idnes.cz/MOP_-_HC_Lany_-_SK_Cernosice_B_-_2.2.2013/": {
+      "status": "404 (stránka neexistuje)",
+      "pages": [
+        "/novinky/hc-lany-a-sk-cernosice-b-4-6/"
+      ]
+    },
+    "http://www.lk-studio.cz/cz/reference/hokej-obecnice-vs-lany": {
+      "status": "404 (stránka neexistuje)",
+      "pages": [
+        "/novinky/hc-lany-a-tj-slavoj-obecnice-4-7/"
+      ]
+    },
+    "http://www.spoluhraci.cz/hc-ovce-kamenne-zehrovice/-HC-Ovce-Kamenne-Zehrovice-HC-Lany-B-12.10.2013/fotogalerie/galerie/gallery_id/14100": {
+      "status": "web nedostupný (prošlý certifikát)",
+      "pages": [
+        "/novinky/hc-lany-b-hc-ovce-kamenne-zehorvice-3-2/"
+      ]
+    },
+    "http://www.spoluhraci.cz/hc-ovce-kamenne-zehrovice/-mistrak-12.10.2013-HC-Lany-B-HC-Ovce-Kamenne-Zehrovice-3-2/clanky/clanek/article_id/7893": {
+      "status": "web nedostupný (prošlý certifikát)",
+      "pages": [
+        "/novinky/hc-lany-b-hc-ovce-kamenne-zehorvice-3-2/"
+      ]
+    },
+    "http://www.spoluhraci.cz/hc-ovce-kamenne-zehrovice/-zapas-s-HC-Lany-B-nedele-17.11.23013/clanky/clanek/article_id/7945": {
+      "status": "web nedostupný (prošlý certifikát)",
+      "pages": [
+        "/novinky/hc-lany-b-hc-ovce-kamenne-zehrovice-2-4/"
+      ]
+    },
+    "http://vysledky.lidovky.cz/soutez.php?id_soutez=4680": {
+      "status": "přesměruje na souhlas s cookies na idnes.cz, stránka výsledků už neexistuje",
+      "pages": [
+        "/klub/"
+      ]
+    }
+  }
+}

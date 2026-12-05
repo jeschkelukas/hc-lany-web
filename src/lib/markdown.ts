@@ -1,10 +1,14 @@
 // Tiny, safe markdown renderer for short texts stored in JSON (season intros, tournament notes,
 // club texts). Escapes HTML first; supports paragraphs, line breaks, headings, lists, **bold**,
 // *italic* and [links](url). Long articles go through Astro's own markdown pipeline instead.
+import { fixUrl, isUnlinked } from "./external-links.mjs";
+
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const inline = (s: string) => esc(s)
-  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text: string, url: string) => {
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text: string, raw: string) => {
+    if (isUnlinked(raw)) return text;
+    const url = fixUrl(raw);
     const safe = /^(https?:|mailto:|tel:|\/|#)/i.test(url) ? url : "#";
     const ext = /^https?:/i.test(safe) ? ' target="_blank" rel="noopener"' : "";
     return `<a href="${safe}"${ext}>${text}</a>`;
