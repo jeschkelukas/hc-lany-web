@@ -14,3 +14,24 @@ export const playerHref = (name: string | null | undefined): string | null => {
   const slug = byName.get(name.trim().toLowerCase());
   return slug ? `/hrac/${slug}/` : null;
 };
+
+const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+(ml|st)\.$/, "");
+
+/**
+ * Profile URL for a name as the club writes it in reports – usually the surname only ("Chýský"),
+ * sometimes "Chýský ml." or the full name. Resolved among players of that season; null unless
+ * exactly one player fits (never guess between two people with the same surname).
+ */
+export const reportPlayerHref = (written: string, seasonId: string): string | null => {
+  const direct = playerHref(written);
+  if (direct) return direct;
+  const key = fold(written.trim());
+  const suffix = /\b(ml|st)\.$/i.exec(written.trim())?.[1]?.toLowerCase();
+  const inSeason = people.filter((p) => p.career.some((c) => c.seasonId === seasonId) || (p.gsName && seasonId === "2026-27"));
+  const hits = inSeason.filter((p) => {
+    const last = fold(p.name.split(" ").filter((w) => !/^(ml|st)\.$/i.test(w)).at(-1) ?? "");
+    if (last !== key.split(" ").at(-1)) return false;
+    return !suffix || p.name.toLowerCase().endsWith(`${suffix}.`);
+  });
+  return hits.length === 1 ? `/hrac/${hits[0]!.slug}/` : null;
+};

@@ -1,0 +1,50 @@
+---
+// News list page: cards newest first, 24 per page, year jump links, pagination.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Card from "../Card.astro";
+import Icon from "../Icon.astro";
+import { CATEGORY_LABEL, excerptOf, NEWS_PAGE_SIZE, newsPages, newsPageHref, yearPage, type NewsEntry } from "../../lib/news";
+import { formatDate } from "../../lib/format";
+interface Props { items: NewsEntry[]; page: number }
+const { items, page } = Astro.props;
+const total = newsPages;
+const years = yearPage();
+---
+<BaseLayout title={page > 1 ? `Novinky – strana ${page}` : "Novinky"} description="Novinky, reporty ze zápasů a zprávy z klubu HC Lány.">
+  <div class="hl-container news">
+    <div class="hl-page-head">
+      <div class="hl-page-head__text"><span class="hl-eyebrow">Reporty, pozvánky a zprávy z klubu{page > 1 && ` · strana ${page} z ${total}`}</span><h1 class="hl-h1">Novinky</h1></div>
+      <a class="hl-btn hl-btn--ghost" href="/novinky/rss.xml"><Icon name="file" />RSS</a>
+    </div>
+    <nav class="hl-chips years" aria-label="Novinky podle roku">
+      {years.map((y) => <a class="hl-chip" href={`${newsPageHref(y.page)}#rok-${y.year}`} aria-current={y.page === page ? "page" : undefined}>{y.year}</a>)}
+    </nav>
+    {items.length === 0 ? <p class="hl-empty">Zatím tu nejsou žádné články.</p> : (
+      <div class="hl-grid list">
+        {items.map((n, i) => {
+          const year = n.data.date.slice(0, 4);
+          const first = i === 0 || items[i - 1]!.data.date.slice(0, 4) !== year;
+          return (
+            <div class="item" id={first ? `rok-${year}` : undefined}>
+              <Card href={`/novinky/${n.id}/`} title={n.data.title} eyebrow={`${CATEGORY_LABEL[n.data.category]} · ${formatDate(n.data.date, { weekday: false })}`} text={excerptOf(n)} image={n.data.cover} imageAlt={n.data.coverAlt ?? ""} headingLevel={2} />
+            </div>
+          );
+        })}
+      </div>
+    )}
+    {total > 1 && (
+      <nav class="pager" aria-label="Stránkování">
+        {page > 1 ? <a class="hl-btn hl-btn--secondary" href={newsPageHref(page - 1)} rel="prev"><Icon name="back" />Novější</a> : <span></span>}
+        <span class="hl-muted">Strana {page} z {total} · {NEWS_PAGE_SIZE} na stránku</span>
+        {page < total ? <a class="hl-btn hl-btn--secondary" href={newsPageHref(page + 1)} rel="next">Starší<Icon name="arrow" /></a> : <span></span>}
+      </nav>
+    )}
+  </div>
+</BaseLayout>
+<style>
+  .news { padding-bottom: var(--space-7); display: flex; flex-direction: column; gap: var(--space-5); }
+  .list { --min: 260px; }
+  .item { display: flex; scroll-margin-top: 90px; }
+  .item > :global(*) { flex: 1; }
+  .pager { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-4); }
+</style>

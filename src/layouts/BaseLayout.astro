@@ -19,8 +19,9 @@ interface Props {
   ticker?: boolean;
   partners?: boolean;
   image?: string;
+  type?: "website" | "article";
 }
-const { title, description = "HC Lány – hokejový klub z Lán u Rakovníka. Hrajeme od sezóny 1934/35, dnes BNB Cup 2. ligu v Rakovníku.", ticker = false, partners = true, image } = Astro.props;
+const { title, description = "HC Lány – hokejový klub z Lán u Rakovníka. Hrajeme od sezóny 1934/35, dnes BNB Cup 2. ligu v Rakovníku.", ticker = false, partners = true, image, type = "website" } = Astro.props;
 const fullTitle = title === "HC Lány" ? "HC Lány – hokej v Lánech od roku 1934" : `${title} | HC Lány`;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
@@ -35,6 +36,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:type" content={type} />
     {image && <meta property="og:image" content={image} />}
     <meta name="theme-color" content="#2e2d6e" />
     <link rel="icon" href="/favicon.png" type="image/png" />
