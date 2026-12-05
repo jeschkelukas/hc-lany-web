@@ -1,0 +1,42 @@
+{
+  "_comment": "Season draw as published by the club (GameStats has no rounds or bye weeks). planned = originally scheduled kick-off; GameStats gives the actual one. Exhibitions are friendlies outside the league (not on GameStats): add time and, after the game, score [home, away] by hand.",
+  "season": "2026-27",
+  "label": "2026/27",
+  "league": "BNB Cup 2. liga",
+  "venue": "Zimní stadion Rakovník",
+  "fixtures": [
+    { "round": 1, "home": "Sýkořice", "away": "HC Lány", "planned": "2026-11-06 20:15" },
+    { "round": 2, "home": "HC Lány", "away": "Kralovice 1944", "planned": "2026-11-13 20:15" },
+    { "round": 3, "home": "Mladotice", "away": "HC Lány", "planned": "2026-11-20 21:50" },
+    { "round": 4, "home": "HC Lány", "away": "Old Stars", "planned": "2026-11-26 22:05" },
+    { "round": 5, "home": "Rynholec", "away": "HC Lány", "planned": "2026-12-04 21:50" },
+    { "round": 6, "bye": true },
+    { "round": 7, "home": "HC Lány", "away": "Nové Strašecí", "planned": "2026-12-18 20:15" },
+    { "round": 8, "home": "Delfins Zátiší", "away": "HC Lány", "planned": "2027-01-07 20:30" },
+    { "round": 9, "home": "HC Lány", "away": "Lokomotiva", "planned": "2027-01-14 22:05" },
+    { "round": 10, "home": "HC Lány", "away": "Sýkořice", "planned": "2027-01-21 20:30", "halfBreak": true },
+    { "round": 11, "home": "Kralovice 1944", "away": "HC Lány", "planned": "2027-01-28 20:30" },
+    { "round": 12, "home": "HC Lány", "away": "Mladotice", "planned": "2027-02-11 22:05" },
+    { "round": 13, "home": "Old Stars", "away": "HC Lány", "planned": "2027-02-19 21:50" },
+    { "round": 14, "home": "HC Lány", "away": "Rynholec", "planned": "2027-02-25 22:05" },
+    { "round": 15, "bye": true },
+    { "round": 16, "home": "Nové Strašecí", "away": "HC Lány", "planned": "2027-03-11 20:30" },
+    { "round": 17, "home": "HC Lány", "away": "Delfins Zátiší", "planned": "2027-03-19 20:15" },
+    { "round": 18, "home": "Lokomotiva", "away": "HC Lány", "planned": "2027-03-26 21:50" }
+  ],
+  "exhibitions": [
+    {
+      "label": "Winter Classic",
+      "edition": 2,
+      "venue": "Zimní stadion Dobříš",
+      "place": "Dobříš",
+      "map": "https://maps.app.goo.gl/dA5oLW4G2pE94ee38",
+      "home": "HC Lány",
+      "away": "Nové Strašecí",
+      "date": "2027-01-09",
+      "ice": "14:00–16:00",
+      "score": null,
+      "article": "winter-classic-2027"
+    }
+  ]
+}

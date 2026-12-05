@@ -1,0 +1,178 @@
+// npm run data:update — downloads the current season from the public GameStats pages
+// (https://mini.gamestats.cz/i/bnb-cup, no login) into data/gamestats/snapshot.json and the player
+// photos and team logos into src/assets/gamestats/. The Astro build turns the snapshot into pages.
+//
+// Runs locally and in the Cloudflare Pages build (see README "Automation"). The previous snapshot is
+// the baseline for the guards below: the local file, or, when SNAPSHOT_URL is set (the deployed
+// site's /data/snapshot.json), whichever of the two is newer.
+//
+// Safeguards (unchanged from the old widgets): within one season points, played games and recorded
+// scorers never go down; a player's season line with more games than HC Lány has played is a misread
+// page and is dropped; columns are looked up by header. If GameStats cannot be read or parsed at all
+// the script fails, and the build keeps the previous snapshot (UPDATE_SOFT=1 turns the failure into
+// a warning, so a Pages build still deploys with the committed data).
+
+import { existsSync, readFileSync } from "node:fs";
+import { TEAM, download, matchSlug } from "./gamestats/util.mjs";
+import { GOALIE, SOURCE, parseTeamScoring, playerUrl } from "./gamestats/scoring.mjs";
+import { STANDINGS_SOURCE, parseStandings } from "./gamestats/standings.mjs";
+import { SCHEDULE_SOURCE, parseLeagueMatches, parseSchedule } from "./gamestats/schedule.mjs";
+import { fetchGames } from "./gamestats/game.mjs";
+import { fetchPlayerPages, playerMatchesFromArchive, scorersByMatch } from "./gamestats/player.mjs";
+import { gameDue } from "./gamestats/plan.mjs";
+import { imageDownloads, saveImage } from "./gamestats/images.mjs";
+import { guardSchedule, guardScoring, guardStandings, loadSnapshot, mergeMatchScorers, pragueDate, saveSnapshot } from "./gamestats/snapshot.mjs";
+
+const soft = process.env.UPDATE_SOFT === "1";
+const refreshGames = process.env.REFRESH_GAMES === "1" || process.argv.includes("--refresh-games");
+
+const goalsOf = (events) => {
+  let before = [0, 0];
+  return (events ?? []).filter((e) => e.type === "goal" && e.score).map((e) => {
+    const side = e.score[0] > before[0] ? "home" : "away";
+    before = e.score;
+    return { ...e, side };
+  });
+};
+
+// The newer of the local snapshot and the deployed one (SNAPSHOT_URL).
+const loadBaseline = async () => {
+  const local = loadSnapshot();
+  const url = process.env.SNAPSHOT_URL;
+  if (!url) return local;
+  try {
+    const res = await fetch(url, { headers: { "Cache-Control": "no-cache" } });
+    if (!res.ok) throw new Error(String(res.status));
+    const remote = await res.json();
+    const newer = (remote.updatedAt ?? "") > (local?.updatedAt ?? "") ? remote : local;
+    console.log(`baseline: ${newer === remote ? "deployed" : "local"} snapshot (${newer?.updatedAt ?? "unknown"})`);
+    return newer;
+  } catch (error) {
+    console.warn(`baseline: ${url} unavailable (${error.message}), using the local snapshot`);
+    return local;
+  }
+};
+
+const main = async () => {
+  const updatedAt = new Date();
+  const [statsHtml, overviewHtml, scheduleHtml] = await Promise.all([SOURCE, STANDINGS_SOURCE, SCHEDULE_SOURCE].map(download));
+
+  const freshScoring = parseTeamScoring(statsHtml, TEAM);
+  if (!freshScoring) throw new Error(`${TEAM} not found in GameStats scoring`);
+  const freshStandings = parseStandings(overviewHtml, TEAM);
+  if (!freshStandings) throw new Error(`${TEAM} not found in GameStats standings`);
+  const freshSchedule = parseSchedule(scheduleHtml, TEAM);
+  if (!freshSchedule) throw new Error(`${TEAM} not found in GameStats schedule`);
+
+  // Thinner data than the archived snapshot (same season) is treated as a GameStats glitch.
+  const archive = await loadBaseline();
+  const sameSeason = archive?.league === freshScoring.league;
+  const scoring = guardScoring(freshScoring, archive?.scoring, sameSeason);
+  const standings = guardStandings(freshStandings, archive?.standings, sameSeason);
+  const schedule = guardSchedule(freshSchedule, archive?.schedule, sameSeason);
+  const leagueMatches = parseLeagueMatches(scheduleHtml, TEAM);
+
+  // Public match pages: timeline, official period scores and both line-ups. Read for played or
+  // running games up to two weeks old, older ones only when missing (gameDue).
+  const games = { ...(archive?.matchGames ?? {}) };
+  const needGames = schedule.matches.filter((m) => m.kickoff && m.score && m.url)
+    .filter((m) => refreshGames || gameDue(m, games[matchSlug(m)], updatedAt));
+  const fetchedGames = await fetchGames(needGames);
+  for (const m of needGames) {
+    const fresh = fetchedGames.get(m.kickoff);
+    if (!fresh) continue;
+    const known = games[matchSlug(m)];
+    // A page with fewer goals than both the score and the stored timeline is taken as a glitch.
+    const count = (g) => goalsOf(g.events).length;
+    const keep = known && count(fresh) < m.score[0] + m.score[1] && count(fresh) < count(known);
+    if (keep) console.warn(`game ${matchSlug(m)}: page has ${count(fresh)} goals, keeping the stored ${count(known)}`);
+    games[matchSlug(m)] = { ...(keep ? known : fresh), checkedAt: updatedAt.toISOString() };
+  }
+
+  // Roster: data/manual/roster.json plus every HC Lány player in this season's line-ups and scoring.
+  const manual = JSON.parse(readFileSync("data/manual/roster.json", "utf8")).players;
+  const roster = [...manual];
+  const addPlayer = (name, id) => {
+    if (id && !roster.some((r) => r.id === id)) roster.push({ name, id });
+  };
+  for (const m of schedule.matches.filter((x) => x.kickoff)) {
+    for (const p of games[matchSlug(m)]?.lineups?.find((l) => l.team === TEAM)?.players ?? []) addPlayer(p.name, p.id);
+  }
+  for (const p of scoring.players) addPlayer(p.name, p.id);
+  roster.sort((x, y) => x.name.localeCompare(y.name, "cs"));
+  const rosterChanged = JSON.stringify(roster) !== JSON.stringify(archive?.rosterIds ?? null);
+
+  // Player pages are read only when something may have changed: a player's season line, a new
+  // result, a new season, a new player, or the first update of the day (late line-up edits).
+  const lineOf = (p) => `${p.gp}|${p.g}|${p.a}|${p.pts}`;
+  const archivedLine = new Map((sameSeason ? archive?.scoring?.players ?? [] : []).map((p) => [p.name, lineOf(p)]));
+  const scoredGames = (s) => s?.matches?.filter((m) => m.score && !m.live).length ?? -1;
+  const playedSoFar = schedule.matches.filter((m) => m.kickoff && m.score).length;
+  const refreshPlayers = !sameSeason || !archive?.roster || rosterChanged
+    || scoring.players.some((p) => archivedLine.get(p.name) !== lineOf(p))
+    || scoredGames(schedule) !== scoredGames(archive?.schedule)
+    || !existsSync(`data/gamestats/archive/${pragueDate(updatedAt)}.json`)
+    || Object.values(archive?.roster ?? {}).some((s) => (s.position === GOALIE && !s.games) || s.gp > playedSoFar || !s.seasons);
+  const pages = refreshPlayers ? await fetchPlayerPages(roster.map((r) => ({ name: r.name, url: playerUrl(r.id) }))) : new Map();
+
+  // A line with more games than HC Lány has played is a misread page and is dropped.
+  const plausible = (line, name) => {
+    if (!line || line.gp <= playedSoFar) return line;
+    console.warn(`roster: ${name} has ${line.gp} games, more than the ${playedSoFar} played, ignoring that line`);
+    return null;
+  };
+  const rosterStats = Object.fromEntries(roster.map(({ name, id }) => {
+    const page = plausible(pages.get(name), name);
+    const old = sameSeason ? plausible(archive?.roster?.[name], name) : null;
+    const fresh = page && {
+      id, number: page.number, position: page.position, gp: page.gp, g: page.g, a: page.a, pts: page.pts, pim: page.pim,
+      photoUrl: page.photoUrl, seasons: page.seasons, matches: page.matches,
+    };
+    // Goalies keep the games they were listed in, for their goals against.
+    if (fresh && page.position === GOALIE) fresh.games = page.matches.map((m) => m.kickoff).sort();
+    if (fresh && old && old.gp > fresh.gp) console.warn(`roster: ${name} lost games (${fresh.gp} < ${old.gp}), keeping the archived line`);
+    return [name, (fresh && !(old && old.gp > fresh.gp) ? fresh : old) ?? { id }];
+  }));
+
+  // Per-game points of every HC Lány scorer; players whose page was not read keep the snapshot's.
+  const playerMatches = [
+    ...playerMatchesFromArchive(sameSeason ? archive?.matchScorers : null, new Set(roster.map((r) => r.name).filter((n) => !pages.has(n)))),
+    ...[...pages].map(([name, page]) => ({ name, matches: page.matches })),
+  ];
+  const scorers = mergeMatchScorers(scorersByMatch(playerMatches), archive?.matchScorers, sameSeason);
+
+  // Images: player photos and team logos (cached by GameStats upload hash).
+  const photos = {};
+  for (const r of roster) {
+    const url = rosterStats[r.name]?.photoUrl ?? scoring.players.find((p) => p.name === r.name)?.photoUrl;
+    const file = await saveImage("players", url);
+    if (file) photos[r.name] = file;
+  }
+  const logos = {};
+  for (const t of standings.teams) {
+    const file = await saveImage("logos", t.logoUrl);
+    if (file) logos[t.name] = file;
+  }
+
+  saveSnapshot({
+    league: scoring.league,
+    updatedAt: updatedAt.toISOString(),
+    scoring, standings, schedule, leagueMatches,
+    rosterIds: roster, roster: rosterStats,
+    matchScorers: Object.fromEntries([...scorers].sort()),
+    matchGames: Object.fromEntries(Object.entries(games).sort()),
+    images: { photos, logos },
+  }, updatedAt);
+
+  console.log(`data:update ${scoring.league}: ${scoring.players.length} scorers, ${standings.teams.length} teams, ${schedule.matches.length} matches, `
+    + `${roster.length} players (${pages.size} pages read), ${fetchedGames.size} game pages read, ${imageDownloads()} images downloaded`);
+};
+
+main().catch((error) => {
+  if (soft) {
+    console.warn(`data:update failed (${error.message}); building with the existing snapshot`);
+    return;
+  }
+  console.error(error);
+  process.exit(1);
+});

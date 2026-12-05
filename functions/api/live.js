@@ -1,0 +1,66 @@
+// GET /api/live — Cloudflare Pages Function: the live state of HC Lány's game, read straight from the
+// public GameStats pages and cached for 30 seconds, so the match page and the home page can follow a
+// game without rebuilding the site. Returns the game that is live, or else today's / the next one.
+//   { updatedAt, match: { slug, kickoff, home, away, score, live, period, url, periods, goals } | null }
+// ?slug=2026-12-04-rynholec asks for one game (any date) instead.
+
+import { SCHEDULE_SOURCE, parseSchedule } from "../../scripts/gamestats/schedule.mjs";
+import { parseGame } from "../../scripts/gamestats/game.mjs";
+import { TEAM, matchSlug } from "../../scripts/gamestats/util.mjs";
+import { timeInPeriod } from "../../scripts/gamestats/clock.mjs";
+
+const TTL_S = 30;
+
+const pragueToday = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+
+const get = async (url) => {
+  const res = await fetch(url, { headers: { "User-Agent": "hc-lany-web live" }, cf: { cacheTtl: TTL_S, cacheEverything: true } });
+  if (!res.ok) throw new Error(`${url} returned ${res.status}`);
+  return res.text();
+};
+
+const build = async (env, wanted) => {
+  const base = env.GAMESTATS_URL ?? SCHEDULE_SOURCE.replace(/\/schedule$/, "");
+  const schedule = parseSchedule(await get(`${base}/schedule`), TEAM);
+  if (!schedule) throw new Error("schedule not parsed");
+  const today = pragueToday();
+  const matches = schedule.matches.filter((m) => m.kickoff);
+  const match = wanted
+    ? matches.find((m) => matchSlug(m) === wanted)
+    : matches.find((m) => m.live)
+      ?? matches.find((m) => m.kickoff.startsWith(today))
+      ?? matches.filter((m) => !m.score).sort((a, b) => a.kickoff.localeCompare(b.kickoff))[0];
+  if (!match) return { updatedAt: new Date().toISOString(), league: schedule.league, match: null };
+  let detail = null;
+  if (match.url && match.score) detail = parseGame(await get(match.url));
+  const goals = (detail?.events ?? []).filter((e) => e.type === "goal").map((e) => ({
+    period: e.period, time: timeInPeriod(e.time, e.period), clock: e.time, team: e.team, score: e.score, scorer: e.scorer, assists: e.assists,
+  }));
+  return {
+    updatedAt: new Date().toISOString(),
+    league: schedule.league,
+    match: {
+      slug: matchSlug(match), kickoff: match.kickoff, home: match.home, away: match.away,
+      score: match.score, live: match.live, period: match.live ? match.note : null, url: match.url,
+      periods: detail?.periods ?? null, goals,
+    },
+  };
+};
+
+export const onRequestGet = async ({ request, env, waitUntil }) => {
+  const url = new URL(request.url);
+  const wanted = url.searchParams.get("slug");
+  const cacheKey = new Request(`${url.origin}/api/live?slug=${wanted ?? ""}`);
+  const cache = caches.default;
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit;
+  try {
+    const body = await build(env, wanted);
+    const res = Response.json(body, { headers: { "Cache-Control": `public, max-age=${TTL_S}` } });
+    waitUntil(cache.put(cacheKey, res.clone()));
+    return res;
+  } catch (error) {
+    return Response.json({ error: "GameStats je teď nedostupný.", detail: error.message }, { status: 502, headers: { "Cache-Control": "no-store" } });
+  }
+};

@@ -1,0 +1,22 @@
+{
+  "_comment": "Hand-entered game details GameStats does not have. Key = game slug (YYYY-MM-DD-opponent). Values in the club notation, HC Lány first: periods [\"3:1\",\"3:2\",\"1:4\"], penalties \"3:0\". notes: [{ player: \"Surname First\" (GameStats name), text }]. Periods are 15 minutes (GameStats 23:46 = 2nd period 8:46).",
+  "games": {
+    "2026-11-13-kralovice-1944": {
+      "penalties": "1:0"
+    },
+    "2026-11-16-sykorice": {
+      "penalties": "4:2"
+    },
+    "2026-11-20-mladotice": {
+      "penalties": "0:2"
+    },
+    "2026-12-04-rynholec": {
+      "notes": [
+        {
+          "player": "Brejník Petr",
+          "text": "vstřelil svůj první gól v BNB Cupu. Skóroval ve 2. třetině v čase 8:46 a zvýšil na 9:1 pro Lány."
+        }
+      ]
+    }
+  }
+}
