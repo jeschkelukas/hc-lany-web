@@ -1,0 +1,17 @@
+---
+// A table from the old website kept verbatim (training schedules, tournament overviews, …).
+import type { RawTable } from "../lib/schema";
+interface Props { table: RawTable }
+const { table } = Astro.props;
+---
+<div class="raw">
+  {table.title && <h4 class="hl-eyebrow">{table.title}</h4>}
+  <div class="hl-table-wrap">
+    <table class="hl-table">
+      <caption class="visually-hidden">{table.title}</caption>
+      {table.columns.length > 0 && <thead><tr>{table.columns.map((c) => <th scope="col" class="hl-l">{c}</th>)}</tr></thead>}
+      <tbody>{table.rows.map((r) => <tr>{r.map((c) => <td class="hl-l">{c}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+</div>
+<style>.raw { display: flex; flex-direction: column; gap: var(--space-2); } .raw td { white-space: normal; }</style>

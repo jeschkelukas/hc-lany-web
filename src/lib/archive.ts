@@ -38,7 +38,17 @@ export interface SeasonView {
   sourceUrl?: string;
   intro?: string;
   competitions: CompetitionView[];
-  tournaments: NonNullable<ArchiveSeason["tournaments"]>;
+  tournaments: TournamentView[];
+}
+
+export interface TournamentView {
+  id: string;
+  title: string;
+  date: string | null;
+  text?: string;
+  matches: MatchView[];
+  standings: StandingRow[];
+  extraTables: RawTable[];
 }
 
 const isOurs = (team: string) => team === TEAM || /^HC Lány\b/i.test(team) || /^Lány\b/i.test(team);
@@ -170,7 +180,15 @@ const seasonViews: SeasonView[] = index.map((entry) => {
     archiveCompetitions.push(view);
     return view;
   });
-  return { ...entry, sourceUrl: entry.sourceUrl ?? file?.sourceUrl, intro: file?.intro, competitions, tournaments: file?.tournaments ?? [] };
+  const tournaments: TournamentView[] = (file?.tournaments ?? []).map((t, ti) => {
+    const pseudo = { id: `turnaj-${ti + 1}`, team: TEAM, league: t.title, standings: t.standings ?? [] } as unknown as ArchiveCompetition;
+    return {
+      id: pseudo.id, title: t.title, date: t.date, text: t.text,
+      matches: t.matches.map((m, i) => ({ ...toMatch(file!, pseudo, { ...m, date: m.date ?? t.date }, i), competition: t.title })),
+      standings: toStandings(pseudo), extraTables: t.extraTables ?? [],
+    };
+  });
+  return { ...entry, sourceUrl: entry.sourceUrl ?? file?.sourceUrl, intro: file?.intro, competitions, tournaments };
 });
 
 // Link reports: first the explicit link from the old schedule, then by score/opponent/date.

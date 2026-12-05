@@ -1,0 +1,87 @@
+---
+// One archived season: every competition with its schedule and results, table, scoring, goalies,
+// training schedule and other tables from the old website; tournaments of the season.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MatchTable from "../../components/MatchTable.astro";
+import StandingsTable from "../../components/StandingsTable.astro";
+import ScoringTable from "../../components/ScoringTable.astro";
+import GoalieTable from "../../components/GoalieTable.astro";
+import RawTableView from "../../components/RawTableView.astro";
+import SeasonSwitcher from "../../components/SeasonSwitcher.astro";
+import Icon from "../../components/Icon.astro";
+import { marked } from "../../lib/markdown";
+import { playedSeasons, type SeasonView } from "../../lib/archive";
+import { formatDate } from "../../lib/format";
+
+export const getStaticPaths = () => playedSeasons.filter((s) => s.status !== "current").map((season) => ({ params: { season: season.id }, props: { season } }));
+interface Props { season: SeasonView }
+const { season } = Astro.props;
+const switcher = playedSeasons.map((s) => ({ id: s.id, label: s.label, href: s.status === "current" ? "/zapasy/" : `/archiv/${s.id}/` }));
+const idx = playedSeasons.findIndex((s) => s.id === season.id);
+const prev = playedSeasons[idx - 1];
+const next = playedSeasons[idx + 1];
+---
+<BaseLayout title={`Sezóna ${season.label}`} description={`HC Lány v sezóně ${season.label}: rozpis a výsledky, tabulka, kanadské bodování.`}>
+  <div class="hl-container season">
+    <nav aria-label="Drobečková navigace"><ol class="hl-crumbs"><li><a href="/archiv/">Archiv</a></li><li aria-current="page">{season.label}</li></ol></nav>
+    <div class="hl-page-head">
+      <div class="hl-page-head__text"><span class="hl-eyebrow">HC Lány v uplynulých sezónách</span><h1 class="hl-h1">Sezóna {season.label}</h1></div>
+      <SeasonSwitcher base="/archiv/" current={season.id} seasons={switcher} />
+    </div>
+    {season.intro && <div class="hl-prose" set:html={marked(season.intro)} />}
+    {season.competitions.length > 1 && (
+      <nav class="hl-chips" aria-label="Soutěže v sezóně">
+        {season.competitions.map((c) => <a class="hl-chip" href={`#${c.id}`}>{c.label}</a>)}
+        {season.tournaments.length > 0 && <a class="hl-chip" href="#turnaje">Turnaje</a>}
+      </nav>
+    )}
+
+    {season.competitions.map((c) => (
+      <section class="comp" id={c.id} aria-labelledby={`h-${c.id}`}>
+        <h2 class="hl-h2" id={`h-${c.id}`}>{c.label}</h2>
+        {c.fromReports && <p class="hl-muted">Rozpis ani tabulka této sezóny se na starém webu nedochovaly. Tyto zápasy známe z reportů v článcích.</p>}
+        {c.matches.length > 0 && <div class="block"><h3 class="hl-h3">Rozpis a výsledky</h3><MatchTable matches={c.matches} caption={`Rozpis a výsledky ${c.label}, ${season.label}`} /></div>}
+        {c.standings.length > 0 && <div class="block"><h3 class="hl-h3">Tabulka</h3><StandingsTable rows={c.standings} caption={`Tabulka ${c.label}, ${season.label}`} showForm={false} /></div>}
+        {c.scoring.length > 0 && <div class="block"><h3 class="hl-h3">Kanadské bodování</h3><ScoringTable rows={c.scoring} caption={`Kanadské bodování ${c.label}, ${season.label}`} showLeague={false} /></div>}
+        {c.goalies.length > 0 && <div class="block"><h3 class="hl-h3">Brankáři</h3><GoalieTable rows={c.goalies} caption={`Brankáři ${c.label}, ${season.label}`} /></div>}
+        {c.trainings.length > 0 && (
+          <div class="block"><h3 class="hl-h3">Rozpis tréninků</h3>
+            <div class="hl-table-wrap"><table class="hl-table"><caption class="visually-hidden">Rozpis tréninků {season.label}</caption>
+              <thead><tr><th scope="col" class="hl-l">Datum</th><th scope="col" class="hl-l">Čas</th><th scope="col" class="hl-l">Místo</th><th scope="col" class="hl-l">Poznámka</th></tr></thead>
+              <tbody>{c.trainings.map((t) => <tr><td class="hl-l">{t.date ? formatDate(t.date) : "–"}</td><td class="hl-l">{t.time ?? ""}</td><td class="hl-l">{t.place ?? ""}</td><td class="hl-l">{t.note ?? ""}</td></tr>)}</tbody>
+            </table></div>
+          </div>
+        )}
+        {c.extraTables.map((t) => <div class="block"><RawTableView table={t} /></div>)}
+      </section>
+    ))}
+
+    {season.tournaments.length > 0 && (
+      <section class="comp" id="turnaje" aria-labelledby="h-turnaje">
+        <h2 class="hl-h2" id="h-turnaje">Turnaje</h2>
+        {season.tournaments.map((t) => (
+          <div class="block" id={t.id}>
+            <h3 class="hl-h3">{t.title}{t.date && <span class="hl-muted"> · {formatDate(t.date)}</span>}</h3>
+            {t.text && <div class="hl-prose" set:html={marked(t.text)} />}
+            {t.matches.length > 0 && <MatchTable matches={t.matches} caption={t.title} />}
+            {t.standings.length > 0 && <StandingsTable rows={t.standings} caption={t.title} showForm={false} sortable={false} />}
+            {t.extraTables.map((x) => <RawTableView table={x} />)}
+          </div>
+        ))}
+      </section>
+    )}
+
+    <nav class="pager" aria-label="Sousední sezóny">
+      {prev ? <a class="hl-btn hl-btn--secondary" href={prev.status === "current" ? "/zapasy/" : `/archiv/${prev.id}/`}><Icon name="back" />{prev.label}</a> : <span></span>}
+      {next && <a class="hl-btn hl-btn--secondary" href={next.status === "current" ? "/zapasy/" : `/archiv/${next.id}/`}>{next.label}<Icon name="arrow" /></a>}
+    </nav>
+    {season.sourceUrl && <p class="hl-table-note">Zdroj: <a href={season.sourceUrl} target="_blank" rel="noopener">původní stránka sezóny na starém webu</a>.</p>}
+  </div>
+</BaseLayout>
+<style>
+  .season { display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-4); }
+  .season .hl-page-head { padding-top: var(--space-2); }
+  .comp { display: flex; flex-direction: column; gap: var(--space-5); margin-top: var(--space-5); scroll-margin-top: 90px; }
+  .block { display: flex; flex-direction: column; gap: var(--space-3); }
+  .pager { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-6); }
+</style>
