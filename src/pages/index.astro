@@ -16,6 +16,7 @@ import { currentMatches, currentStandings, CURRENT_LEAGUE, CURRENT_SEASON_LABEL 
 import { lastResult, liveMatch, nextMatch, upcomingMatches } from "../lib/site";
 import { currentScoring } from "../lib/stats";
 import { allNews, CATEGORY_LABEL, excerptOf } from "../lib/news";
+import { albumHref } from "../lib/gallery";
 import { formatDate } from "../lib/format";
 import { HERO_FLUTTER, LINKS } from "../lib/nav";
 
@@ -41,6 +42,7 @@ const heroText = featured
 const ours = currentStandings.findIndex((t) => t.ours);
 const slice = ours >= 0 ? currentStandings.slice(Math.max(0, Math.min(ours - 2, currentStandings.length - 5)), Math.max(0, Math.min(ours - 2, currentStandings.length - 5)) + 5) : currentStandings.slice(0, 5);
 const news = allNews.slice(0, 4);
+const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
 ---
 <BaseLayout title="HC Lány" ticker>
   <div class="hl-container home">
@@ -90,10 +92,10 @@ const news = allNews.slice(0, 4);
           <p>Zápas pod širým nebem proti Novému Strašecí. První ročník v lednu 2026 jsme vyhráli 10:4. {winterClassic.date && `Další se hraje ${formatDate(winterClassic.date)}${winterClassic.exhibition?.ice ? `, led ${winterClassic.exhibition.ice}` : ""}.`}</p>
           <div class="home__cta">
             {winterClassic.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${winterClassic.slug}/`}>O zápase</a>}
-            <a class="hl-btn hl-btn--on-band" href="/galerie/">Fotky z prvního ročníku</a>
+            <a class="hl-btn hl-btn--on-band" href={wcAlbum}>Fotky z prvního ročníku</a>
           </div>
         </div>
-        <div class="wc__img"><Card href="/galerie/" title="Winter Classic 2026" eyebrow="Fotogalerie" image={wcImage} imageAlt="Týmové foto HC Lány a Nového Strašecí na Winter Classic 2026 v Dobříši" kind="album" /></div>
+        <div class="wc__img"><Card href={wcAlbum} title="Winter Classic 2026" eyebrow="Fotogalerie" image={wcImage} imageAlt="Týmové foto HC Lány a Nového Strašecí na Winter Classic 2026 v Dobříši" kind="album" /></div>
       </section>
     )}
 

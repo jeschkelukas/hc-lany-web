@@ -1,0 +1,110 @@
+---
+// Photo album: thumbnail grid; each thumbnail links to the large photo, and with JavaScript opens
+// a <dialog> viewer (arrows, swipe, Esc). Without JavaScript the links simply open the photo.
+import { Image, getImage } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
+import { albums, type AlbumView } from "../../lib/gallery";
+import { formatDateLong, plural } from "../../lib/format";
+
+export const getStaticPaths = () => albums.map((album) => ({ params: { album: album.slug }, props: { album } }));
+interface Props { album: AlbumView }
+const { album } = Astro.props;
+const alt = (i: number, caption?: string) => caption || `${album.title} – fotka ${i + 1} z ${album.images.length}`;
+const large = await Promise.all(album.images.map((p) => getImage({ src: p.image, width: Math.min(1600, p.image.width), format: "webp" })));
+---
+<BaseLayout title={album.title} description={`Fotoalbum HC Lány: ${album.title}.`} image={large[0]?.src}>
+  <div class="hl-container album">
+    <nav aria-label="Drobečková navigace"><ol class="hl-crumbs"><li><a href="/galerie/">Galerie</a></li><li aria-current="page">{album.title}</li></ol></nav>
+    <div class="hl-page-head">
+      <div class="hl-page-head__text">
+        <span class="hl-eyebrow">{[album.date && formatDateLong(album.date), plural(album.images.length, "fotka", "fotky", "fotek")].filter(Boolean).join(" · ")}</span>
+        <h1 class="hl-h1">{album.title}</h1>
+      </div>
+    </div>
+    {album.description && <p class="hl-prose">{album.description}</p>}
+    <ul class="thumbs" data-gallery>
+      {album.images.map((p, i) => (
+        <li>
+          <a href={large[i]!.src} data-index={i} data-caption={p.caption ?? ""}>
+            <Image src={p.image} alt={alt(i, p.caption)} widths={[240, 360, 480]} sizes="(min-width: 1100px) 260px, (min-width: 600px) 33vw, 50vw" loading={i < 8 ? "eager" : "lazy"} />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="hl-table-note">Fotky převzaté z <a href={album.sourceUrl} target="_blank" rel="noopener">původního webu klubu</a>.</p>
+  </div>
+
+  <dialog class="viewer" aria-label={`Prohlížeč fotek: ${album.title}`} data-viewer>
+    <figure>
+      <img alt="" data-viewer-img />
+      <figcaption data-viewer-caption></figcaption>
+    </figure>
+    <button type="button" class="vbtn vbtn--close" data-viewer-close aria-label="Zavřít"><span aria-hidden="true">✕</span></button>
+    <button type="button" class="vbtn vbtn--prev" data-viewer-prev aria-label="Předchozí fotka"><Icon name="back" /></button>
+    <button type="button" class="vbtn vbtn--next" data-viewer-next aria-label="Další fotka"><Icon name="arrow" /></button>
+  </dialog>
+</BaseLayout>
+<script>
+  const grid = document.querySelector<HTMLElement>("[data-gallery]");
+  const dialog = document.querySelector<HTMLDialogElement>("[data-viewer]");
+  if (grid && dialog && typeof dialog.showModal === "function") {
+    const links = [...grid.querySelectorAll<HTMLAnchorElement>("a[data-index]")];
+    const img = dialog.querySelector<HTMLImageElement>("[data-viewer-img]")!;
+    const caption = dialog.querySelector<HTMLElement>("[data-viewer-caption]")!;
+    let index = 0;
+    const show = (i: number) => {
+      index = (i + links.length) % links.length;
+      const a = links[index]!;
+      img.src = a.href;
+      img.alt = a.querySelector("img")?.alt ?? "";
+      caption.textContent = `${a.dataset.caption ? `${a.dataset.caption} · ` : ""}${index + 1} / ${links.length}`;
+      // Preload the neighbour so arrowing feels instant.
+      new Image().src = links[(index + 1) % links.length]!.href;
+    };
+    grid.addEventListener("click", (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-index]");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      show(Number(a.dataset.index));
+      dialog.showModal();
+    });
+    dialog.querySelector("[data-viewer-prev]")!.addEventListener("click", () => show(index - 1));
+    dialog.querySelector("[data-viewer-next]")!.addEventListener("click", () => show(index + 1));
+    dialog.querySelector("[data-viewer-close]")!.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", () => links[index]?.focus());
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(index - 1);
+      if (e.key === "ArrowRight") show(index + 1);
+    });
+    let startX: number | null = null;
+    dialog.addEventListener("touchstart", (e) => { startX = e.touches[0]?.clientX ?? null; }, { passive: true });
+    dialog.addEventListener("touchend", (e) => {
+      const dx = (e.changedTouches[0]?.clientX ?? 0) - (startX ?? 0);
+      if (startX != null && Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+  }
+</script>
+<style>
+  .album { padding-top: var(--space-4); padding-bottom: var(--space-7); display: flex; flex-direction: column; gap: var(--space-4); }
+  .thumbs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(min(46%, 160px), 1fr)); }
+  @media (min-width: 900px) { .thumbs { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); } }
+  .thumbs a { display: block; border-radius: var(--radius-md); overflow: hidden; }
+  .thumbs :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .2s ease; }
+  .thumbs a:hover :global(img) { transform: scale(1.03); }
+  .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(8 8 20 / .94); color: #fff; }
+  .viewer::backdrop { background: rgb(0 0 0 / .6); }
+  .viewer[open] { display: grid; place-items: center; }
+  .viewer figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); max-width: 100%; padding: 56px var(--space-3) var(--space-4); }
+  .viewer img { max-width: 100%; max-height: calc(100dvh - 140px); object-fit: contain; border-radius: var(--radius-md); }
+  .viewer figcaption { font-size: 15px; color: rgb(255 255 255 / .85); text-align: center; }
+  .vbtn { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .14); color: #fff; display: grid; place-items: center; cursor: pointer; font-size: 20px; }
+  .vbtn:hover { background: rgb(255 255 255 / .26); }
+  .vbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .vbtn--close { top: var(--space-3); right: var(--space-3); }
+  .vbtn--prev { left: var(--space-3); top: 50%; transform: translateY(-50%); }
+  .vbtn--next { right: var(--space-3); top: 50%; transform: translateY(-50%); }
+  @media (prefers-reduced-motion: reduce) { .thumbs :global(img) { transition: none; } }
+</style>

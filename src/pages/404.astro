@@ -1,0 +1,22 @@
+---
+// Not found page (Cloudflare Pages serves dist/404.html for unknown paths).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+---
+<BaseLayout title="Stránka nenalezena" description="Tahle stránka na webu HC Lány není." partners={false}>
+  <div class="hl-container nf">
+    <span class="hl-eyebrow">Chyba 404</span>
+    <h1 class="hl-h1">Puk skončil mimo hřiště</h1>
+    <p class="hl-prose">Stránku, kterou hledáte, jsme nenašli. Možná se po převodu ze starého webu přesunula. Zkuste některou z těchto:</p>
+    <ul class="links">
+      <li><a class="hl-btn hl-btn--primary" href="/">Úvod<Icon name="arrow" /></a></li>
+      <li><a class="hl-btn hl-btn--secondary" href="/zapasy/">Zápasy</a></li>
+      <li><a class="hl-btn hl-btn--secondary" href="/novinky/">Novinky</a></li>
+      <li><a class="hl-btn hl-btn--secondary" href="/archiv/">Archiv sezón</a></li>
+    </ul>
+  </div>
+</BaseLayout>
+<style>
+  .nf { padding-block: var(--space-8); display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+</style>

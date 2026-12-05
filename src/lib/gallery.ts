@@ -1,0 +1,32 @@
+// Photo gallery: albums downloaded from the old website (data/gallery/albums.json, photos in
+// src/assets/gallery/<slug>/) and links to Rajče albums and YouTube playlists (data/gallery/external.json).
+import type { ImageMetadata } from "astro";
+import type { Album, ExternalAlbum } from "./schema";
+import { assetOrNull } from "./images";
+
+const files = import.meta.glob<{ default: unknown }>("../../data/gallery/*.json", { eager: true });
+const read = <T>(name: string, fallback: T): T => (files[`../../data/gallery/${name}.json`]?.default as T) ?? fallback;
+
+export interface AlbumView extends Album {
+  images: { file: string; caption?: string; image: ImageMetadata }[];
+  cover: ImageMetadata | null;
+}
+
+export const albums: AlbumView[] = read<Album[]>("albums", []).map((a) => {
+  const images = a.photos.map((p) => ({ ...p, image: assetOrNull(`gallery/${a.slug}/${p.file}`) })).filter((p): p is AlbumView["images"][number] => !!p.image);
+  return { ...a, images, cover: images[0]?.image ?? null };
+}).filter((a) => a.images.length > 0).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.title.localeCompare(b.title, "cs"));
+
+export interface ExternalView extends ExternalAlbum { image: ImageMetadata | null }
+const external: ExternalView[] = read<ExternalAlbum[]>("external", []).map((e) => ({ ...e, image: assetOrNull(e.thumbnail ? `gallery/external/${e.thumbnail}` : null) }));
+const byDate = (a: ExternalView, b: ExternalView) => (b.date ?? "").localeCompare(a.date ?? "") || b.title.localeCompare(a.title, "cs");
+export const rajceAlbums = external.filter((e) => e.kind === "rajce").sort(byDate);
+export const youtubeLists = external.filter((e) => e.kind === "youtube").sort(byDate);
+
+/** Album about a given topic (e.g. "winter-classic-2026") for links from other pages. */
+export const albumHref = (needle: string): string | null => {
+  const local = albums.find((a) => a.slug.includes(needle));
+  if (local) return `/galerie/${local.slug}/`;
+  const remote = rajceAlbums.find((e) => e.url.includes(needle));
+  return remote?.url ?? null;
+};

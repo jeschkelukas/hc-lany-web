@@ -1,0 +1,64 @@
+---
+// Gallery: albums from the old website (stored locally), Rajče albums and YouTube playlists (links).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Card from "../../components/Card.astro";
+import Icon from "../../components/Icon.astro";
+import { albums, rajceAlbums, youtubeLists } from "../../lib/gallery";
+import { LINKS } from "../../lib/nav";
+import { formatDate, plural } from "../../lib/format";
+
+const photos = (n: number) => plural(n, "fotka", "fotky", "fotek");
+const videos = (n: number) => plural(n, "video", "videa", "videí");
+const rajceAll = rajceAlbums.find((e) => !/\/album\//.test(e.url));
+const rajce = rajceAlbums.filter((e) => e !== rajceAll);
+---
+<BaseLayout title="Galerie" description="Fotky a videa HC Lány: alba ze zápasů, turnajů a klubových akcí, odkazy na Rajče a YouTube.">
+  <div class="hl-container gallery">
+    <div class="hl-page-head">
+      <div class="hl-page-head__text"><span class="hl-eyebrow">Fotky a videa</span><h1 class="hl-h1">Galerie</h1></div>
+    </div>
+    <nav class="hl-chips" aria-label="Části galerie">
+      {albums.length > 0 && <a class="hl-chip" href="#alba">Alba</a>}
+      <a class="hl-chip" href="#rajce">Rajče</a>
+      <a class="hl-chip" href="#videa">Videa</a>
+    </nav>
+
+    {albums.length > 0 && (
+      <section id="alba" class="part" aria-labelledby="h-alba">
+        <h2 class="hl-h2" id="h-alba">Alba z klubového webu</h2>
+        <div class="hl-grid" style="--min: 260px">
+          {albums.map((a) => <Card href={`/galerie/${a.slug}/`} title={a.title} eyebrow={[a.date && formatDate(a.date, { weekday: false }), photos(a.images.length)].filter(Boolean).join(" · ")} text={a.description} image={a.cover} kind="album" />)}
+        </div>
+      </section>
+    )}
+
+    <section id="rajce" class="part" aria-labelledby="h-rajce">
+      <div class="hl-section-head">
+        <h2 class="hl-h2" id="h-rajce">Alba na Rajčeti</h2>
+        <a class="hl-btn hl-btn--ghost" href={rajceAll?.url ?? LINKS.rajce} target="_blank" rel="noopener">Všechna alba{rajceAll?.count ? ` (${rajceAll.count})` : ""}<Icon name="external" size={16} label="(otevře se v novém panelu)" /></a>
+      </div>
+      {rajce.length > 0 ? (
+        <div class="hl-grid" style="--min: 240px">
+          {rajce.map((e) => <Card href={e.url} title={e.title} eyebrow={[e.date && formatDate(e.date, { weekday: false }), e.count && photos(e.count)].filter(Boolean).join(" · ") || "Rajče"} image={e.image} kind="album" source="Rajče" />)}
+        </div>
+      ) : <p class="hl-empty">Alba najdete na <a href={LINKS.rajce} target="_blank" rel="noopener">Rajčeti</a>.</p>}
+    </section>
+
+    <section id="videa" class="part" aria-labelledby="h-videa">
+      <div class="hl-section-head">
+        <h2 class="hl-h2" id="h-videa">Videa ze zápasů</h2>
+        <a class="hl-btn hl-btn--ghost" href={LINKS.youtube} target="_blank" rel="noopener">Kanál na YouTube<Icon name="external" size={16} label="(otevře se v novém panelu)" /></a>
+      </div>
+      {youtubeLists.length > 0 ? (
+        <div class="hl-grid" style="--min: 240px">
+          {youtubeLists.map((e) => <Card href={e.url} title={e.title} eyebrow={e.count ? videos(e.count) : "Playlist"} image={e.image} kind="video" source="YouTube" />)}
+        </div>
+      ) : <p class="hl-empty">Videa najdete na <a href={LINKS.youtube} target="_blank" rel="noopener">YouTube</a>.</p>}
+    </section>
+  </div>
+</BaseLayout>
+<style>
+  .gallery { padding-bottom: var(--space-7); }
+  .part { margin-top: var(--space-7); scroll-margin-top: 90px; display: flex; flex-direction: column; gap: var(--space-4); }
+  .part .hl-section-head { margin-bottom: 0; }
+</style>
