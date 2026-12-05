@@ -1,5 +1,5 @@
 // Findings of the manual research that are not produced by the parsers but belong in
-// data/migration-report.md (final placings 2011/12–2019/20, sources that could not be read).
+// notes/migration-report.md (final placings 2011/12–2019/20, sources that could not be read).
 import { report } from "./lib/util.mjs";
 
 const SEC = "Umístění 2011/12–2019/20 – rešerše (zapsáno do data/manual/placements.json)";

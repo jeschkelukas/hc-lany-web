@@ -1,5 +1,5 @@
 // Player identities across seasons. Shared by the site build (src/lib/people.ts) and
-// `npm run players` (scripts/players.mjs, which writes data/players/needs-review.json).
+// `npm run players` (scripts/players.mjs, which writes notes/needs-review.json).
 //
 // Rules (never merge blindly):
 // - Same name ignoring letter case and diacritics, in the same order → same person. When the

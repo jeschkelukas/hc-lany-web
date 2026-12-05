@@ -6,11 +6,11 @@
 //   3. makes sure HC Lány is in every table of a competition it played: a missing row is computed
 //      from the schedule (2 points a win, 1 a draw), the table re-sorted (points, goal difference)
 //      and a note added under it;
-// and writes the findings into data/migration-report.md (section archive-checks). Idempotent.
-import { readdir, readFile, writeFile } from "node:fs/promises";
+// and writes the findings into notes/migration-report.md (section archive-checks). Idempotent.
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 
 const DIR = new URL("../data/seasons/", import.meta.url).pathname;
-const REPORT = new URL("../data/migration-report.md", import.meta.url).pathname;
+const REPORT = new URL("../notes/migration-report.md", import.meta.url).pathname;
 const FIXES = new URL("../data/manual/table-fixes.json", import.meta.url).pathname;
 const isOurs = (team) => /l[aá]ny/i.test(team ?? "");
 const SCORE = /(\d+)\s*:+\s*(\d+)/;
@@ -132,5 +132,6 @@ let report = await readFile(REPORT, "utf8").catch(() => "# Migration report\n");
 report = /<!-- archive-checks:start -->[\s\S]*<!-- archive-checks:end -->/.test(report)
   ? report.replace(/<!-- archive-checks:start -->[\s\S]*<!-- archive-checks:end -->/, section)
   : `${report.trimEnd()}\n\n${section}\n`;
+await mkdir(new URL("../notes/", import.meta.url), { recursive: true });
 await writeFile(REPORT, report);
 console.log(`archive-check: ${found.repaired.length} repaired, ${found.unmatched.length} unmatched, ${found.computed.length} computed rows, ${found.scoring.length} scoring mismatches`);

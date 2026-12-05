@@ -1,5 +1,5 @@
-// Assembles data/migration-report.md from the per-run fragments in .cache/migrate/.
-import { readdir, readFile, rm, writeFile } from "node:fs/promises";
+// Assembles notes/migration-report.md from the per-run fragments in .cache/migrate/.
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ROOT } from "./lib/util.mjs";
 
@@ -59,10 +59,11 @@ export async function writeReport(fragDir) {
   }
   // Keep sections other scripts maintain in the same file (e.g. <!-- archive-tables:start -->…end -->
   // written by scripts/report-archive.mjs).
-  const file = join(ROOT, "data/migration-report.md");
+  const file = join(ROOT, "notes/migration-report.md");
   const prev = await readFile(file, "utf8").catch(() => "");
   const kept = [...prev.matchAll(/<!-- ([\w-]+):start -->[\s\S]*?<!-- \1:end -->/g)].map((m) => m[0]);
   let doc = out.join("\n").trimEnd() + "\n";
   if (kept.length) doc += "\n" + kept.join("\n\n") + "\n";
+  await mkdir(join(ROOT, "notes"), { recursive: true });
   await writeFile(file, doc);
 }

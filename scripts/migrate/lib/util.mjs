@@ -60,7 +60,7 @@ export async function writeText(rel, text) {
   return p;
 }
 
-/** Collector for data/migration-report.md. */
+/** Collector for notes/migration-report.md. */
 export const report = {
   sections: new Map(),
   add(section, line) {

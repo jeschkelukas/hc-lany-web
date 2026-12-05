@@ -1,7 +1,7 @@
 // Lists competitions of the season archive without a usable table (no table on the old website,
-// or HC Lány missing in it) in data/migration-report.md, in its own section that is replaced on
+// or HC Lány missing in it) in notes/migration-report.md, in its own section that is replaced on
 // every run. Runs at the end of `npm run migrate`; the site shows "tabulka nedostupná" for them.
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
 const dir = new URL("data/seasons/", root);
@@ -19,7 +19,7 @@ for (const f of (await readdir(dir)).filter((x) => /^\d{4}-\d{2}\.json$/.test(x)
     rows.push(`| ${season.id} | ${c.team}${c.league ? ` · ${c.league}` : ""} | ${why} |`);
   }
 }
-const REPORT = new URL("data/migration-report.md", root);
+const REPORT = new URL("notes/migration-report.md", root);
 const report = await readFile(REPORT, "utf8").catch(() => "# Migration report\n");
 const section = `<!-- archive-tables:start -->
 ## Umístění v archivu – tabulka nedostupná
@@ -32,5 +32,8 @@ ${rows.join("\n")}
 <!-- archive-tables:end -->`;
 const re = /<!-- archive-tables:start -->[\s\S]*<!-- archive-tables:end -->/;
 const updated = re.test(report) ? report.replace(re, section) : `${report.trimEnd()}\n\n${section}\n`;
-if (updated !== report) await writeFile(REPORT, updated);
+if (updated !== report) {
+  await mkdir(new URL(".", REPORT), { recursive: true });
+  await writeFile(REPORT, updated);
+}
 console.log(`report-archive: ${rows.length} competition(s) without a table`);

@@ -2,7 +2,7 @@
 // migrated files (news articles, club, gallery and season data), and points links to articles of
 // the old club website at the migrated article (/aktuality/<slug>/). Safe to run repeatedly; runs at
 // the end of `npm run migrate`. Article texts are otherwise kept verbatim.
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { fixUrl, isUnlinked } from "../src/lib/external-links.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -44,9 +44,9 @@ for (const dir of ["data/club/", "data/gallery/", "data/seasons/"]) {
 }
 console.log(`links:fix: ${changed} file(s) updated`);
 
-// Dead external links go to data/migration-report.md (own section, replaced on every run).
+// Dead external links go to notes/migration-report.md (own section, replaced on every run).
 const links = JSON.parse(await readFile(new URL("data/manual/external-links.json", root), "utf8"));
-const REPORT = new URL("data/migration-report.md", root);
+const REPORT = new URL("notes/migration-report.md", root);
 const report = await readFile(REPORT, "utf8").catch(() => "# Migration report\n");
 const rows = Object.entries(links.broken ?? {}).map(([url, b]) => `| ${url} | ${b.status} | ${(b.pages ?? []).map((p) => `\`${p}\``).join(", ")} |`);
 const section = `<!-- external-links:start -->
@@ -63,4 +63,7 @@ ${rows.join("\n")}
 const updated = /<!-- external-links:start -->[\s\S]*<!-- external-links:end -->/.test(report)
   ? report.replace(/<!-- external-links:start -->[\s\S]*<!-- external-links:end -->/, section)
   : `${report.trimEnd()}\n\n${section}\n`;
-if (updated !== report) await writeFile(REPORT, updated);
+if (updated !== report) {
+  await mkdir(new URL(".", REPORT), { recursive: true });
+  await writeFile(REPORT, updated);
+}
