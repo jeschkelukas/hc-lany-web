@@ -9,7 +9,7 @@ import Icon from "./Icon.astro";
 interface Props { match: MatchView; headingLevel?: 2 | 3; showLink?: boolean }
 const { match: m, headingLevel = 2, showLink = true } = Astro.props;
 const r = m.report;
-const H = `h${headingLevel}`;
+const H: "h2" | "h3" = headingLevel === 2 ? "h2" : "h3";
 const person = (name: string) => ({ name, href: reportPlayerHref(name, m.seasonId) });
 const goals = (r?.goals ?? []).map((g) => ({ scorer: person(g.scorer), assists: g.assists.map(person) }));
 const showPeriods = !!r?.periods?.length && !m.goals?.length;

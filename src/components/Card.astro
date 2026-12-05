@@ -9,7 +9,7 @@ interface Props {
   kind?: "news" | "album" | "video" | "link"; source?: string; external?: boolean; wide?: boolean; headingLevel?: 2 | 3;
 }
 const { href, title, eyebrow, text, image, imageAlt = "", kind = "news", source, external = /^https?:/.test(href), wide = false, headingLevel = 3 } = Astro.props;
-const H = `h${headingLevel}`;
+const H: "h2" | "h3" = headingLevel === 2 ? "h2" : "h3";
 ---
 <a class:list={["hl-card", { "hl-card--wide": wide }]} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}>
   <div class="hl-card__media">
