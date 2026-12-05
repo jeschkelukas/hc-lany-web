@@ -24,7 +24,7 @@ const short = (id: string) => `${id.slice(2, 4)}/${id.slice(5, 7)}`;
 <figure class="chart">
   <figcaption><span class="hl-eyebrow">Umístění HC Lány (A tým) v tabulce</span></figcaption>
   <div class="chart__scroll">
-    <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-labelledby="place-chart-desc">
+    <svg viewBox={`0 0 ${width} ${height}`} style={`min-width:${width}px`} role="img" aria-labelledby="place-chart-desc">
       <desc id="place-chart-desc">Graf konečného umístění HC Lány v jednotlivých sezónách, první místo nahoře.</desc>
       {ticks.map((t) => <g><line x1={PAD_L - 6} x2={width - 4} y1={yOf(t)} y2={yOf(t)} class="grid" /><text x={PAD_L - 10} y={yOf(t) + 4} class="tick" text-anchor="end">{t}.</text></g>)}
       {lines.map((l) => <polyline points={l} class="line" />)}
@@ -45,7 +45,7 @@ const short = (id: string) => `${id.slice(2, 4)}/${id.slice(5, 7)}`;
 <style>
   .chart { margin: 0 0 var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
   .chart__scroll { overflow-x: auto; position: relative; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-2) 0; }
-  svg { display: block; max-width: none; font-family: var(--font-display); }
+  svg { display: block; width: 100%; height: auto; max-width: none; font-family: var(--font-display); }
   .grid { stroke: var(--line); stroke-width: 1; }
   .tick, .season { fill: var(--ink-muted); font-size: 13px; font-weight: 600; }
   .gap { fill: var(--ink-muted); font-size: 12px; }

@@ -1,0 +1,137 @@
+# How the website works
+
+Technical notes for maintainers: data flow, automation, limits, configuration. For a quick start see the [README](../README.md).
+
+## Automation (GameStats → website)
+
+The current season comes from the public GameStats pages of the BNB Cup
+(`https://mini.gamestats.cz/i/bnb-cup`, no login). The logic is a port of the club's previous
+automation and keeps its rules:
+
+- **Parsers** (`scripts/gamestats/`): schedule, league matches, standings, team scoring (columns
+  found by header names), match pages (goals, assists, penalties, line-ups, goalies), player pages
+  (seasons, game log incl. penalty minutes).
+- **Guards** (`scripts/gamestats/snapshot.mjs`): within one season numbers never go down (games
+  played, goals, points, a finished score); thinner data than the previous snapshot is treated as a
+  GameStats glitch and the previous values are kept. Every state is in git history.
+- **Periods are 15 minutes**: GameStats shows a running clock (23:46), the site shows the time
+  within the period (2nd period 8:46) – `scripts/gamestats/clock.mjs`.
+- **Hand-edited extras**: penalties and notes per game (`data/manual/match-extras.json`),
+  exhibition games such as Winter Classic (`data/manual/season-2026-27.json`).
+
+## How it runs (GitHub Actions + Cloudflare Pages)
+
+```
+cron-job.org (every 15 min) ──workflow_dispatch──▶ GitHub Actions "Update data" (.github/workflows/update.yml)
+   (+ backup schedule :40)                           1. gate: public GameStats schedule vs. committed snapshot
+                                                     2. only when needed: npm run data:update (guards)
+                                                     3. only when the data really changed: commit to main
+                                                        (github-actions[bot], git pull --rebase, push)
+                                                               │
+every push to main (code or data) ──Git integration──▶ Cloudflare Pages build: npm run build → dist/ deployed
+
+Browser on match day ──polls──▶ /api/live (Pages Function, cached 30 s) ──▶ GameStats
+```
+
+- **Data are versioned in git.** `data/gamestats/snapshot.json` and the photos/logos in
+  `src/assets/gamestats/` are committed by the workflow; git history is the backup of every state, and
+  the committed snapshot is the baseline of the guards. No secrets anywhere: GameStats pages are public,
+  the workflow pushes with its own `GITHUB_TOKEN`, Cloudflare builds through its GitHub app. No deploy
+  hook, no Cloudflare token on GitHub, no cron worker, no KV.
+- **Gate** (`scripts/gate.mjs`, rules in `scripts/gamestats/plan.mjs`): the full update runs when a
+  result is new or changed, a game of ours was added / moved / removed, a new season started, at the
+  daily refresh (first run after 04:00 Prague time: late corrections, rosters, player pages) or when
+  forced (workflow inputs `force`, `refresh_games`). Any error in the gate means "update".
+- **Commit only on change** (`scripts/data-changed.mjs`): every update stamps a new `updatedAt`; if
+  nothing else changed the committed snapshot is restored and nothing is pushed. So Cloudflare builds
+  only when the data changed (and on code pushes).
+- **Live games** never need a build: the match page and the home page poll `/api/live`
+  (`public/live.js`: every 30 s while live, every 2 min otherwise, only on match day) and reload once
+  the game is final; the final result then comes with the next data commit (within 15 minutes).
+- If GameStats is down, `data:update` fails, nothing is committed and the site keeps the last data.
+
+**Expected usage** (free plans): GitHub Actions is free for public repositories; a quiet run (gate
+only) takes about 20 s, a full update 1–2 min. Data commits, and therefore Cloudflare Pages builds:
+about 2–3 per game week (result, corrections, daily refresh when something changed) plus code
+pushes – roughly 15–40 builds a month against the free limit of 500 builds a month. `/api/live` is
+requested only on match days and cached for 30 s: a few hundred function requests per game, far below
+the free 100,000 requests a day.
+
+## CPU budget (`/api/live`)
+
+Pages Functions on the free plan get **10 ms of CPU per request** (waiting for the network does not
+count). `/api/live` therefore stays lean: it reads the schedule with `leanSchedule()`
+(`scripts/gamestats/lean.mjs`: `indexOf` to our league section and only our ~20 rows, no DOM parser,
+no pass over the whole page; the full parser is only the fallback), parses one match page, computes the
+Prague date without `Intl` (expensive on first use in a fresh isolate) and caches the answer 30 s at
+the edge. Everything heavy (all match pages, rosters, player pages, the archive) runs in GitHub
+Actions and in the Pages build, where no such limit applies.
+
+Measured on 5 Dec 2026 with real GameStats pages (130 kB schedule, 30 kB match page), Node 22 on an
+Apple M-series laptop, mocked network (`npm run bench:fixtures && npm run bench:cpu`, CPU time from
+`process.cpuUsage`):
+
+| Request | first (cold isolate) | later (median) |
+| --- | --- | --- |
+| `/api/live`, cache miss on match day (schedule + match page) | 3–5.5 ms | 1.4 ms |
+| `/api/live`, cache miss on other days (schedule only) | 2–3.5 ms | 0.9 ms |
+| `/api/live`, cache hit | 0.2 ms | 0.1 ms |
+
+Cold parsers alone: lean schedule 1.1 ms, a match page 1.2 ms; warm: 0.11 ms, 0.18 ms (the full
+`parseSchedule` would be 0.35 ms). The match page is parsed only for a game that is live or today –
+other games are in the static pages already. Cloud CPUs can be slower than a laptop: the first
+request of a fresh isolate on match day is the only case that could come near 10 ms; every request
+within 30 s after it is a cache hit. After launch, the real numbers are in the Cloudflare dashboard
+(Workers & Pages → the project → Functions → Metrics → CPU time); check them on the first match day.
+If it ever stopped fitting, the fallback is to serve `/api/live` from a precomputed JSON or to switch
+to Workers Paid (USD 5 a month, 30 s CPU).
+
+## Secrets and environment variables
+
+| Name | Where | Secret | Purpose |
+| --- | --- | --- | --- |
+| `SITE_URL` | Pages env, local shell | no | Public URL: canonical links and RSS. |
+| `GAMESTATS_URL` | `wrangler.toml` vars | no | GameStats league URL read by `/api/live`. |
+| `REFRESH_GAMES` | workflow input, local shell | no | `1` = re-download all match pages, not only those of the last two weeks. |
+| `DAILY` | set by the gate | no | `1` = daily refresh: read player pages even if nothing changed. |
+| `FORCE` | workflow input | no | Run the full update even if the gate sees nothing new. |
+
+There are no secrets in this project. The only token – the one cron-job.org uses to start the
+workflow – lives in cron-job.org and is entered there by the club. Local values for `wrangler pages
+dev` would go to `.dev.vars` (in `.gitignore`). No token or other secret belongs in the repository or
+in log output.
+
+## Player identities
+
+Players are merged across seasons by name (`src/lib/identity.mjs`): letter case and diacritics are
+ignored; "ml." and "st." are different people; swapped first/last names and probable typos are
+**never merged automatically** – `npm run players` lists them for a decision, which goes to
+`data/players/identities.json`:
+
+```json
+{ "merge": [["Jan Mairych", "Jan Mayrich"]], "separate": [["Jiří Švácha", "Jiří Švácha ml."]] }
+```
+
+Careers in other clubs (`data/players/external.json`) hold only hockey data from public sources,
+confirmed by name and club/region; never birth dates or other personal data.
+
+## Migration from the old website
+
+`npm run migrate` (`scripts/migrate/`) crawls hclany.estranky.cz politely (robots.txt respected,
+one request at a time with pauses, cached in `.cache/`, no login) and writes articles to
+`src/content/news/` (images to `src/assets/news/`), match reports parsed into the article
+frontmatter (scorers, periods, penalties – the site attaches them to the games), seasons to
+`data/seasons/`, club data to `data/club/`, documents to `public/dokumenty/`, photo albums to
+`data/gallery/` + `src/assets/gallery/`, and links to Rajče albums and YouTube playlists (links only).
+`scripts/archive-check.mjs` then repairs typos in old tables, applies `data/manual/table-fixes.json`
+and computes HC Lány's row where an old table lacked it. Private phone numbers and birth dates are
+dropped. The working report of the migration is written to the git-ignored `notes/` folder.
+
+## Home page animation
+
+The hero photo (an HC Lány jersey with the crest) gently waves – only the jersey, never the face – via a small WebGL shader
+(`src/components/HeroFlutter.astro`). It starts only after the page has loaded and the browser is
+idle, never delays the content, pauses when off screen or in a background tab, and is skipped with
+`prefers-reduced-motion`, Save-Data or without WebGL – the static photo is always there underneath.
+
+**To turn it off**, set `HERO_FLUTTER = false` in `src/lib/nav.ts`.
