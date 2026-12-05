@@ -1,5 +1,6 @@
 ---
-// Rozpis a výsledky of one season: filter chips (Vše, Doma, Venku, Odehrané, Nadcházející), games
+// Rozpis a výsledky of one season: filter chips (Vše, Odehrané, Nadcházející, Mimosoutěžní when the
+// season has any; no home/away – the whole BNB Cup is played at one rink in Rakovník), games
 // grouped by competition and month, friendlies on the band.
 import MatchCard from "../MatchCard.astro";
 import SeasonSwitcher from "../SeasonSwitcher.astro";
@@ -20,8 +21,10 @@ const groupByMonth = (matches: MatchView[]) => {
   return groups;
 };
 const comps = season.competitions.filter((c) => c.matches.length);
-const filters = [["all", "Vše"], ["home", "Doma"], ["away", "Venku"], ["played", "Odehrané"], ["upcoming", "Nadcházející"]] as const;
-const hasUpcoming = comps.some((c) => c.matches.some((m) => m.status === "upcoming"));
+const isFriendly = (m: MatchView) => Boolean(m.exhibition) || /p[řr][aá]tel|mimosout/i.test(`${m.competition} ${m.round ?? ""}`);
+const all = comps.flatMap((c) => c.matches);
+const filters = ([["all", "Vše"], ["played", "Odehrané"], ["upcoming", "Nadcházející"], ["friendly", "Mimosoutěžní"]] as const)
+  .filter(([k]) => (k !== "upcoming" || all.some((m) => m.status === "upcoming")) && (k !== "friendly" || all.some(isFriendly)));
 ---
 <div class="hl-page-head">
   <div class="hl-page-head__text">
@@ -31,7 +34,7 @@ const hasUpcoming = comps.some((c) => c.matches.some((m) => m.status === "upcomi
   <SeasonSwitcher base="/zapasy/" current={season.id} seasons={switcher} />
 </div>
 <div class="hl-chips" role="group" aria-label="Filtr zápasů" data-filters>
-  {filters.filter(([k]) => hasUpcoming || k !== "upcoming").map(([key, label]) => <button type="button" class="hl-chip" aria-pressed={key === "all" ? "true" : "false"} data-filter={key}>{label}</button>)}
+  {filters.map(([key, label]) => <button type="button" class="hl-chip" aria-pressed={key === "all" ? "true" : "false"} data-filter={key}>{label}</button>)}
 </div>
 {comps.length === 0 && <p class="hl-empty">Pro tuto sezónu nemáme rozpis zápasů.</p>}
 {comps.map((c) => (
@@ -44,7 +47,7 @@ const hasUpcoming = comps.some((c) => c.matches.some((m) => m.status === "upcomi
         <h3 class="hl-eyebrow month__label">{g.label}</h3>
         <div class="hl-grid" style="--min: 260px">
           {g.matches.map((m) => (
-            <div class="match-item" data-side={m.ours ?? ""} data-state={m.status === "upcoming" ? "upcoming" : m.status === "played" || m.status === "live" ? "played" : "other"}>
+            <div class="match-item" data-friendly={isFriendly(m) ? "1" : undefined} data-state={m.status === "upcoming" ? "upcoming" : m.status === "played" || m.status === "live" ? "played" : "other"}>
               <MatchCard match={m} />
               {m.note && <p class="match-item__note">{m.note}</p>}
             </div>
@@ -70,7 +73,7 @@ const hasUpcoming = comps.some((c) => c.matches.some((m) => m.status === "upcomi
     chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === key)));
     let shown = 0;
     document.querySelectorAll<HTMLElement>(".match-item").forEach((el) => {
-      const ok = key === "all" || el.dataset.side === key || el.dataset.state === key;
+      const ok = key === "all" || el.dataset.state === key || (key === "friendly" && el.dataset.friendly === "1");
       el.hidden = !ok;
       if (ok) shown += 1;
     });

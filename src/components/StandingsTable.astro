@@ -34,7 +34,7 @@ const cols: [string, string][] = [["Z", "Zápasy"], ["V", "Výhry"], ...(ot ? [[
           {anyForm && !compact && (
             <td class="hl-l standings__form">
               <span class="hl-form standings__formrow">{r.form.map((f, i) => {
-                const label = `${RESULT_WORD[f.result]} ${f.score[0]}:${f.score[1]} – ${f.home ? "doma" : "venku"}, soupeř ${f.opponent}${f.date ? `, ${formatDate(f.date, { weekday: false, year: false })}` : ""}${i === 0 ? " (nejnovější)" : ""}`;
+                const label = `${RESULT_WORD[f.result]} ${f.score[0]}:${f.score[1]}, soupeř ${f.opponent}${f.date ? `, ${formatDate(f.date, { weekday: false, year: false })}` : ""}${i === 0 ? " (nejnovější)" : ""}`;
                 const cls = `hl-result hl-result--${f.result} fb fb--${i}`;
                 return f.href
                   ? <a class={cls} href={f.href} title={label} aria-label={label}>{RESULT_LETTER[f.result]}</a>

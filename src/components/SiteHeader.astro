@@ -18,7 +18,7 @@ const isActive = (href: string, also: string[] = []) =>
 const next = nextMatch();
 const standing = ourStanding();
 const context: Record<string, string> = {
-  "/zapasy/": next ? `${next.ours === "home" ? "doma" : "venku"} ${next.opponent}, ${formatDate(next.date!, { year: false })}` : "",
+  "/zapasy/": next ? `proti ${next.opponent}, ${formatDate(next.date!, { year: false })}` : "",
   "/tabulka/": standing?.rank ? `${standing.rank}. místo` : "",
 };
 ---

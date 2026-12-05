@@ -30,7 +30,7 @@ const periodLabels = ["1.", "2.", "3.", "PP", "SN"];
     <div class="hl-periods" data-live-periods>
       {m.periods?.map((p, i) => <span title={m.periodsEstimated ? "Třetina (odhad podle časů gólů)" : `${i + 1}. třetina`}>{periodLabels[i] && i >= 3 ? `${periodLabels[i]} ` : ""}{p[0]}:{p[1]}</span>)}
       {m.scoreNote && <span>{m.scoreNote}</span>}
-      {m.penalties && <span title="Počet vyloučení (doma:hosté)">Vyloučení {m.penalties[0]}:{m.penalties[1]}</span>}
+      {m.penalties && <span title="Počet vyloučení v pořadí týmů zápasu">Vyloučení {m.penalties[0]}:{m.penalties[1]}</span>}
     </div>
   )}
   <div class="hl-tricolor" aria-hidden="true"></div>

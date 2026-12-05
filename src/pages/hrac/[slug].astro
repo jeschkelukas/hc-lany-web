@@ -134,7 +134,7 @@ const gameLog = cur?.gameLog ?? [];
                 return (
                   <tr data-href={m.slug ? `/zapas/${m.slug}/` : undefined} class:list={{ "hl-row-link": m.slug }}>
                     <td class="hl-l">{m.slug ? <a href={`/zapas/${m.slug}/`}>{formatDate(m.date!, { year: false })}</a> : formatDate(m.date!, { year: false })}</td>
-                    <td class="hl-l">{m.ours === "home" ? "vs" : "@"} {m.opponent}</td>
+                    <td class="hl-l">proti {m.opponent}</td>
                     <td class="hl-c"><span class="log-res"><ResultBadge result={m.result} size="s" />{ourScore && `${ourScore[0]}:${ourScore[1]}`}</span></td>
                     {isGoalie ? <td>{n(r.ga)}</td> : <Fragment><td>{r.g}</td><td>{r.a}</td><td class="hl-strong">{r.pts}</td></Fragment>}
                   </tr>
@@ -143,7 +143,7 @@ const gameLog = cur?.gameLog ?? [];
             </tbody>
           </table>
         </div>
-        <p class="hl-table-note">vs doma, @ venku. Výsledek z pohledu HC Lány.</p>
+        <p class="hl-table-note">Výsledek z pohledu HC Lány.</p>
       </section>
     )}
 
