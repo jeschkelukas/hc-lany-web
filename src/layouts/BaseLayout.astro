@@ -1,0 +1,72 @@
+---
+// Page shell: <head> with the no-flash theme script, header, main, partner wall and footer.
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/barlow-condensed/700.css";
+import "@fontsource/barlow-condensed/800.css";
+import "@fontsource/barlow/400.css";
+import "@fontsource/barlow/500.css";
+import "@fontsource/barlow/600.css";
+import "@fontsource/barlow/700.css";
+import "../styles/global.css";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import PartnerWall from "../components/PartnerWall.astro";
+import { BUILD_TODAY } from "../lib/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  ticker?: boolean;
+  partners?: boolean;
+  image?: string;
+}
+const { title, description = "HC Lány – hokejový klub z Lán u Rakovníka. Hrajeme od sezóny 1934/35, dnes BNB Cup 2. ligu v Rakovníku.", ticker = false, partners = true, image } = Astro.props;
+const fullTitle = title === "HC Lány" ? "HC Lány – hokej v Lánech od roku 1934" : `${title} | HC Lány`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="cs_CZ" />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="theme-color" content="#2e2d6e" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Novinky HC Lány" href="/novinky/rss.xml" />
+    <!-- Theme before first paint: an explicit choice (light/dark) sets data-theme; "system" leaves it
+         to prefers-color-scheme. Inline on purpose, so the page never flashes the wrong colours. -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem("hl-theme");
+          if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body data-today={BUILD_TODAY}>
+    <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+    <SiteHeader ticker={ticker} />
+    <main id="obsah">
+      <slot />
+    </main>
+    {partners && <div class="hl-container hl-section"><PartnerWall /></div>}
+    <SiteFooter />
+    <script>
+      // Countdowns ("za 13 dní", "dnes") are recomputed in the browser, so a page built days ago
+      // still counts from today.
+      const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      document.querySelectorAll<HTMLElement>("[data-countdown]").forEach((el) => {
+        const days = Math.round((Date.parse(`${el.dataset.countdown}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000);
+        el.textContent = days < 0 ? "" : days === 0 ? "dnes" : days === 1 ? "zítra" : days < 5 ? `za ${days} dny` : `za ${days} dní`;
+      });
+    </script>
+  </body>
+</html>

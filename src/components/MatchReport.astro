@@ -1,0 +1,7 @@
+---
+// Report from the club's article (old website) linked to a game: scorers with assists as written.
+import type { MatchView } from "../lib/model";
+interface Props { match: MatchView }
+const { match: m } = Astro.props;
+---
+{m.reportSlug && <p><a class="hl-link" href={`/novinky/${m.reportSlug}/`}>Článek o zápase</a></p>}

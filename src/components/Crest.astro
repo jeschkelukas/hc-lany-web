@@ -1,0 +1,15 @@
+---
+// Team crest: our logo (always on white), a GameStats logo, or the team's initials in a circle.
+import { Image } from "astro:assets";
+import clubLogo from "../assets/brand/hc-lany-logo.jpg";
+import { teamLogo } from "../lib/images";
+import { logoFileOf } from "../lib/current";
+import { TEAM, initials } from "../lib/format";
+interface Props { team: string; size?: number; class?: string }
+const { team, size = 32, class: cls } = Astro.props;
+const ours = team === TEAM || /^HC Lány\b/.test(team);
+const logo = ours ? clubLogo : teamLogo(logoFileOf(team));
+---
+<span class:list={["hl-crest", cls]} style={`width:${size}px;height:${size}px;font-size:${Math.round(size * 0.4)}px`} aria-hidden="true">
+  {logo ? <Image src={logo} alt="" width={size * 2} height={Math.round((size * 2 * logo.height) / logo.width)} /> : initials(team)}
+</span>

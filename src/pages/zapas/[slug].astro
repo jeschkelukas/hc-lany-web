@@ -1,0 +1,69 @@
+---
+// Match detail: scoreboard, facts, timeline (Průběh), both line-ups (Sestavy), report and photos.
+// URL /zapas/YYYY-MM-DD-<opponent>/ as on the old widgets. Live games refresh from /api/live.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Scoreboard from "../../components/Scoreboard.astro";
+import FactPanel from "../../components/FactPanel.astro";
+import Timeline from "../../components/Timeline.astro";
+import Lineup from "../../components/Lineup.astro";
+import MatchReport from "../../components/MatchReport.astro";
+import Icon from "../../components/Icon.astro";
+import { detailMatches } from "../../lib/matches";
+import { formatDate, seasonLabel } from "../../lib/format";
+import { playerHref } from "../../lib/players";
+import type { MatchView } from "../../lib/model";
+
+export const getStaticPaths = () => detailMatches.map((match) => ({ params: { slug: match.slug! }, props: { match } }));
+interface Props { match: MatchView }
+const { match: m } = Astro.props;
+const title = `${m.home} – ${m.away}${m.score && m.status !== "upcoming" ? ` ${m.score[0]}:${m.score[1]}` : ""}`;
+const archiveHref = m.source === "archive" ? `/zapasy/${m.seasonId}/` : "/zapasy/";
+const followLive = m.source === "gamestats" && !m.exhibition && (m.status === "live" || m.status === "upcoming" || m.status === "played");
+---
+<BaseLayout title={title} description={`${title}${m.date ? `, ${formatDate(m.date)}` : ""}. ${m.competition}.`}>
+  <div class="hl-container detail">
+    <nav aria-label="Drobečková navigace"><ol class="hl-crumbs"><li><a href="/zapasy/">Zápasy</a></li>{m.source === "archive" && <li><a href={archiveHref}>{seasonLabel(m.seasonId)}</a></li>}<li aria-current="page">{m.home} – {m.away}</li></ol></nav>
+    <h1 class="visually-hidden">{title}</h1>
+    <Scoreboard match={m} />
+    {m.notes.slice(0, 2).map((n) => <FactPanel note={n} />)}
+
+    <div class="detail__cols">
+      <section aria-labelledby="prubeh" data-live-section>
+        <h2 class="hl-h2" id="prubeh">Průběh</h2>
+        <div data-live-timeline>
+          {m.goals?.length ? <Timeline match={m} />
+            : m.scorers.length ? (
+              <div class="hl-table-wrap"><table class="hl-table"><caption class="visually-hidden">Body HC Lány</caption>
+                <thead><tr><th class="hl-l" scope="col">Hráč</th><th scope="col">G</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+                <tbody>{m.scorers.map((s) => <tr><td class="hl-l">{playerHref(s.name) ? <a href={playerHref(s.name)!}>{s.name}</a> : s.name}</td><td>{s.g}</td><td>{s.a}</td><td class="hl-strong">{s.pts}</td></tr>)}</tbody>
+              </table></div>
+            )
+            : <p class="hl-empty">{m.status === "upcoming" ? "Zápas se ještě nehrál. Během utkání se tu průběh obnovuje sám." : "Průběh zápasu nemáme k dispozici."}</p>}
+        </div>
+      </section>
+
+      {m.lineups && m.lineups.length > 0 && (
+        <section aria-labelledby="sestavy">
+          <h2 class="hl-h2" id="sestavy">Sestavy</h2>
+          <div class="detail__lineups">{m.lineups.map((l) => <Lineup lineup={l} />)}</div>
+        </section>
+      )}
+    </div>
+
+    <MatchReport match={m} />
+
+    <p class="detail__links">
+      <a class="hl-btn hl-btn--ghost" href={archiveHref}><Icon name="back" />Všechny zápasy</a>
+      {m.gamestatsUrl && <a class="hl-btn hl-btn--ghost" href={m.gamestatsUrl} target="_blank" rel="noopener">Zápas na GameStats<Icon name="external" size={16} /></a>}
+    </p>
+  </div>
+  {followLive && <script is:inline src="/live.js" defer data-live-follow={m.slug} data-date={m.date} data-status={m.status} data-ours={m.ours}></script>}
+</BaseLayout>
+<style>
+  .detail { display: flex; flex-direction: column; gap: var(--space-5); padding-top: var(--space-4); }
+  .detail__cols { display: grid; gap: var(--space-6); grid-template-columns: minmax(0, 1fr); }
+  .detail__cols section { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .detail__lineups { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 720px) { .detail__lineups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .detail__links { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; }
+</style>

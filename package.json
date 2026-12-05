@@ -16,7 +16,8 @@
     "migrate": "node scripts/migrate/run.mjs",
     "players": "node scripts/players.mjs",
     "cf:dev": "wrangler pages dev dist",
-    "cron:dev": "wrangler dev --test-scheduled -c workers/cron/wrangler.toml"
+    "cron:dev": "wrangler dev --test-scheduled -c workers/cron/wrangler.toml",
+    "tokens": "node scripts/tokens.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",

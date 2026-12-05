@@ -1,0 +1,11 @@
+---
+// A player's GameStats photo in the blue duotone (colour on hover), or the jersey number on blue.
+import { Image } from "astro:assets";
+import { playerPhoto } from "../lib/images";
+interface Props { file?: string | null; number?: number | string | null; width: number; height: number; class?: string; alt?: string }
+const { file, number, width, height, class: cls, alt = "" } = Astro.props;
+const photo = playerPhoto(file);
+---
+<span class:list={["hl-duo", cls]} style={`width:${width}px;height:${height}px;font-size:${Math.round(height * 0.42)}px`}>
+  {photo ? <Image src={photo} alt={alt} width={width * 2} height={Math.round((width * 2 * photo.height) / photo.width)} loading="lazy" /> : <span class="hl-duo__num" aria-hidden="true">{number ?? ""}</span>}
+</span>

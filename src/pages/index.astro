@@ -1,0 +1,8 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MatchCard from "../components/MatchCard.astro";
+import { currentMatches } from "../lib/current";
+---
+<BaseLayout title="HC Lány" ticker>
+  <div class="hl-container hl-grid" style="padding-top:24px">{currentMatches.map((m) => <MatchCard match={m} />)}</div>
+</BaseLayout>

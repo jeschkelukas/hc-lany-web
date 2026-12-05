@@ -1,0 +1,28 @@
+---
+// Results strip under the header (home page and Zápasy): newest first, home – away.
+import { recentResults } from "../lib/site";
+import ResultBadge from "./ResultBadge.astro";
+const items = recentResults(8);
+---
+{items.length > 0 && (
+  <div class="hl-ticker" aria-label="Poslední výsledky">
+    <ul class="hl-container">
+      {items.map((m) => (
+        <li>
+          <a href={m.slug ? `/zapas/${m.slug}/` : "/zapasy/"}>
+            {m.status === "live" ? <span class="hl-badge hl-badge--live">Live</span> : <ResultBadge result={m.result} size="s" />}
+            <span>{m.home} – {m.away}</span> <b>{m.score![0]}:{m.score![1]}</b>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+<style>
+  .hl-ticker { background: var(--surface-sunken); color: var(--ink); font-size: 14px; }
+  .hl-ticker ul { display: flex; gap: var(--space-5); overflow-x: auto; list-style: none; margin: 0; padding-block: var(--space-2); scrollbar-width: thin; }
+  .hl-ticker li { flex: none; }
+  .hl-ticker a { color: var(--ink); text-decoration: none; display: inline-flex; gap: var(--space-2); align-items: center; white-space: nowrap; min-height: 28px; }
+  .hl-ticker a:hover span:not(.hl-result):not(.hl-badge) { text-decoration: underline; }
+  .hl-ticker b { font-family: var(--font-display); font-size: 16px; font-variant-numeric: tabular-nums; }
+</style>

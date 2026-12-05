@@ -1,0 +1,112 @@
+---
+// Site header: logo, main navigation, the crest tricolour and (on the home page and Zápasy) the
+// results ticker. A website, not an app: from 900 px the full navigation, below it a "Menu" button
+// opening a large list. Sticky at the top.
+import { Image } from "astro:assets";
+import logo from "../assets/brand/hc-lany-logo.jpg";
+import ThemeSwitch from "./ThemeSwitch.astro";
+import Ticker from "./Ticker.astro";
+import { NAV } from "../lib/nav";
+import { nextMatch, ourStanding } from "../lib/site";
+import { formatDate } from "../lib/format";
+
+interface Props { ticker?: boolean }
+const { ticker = false } = Astro.props;
+const path = Astro.url.pathname;
+const isActive = (href: string, also: string[] = []) =>
+  href === "/" ? path === "/" : [href, ...also].some((p) => path.startsWith(p));
+const next = nextMatch();
+const standing = ourStanding();
+const context: Record<string, string> = {
+  "/zapasy/": next ? `${next.ours === "home" ? "doma" : "venku"} ${next.opponent}, ${formatDate(next.date!, { year: false })}` : "",
+  "/tabulka/": standing?.rank ? `${standing.rank}. místo` : "",
+};
+---
+<header class="hl-header" data-header>
+  <div class="hl-header__bar hl-container">
+    <a class="hl-header__brand" href="/" aria-label="HC Lány – úvodní stránka">
+      <span class="hl-header__logo"><Image src={logo} alt="" width={88} height={85} loading="eager" /></span>
+      <span class="hl-header__name">HC LÁNY<small>OD ROKU 1934</small></span>
+    </a>
+    <nav class="hl-nav" aria-label="Hlavní navigace">
+      {NAV.map((item) => <a href={item.href} aria-current={isActive(item.href, item.also) ? "page" : undefined}>{item.label}</a>)}
+    </nav>
+    <div class="hl-header__theme"><ThemeSwitch variant="band" /></div>
+    <button class="hl-menu-btn" type="button" aria-expanded="false" aria-controls="site-drawer" data-menu-btn>
+      <i aria-hidden="true"></i><span data-menu-label>Menu</span>
+    </button>
+  </div>
+  <div class="hl-drawer" id="site-drawer" hidden data-drawer>
+    <nav class="hl-container" aria-label="Hlavní navigace (mobil)">
+      {NAV.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href, item.also) ? "page" : undefined}>
+          {item.label}{context[item.href] && <small>{context[item.href]}</small>}
+        </a>
+      ))}
+      <div class="hl-drawer__theme"><span>Režim</span><ThemeSwitch variant="band" /></div>
+    </nav>
+  </div>
+  <div class="hl-tricolor" aria-hidden="true"></div>
+  {ticker && <Ticker />}
+</header>
+
+<style>
+  .hl-header { position: sticky; top: 0; z-index: 50; width: 100%; background: var(--surface-band); color: var(--on-band); }
+  .hl-header__bar { display: flex; align-items: center; gap: var(--space-3); min-height: 64px; padding-block: var(--space-2); }
+  .hl-header__brand { display: flex; align-items: center; gap: var(--space-3); color: var(--on-band); text-decoration: none; flex: none; }
+  .hl-header__logo { width: 46px; height: 46px; border-radius: 50%; background: #fff; padding: 3px; display: grid; place-items: center; flex: none; }
+  .hl-header__logo img { width: 100%; height: 100%; object-fit: contain; }
+  .hl-header__name { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: .02em; line-height: 1; }
+  .hl-header__name small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--on-band-muted); margin-top: 2px; }
+  .hl-nav { display: none; gap: 2px; margin-left: auto; }
+  .hl-nav a { color: var(--on-band); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: .05em; text-transform: uppercase; padding: 6px 9px; border-radius: var(--radius-pill); white-space: nowrap; }
+  .hl-nav a:hover { background: color-mix(in srgb, var(--on-band) 12%, transparent); }
+  .hl-nav a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+  .hl-nav a:focus-visible, .hl-drawer a:focus-visible, .hl-header__brand:focus-visible, .hl-menu-btn:focus-visible { outline-color: var(--accent); }
+  .hl-header__theme { display: none; }
+  .hl-header__theme :global(.theme__text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .hl-header__theme :global(.theme button) { min-height: 32px; min-width: 32px; padding: 0 6px; }
+  .hl-menu-btn { display: inline-flex; margin-left: auto; min-height: 44px; padding: 0 var(--space-3); gap: var(--space-2); align-items: center; border: 1px solid var(--on-band-muted); border-radius: var(--radius-md); background: transparent; color: var(--on-band); font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .hl-menu-btn i { width: 18px; height: 12px; border-block: 2px solid currentColor; position: relative; }
+  .hl-menu-btn i::after { content: ""; position: absolute; inset: 3px 0 auto; border-top: 2px solid currentColor; }
+  .hl-menu-btn[aria-expanded="true"] i { border-color: transparent; }
+  .hl-menu-btn[aria-expanded="true"] i::before, .hl-menu-btn[aria-expanded="true"] i::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 2px solid currentColor; transform: rotate(45deg); inset: 3px 0 auto; }
+  .hl-menu-btn[aria-expanded="true"] i::before { transform: rotate(-45deg); }
+  .hl-drawer { background: var(--surface-band); max-height: calc(100dvh - 68px); overflow-y: auto; }
+  .hl-drawer nav { display: flex; flex-direction: column; padding-block: var(--space-2) var(--space-5); }
+  .hl-drawer a { color: var(--on-band); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1.1; text-transform: uppercase; padding: var(--space-3) 0; border-bottom: 1px solid color-mix(in srgb, var(--on-band) 14%, transparent); display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+  .hl-drawer a[aria-current="page"] { color: var(--accent); }
+  .hl-drawer small { font-family: var(--font-text); font-size: 14px; font-weight: 500; color: var(--on-band-muted); text-transform: none; text-align: right; }
+  .hl-drawer__theme { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-4); color: var(--on-band-muted); font-size: 14px; }
+  .hl-header .hl-tricolor { width: 100%; height: 3px; border-radius: 0; }
+  @media (min-width: 900px) {
+    .hl-nav { display: flex; }
+    .hl-menu-btn, .hl-drawer { display: none !important; }
+    .hl-header__theme { display: block; }
+  }
+  @media (min-width: 900px) and (max-width: 1099px) {
+    .hl-header__name small { display: none; }
+    .hl-nav a { padding: 6px 6px; font-size: 15px; letter-spacing: .03em; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hl-drawer:not([hidden]) { animation: drawer .18s ease-out; }
+    @keyframes drawer { from { opacity: 0; transform: translateY(-8px); } }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
+  const drawer = document.querySelector<HTMLElement>("[data-drawer]");
+  const label = document.querySelector<HTMLElement>("[data-menu-label]");
+  const set = (open: boolean) => {
+    if (!btn || !drawer) return;
+    btn.setAttribute("aria-expanded", String(open));
+    drawer.hidden = !open;
+    if (label) label.textContent = open ? "Zavřít" : "Menu";
+  };
+  btn?.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && btn?.getAttribute("aria-expanded") === "true") { set(false); btn.focus(); }
+  });
+  matchMedia("(min-width: 900px)").addEventListener("change", (e) => { if (e.matches) set(false); });
+</script>

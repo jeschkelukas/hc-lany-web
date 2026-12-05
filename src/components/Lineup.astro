@@ -1,0 +1,51 @@
+---
+// One team's line-up in a game: groups Brankáři / Obránci / Útočníci, sorted by number; G, A, TM
+// (zeros shown as 0). Goalies show goals against and, for HC Lány, the season average so far.
+import { playerHref } from "../lib/players";
+import { goalieLine, playerGamestatsUrl } from "../lib/current";
+import type { Lineup } from "../lib/model";
+import Crest from "./Crest.astro";
+interface Props { lineup: Lineup }
+const { lineup } = Astro.props;
+const GROUPS = [["Brankář", "Brankáři"], ["Obránce", "Obránci"], ["Útočník", "Útočníci"]] as const;
+const known = new Set(GROUPS.map(([k]) => k));
+const groups = [...GROUPS.map(([key, label]) => ({ label, players: lineup.players.filter((p) => p.position === key) })), { label: "Ostatní", players: lineup.players.filter((p) => !known.has(p.position as never)) }]
+  .filter((g) => g.players.length)
+  .map((g) => ({ ...g, players: [...g.players].sort((a, b) => (Number.parseInt(a.number, 10) || 99) - (Number.parseInt(b.number, 10) || 99)) }));
+const hrefOf = (p: Lineup["players"][number]) => (lineup.ours ? playerHref(p.name) ?? playerGamestatsUrl(p.id) : playerGamestatsUrl(p.id));
+---
+<div class="lineup">
+  <h3 class="lineup__team"><Crest team={lineup.team} size={28} />{lineup.team}</h3>
+  <div class="hl-table-wrap">
+    <table class="hl-table">
+      <caption class="visually-hidden">Sestava {lineup.team}</caption>
+      <thead><tr><th scope="col" class="hl-l">#</th><th scope="col" class="hl-l">Hráč</th><th scope="col" title="Góly">G</th><th scope="col" title="Asistence">A</th><th scope="col" title="Trestné minuty">TM</th></tr></thead>
+      <tbody>
+        {groups.map((g) => (
+          <Fragment>
+            <tr class="hl-table__group"><td colspan="5">{g.label}</td></tr>
+            {g.players.map((p) => {
+              const href = hrefOf(p);
+              const external = href?.startsWith("http");
+              return (
+                <tr>
+                  <td class="hl-l hl-dim">{p.number}</td>
+                  <td class="hl-l">
+                    {href ? <a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}>{p.name}</a> : p.name}
+                    {p.goalie && <span class="hl-gk">{goalieLine(p.goalie)}</span>}
+                  </td>
+                  <td>{p.g}</td><td>{p.a}</td><td>{p.pim}</td>
+                </tr>
+              );
+            })}
+          </Fragment>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+<style>
+  .lineup { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .lineup__team { display: flex; align-items: center; gap: var(--space-2); font-size: 22px; text-transform: uppercase; }
+  .lineup td:nth-child(2) { white-space: normal; min-width: 140px; }
+</style>

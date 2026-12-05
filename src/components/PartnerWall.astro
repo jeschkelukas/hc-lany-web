@@ -1,0 +1,40 @@
+---
+// Partner wall above the footer and on Klub → Partneři. Obec Lány (main partner, with its arms)
+// spans two columns; the others are uniform tiles with the name until logos exist.
+import { Image } from "astro:assets";
+import obecZnak from "../assets/brand/obec-lany-znak.jpeg";
+import { partners } from "../lib/club";
+import { assetOrNull } from "../lib/images";
+interface Props { title?: boolean }
+const { title = true } = Astro.props;
+---
+<section class="partners" aria-labelledby={title ? "partners-title" : undefined}>
+  {title && <h2 id="partners-title" class="hl-eyebrow">Podporují nás</h2>}
+  <ul class="hl-partners">
+    {partners.map((p) => {
+      const logo = p.main ? obecZnak : assetOrNull(p.logo ? `club/partners/${p.logo}` : null);
+      const inner = (
+        <Fragment>
+          {logo && <Image src={logo} alt={p.main ? "Znak Obce Lány" : `Logo ${p.name}`} height={56} width={Math.round((56 * logo.width) / logo.height)} />}
+          <span>{p.name}</span>
+        </Fragment>
+      );
+      return (
+        <li class:list={["hl-partner", { "hl-partner--main": p.main, "hl-partner--logo": logo && !p.main }]}>
+          {p.url ? <a href={p.url} target="_blank" rel="noopener">{inner}</a> : <span class="hl-partner__inner">{inner}</span>}
+        </li>
+      );
+    })}
+  </ul>
+</section>
+<style>
+  .partners { display: flex; flex-direction: column; gap: var(--space-3); }
+  .hl-partners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); }
+  .hl-partner > a, .hl-partner__inner { min-height: 72px; height: 100%; display: grid; place-items: center; text-align: center; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-raised); color: var(--ink); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 1.15; }
+  .hl-partner > a:hover { border-color: var(--line-strong); }
+  .hl-partner--main { grid-column: span 2; }
+  .hl-partner--main > a, .hl-partner--main .hl-partner__inner { grid-template-columns: auto 1fr; gap: var(--space-3); text-align: left; font-size: 19px; }
+  .hl-partner img { height: 56px; width: auto; object-fit: contain; background: #fff; border-radius: var(--radius-sm); }
+  .hl-partner--logo img { height: 40px; padding: 2px; }
+  .hl-partner--logo span { font-size: 13px; }
+</style>

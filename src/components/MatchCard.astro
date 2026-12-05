@@ -1,0 +1,61 @@
+---
+// One game: upcoming (kick-off time + countdown), live (LIVE badge, period), played (score,
+// V/R/P from HC Lány's view, loser dimmed, periods), postponed, exhibition (on the band).
+// Home team always on top; the whole card links to the detail when there is one.
+import Crest from "./Crest.astro";
+import ResultBadge from "./ResultBadge.astro";
+import { countdown, formatDate } from "../lib/format";
+import { BUILD_TODAY } from "../lib/site";
+import type { MatchView } from "../lib/model";
+interface Props { match: MatchView; headingLevel?: 2 | 3 | 4; eyebrow?: string }
+const { match: m, eyebrow } = Astro.props;
+const href = m.slug ? `/zapas/${m.slug}/` : null;
+const Tag = href ? "a" : "div";
+const played = m.score && (m.status === "played" || m.status === "live");
+const dimHome = played && m.status !== "live" && m.score![0] < m.score![1];
+const dimAway = played && m.status !== "live" && m.score![1] < m.score![0];
+const top = eyebrow ?? [m.exhibition ? `${m.exhibition.label}${m.exhibition.edition ? ` · ${m.exhibition.edition}. ročník` : ""}` : m.round, m.date ? formatDate(m.date) : null].filter(Boolean).join(" · ");
+const kickoff = m.time ?? (m.exhibition?.ice ? `led ${m.exhibition.ice}` : "–:–");
+const label = `${m.home} – ${m.away}${played ? ` ${m.score![0]}:${m.score![1]}` : ""}${m.date ? `, ${formatDate(m.date)}` : ""}`;
+---
+<Tag href={href ?? undefined} class:list={["hl-match", { "hl-match--live": m.status === "live", "hl-match--exhibition": m.exhibition, "hl-match--link": href }]} aria-label={href ? label : undefined} data-match={m.slug ?? undefined} data-status={m.status}>
+  <div class="hl-match__top">
+    <span class="hl-eyebrow">{top}</span>
+    {m.status === "live" && <span class="hl-badge hl-badge--live">Live</span>}
+    {m.status === "played" && <ResultBadge result={m.result} note={m.scoreNote} />}
+    {m.status === "postponed" && <span class="hl-badge hl-badge--outline">Odloženo</span>}
+    {m.exhibition && m.status === "upcoming" && <span class="hl-badge hl-badge--on-band">Mimosoutěžní</span>}
+  </div>
+  <div class="hl-match__teams">
+    <span class:list={["hl-team", { "hl-team--ours": m.ours === "home" }]}><Crest team={m.home} /><span class="hl-team__name">{m.home}</span></span>
+    {played ? <span class:list={["hl-goals", { "hl-goals--dim": dimHome }]} data-live-score="home">{m.score![0]}</span> : <span class="hl-kickoff" aria-label={`Začátek ${kickoff}`}>{m.time ?? ""}</span>}
+    <span class:list={["hl-team", { "hl-team--ours": m.ours === "away" }]}><Crest team={m.away} /><span class="hl-team__name">{m.away}</span></span>
+    {played ? <span class:list={["hl-goals", { "hl-goals--dim": dimAway }]} data-live-score="away">{m.score![1]}</span> : null}
+  </div>
+  <div class="hl-match__meta">
+    <span>{m.exhibition ? m.exhibition.venue : m.status === "live" ? m.liveNote ?? "Právě se hraje" : m.periods && m.status === "played" ? m.periods.map((p) => `${p[0]}:${p[1]}`).join(", ") : m.venue ?? ""}</span>
+    {m.status === "upcoming" && m.date && <span data-countdown={m.date}>{countdown(m.date, BUILD_TODAY)}</span>}
+    {m.status === "upcoming" && !m.time && m.exhibition?.ice && <span>led {m.exhibition.ice}</span>}
+    {m.planned && m.status !== "played" && <span>přeloženo z {formatDate(m.planned.date, { weekday: false, year: false })}</span>}
+  </div>
+</Tag>
+<style>
+  .hl-match { background: var(--surface-raised); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); color: var(--ink); text-decoration: none; min-width: 0; }
+  .hl-match--link:hover { box-shadow: var(--shadow-pop); }
+  .hl-match--link:hover .hl-team__name { text-decoration: underline; text-underline-offset: 3px; }
+  .hl-match__top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); min-height: 24px; }
+  .hl-match__teams { display: grid; grid-template-columns: 1fr auto; row-gap: var(--space-2); column-gap: var(--space-3); align-items: center; }
+  .hl-team { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.1; min-width: 0; }
+  .hl-team__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hl-team--ours::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+  .hl-goals { font-family: var(--font-display); font-weight: 800; font-size: 26px; font-variant-numeric: tabular-nums; text-align: right; line-height: 1; }
+  .hl-goals--dim { color: var(--ink-muted); }
+  .hl-kickoff { font-family: var(--font-display); font-weight: 800; font-size: 26px; text-align: right; grid-row: span 2; font-variant-numeric: tabular-nums; }
+  .hl-match__meta { font-size: 14px; line-height: 20px; color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: var(--space-3); display: flex; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+  .hl-match--live { outline: 2px solid var(--live); outline-offset: -2px; }
+  .hl-match--exhibition { background: var(--surface-band); color: var(--on-band); }
+  .hl-match--exhibition .hl-eyebrow, .hl-match--exhibition .hl-match__meta { color: var(--on-band-muted); border-color: color-mix(in srgb, var(--on-band) 20%, transparent); }
+  .hl-match--exhibition .hl-goals--dim { color: var(--on-band-muted); }
+  .hl-match--exhibition :global(.hl-crest) { background: color-mix(in srgb, var(--on-band) 14%, transparent); color: var(--on-band); }
+  .hl-match--exhibition:focus-visible { outline-color: var(--accent); }
+</style>
