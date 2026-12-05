@@ -1,0 +1,59 @@
+---
+// Final place of the A team in every season since 2006/07 (1st place on top). Seasons without a
+// table and 2020/21 (not played, covid-19) are gaps in the line. A plain list of the same data
+// follows for screen readers.
+import { seasons, mainPlace } from "../lib/archive";
+const points = seasons.map((s) => ({ s, x: mainPlace(s) }));
+const maxTeams = Math.max(4, ...points.map((p) => p.x?.teams ?? p.x?.place ?? 0));
+const W = 44, H = 26, PAD_L = 34, PAD_T = 16, PAD_B = 46;
+const width = PAD_L + points.length * W + 8;
+const height = PAD_T + (maxTeams - 1) * H + PAD_B;
+const xOf = (i: number) => PAD_L + i * W + W / 2;
+const yOf = (place: number) => PAD_T + (place - 1) * H;
+// Consecutive seasons with a place form one line; a gap breaks it.
+const segments: { i: number; place: number }[][] = [];
+points.forEach((p, i) => {
+  if (!p.x?.place) { segments.push([]); return; }
+  if (!segments.length) segments.push([]);
+  segments.at(-1)!.push({ i, place: p.x.place });
+});
+const lines = segments.filter((g) => g.length > 1).map((g) => g.map((q) => `${xOf(q.i)},${yOf(q.place)}`).join(" "));
+const ticks = [...new Set([1, Math.ceil(maxTeams / 2), maxTeams])];
+const short = (id: string) => `${id.slice(2, 4)}/${id.slice(5, 7)}`;
+---
+<figure class="chart">
+  <figcaption><span class="hl-eyebrow">Umístění HC Lány (A tým) v tabulce</span></figcaption>
+  <div class="chart__scroll">
+    <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-labelledby="place-chart-desc">
+      <desc id="place-chart-desc">Graf konečného umístění HC Lány v jednotlivých sezónách, první místo nahoře.</desc>
+      {ticks.map((t) => <g><line x1={PAD_L - 6} x2={width - 4} y1={yOf(t)} y2={yOf(t)} class="grid" /><text x={PAD_L - 10} y={yOf(t) + 4} class="tick" text-anchor="end">{t}.</text></g>)}
+      {lines.map((l) => <polyline points={l} class="line" />)}
+      {points.map((p, i) => (
+        <g>
+          {p.x?.place
+            ? <g><circle cx={xOf(i)} cy={yOf(p.x.place)} r={p.x.place === 1 ? 7 : 5} class:list={["dot", { "dot--gold": p.x.place === 1, "dot--now": !p.x.final }]} /><text x={xOf(i)} y={yOf(p.x.place) - 10} class="val" text-anchor="middle">{p.x.place}.</text><title>{p.s.label}: {p.x.final ? "konečné" : "průběžně"} {p.x.place}. místo{p.x.teams ? ` z ${p.x.teams}` : ""}</title></g>
+            : <text x={xOf(i)} y={PAD_T + ((maxTeams - 1) * H) / 2} class="gap" text-anchor="middle">{p.s.status === "cancelled" ? "covid" : "–"}</text>}
+          <text x={xOf(i)} y={height - 24} class="season" text-anchor="middle">{short(p.s.id)}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+  <ul class="visually-hidden">
+    {points.map((p) => <li>{p.s.label}: {p.x?.place ? `${p.x.place}. místo${p.x.teams ? ` z ${p.x.teams}` : ""}` : p.s.status === "cancelled" ? "neodehráno (covid-19)" : "tabulka nedostupná"}</li>)}
+  </ul>
+</figure>
+<style>
+  .chart { margin: 0 0 var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+  .chart__scroll { overflow-x: auto; position: relative; background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-3) var(--space-2) 0; }
+  svg { display: block; max-width: none; font-family: var(--font-display); }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  .tick, .season { fill: var(--ink-muted); font-size: 13px; font-weight: 600; }
+  .gap { fill: var(--ink-muted); font-size: 12px; }
+  .line { fill: none; stroke: var(--jersey-blue); stroke-width: 2.5; stroke-linejoin: round; }
+  :global([data-theme="dark"]) .line { stroke: var(--link); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .line { stroke: var(--link); } }
+  .dot { fill: var(--surface-raised); stroke: var(--jersey-blue); stroke-width: 2.5; }
+  .dot--gold { fill: var(--accent); stroke: var(--accent); }
+  .dot--now { stroke-dasharray: 3 2; }
+  .val { fill: var(--ink); font-size: 13px; font-weight: 700; }
+</style>

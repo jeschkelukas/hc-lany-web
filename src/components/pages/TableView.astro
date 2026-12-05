@@ -2,10 +2,10 @@
 // League table(s) of one season; archived seasons may have several competitions (A, B, dorost).
 import StandingsTable from "../StandingsTable.astro";
 import SeasonSwitcher from "../SeasonSwitcher.astro";
-import { playedSeasons, type SeasonView } from "../../lib/archive";
+import { playedSeasons, type SeasonView, seasonOptionLabel } from "../../lib/archive";
 interface Props { season: SeasonView }
 const { season } = Astro.props;
-const switcher = playedSeasons.filter((s) => s.competitions.some((c) => c.standings.length)).map((s) => ({ id: s.id, label: s.label, href: s.status === "current" ? "/tabulka/" : `/tabulka/${s.id}/` }));
+const switcher = playedSeasons.filter((s) => s.competitions.some((c) => c.standings.length)).map((s) => ({ id: s.id, label: seasonOptionLabel(s), href: s.status === "current" ? "/tabulka/" : `/tabulka/${s.id}/` }));
 const comps = season.competitions.filter((c) => c.standings.length);
 ---
 <div class="hl-page-head">

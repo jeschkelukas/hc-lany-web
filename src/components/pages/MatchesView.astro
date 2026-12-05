@@ -4,11 +4,11 @@
 import MatchCard from "../MatchCard.astro";
 import SeasonSwitcher from "../SeasonSwitcher.astro";
 import { monthLabel } from "../../lib/format";
-import { playedSeasons, type SeasonView } from "../../lib/archive";
+import { playedSeasons, type SeasonView, seasonOptionLabel } from "../../lib/archive";
 import type { MatchView } from "../../lib/model";
 interface Props { season: SeasonView }
 const { season } = Astro.props;
-const switcher = playedSeasons.filter((s) => s.competitions.some((c) => c.matches.length)).map((s) => ({ id: s.id, label: s.label, href: s.status === "current" ? "/zapasy/" : `/zapasy/${s.id}/` }));
+const switcher = playedSeasons.filter((s) => s.competitions.some((c) => c.matches.length)).map((s) => ({ id: s.id, label: seasonOptionLabel(s), href: s.status === "current" ? "/zapasy/" : `/zapasy/${s.id}/` }));
 const groupByMonth = (matches: MatchView[]) => {
   const groups: { label: string; matches: MatchView[] }[] = [];
   for (const m of matches) {

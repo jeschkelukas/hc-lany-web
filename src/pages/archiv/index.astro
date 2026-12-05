@@ -2,23 +2,20 @@
 // Archive: every season since 2006/07 (2020/21 not played), with the competitions, our record and
 // final place; tournaments for the A. Bechyně challenge cup.
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { seasons } from "../../lib/archive";
+import SeasonSummary from "../../components/SeasonSummary.astro";
+import PlaceChart from "../../components/PlaceChart.astro";
+import { seasons, seasonSummaries } from "../../lib/archive";
 import { TEAM } from "../../lib/format";
 
-const rows = [...seasons].reverse().map((s) => {
-  const comps = s.competitions.map((c) => {
-    const played = c.matches.filter((m) => m.result);
-    const place = c.standings.find((t) => t.ours);
-    return { label: c.label, w: played.filter((m) => m.result === "w").length, d: played.filter((m) => m.result === "d").length, l: played.filter((m) => m.result === "l").length, games: played.length, place: place?.rank ?? null, teams: c.standings.length };
-  });
-  return { s, comps };
-});
+const rows = [...seasons].reverse().map((s) => ({ s, comps: seasonSummaries(s) }));
 const tournaments = seasons.flatMap((s) => s.tournaments.map((t) => ({ season: s, t })));
 ---
 <BaseLayout title="Archiv" description="HC Lány v uplynulých sezónách: rozpisy, výsledky, tabulky a bodování od sezóny 2006/07.">
   <div class="hl-container">
     <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">HC Lány v uplynulých sezónách</span><h1 class="hl-h1">Archiv</h1>
       <p class="hl-lead">Rozpisy, výsledky, tabulky a kanadské bodování všech ročníků od sezóny 2006/07. Starší historie klubu od roku 1934 je na stránce <a href="/klub/#historie">Klub</a>.</p></div></div>
+    <PlaceChart />
+    <h2 class="hl-h2 list-title">Ročníky</h2>
     <ol class="seasons">
       {rows.map(({ s, comps }) => (
         <li class:list={["season", `season--${s.status}`]}>
@@ -31,12 +28,7 @@ const tournaments = seasons.flatMap((s) => s.tournaments.map((t) => ({ season: s
             {s.status === "missing" && <p class="hl-muted">{s.note ?? "Stará stránka sezóny se nedochovala."}</p>}
             {comps.length > 0 && (
               <ul class="season__comps">
-                {comps.map((c) => (
-                  <li><b>{c.label}</b>
-                    {c.games > 0 && <span class="hl-muted hl-num"> · {c.w}–{c.d}–{c.l} (V–R–P)</span>}
-                    {c.place && <span class="hl-muted"> · {c.place}. místo{c.teams ? ` z ${c.teams}` : ""}</span>}
-                  </li>
-                ))}
+                {comps.map((c) => <li><SeasonSummary summary={c} /></li>)}
               </ul>
             )}
           </div>
@@ -52,7 +44,7 @@ const tournaments = seasons.flatMap((s) => s.tournaments.map((t) => ({ season: s
         </ul>
       </section>
     )}
-    <p class="hl-table-note">Názvy týmů a soutěží jsou převzaté ze starého webu klubu. Výsledky jsou z pohledu {TEAM}: V výhra, R remíza, P prohra.</p>
+    <p class="hl-table-note">Názvy týmů a soutěží jsou převzaté ze starého webu klubu. Výsledky jsou z pohledu {TEAM}: V výhry, R remízy, P prohry (u ročníků s prodloužením jsou výhry a prohry v prodloužení započtené). Umístění je převzaté z archivních tabulek.</p>
   </div>
 </BaseLayout>
 <style>
@@ -65,7 +57,8 @@ const tournaments = seasons.flatMap((s) => s.tournaments.map((t) => ({ season: s
   span.season__label { color: var(--ink-muted); }
   .season__body { display: flex; flex-direction: column; gap: var(--space-1); padding-top: 6px; }
   .season__body p { margin: 0; }
-  .season__comps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
+  .season__comps { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .list-title { margin: var(--space-6) 0 var(--space-4); }
   @media (max-width: 519px) { .season { grid-template-columns: 1fr; gap: 0; } }
   .tour { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
   .tour a { color: var(--link); font-weight: 600; }

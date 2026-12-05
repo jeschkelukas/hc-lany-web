@@ -4,11 +4,11 @@ import ScorerList from "../ScorerList.astro";
 import ScoringTable from "../ScoringTable.astro";
 import GoalieTable from "../GoalieTable.astro";
 import SeasonSwitcher from "../SeasonSwitcher.astro";
-import { playedSeasons, type SeasonView } from "../../lib/archive";
+import { playedSeasons, type SeasonView, seasonOptionLabel } from "../../lib/archive";
 import { sumBy } from "../../lib/format";
 interface Props { season: SeasonView }
 const { season } = Astro.props;
-const switcher = playedSeasons.filter((s) => s.competitions.some((c) => c.scoring.length)).map((s) => ({ id: s.id, label: s.label, href: s.status === "current" ? "/statistiky/" : `/statistiky/${s.id}/` }));
+const switcher = playedSeasons.filter((s) => s.competitions.some((c) => c.scoring.length)).map((s) => ({ id: s.id, label: seasonOptionLabel(s), href: s.status === "current" ? "/statistiky/" : `/statistiky/${s.id}/` }));
 const comps = season.competitions.filter((c) => c.scoring.length || c.goalies.length);
 ---
 <div class="hl-page-head">

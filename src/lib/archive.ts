@@ -53,6 +53,10 @@ export interface TournamentView {
 }
 
 const isOurs = (team: string) => team === TEAM || /^HC Lány\b/i.test(team) || /^Lány\b/i.test(team);
+// Which of our teams a table row is: "HC LÁNY", "Lány A", "HC Lány B", "HC Lány dorost"…
+const squadOf = (team: string) => (/\bB\b/.test(team) ? "B" : /dorost/i.test(team) ? "dorost" : /žác|žák/i.test(team) ? "žáci" : "A");
+/** Our row in a table of the competition played by `compTeam` (A, B, juniors are told apart). */
+const isOursIn = (rowTeam: string, compTeam: string) => isOurs(rowTeam) && squadOf(rowTeam) === squadOf(compTeam);
 
 // ------------------------------------------------------------------ reports
 
@@ -124,12 +128,19 @@ const toMatch = (season: ArchiveSeason, c: ArchiveCompetition, a: ArchiveMatch &
   } as MatchView;
 };
 
-const toStandings = (c: ArchiveCompetition): StandingRow[] => (c.standings ?? []).map((s, i) => ({
-  rank: s.rank ?? i + 1, team: isOurs(s.team) ? TEAM : s.team, gp: s.gp, w: s.w, otw: s.otw ?? null, d: s.d, otl: s.otl ?? null, l: s.l,
+const toStandings = (c: ArchiveCompetition): StandingRow[] => {
+  const rows = c.standings ?? [];
+  // One row of ours in the table is ours whatever its name ("HC Lány" in the B team's league);
+  // with more of our teams in one table, A / B / juniors are told apart by the name.
+  const ourRows = rows.filter((s) => isOurs(s.team));
+  const mine = (team: string) => (ourRows.length === 1 ? isOurs(team) : isOursIn(team, c.team));
+  return rows.map((s, i) => ({
+  rank: s.rank ?? i + 1, team: mine(s.team) ? c.team.replace(/ A$/, "") : s.team, gp: s.gp, w: s.w, otw: s.otw ?? null, d: s.d, otl: s.otl ?? null, l: s.l,
   gf: s.gf, ga: s.ga, pts: s.pts,
   scoreText: s.gf != null && s.ga != null ? `${s.gf}:${s.ga}` : "–",
-  form: [], logo: null, ours: isOurs(s.team),
-}));
+  form: [], logo: null, ours: mine(s.team),
+  }));
+};
 
 const toScoring = (c: ArchiveCompetition): ScoringRow[] => {
   const rows = (c.scoring ?? []).filter((p) => p.gp !== 0 || (p.pts ?? 0) > 0).map((p) => ({
@@ -284,3 +295,56 @@ export { archiveCompetitions };
 /** News article id -> the game it reports on. */
 export const matchOfReport = (newsId: string): MatchView | undefined =>
   [...archiveMatches, ...currentMatches].find((m) => m.reportSlug === newsId);
+
+// ------------------------------------------------------------------ season summaries
+
+export interface CompetitionSummary {
+  competitionId: string;
+  label: string;
+  team: string;
+  final: boolean; // false while the season is running
+  place: number | null;
+  teams: number | null;
+  w: number; d: number; l: number; games: number;
+  gf: number | null; ga: number | null; pts: number | null;
+  hasTable: boolean;
+}
+
+/** Our place and record in one competition: from the table when there is one, else from the games. */
+export const summaryOf = (c: CompetitionView, final = c.seasonId !== CURRENT_SEASON_ID): CompetitionSummary => {
+  const row = c.standings.find((t) => t.ours);
+  const played = c.matches.filter((m) => m.result && m.ours);
+  const fromGames = {
+    w: played.filter((m) => m.result === "w").length, d: played.filter((m) => m.result === "d").length, l: played.filter((m) => m.result === "l").length,
+    gf: played.reduce((a, m) => a + (m.ours === "home" ? m.score![0] : m.score![1]), 0), ga: played.reduce((a, m) => a + (m.ours === "home" ? m.score![1] : m.score![0]), 0),
+  };
+  const useRow = !!row && row.w != null;
+  return {
+    competitionId: c.id, label: c.label, team: c.team, final,
+    place: row?.rank ?? null, teams: c.standings.length || null,
+    w: useRow ? (row!.w ?? 0) + (row!.otw ?? 0) : fromGames.w,
+    d: useRow ? row!.d ?? 0 : fromGames.d,
+    l: useRow ? (row!.l ?? 0) + (row!.otl ?? 0) : fromGames.l,
+    games: useRow ? row!.gp ?? played.length : played.length,
+    gf: useRow ? row!.gf : played.length ? fromGames.gf : null,
+    ga: useRow ? row!.ga : played.length ? fromGames.ga : null,
+    pts: row?.pts ?? null,
+    hasTable: !!row,
+  };
+};
+
+/** Competitions with a schedule or table (exhibitions and report-only games are not a season). */
+export const seasonSummaries = (s: SeasonView): CompetitionSummary[] =>
+  s.competitions.filter((c) => c.id !== "exhibice" && !c.fromReports && (c.standings.length || c.matches.length)).map((c) => summaryOf(c, s.status !== "current"));
+
+/** The A team's place, for season pickers and the chart. */
+export const mainPlace = (s: SeasonView): CompetitionSummary | null => {
+  const all = seasonSummaries(s).filter((x) => x.place);
+  return all.find((x) => squadOf(x.team) === "A") ?? null;
+};
+
+/** Season picker entry: "2025/26 · 3. místo" (A team), plain label without a table. */
+export const seasonOptionLabel = (s: SeasonView): string => {
+  const x = mainPlace(s);
+  return x?.place ? `${s.label} · ${x.place}. místo` : s.label;
+};

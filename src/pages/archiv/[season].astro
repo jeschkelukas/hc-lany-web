@@ -8,15 +8,16 @@ import ScoringTable from "../../components/ScoringTable.astro";
 import GoalieTable from "../../components/GoalieTable.astro";
 import RawTableView from "../../components/RawTableView.astro";
 import SeasonSwitcher from "../../components/SeasonSwitcher.astro";
+import SeasonSummary from "../../components/SeasonSummary.astro";
 import Icon from "../../components/Icon.astro";
 import { marked } from "../../lib/markdown";
-import { playedSeasons, type SeasonView } from "../../lib/archive";
+import { playedSeasons, seasonSummaries, type SeasonView, seasonOptionLabel } from "../../lib/archive";
 import { formatDate } from "../../lib/format";
 
 export const getStaticPaths = () => playedSeasons.filter((s) => s.status !== "current").map((season) => ({ params: { season: season.id }, props: { season } }));
 interface Props { season: SeasonView }
 const { season } = Astro.props;
-const switcher = playedSeasons.map((s) => ({ id: s.id, label: s.label, href: s.status === "current" ? "/zapasy/" : `/archiv/${s.id}/` }));
+const switcher = playedSeasons.map((s) => ({ id: s.id, label: seasonOptionLabel(s), href: s.status === "current" ? "/zapasy/" : `/archiv/${s.id}/` }));
 const idx = playedSeasons.findIndex((s) => s.id === season.id);
 const prev = playedSeasons[idx - 1];
 const next = playedSeasons[idx + 1];
@@ -28,6 +29,11 @@ const next = playedSeasons[idx + 1];
       <div class="hl-page-head__text"><span class="hl-eyebrow">HC Lány v uplynulých sezónách</span><h1 class="hl-h1">Sezóna {season.label}</h1></div>
       <SeasonSwitcher base="/archiv/" current={season.id} seasons={switcher} />
     </div>
+    {seasonSummaries(season).length > 0 && (
+      <ul class="summary hl-panel" aria-label="Umístění a bilance v sezóně">
+        {seasonSummaries(season).map((x) => <li><SeasonSummary summary={x} /></li>)}
+      </ul>
+    )}
     {season.intro && <div class="hl-prose" set:html={marked(season.intro)} />}
     {season.competitions.length > 1 && (
       <nav class="hl-chips" aria-label="Soutěže v sezóně">
@@ -81,6 +87,7 @@ const next = playedSeasons[idx + 1];
 <style>
   .season { display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-4); }
   .season .hl-page-head { padding-top: var(--space-2); }
+  .summary { list-style: none; margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
   .comp { display: flex; flex-direction: column; gap: var(--space-5); margin-top: var(--space-5); scroll-margin-top: 90px; }
   .block { display: flex; flex-direction: column; gap: var(--space-3); }
   .pager { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-6); }
