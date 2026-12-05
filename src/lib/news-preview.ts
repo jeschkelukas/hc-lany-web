@@ -6,7 +6,7 @@
 // Plus a readable perex: "2.9.2026 od 20:15 hod. - ZS Rakovník" → "2. 9. 2026, 20:15, Zimní stadion Rakovník".
 import type { ImageMetadata } from "astro";
 import type { NewsEntry } from "./news";
-import { excerptOf } from "./news";
+import { allNews, excerptOf } from "./news";
 import { matchOfReport } from "./archive";
 import { allMatches } from "./matches";
 import { assetOrNull, assetsIn } from "./images";
@@ -30,11 +30,11 @@ const venueWords = (s: string) =>
 
 /** Czech typography for dates and times in short texts (perex, card text). */
 export const formatPerex = (text: string): string =>
-  venueWords(text)
+  venueWords(text.replace(/<[^>]*(?:>|$)/g, " "))
     // 2.9.2026 / 02.09.2026 / 2.9. → 2. 9. 2026 / 2. 9.
     .replace(/\b0?(\d{1,2})\.\s?0?(\d{1,2})\.(\s?(\d{4}))?/g, (_m, d, mo, _y, y) => `${d}. ${mo}.${y ? ` ${y}` : ""}`)
     // "od 20:15 hod." → "20:15", "16:45 hod." → "16:45"
-    .replace(/\bod\s+(\d{1,2}:\d{2})\s*hod\.?/g, "$1").replace(/(\d{1,2}:\d{2})\s*hod\.?/g, "$1")
+    .replace(/\bod\s+(\d{1,2}:\d{2})\s*hod(?:in[ay]?|\.)?(?![a-zá-ž])/gi, "$1").replace(/(\d{1,2}:\d{2})\s*hod(?:in[ay]?|\.)?(?![a-zá-ž])/gi, "$1")
     // "20:15 - Zimní stadion" → "20:15, Zimní stadion"; "2026 20:15" → "2026, 20:15"
     .replace(/(\d{1,2}:\d{2})\s+[-–]\s+/g, "$1, ").replace(/(\d\.(?: \d{4})?)\s+(\d{1,2}:\d{2})/g, "$1, $2")
     .replace(/\s+([,.])/g, "$1").replace(/\s{2,}/g, " ").trim();
@@ -89,7 +89,7 @@ const schedulePreview = (n: NewsEntry): Extract<NewsPreview, { kind: "schedule" 
   const town = zs?.[1]?.replace(/^Rakovníku$/, "Rakovník");
   const venue = town ? `Zimní stadion ${town}` : /v Lánech/i.test(body) ? "Lány a Vašírov".replace(/ a Vašírov/, /Vašírov/i.test(body) ? " a Vašírov" : "") : null;
   const label = LABELS.find(([rx]) => rx.test(n.data.title))?.[1] ?? "Klub";
-  return { kind: "schedule", label, day: `${wd.toUpperCase()} ${d}. ${mo}.`, time, venue, more: Math.max(0, (upcoming.length || unique.length) - 1) };
+  return { kind: "schedule", label, day: `${wd.toUpperCase()} ${d}. ${mo}.`, time, venue, more: /Rozpis|Program/.test(label) ? Math.max(0, (upcoming.length || unique.length) - 1) : 0 };
 };
 
 // ------------------------------------------------------------------ topical photos
@@ -127,6 +127,33 @@ export const cardText = (n: NewsEntry): string => {
     return "";
   }
   if (isTitle) return "";
-  return formatPerex(ex);
+  const t = formatPerex(ex);
+  return /[\p{L}\d]{3}/u.test(t) ? t : "";
 };
 
+
+// ------------------------------------------------------------------ filters on /aktuality/
+
+/** Filter of the news list: reports from games, club notices (trainings, programmes, season reviews)
+ *  and events (tournaments, Winter Classic, friendlies, scrap collection, trips). */
+export type NewsTopic = "reporty" | "klub" | "akce";
+export const NEWS_FILTERS: { id: NewsTopic | null; label: string }[] = [
+  { id: null, label: "Vše" }, { id: "reporty", label: "Reporty" }, { id: "klub", label: "Klub" }, { id: "akce", label: "Akce" },
+];
+const EVENT = /turnaj|cup\b|pohár|classic|přátelské|šrot|vyjížďk|bál|ples|\bpf\b/i;
+export const newsTopic = (n: NewsEntry): NewsTopic => (matchPreview(n) ? "reporty" : EVENT.test(n.data.title) ? "akce" : "klub");
+
+export const NEWS_PAGE = 24;
+export const newsOf = (topic: NewsTopic | null): NewsEntry[] => (topic ? allNews.filter((n) => newsTopic(n) === topic) : allNews);
+export const newsPageCount = (topic: NewsTopic | null) => Math.max(1, Math.ceil(newsOf(topic).length / NEWS_PAGE));
+export const newsListHref = (topic: NewsTopic | null, page = 1) => `/aktuality/${topic ? `${topic}/` : ""}${page > 1 ? `strana/${page}/` : ""}`;
+export const newsSlice = (topic: NewsTopic | null, page: number) => newsOf(topic).slice((page - 1) * NEWS_PAGE, page * NEWS_PAGE);
+/** First page on which each year's articles start (for the year chips), per filter. */
+export const newsYears = (topic: NewsTopic | null) => {
+  const out: { year: string; page: number }[] = [];
+  newsOf(topic).forEach((n, i) => {
+    const year = n.data.date.slice(0, 4);
+    if (!out.some((y) => y.year === year)) out.push({ year, page: Math.floor(i / NEWS_PAGE) + 1 });
+  });
+  return out;
+};

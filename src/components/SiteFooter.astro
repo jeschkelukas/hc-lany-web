@@ -3,7 +3,7 @@
 import { Image } from "astro:assets";
 import logo from "../assets/brand/hc-lany-logo.jpg";
 import { contact, VENUES } from "../lib/club";
-import { LINKS, NAV } from "../lib/nav";
+import { FOOTER_NAV, LINKS } from "../lib/nav";
 import { UPDATED_AT } from "../lib/current";
 import ThemeSwitch from "./ThemeSwitch.astro";
 const updated = UPDATED_AT ? new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Prague" }).format(new Date(UPDATED_AT)) : null;
@@ -30,7 +30,7 @@ const updated = UPDATED_AT ? new Intl.DateTimeFormat("cs-CZ", { day: "numeric", 
     <div>
       <h2>Web</h2>
       <nav aria-label="Odkazy v patičce" class="hl-footer__nav">
-        {NAV.slice(1).map((n) => <a href={n.href}>{n.label}</a>)}
+        {FOOTER_NAV.map((n) => <a href={n.href}>{n.label}</a>)}
       </nav>
     </div>
     <div>

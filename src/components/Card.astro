@@ -66,6 +66,7 @@ const H: "h2" | "h3" = headingLevel === 2 ? "h2" : "h3";
   .hl-card__media { position: relative; }
   .hl-card :global(.hl-card__img) { aspect-ratio: 16 / 10; width: 100%; height: auto; object-fit: cover; display: block; }
   /* Previews instead of photos: on the band, with a faint crest watermark and the tricolour. */
+  .hl-card .pv { display: flex; }
   .pv { position: relative; overflow: hidden; background: var(--surface-band); color: var(--on-band); padding: var(--space-4); display: flex; flex-direction: column; box-sizing: border-box; }
   .pv__mark { position: absolute; right: -28px; bottom: -36px; width: 150px; height: 150px; border-radius: 50%; opacity: .09; filter: grayscale(1); pointer-events: none; }
   .pv__tri { position: absolute; left: var(--space-4); bottom: var(--space-3); width: 48px; height: 3px; }

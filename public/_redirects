@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects (renamed sections, December 2026). Old links keep working.
+/novinky              /aktuality/              301
+/novinky/rss.xml      /aktuality/rss.xml       301
+/novinky/*            /aktuality/:splat        301
+/tym                  /soupiska/               301
+/tym/*                /soupiska/:splat         301
+/archiv               /sezony/                 301
+/archiv/*             /sezony/:splat           301

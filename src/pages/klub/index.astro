@@ -37,12 +37,12 @@ const toc = [
   { id: "kontakt", label: "Kontakt" },
 ];
 ---
-<BaseLayout title="Klub" description="Hokejový klub Lány: historie od roku 1934, výbor, dokumenty, zápisy ze schůzí, partneři a kontakt.">
+<BaseLayout title="O klubu" description="Hokejový klub Lány: historie od roku 1934, výbor, dokumenty, zápisy ze schůzí, partneři a kontakt.">
   <div class="hl-container club">
     <div class="hl-page-head">
-      <div class="hl-page-head__text"><span class="hl-eyebrow">Hokejový klub Lány, z.s. · od roku 1934</span><h1 class="hl-h1">Klub</h1></div>
+      <div class="hl-page-head__text"><span class="hl-eyebrow">Hokejový klub Lány, z.s. · od roku 1934</span><h1 class="hl-h1">O klubu</h1></div>
     </div>
-    <nav class="hl-chips" aria-label="Obsah stránky">{toc.map((t) => <a class="hl-chip" href={`#${t.id}`}>{t.label}</a>)}</nav>
+    <nav class="hl-chips" aria-label="Obsah stránky">{toc.map((t) => <a class="hl-chip" href={`#${t.id}`}>{t.label}</a>)}<a class="hl-chip" href="/sezony/">Minulé sezóny<Icon name="arrow" size={16} /></a></nav>
 
     <section id="historie" class="part" aria-labelledby="h-historie">
       <h2 class="hl-h2" id="h-historie">Historie</h2>
@@ -60,6 +60,7 @@ const toc = [
             </div>
           ))}
           {historyNote && <p class="hl-table-note">{historyNote}.</p>}
+          <a class="hl-btn hl-btn--secondary past" href="/sezony/">Minulé sezóny: výsledky, tabulky a bodování od 2006/07<Icon name="arrow" /></a>
         </div>
       </div>
     </section>
@@ -186,6 +187,7 @@ const toc = [
     .history { grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
     .decades { flex-direction: column; position: sticky; top: 96px; border-left: 3px solid var(--accent); padding-left: var(--space-4); }
   }
+  .past { margin-top: var(--space-5); white-space: normal; }
   .committee { list-style: none; margin: 0; padding: 0; }
   .member { display: flex; align-items: center; gap: var(--space-4); }
   .member :global(.face), .face { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }

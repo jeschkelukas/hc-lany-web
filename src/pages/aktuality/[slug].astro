@@ -23,7 +23,7 @@ const match = matchOfReport(entry.id) ?? (d.match ? allMatches.find((m) => m.slu
 ---
 <BaseLayout title={d.title} description={excerptOf(entry, 160)} image={d.cover?.src} type="article">
   <article class="hl-container article">
-    <nav aria-label="Drobečková navigace"><ol class="hl-crumbs"><li><a href="/novinky/">Novinky</a></li><li aria-current="page">{d.title}</li></ol></nav>
+    <nav aria-label="Drobečková navigace"><ol class="hl-crumbs"><li><a href="/aktuality/">Aktuality</a></li><li aria-current="page">{d.title}</li></ol></nav>
     <header class="head">
       <span class="hl-eyebrow">{CATEGORY_LABEL[d.category]} · <time datetime={d.date}>{formatDateLong(d.date)}</time></span>
       <h1 class="hl-h1">{d.title}</h1>
@@ -43,7 +43,7 @@ const match = matchOfReport(entry.id) ?? (d.match ? allMatches.find((m) => m.slu
         </div>
         <div class="match__links">
           {match.slug && <a class="hl-btn hl-btn--primary" href={`/zapas/${match.slug}/`}>Detail zápasu<Icon name="arrow" /></a>}
-          {match.source === "archive" && <a class="hl-btn hl-btn--secondary" href={`/archiv/${match.seasonId}/`}>Sezóna {seasonLabel(match.seasonId)}</a>}
+          {match.source === "archive" && <a class="hl-btn hl-btn--secondary" href={`/sezony/${match.seasonId}/`}>Sezóna {seasonLabel(match.seasonId)}</a>}
         </div>
       </aside>
     )}
@@ -55,8 +55,8 @@ const match = matchOfReport(entry.id) ?? (d.match ? allMatches.find((m) => m.slu
     {d.sourceUrl && <p class="hl-table-note">Článek převzatý z původního webu klubu: <a href={d.sourceUrl} target="_blank" rel="noopener">{d.sourceUrl.replace(/^https?:\/\//, "")}</a></p>}
 
     <nav class="pager" aria-label="Další články">
-      {newer ? <a class="pager__link" href={`/novinky/${newer.id}/`} rel="prev"><span class="hl-eyebrow"><Icon name="back" size={14} /> Novější</span><span class="pager__title">{newer.data.title}</span></a> : <span></span>}
-      {older ? <a class="pager__link pager__link--older" href={`/novinky/${older.id}/`} rel="next"><span class="hl-eyebrow">Starší <Icon name="arrow" size={14} /></span><span class="pager__title">{older.data.title}</span></a> : <span></span>}
+      {newer ? <a class="pager__link" href={`/aktuality/${newer.id}/`} rel="prev"><span class="hl-eyebrow"><Icon name="back" size={14} /> Novější</span><span class="pager__title">{newer.data.title}</span></a> : <span></span>}
+      {older ? <a class="pager__link pager__link--older" href={`/aktuality/${older.id}/`} rel="next"><span class="hl-eyebrow">Starší <Icon name="arrow" size={14} /></span><span class="pager__title">{older.data.title}</span></a> : <span></span>}
     </nav>
   </article>
 </BaseLayout>

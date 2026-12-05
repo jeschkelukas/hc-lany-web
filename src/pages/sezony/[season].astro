@@ -17,17 +17,17 @@ import { formatDate } from "../../lib/format";
 export const getStaticPaths = () => playedSeasons.filter((s) => s.status !== "current").map((season) => ({ params: { season: season.id }, props: { season } }));
 interface Props { season: SeasonView }
 const { season } = Astro.props;
-const switcher = playedSeasons.map((s) => ({ id: s.id, label: seasonOptionLabel(s), href: s.status === "current" ? "/zapasy/" : `/archiv/${s.id}/` }));
+const switcher = playedSeasons.map((s) => ({ id: s.id, label: seasonOptionLabel(s), href: s.status === "current" ? "/zapasy/" : `/sezony/${s.id}/` }));
 const idx = playedSeasons.findIndex((s) => s.id === season.id);
 const prev = playedSeasons[idx - 1];
 const next = playedSeasons[idx + 1];
 ---
 <BaseLayout title={`Sezóna ${season.label}`} description={`HC Lány v sezóně ${season.label}: rozpis a výsledky, tabulka, kanadské bodování.`}>
   <div class="hl-container season">
-    <nav aria-label="Drobečková navigace"><ol class="hl-crumbs"><li><a href="/archiv/">Archiv</a></li><li aria-current="page">{season.label}</li></ol></nav>
+    <nav aria-label="Drobečková navigace"><ol class="hl-crumbs"><li><a href="/sezony/">Minulé sezóny</a></li><li aria-current="page">{season.label}</li></ol></nav>
     <div class="hl-page-head">
       <div class="hl-page-head__text"><span class="hl-eyebrow">HC Lány v uplynulých sezónách</span><h1 class="hl-h1">Sezóna {season.label}</h1></div>
-      <SeasonSwitcher base="/archiv/" current={season.id} seasons={switcher} />
+      <SeasonSwitcher base="/sezony/" current={season.id} seasons={switcher} pastLink={false} />
     </div>
     {seasonSummaries(season).length > 0 && (
       <ul class="summary hl-panel" aria-label="Umístění a bilance v sezóně">
@@ -78,8 +78,8 @@ const next = playedSeasons[idx + 1];
     )}
 
     <nav class="pager" aria-label="Sousední sezóny">
-      {prev ? <a class="hl-btn hl-btn--secondary" href={prev.status === "current" ? "/zapasy/" : `/archiv/${prev.id}/`}><Icon name="back" />{prev.label}</a> : <span></span>}
-      {next && <a class="hl-btn hl-btn--secondary" href={next.status === "current" ? "/zapasy/" : `/archiv/${next.id}/`}>{next.label}<Icon name="arrow" /></a>}
+      {prev ? <a class="hl-btn hl-btn--secondary" href={prev.status === "current" ? "/zapasy/" : `/sezony/${prev.id}/`}><Icon name="back" />{prev.label}</a> : <span></span>}
+      {next && <a class="hl-btn hl-btn--secondary" href={next.status === "current" ? "/zapasy/" : `/sezony/${next.id}/`}>{next.label}<Icon name="arrow" /></a>}
     </nav>
     {season.sourceUrl && <p class="hl-table-note">Zdroj: <a href={season.sourceUrl} target="_blank" rel="noopener">původní stránka sezóny na starém webu</a>.</p>}
   </div>

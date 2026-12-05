@@ -20,9 +20,9 @@ const history = people.map((p) => {
 }).filter((p) => p.count > 0).sort((a, b) => a.name.split(" ").at(-1)!.localeCompare(b.name.split(" ").at(-1)!, "cs") || a.name.localeCompare(b.name, "cs"));
 const letters = [...new Set(history.map((p) => p.name.split(" ").at(-1)!.charAt(0).toUpperCase()))];
 ---
-<BaseLayout title="Tým" description={`Soupiska HC Lány, sezóna ${CURRENT_SEASON_LABEL}, a hráči v historii klubu.`}>
+<BaseLayout title="Soupiska" description={`Soupiska HC Lány, sezóna ${CURRENT_SEASON_LABEL}, a hráči v historii klubu.`}>
   <div class="hl-container">
-    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">Sezóna {CURRENT_SEASON_LABEL} · {LEAGUE_LABEL}</span><h1 class="hl-h1">Tým</h1></div></div>
+    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">Sezóna {CURRENT_SEASON_LABEL} · {LEAGUE_LABEL}</span><h1 class="hl-h1">Soupiska</h1></div></div>
     {groups.map((g) => (
       <section class="pos" aria-labelledby={`pos-${g.label}`}>
         <h2 class="hl-h2" id={`pos-${g.label}`}>{g.label}</h2>

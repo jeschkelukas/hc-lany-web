@@ -81,12 +81,12 @@ public/                    files served as they are (documents, favicon, live.js
 | `/zapas/YYYY-MM-DD-<souper>/` | Match detail: scoreboard (live on match day), facts, goal timeline, line-ups, club report. Archived games get a detail page when a report exists. |
 | `/tabulka/`, `/tabulka/<sezona>/` | League table. |
 | `/statistiky/`, `/statistiky/<sezona>/` | Scoring and goalies. |
-| `/tym/` | Current roster by position and every player in the club's history A–Z. |
+| `/soupiska/` | Current roster by position and every player in the club's history A–Z. |
 | `/hrac/<slug>/` | Player profile: career by season (each season links to the archive), outside career, game log. |
-| `/archiv/`, `/archiv/<sezona>/` | All seasons since 2006/07: schedule, table, scoring, goalies, trainings, other tables, tournaments. |
+| `/sezony/`, `/sezony/<sezona>/` | All seasons since 2006/07: schedule, table, scoring, goalies, trainings, other tables, tournaments. |
 | `/klub/` | History, committee, documents, minutes, partners, contact. |
 | `/galerie/`, `/galerie/<album>/` | Albums from the old website (stored locally), Rajče albums and YouTube playlists (links). |
-| `/novinky/`, `/novinky/strana/<n>/`, `/novinky/<slug>/` | News, 24 per page; match reports link to their game. RSS at `/novinky/rss.xml`. |
+| `/aktuality/`, `/aktuality/strana/<n>/`, `/aktuality/<slug>/` | News, 24 per page; match reports link to their game. RSS at `/aktuality/rss.xml`. |
 | `/build.json`, `/data/snapshot.json` | Machine endpoints for the automation (see below). |
 | `/api/live?slug=<match>` | Pages Function: live score of today's game. |
 

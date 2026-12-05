@@ -35,7 +35,7 @@ const career = [
   }] : []),
   ...[...person.career].reverse(),
 ];
-const archiveHref = (seasonId: string) => (seasonId === CURRENT_SEASON_ID ? "/statistiky/" : seasonById(seasonId)?.status === "archived" ? `/archiv/${seasonId}/` : null);
+const archiveHref = (seasonId: string) => (seasonId === CURRENT_SEASON_ID ? "/statistiky/" : seasonById(seasonId)?.status === "archived" ? `/sezony/${seasonId}/` : null);
 const totals = { gp: sumBy(career, (c) => c.gp), g: sumBy(career, (c) => c.g), a: sumBy(career, (c) => c.a), pts: sumBy(career, (c) => c.pts), pim: sumBy(career, (c) => c.pim) };
 const seasonsCount = new Set(career.map((c) => c.seasonId)).size;
 const latest = career[0];
@@ -47,7 +47,7 @@ const gameLog = cur?.gameLog ?? [];
 ---
 <BaseLayout title={person.name} description={`${person.name}${position ? `, ${position.toLowerCase()}` : ""} HC Lány. Kariéra v klubu po sezónách${cur ? " a zápasy aktuální sezóny" : ""}.`}>
   <div class="hl-container player">
-    <nav aria-label="Drobečková navigace"><ol class="hl-crumbs"><li><a href="/tym/">Tým</a></li><li aria-current="page">{person.name}</li></ol></nav>
+    <nav aria-label="Drobečková navigace"><ol class="hl-crumbs"><li><a href="/soupiska/">Soupiska</a></li><li aria-current="page">{person.name}</li></ol></nav>
     <header class="hl-profile">
       {number != null && <span class="hl-profile__bgnum" aria-hidden="true">{number}</span>}
       <div class="hl-profile__media">

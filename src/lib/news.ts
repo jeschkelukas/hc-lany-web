@@ -17,17 +17,3 @@ export const excerptOf = (entry: NewsEntry, max = 180): string => {
     .split(/\n\s*\n/).map((p) => p.replace(/\s+/g, " ").trim()).find((p) => p.length > 20) ?? "";
   return text.length > max ? `${text.slice(0, max).replace(/\s+\S*$/, "")}…` : text;
 };
-
-export const NEWS_PAGE_SIZE = 24;
-export const newsPages = Math.max(1, Math.ceil(allNews.length / NEWS_PAGE_SIZE));
-export const newsPageHref = (page: number) => (page <= 1 ? "/novinky/" : `/novinky/strana/${page}/`);
-export const newsPage = (page: number) => allNews.slice((page - 1) * NEWS_PAGE_SIZE, page * NEWS_PAGE_SIZE);
-/** First page on which each year's articles start (for the year chips). */
-export const yearPage = () => {
-  const out: { year: string; page: number }[] = [];
-  allNews.forEach((n, i) => {
-    const year = n.data.date.slice(0, 4);
-    if (!out.some((y) => y.year === year)) out.push({ year, page: Math.floor(i / NEWS_PAGE_SIZE) + 1 });
-  });
-  return out;
-};

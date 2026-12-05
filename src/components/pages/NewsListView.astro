@@ -1,25 +1,36 @@
 ---
-// News list page: cards newest first, 24 per page, year jump links, pagination.
+// Aktuality list: cards newest first, 24 per page, filter Vše / Reporty / Klub / Akce (static URLs,
+// no JavaScript), year jump links, pagination.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Card from "../Card.astro";
 import Icon from "../Icon.astro";
-import { CATEGORY_LABEL, NEWS_PAGE_SIZE, newsPages, newsPageHref, yearPage, type NewsEntry } from "../../lib/news";
+import { CATEGORY_LABEL } from "../../lib/news";
+import { cardText, NEWS_FILTERS, NEWS_PAGE, newsListHref, newsOf, newsPageCount, newsPreview, newsSlice, newsYears, type NewsTopic } from "../../lib/news-preview";
 import { formatDate } from "../../lib/format";
-import { cardText, newsPreview } from "../../lib/news-preview";
-interface Props { items: NewsEntry[]; page: number }
-const { items, page } = Astro.props;
-const total = newsPages;
-const years = yearPage();
+interface Props { topic?: NewsTopic | null; page: number }
+const { topic = null, page } = Astro.props;
+const items = newsSlice(topic, page);
+const total = newsPageCount(topic);
+const years = newsYears(topic);
+const filterLabel = NEWS_FILTERS.find((f) => f.id === topic)!.label;
+const title = ["Aktuality", topic && filterLabel, page > 1 && `strana ${page}`].filter(Boolean).join(" – ");
 ---
-<BaseLayout title={page > 1 ? `Novinky – strana ${page}` : "Novinky"} description="Novinky, reporty ze zápasů a zprávy z klubu HC Lány.">
+<BaseLayout title={title} description="Aktuality HC Lány: reporty ze zápasů, zprávy z klubu a akce.">
   <div class="hl-container news">
     <div class="hl-page-head">
-      <div class="hl-page-head__text"><span class="hl-eyebrow">Reporty, pozvánky a zprávy z klubu{page > 1 && ` · strana ${page} z ${total}`}</span><h1 class="hl-h1">Novinky</h1></div>
-      <a class="hl-btn hl-btn--ghost" href="/novinky/rss.xml"><Icon name="file" />RSS</a>
+      <div class="hl-page-head__text"><span class="hl-eyebrow">Reporty, zprávy z klubu a akce{topic && ` · ${filterLabel}`}{page > 1 && ` · strana ${page} z ${total}`}</span><h1 class="hl-h1">Aktuality</h1></div>
+      <a class="hl-btn hl-btn--ghost" href="/aktuality/rss.xml"><Icon name="file" />RSS</a>
     </div>
-    <nav class="hl-chips years" aria-label="Novinky podle roku">
-      {years.map((y) => <a class="hl-chip" href={`${newsPageHref(y.page)}#rok-${y.year}`} aria-current={y.page === page ? "page" : undefined}>{y.year}</a>)}
+    <nav class="hl-chips filters" aria-label="Filtr aktualit">
+      {NEWS_FILTERS.map((f) => (
+        <a class="hl-chip" href={newsListHref(f.id)} aria-current={f.id === topic ? "page" : undefined}>{f.label}<span class="count">{newsOf(f.id).length}</span></a>
+      ))}
     </nav>
+    {years.length > 1 && (
+      <nav class="hl-chips years" aria-label="Aktuality podle roku">
+        {years.map((y) => <a class="hl-chip hl-chip--s" href={`${newsListHref(topic, y.page)}#rok-${y.year}`} aria-current={y.page === page ? "true" : undefined}>{y.year}</a>)}
+      </nav>
+    )}
     {items.length === 0 ? <p class="hl-empty">Zatím tu nejsou žádné články.</p> : (
       <div class="hl-grid list">
         {items.map((n, i) => {
@@ -27,7 +38,7 @@ const years = yearPage();
           const first = i === 0 || items[i - 1]!.data.date.slice(0, 4) !== year;
           return (
             <div class="item" id={first ? `rok-${year}` : undefined}>
-              <Card href={`/novinky/${n.id}/`} title={n.data.title} eyebrow={`${CATEGORY_LABEL[n.data.category]} · ${formatDate(n.data.date, { weekday: false })}`} text={cardText(n)} image={n.data.cover} imageAlt={n.data.coverAlt ?? ""} preview={newsPreview(n)} headingLevel={2} />
+              <Card href={`/aktuality/${n.id}/`} title={n.data.title} eyebrow={`${CATEGORY_LABEL[n.data.category]} · ${formatDate(n.data.date, { weekday: false })}`} text={cardText(n)} image={n.data.cover} imageAlt={n.data.coverAlt ?? ""} preview={newsPreview(n)} headingLevel={2} />
             </div>
           );
         })}
@@ -35,15 +46,19 @@ const years = yearPage();
     )}
     {total > 1 && (
       <nav class="pager" aria-label="Stránkování">
-        {page > 1 ? <a class="hl-btn hl-btn--secondary" href={newsPageHref(page - 1)} rel="prev"><Icon name="back" />Novější</a> : <span></span>}
-        <span class="hl-muted">Strana {page} z {total} · {NEWS_PAGE_SIZE} na stránku</span>
-        {page < total ? <a class="hl-btn hl-btn--secondary" href={newsPageHref(page + 1)} rel="next">Starší<Icon name="arrow" /></a> : <span></span>}
+        {page > 1 ? <a class="hl-btn hl-btn--secondary" href={newsListHref(topic, page - 1)} rel="prev"><Icon name="back" />Novější</a> : <span></span>}
+        <span class="hl-muted">Strana {page} z {total} · {NEWS_PAGE} na stránku</span>
+        {page < total ? <a class="hl-btn hl-btn--secondary" href={newsListHref(topic, page + 1)} rel="next">Starší<Icon name="arrow" /></a> : <span></span>}
       </nav>
     )}
   </div>
 </BaseLayout>
 <style>
   .news { padding-bottom: var(--space-7); display: flex; flex-direction: column; gap: var(--space-5); }
+  .filters .count { margin-left: var(--space-2); font-size: 13px; font-weight: 600; opacity: .7; font-variant-numeric: tabular-nums; }
+  .years { margin-top: calc(-1 * var(--space-3)); }
+  .years :global(.hl-chip--s) { min-height: 32px; font-size: 14px; padding: 0 var(--space-3); }
+  .years .hl-chip[aria-current="true"] { border-color: var(--ink); }
   .list { --min: 260px; }
   .item { display: flex; scroll-margin-top: 90px; }
   .item > :global(*) { flex: 1; }

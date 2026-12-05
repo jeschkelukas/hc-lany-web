@@ -36,7 +36,7 @@ const showPeriods = !!r?.periods?.length && !m.goals?.length;
         {r?.penalties && <div><dt>Trestné minuty</dt><dd>{r.penalties[0]}:{r.penalties[1]}</dd></div>}
       </dl>
     )}
-    {showLink && m.reportSlug && <a class="hl-btn hl-btn--secondary more" href={`/novinky/${m.reportSlug}/`}>Celý článek<Icon name="arrow" /></a>}
+    {showLink && m.reportSlug && <a class="hl-btn hl-btn--secondary more" href={`/aktuality/${m.reportSlug}/`}>Celý článek<Icon name="arrow" /></a>}
   </section>
 )}
 <style>

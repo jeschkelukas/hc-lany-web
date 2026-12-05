@@ -1,7 +1,0 @@
----
-import NewsListView from "../../../components/pages/NewsListView.astro";
-import { newsPage, newsPages } from "../../../lib/news";
-export const getStaticPaths = () => Array.from({ length: Math.max(0, newsPages - 1) }, (_, i) => ({ params: { page: String(i + 2) } }));
-const page = Number(Astro.params.page);
----
-<NewsListView items={newsPage(page)} page={page} />

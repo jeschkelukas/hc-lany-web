@@ -10,9 +10,9 @@ import { TEAM } from "../../lib/format";
 const rows = [...seasons].reverse().map((s) => ({ s, comps: seasonSummaries(s) }));
 const tournaments = seasons.flatMap((s) => s.tournaments.map((t) => ({ season: s, t })));
 ---
-<BaseLayout title="Archiv" description="HC Lány v uplynulých sezónách: rozpisy, výsledky, tabulky a bodování od sezóny 2006/07.">
+<BaseLayout title="Minulé sezóny" description="HC Lány v uplynulých sezónách: rozpisy, výsledky, tabulky a bodování od sezóny 2006/07.">
   <div class="hl-container">
-    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">HC Lány v uplynulých sezónách</span><h1 class="hl-h1">Archiv</h1>
+    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">Minulé sezóny · od 2006/07</span><h1 class="hl-h1">HC Lány v uplynulých sezónách</h1>
       <p class="hl-lead">Rozpisy, výsledky, tabulky a kanadské bodování všech ročníků od sezóny 2006/07. Starší historie klubu od roku 1934 je na stránce <a href="/klub/#historie">Klub</a>.</p></div></div>
     <PlaceChart />
     <h2 class="hl-h2 list-title">Ročníky</h2>
@@ -20,7 +20,7 @@ const tournaments = seasons.flatMap((s) => s.tournaments.map((t) => ({ season: s
       {rows.map(({ s, comps }) => (
         <li class:list={["season", `season--${s.status}`]}>
           {s.status === "archived" || s.status === "current"
-            ? <a class="season__label" href={s.status === "current" ? "/zapasy/" : `/archiv/${s.id}/`}>{s.label}</a>
+            ? <a class="season__label" href={s.status === "current" ? "/zapasy/" : `/sezony/${s.id}/`}>{s.label}</a>
             : <span class="season__label">{s.label}</span>}
           <div class="season__body">
             {s.status === "current" && <span class="hl-badge hl-badge--accent">Aktuální sezóna</span>}
@@ -40,7 +40,7 @@ const tournaments = seasons.flatMap((s) => s.tournaments.map((t) => ({ season: s
       <section class="hl-section" aria-labelledby="turnaje">
         <h2 class="hl-h2" id="turnaje">Turnaje</h2>
         <ul class="tour">
-          {tournaments.map(({ season, t }) => <li><a href={`/archiv/${season.id}/#turnaje`}>{t.title}</a> <span class="hl-muted">{season.label}</span></li>)}
+          {tournaments.map(({ season, t }) => <li><a href={`/sezony/${season.id}/#turnaje`}>{t.title}</a> <span class="hl-muted">{season.label}</span></li>)}
         </ul>
       </section>
     )}

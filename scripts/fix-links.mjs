@@ -1,6 +1,6 @@
 // npm run links:fix — writes the external link fixes of data/manual/external-links.json into the
 // migrated files (news articles, club, gallery and season data), and points links to articles of
-// the old club website at the migrated article (/novinky/<slug>/). Safe to run repeatedly; runs at
+// the old club website at the migrated article (/aktuality/<slug>/). Safe to run repeatedly; runs at
 // the end of `npm run migrate`. Article texts are otherwise kept verbatim.
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fixUrl, isUnlinked } from "../src/lib/external-links.mjs";
@@ -13,7 +13,7 @@ const oldKey = (url) => url.replace(/^https?:\/\/(www\.)?/i, "").replace(/[#?].*
 const oldSite = new Map();
 for (const f of newsFiles) {
   const source = /^sourceUrl:\s*"?([^"\n]+)"?/m.exec(await readFile(new URL(f, NEWS), "utf8"))?.[1];
-  if (source) oldSite.set(oldKey(source), `/novinky/${f.replace(/\.md$/, "")}/`);
+  if (source) oldSite.set(oldKey(source), `/aktuality/${f.replace(/\.md$/, "")}/`);
 }
 
 let changed = 0;
