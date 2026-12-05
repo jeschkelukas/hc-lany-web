@@ -46,6 +46,8 @@ export interface ArchiveCompetition {
   league: string | null;
   matches: ArchiveMatch[];
   standings: ArchiveStanding[] | null;
+  /** Note under the table (e.g. a row computed from the schedule), set by scripts/archive-check.mjs. */
+  standingsNote?: string;
   scoring: ArchiveScoringLine[] | null;
   goalies: ArchiveGoalieLine[] | null;
   roster: ArchiveRosterLine[] | null;

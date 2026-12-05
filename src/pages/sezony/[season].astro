@@ -47,7 +47,7 @@ const next = playedSeasons[idx + 1];
         <h2 class="hl-h2" id={`h-${c.id}`}>{c.label}</h2>
         {c.fromReports && <p class="hl-muted">Rozpis ani tabulka této sezóny se na starém webu nedochovaly. Tyto zápasy známe z reportů v článcích.</p>}
         {c.matches.length > 0 && <div class="block"><h3 class="hl-h3">Rozpis a výsledky</h3><MatchTable matches={c.matches} caption={`Rozpis a výsledky ${c.label}, ${season.label}`} /></div>}
-        {c.standings.length > 0 && <div class="block"><h3 class="hl-h3">Tabulka</h3><StandingsTable rows={c.standings} caption={`Tabulka ${c.label}, ${season.label}`} showForm={false} /></div>}
+        {c.standings.length > 0 && <div class="block"><h3 class="hl-h3">Tabulka</h3><StandingsTable rows={c.standings} caption={`Tabulka ${c.label}, ${season.label}`} showForm={false} />{c.standingsNote && <p class="hl-table-note">{c.standingsNote}</p>}</div>}
         {c.scoring.length > 0 && <div class="block"><h3 class="hl-h3">Kanadské bodování</h3><ScoringTable rows={c.scoring} caption={`Kanadské bodování ${c.label}, ${season.label}`} showLeague={false} /></div>}
         {c.goalies.length > 0 && <div class="block"><h3 class="hl-h3">Brankáři</h3><GoalieTable rows={c.goalies} caption={`Brankáři ${c.label}, ${season.label}`} /></div>}
         {c.trainings.length > 0 && (

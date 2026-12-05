@@ -71,7 +71,7 @@ export const people: Person[] = identities.map((p) => {
       for (const x of [line, ro]) { if (x?.position) positions.add(x.position); if (x?.number) numbers.add(x.number); }
       if (gk) positions.add("Brankář");
       career.push({
-        seasonId: s.id, seasonLabel: seasonLabel(s.id), competitionId: c.id, competition: competitionName(c.league, c.team), team: c.team,
+        seasonId: s.id, seasonLabel: seasonLabel(s.id), competitionId: c.id, competition: competitionName(c.league, c.team, s.id), team: c.team,
         gp: line?.gp ?? gk?.gp ?? null, g: line?.g ?? null, a: line?.a ?? null, pts: line?.pts ?? (line ? (line.g ?? 0) + (line.a ?? 0) : null), pim: line?.pim ?? null,
         goalie: gk ? { gp: gk.gp, ga: gk.ga, gaa: gk.gaa ?? (gk.ga != null && gk.gp ? gk.ga / gk.gp : null), so: gk.so } : null,
         current: false,

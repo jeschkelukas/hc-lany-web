@@ -29,6 +29,7 @@ export interface CompetitionView {
   trainings: ArchiveTraining[];
   extraTables: RawTable[];
   fromReports?: boolean;
+  standingsNote?: string;
 }
 
 export interface SeasonView {
@@ -105,7 +106,7 @@ const toMatch = (season: ArchiveSeason, c: ArchiveCompetition, a: ArchiveMatch &
     slug: null,
     seasonId: season.id,
     competitionId: c.id,
-    competition: competitionName(c.league, c.team),
+    competition: competitionName(c.league, c.team, season.id),
     team: c.team,
     date: a.date,
     time: a.time,
@@ -160,7 +161,7 @@ const toGoalies = (c: ArchiveCompetition): GoalieRow[] => (c.goalies ?? []).map(
   gaa: g.gaa ?? (g.ga != null && g.gp ? g.ga / g.gp : null), so: g.so, photo: photoOfName(g.name),
 }));
 
-const competitionLabel = (c: ArchiveCompetition) => labelOf(c.league, c.team);
+const competitionLabel = (c: ArchiveCompetition, seasonId: string) => labelOf(c.league, c.team, seasonId);
 
 // ------------------------------------------------------------------ seasons
 
@@ -189,10 +190,10 @@ const seasonViews: SeasonView[] = index.map((entry) => {
   const file = seasonFile(entry.id);
   const competitions = (file?.competitions ?? []).map((c) => {
     const view: CompetitionView = {
-      id: c.id, seasonId: entry.id, team: c.team, league: c.league, label: competitionLabel(c),
+      id: c.id, seasonId: entry.id, team: c.team, league: c.league, label: competitionLabel(c, entry.id),
       matches: c.matches.map((m, i) => toMatch(file!, c, m, i)),
       standings: toStandings(c), scoring: toScoring(c), goalies: toGoalies(c),
-      trainings: c.trainings ?? [], extraTables: c.extraTables ?? [],
+      trainings: c.trainings ?? [], extraTables: c.extraTables ?? [], standingsNote: c.standingsNote,
     };
     archiveCompetitions.push(view);
     return view;
@@ -267,7 +268,7 @@ for (const entry of allNews) {
     archiveCompetitions.push(comp);
   }
   const m: MatchView = {
-    key: `rep:${entry.id}`, slug: null, seasonId, competitionId: "reporty", competition: entry.data.category === "bnb-cup" ? competitionName("BNB Cup") : "Zápas z reportu",
+    key: `rep:${entry.id}`, slug: null, seasonId, competitionId: "reporty", competition: entry.data.category === "bnb-cup" ? competitionName("BNB Cup", "HC Lány", seasonId) : "Zápas z reportu",
     team: TEAM, date, time: null, planned: null, round: null, home: TEAM, away: r.opponent, ours: "home", opponent: r.opponent,
     score: r.score as Score, scoreNote: null, status: "played", result: resultOf(r.score as Score, "home"), liveNote: null, exhibition: null,
     venue: null, periods: null, periodsEstimated: false, penalties: null, notes: [], goals: null, lineups: null, scorers: [],

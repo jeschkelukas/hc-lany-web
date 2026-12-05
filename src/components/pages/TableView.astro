@@ -17,6 +17,7 @@ const comps = season.competitions.filter((c) => c.standings.length);
   <section class="table-block" aria-labelledby={`t-${c.id}`}>
     <h2 class="hl-h3" id={`t-${c.id}`}>{c.label}</h2>
     <StandingsTable rows={c.standings} caption={`Tabulka ${c.label}, sezóna ${season.label}`} />
+    {c.standingsNote && <p class="hl-table-note">{c.standingsNote}</p>}
   </section>
 ))}
 <p class="hl-table-note">Z zápasy, V výhry, VP výhry v prodloužení, R remízy, PP prohry v prodloužení, P prohry, B body. {season.status === "current" ? "Zdroj: GameStats." : "Zdroj: archiv starého webu klubu."}</p>

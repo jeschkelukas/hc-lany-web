@@ -1,0 +1,12 @@
+{
+  "_comment": "Corrections of tables copied from the old website, applied by scripts/archive-check.mjs. replaceRow removes a wrong row (matched by team and score); a missing HC Lány row is then computed from the schedule. expect = values the club confirmed (checked, not forced).",
+  "fixes": [
+    {
+      "seasonId": "2022-23",
+      "competitionId": "bnb-cup",
+      "replaceRow": { "team": "HC Sýkořice", "gf": 94, "ga": 128 },
+      "expect": { "gp": 21, "w": 8, "d": 2, "l": 11, "gf": 93, "ga": 121, "pts": 18 },
+      "note": "Řádek HC Lány je dopočten z rozpisu zápasů; tabulka na starém webu obsahovala chybu (HC Sýkořice dvakrát)."
+    }
+  ]
+}
