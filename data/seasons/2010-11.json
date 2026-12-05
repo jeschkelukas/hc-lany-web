@@ -1,0 +1,2696 @@
+{
+  "id": "2010-11",
+  "label": "2010/11",
+  "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2010-2011.html",
+  "competitions": [
+    {
+      "id": "a",
+      "team": "HC Lány A",
+      "league": "MOP mužů",
+      "matches": [
+        {
+          "round": "1. kolo",
+          "date": "2010-10-16",
+          "time": "16:30",
+          "home": "Černošice J",
+          "away": "HC Lány",
+          "score": [
+            6,
+            4
+          ],
+          "scoreNote": null,
+          "venue": "ZS Černošice",
+          "rawResult": "6:4",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/sk-cernosice-j---hc-lany-a---6_4.html"
+        },
+        {
+          "round": "2. kolo",
+          "date": "2010-10-23",
+          "time": "12:45",
+          "home": "HC Lány",
+          "away": "Solopisky",
+          "score": [
+            2,
+            8
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "2:8",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---tj-sokol-solopisky---2-8-.html"
+        },
+        {
+          "round": "3. kolo",
+          "date": "2010-10-31",
+          "time": "13:45",
+          "home": "Žilina",
+          "away": "HC Lány",
+          "score": [
+            3,
+            7
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "3:7",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/sk-velc-zilina---hc-lany-a---3-7.html"
+        },
+        {
+          "round": "4. kolo",
+          "date": "2010-11-07",
+          "time": "16:00",
+          "home": "HC Lány",
+          "away": "Mníšek",
+          "score": [
+            14,
+            6
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "14:6",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---hc-mnisek-pod-brdy---14-6.html"
+        },
+        {
+          "round": "5. kolo",
+          "date": "2010-11-13",
+          "time": "19:00",
+          "home": "Černošice B",
+          "away": "HC Lány",
+          "score": [
+            6,
+            4
+          ],
+          "scoreNote": null,
+          "venue": "ZS Černošice",
+          "rawResult": "6:4",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/sk-cernosice-b---hc-lany-a---6-4.html"
+        },
+        {
+          "round": "6. kolo",
+          "date": "2010-11-20",
+          "time": "19:45",
+          "home": "HC Lány",
+          "away": "Dobřichovice",
+          "score": [
+            18,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "18:3",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---hc-dobrichovice--18-3.html"
+        },
+        {
+          "round": "7. kolo",
+          "date": "2010-11-28",
+          "time": "16:15",
+          "home": "HC Důl Kladno",
+          "away": "HC Lány",
+          "score": [
+            6,
+            6
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "6:6",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-doly-kladno---hc-lany-a---6-6.html"
+        },
+        {
+          "round": "8. kolo",
+          "date": "2010-12-05",
+          "time": "19:00",
+          "home": "HC Lány",
+          "away": "Černošice J",
+          "score": [
+            7,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "7:3",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---sk-cernosice-j---7-3.html"
+        },
+        {
+          "round": "9. kolo",
+          "date": "2010-12-11",
+          "time": "19:00",
+          "home": "Solopisky",
+          "away": "HC Lány",
+          "score": [
+            8,
+            7
+          ],
+          "scoreNote": null,
+          "venue": "ZS Černošice",
+          "rawResult": "8:7",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-solopisky---hc-lany-a---8-7.html"
+        },
+        {
+          "round": "10. kolo",
+          "date": "2010-12-19",
+          "time": "13:45",
+          "home": "HC Lány",
+          "away": "Velc Žilina",
+          "score": [
+            3,
+            5
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "3:5",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---sk-velc-zilina--3-5.html"
+        },
+        {
+          "round": "11. kolo",
+          "date": "2011-01-09",
+          "time": "16:30",
+          "home": "Mníšek",
+          "away": "HC Lány",
+          "score": [
+            11,
+            14
+          ],
+          "scoreNote": null,
+          "venue": "ZS Černošice",
+          "rawResult": "11:14",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-mnisek-pod-brdy---hc-lany-a---11-14.html"
+        },
+        {
+          "round": "12. kolo",
+          "date": "2011-01-16",
+          "time": "13:45",
+          "home": "HC Lány",
+          "away": "Černošice B",
+          "score": [
+            5,
+            4
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "5:4",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---sk-cernosice-b---5-4.html"
+        },
+        {
+          "round": "13. kolo",
+          "date": "2011-01-22",
+          "time": "19:00",
+          "home": "Dobřichovice",
+          "away": "HC Lány",
+          "score": [
+            0,
+            5
+          ],
+          "scoreNote": null,
+          "venue": "ZS Černošice",
+          "rawResult": "0:5",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-dobrichovice---hc-lany-a---1-2-.html"
+        },
+        {
+          "round": "14. kolo",
+          "date": "2011-01-30",
+          "time": "16:00",
+          "home": "HC Lány",
+          "away": "HC Důl Kladno",
+          "score": [
+            7,
+            2
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "7:2",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---hc-dul-kladno--7-2.html"
+        },
+        {
+          "round": "15. kolo",
+          "date": "2011-02-06",
+          "time": "11:15",
+          "home": "HC Lány",
+          "away": "Hořovice B",
+          "score": [
+            1,
+            2
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "1:2",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---hc-horovice-b--1-2.html"
+        },
+        {
+          "round": "16. kolo",
+          "date": "2011-02-13",
+          "time": "17:30",
+          "home": "Hořovice B",
+          "away": "HC Lány",
+          "score": [
+            3,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "ZS Hořovice",
+          "rawResult": "3:3",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-horovice-b---hc-lany-a---3-3.html"
+        }
+      ],
+      "standings": [
+        {
+          "rank": 1,
+          "team": "Černošice B",
+          "gp": 12,
+          "w": null,
+          "d": null,
+          "l": 1,
+          "gf": 86,
+          "ga": 43,
+          "pts": 19,
+          "raw": {
+            "pořadí": "1.",
+            "družstvo": "Černošice B",
+            "počet zápasů": "12",
+            "vítězství": "8",
+            "nerozhodně": "3",
+            "prohry": "1",
+            "skore": "86 : 43",
+            "body": "19"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "Kladno",
+          "gp": 12,
+          "w": null,
+          "d": null,
+          "l": 2,
+          "gf": 84,
+          "ga": 51,
+          "pts": 18,
+          "raw": {
+            "pořadí": "2.",
+            "družstvo": "Kladno",
+            "počet zápasů": "12",
+            "vítězství": "8",
+            "nerozhodně": "2",
+            "prohry": "2",
+            "skore": "84 : 51",
+            "body": "18"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "Solopisky",
+          "gp": 11,
+          "w": null,
+          "d": null,
+          "l": 1,
+          "gf": 77,
+          "ga": 43,
+          "pts": 18,
+          "raw": {
+            "pořadí": "3.",
+            "družstvo": "Solopysky",
+            "počet zápasů": "11",
+            "vítězství": "8",
+            "nerozhodně": "2",
+            "prohry": "1",
+            "skore": "77 : 43",
+            "body": "18"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány",
+          "gp": 12,
+          "w": null,
+          "d": null,
+          "l": 5,
+          "gf": 91,
+          "ga": 69,
+          "pts": 13,
+          "raw": {
+            "pořadí": "4.",
+            "družstvo": "Lány",
+            "počet zápasů": "12",
+            "vítězství": "6",
+            "nerozhodně": "1",
+            "prohry": "5",
+            "skore": "91 : 69",
+            "body": "13"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "Černošice J",
+          "gp": 11,
+          "w": null,
+          "d": null,
+          "l": 5,
+          "gf": 71,
+          "ga": 48,
+          "pts": 12,
+          "raw": {
+            "pořadí": "5.",
+            "družstvo": "Černošice J",
+            "počet zápasů": "11",
+            "vítězství": "6",
+            "nerozhodně": "0",
+            "prohry": "5",
+            "skore": "71 : 48",
+            "body": "12"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "Žilina",
+          "gp": 12,
+          "w": null,
+          "d": null,
+          "l": 9,
+          "gf": 57,
+          "ga": 67,
+          "pts": 6,
+          "raw": {
+            "pořadí": "6.",
+            "družstvo": "Žilina",
+            "počet zápasů": "12",
+            "vítězství": "3",
+            "nerozhodně": "0",
+            "prohry": "9",
+            "skore": "57 : 67",
+            "body": "6"
+          }
+        },
+        {
+          "rank": 7,
+          "team": "Dobřichovice",
+          "gp": 12,
+          "w": null,
+          "d": null,
+          "l": 9,
+          "gf": 34,
+          "ga": 106,
+          "pts": 5,
+          "raw": {
+            "pořadí": "7.",
+            "družstvo": "Dobřichovice",
+            "počet zápasů": "12",
+            "vítězství": "2",
+            "nerozhodně": "1",
+            "prohry": "9",
+            "skore": "34 : 106",
+            "body": "5"
+          }
+        },
+        {
+          "rank": 8,
+          "team": "Mníšek",
+          "gp": 12,
+          "w": null,
+          "d": null,
+          "l": 10,
+          "gf": 61,
+          "ga": 134,
+          "pts": 3,
+          "raw": {
+            "pořadí": "8.",
+            "družstvo": "Mníšek",
+            "počet zápasů": "12",
+            "vítězství": "1",
+            "nerozhodně": "1",
+            "prohry": "10",
+            "skore": "61 : 134",
+            "body": "3"
+          }
+        }
+      ],
+      "scoring": [
+        {
+          "rank": null,
+          "name": "Karel Akrmann",
+          "nameRaw": "Akrmann Karel",
+          "number": null,
+          "position": null,
+          "gp": 7,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Ivan Bergmann",
+          "nameRaw": "Bergmann Ivan",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 8,
+          "a": 4,
+          "pts": 12,
+          "pim": 12
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Cepák",
+          "nameRaw": "Cepák Tomáš",
+          "number": null,
+          "position": null,
+          "gp": null,
+          "g": null,
+          "a": null,
+          "pts": null,
+          "pim": null
+        },
+        {
+          "rank": null,
+          "name": "Josef Černý",
+          "nameRaw": "Černý Josef",
+          "number": null,
+          "position": null,
+          "gp": 5,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Zbyněk Dvořák",
+          "nameRaw": "Dvořák Zbyněk",
+          "number": null,
+          "position": null,
+          "gp": 2,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jaroslav Fišer",
+          "nameRaw": "Fišer Jaroslav",
+          "number": null,
+          "position": null,
+          "gp": 5,
+          "g": 3,
+          "a": 2,
+          "pts": 5,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jiří Hamouz",
+          "nameRaw": "Hamouz Jiří",
+          "number": null,
+          "position": null,
+          "gp": 15,
+          "g": 3,
+          "a": 6,
+          "pts": 9,
+          "pim": 20
+        },
+        {
+          "rank": null,
+          "name": "Petr Hamouz",
+          "nameRaw": "Hamouz Petr",
+          "number": null,
+          "position": null,
+          "gp": 5,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 14
+        },
+        {
+          "rank": null,
+          "name": "Vladislav Husák",
+          "nameRaw": "Husák Vladislav",
+          "number": null,
+          "position": null,
+          "gp": 14,
+          "g": 7,
+          "a": 6,
+          "pts": 13,
+          "pim": 6
+        },
+        {
+          "rank": null,
+          "name": "Jan Jirásek",
+          "nameRaw": "Jirásek Jan",
+          "number": null,
+          "position": null,
+          "gp": 5,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jan Kestner",
+          "nameRaw": "Kestner Jan",
+          "number": null,
+          "position": null,
+          "gp": 15,
+          "g": 4,
+          "a": 5,
+          "pts": 9,
+          "pim": 18
+        },
+        {
+          "rank": null,
+          "name": "Jan Kindl",
+          "nameRaw": "Kindl Jan",
+          "number": null,
+          "position": null,
+          "gp": 7,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 22
+        },
+        {
+          "rank": null,
+          "name": "Michal Kolísek",
+          "nameRaw": "Kolísek Michal",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 20
+        },
+        {
+          "rank": null,
+          "name": "Miroslav Kožíšek",
+          "nameRaw": "Kožíšek Miroslav",
+          "number": null,
+          "position": null,
+          "gp": 16,
+          "g": 9,
+          "a": 7,
+          "pts": 16,
+          "pim": 18
+        },
+        {
+          "rank": null,
+          "name": "František Kuna",
+          "nameRaw": "Kuna František",
+          "number": null,
+          "position": null,
+          "gp": 13,
+          "g": 6,
+          "a": 8,
+          "pts": 14,
+          "pim": 8
+        },
+        {
+          "rank": null,
+          "name": "Aleš Lomberský",
+          "nameRaw": "Lomberský Aleš",
+          "number": null,
+          "position": null,
+          "gp": 5,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Ondřej Máslo",
+          "nameRaw": "Máslo Ondřej",
+          "number": null,
+          "position": null,
+          "gp": 9,
+          "g": 8,
+          "a": 10,
+          "pts": 18,
+          "pim": 6
+        },
+        {
+          "rank": null,
+          "name": "Ondřej Michl",
+          "nameRaw": "Michl Ondřej",
+          "number": null,
+          "position": null,
+          "gp": 8,
+          "g": 10,
+          "a": 13,
+          "pts": 23,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Radek Rebeka",
+          "nameRaw": "Rebeka Radek",
+          "number": null,
+          "position": null,
+          "gp": 13,
+          "g": 9,
+          "a": 5,
+          "pts": 14,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Vít Rybář",
+          "nameRaw": "Rybář Vít",
+          "number": null,
+          "position": null,
+          "gp": 6,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 10
+        },
+        {
+          "rank": null,
+          "name": "Jan Slánička",
+          "nameRaw": "Slánička Jan",
+          "number": null,
+          "position": null,
+          "gp": 15,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "pim": 6
+        },
+        {
+          "rank": null,
+          "name": "Luděk Slapnička",
+          "nameRaw": "Slapnička Luděk",
+          "number": null,
+          "position": null,
+          "gp": 11,
+          "g": 7,
+          "a": 4,
+          "pts": 11,
+          "pim": 12
+        },
+        {
+          "rank": null,
+          "name": "Václav Suchánek",
+          "nameRaw": "Suchánek Václav",
+          "number": null,
+          "position": null,
+          "gp": 14,
+          "g": 8,
+          "a": 2,
+          "pts": 10,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Petr Šafránek",
+          "nameRaw": "Šafránek Petr",
+          "number": null,
+          "position": null,
+          "gp": 14,
+          "g": 11,
+          "a": 6,
+          "pts": 17,
+          "pim": 12
+        },
+        {
+          "rank": null,
+          "name": "Martin Štross",
+          "nameRaw": "Štross Martin",
+          "number": null,
+          "position": null,
+          "gp": 16,
+          "g": 3,
+          "a": 11,
+          "pts": 14,
+          "pim": 55
+        },
+        {
+          "rank": null,
+          "name": "Petr Štross",
+          "nameRaw": "Štross Petr",
+          "number": null,
+          "position": null,
+          "gp": 8,
+          "g": 0,
+          "a": 4,
+          "pts": 4,
+          "pim": 24
+        },
+        {
+          "rank": null,
+          "name": "Petr Wostl",
+          "nameRaw": "Wostl Petr",
+          "number": null,
+          "position": null,
+          "gp": 14,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        }
+      ],
+      "goalies": null,
+      "roster": null,
+      "trainings": null,
+      "extraTables": [],
+      "standingsNote": "Tabulka po 12. kole"
+    },
+    {
+      "id": "b",
+      "team": "HC Lány B",
+      "league": "AMHL Slaný",
+      "matches": [
+        {
+          "round": null,
+          "date": "2010-09-26",
+          "time": "12:00",
+          "home": "HC Lány",
+          "away": "HC Nové Strašecí",
+          "score": [
+            2,
+            6
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "2:6",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b---hc-nove-straseci--2_6.html"
+        },
+        {
+          "round": null,
+          "date": "2010-10-03",
+          "time": "19:30",
+          "home": "HC Lány",
+          "away": "HC Super-Bazar",
+          "score": [
+            1,
+            5
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "1:5",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b---hc-super-bazar-1_5.html"
+        },
+        {
+          "round": null,
+          "date": "2010-10-17",
+          "time": "19:30",
+          "home": "HC Lány",
+          "away": "HC SKI Čnes",
+          "score": [
+            3,
+            5
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "3:5",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-ski-cnes--3_5.html"
+        },
+        {
+          "round": null,
+          "date": "2010-10-24",
+          "time": "12:15",
+          "home": "HC Lány",
+          "away": "HC Strix Chomutov",
+          "score": [
+            1,
+            5
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "1:5",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-strix-chomutov---1-5.html"
+        },
+        {
+          "round": null,
+          "date": "2010-11-14",
+          "time": "13:15",
+          "home": "HC Lány",
+          "away": "Triss Kladno",
+          "score": [
+            3,
+            6
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "3:6",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-triss-kladno---3-6.html"
+        },
+        {
+          "round": null,
+          "date": "2010-11-21",
+          "time": "19:30",
+          "home": "HC Lány",
+          "away": "HC Super-Bazar",
+          "score": [
+            7,
+            2
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "7:2",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-super-bazar---7-2.html"
+        },
+        {
+          "round": null,
+          "date": "2010-11-28",
+          "time": "19:30",
+          "home": "HC Lány",
+          "away": "HC SKI Čnes",
+          "score": [
+            3,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "3:3",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-ski-cnes---3-3.html"
+        },
+        {
+          "round": null,
+          "date": "2010-12-04",
+          "time": "20:15",
+          "home": "HC Lány",
+          "away": "HC Nové Strašecí",
+          "score": [
+            4,
+            4
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "4:4",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-nove-straseci---4-4.html"
+        },
+        {
+          "round": null,
+          "date": "2010-12-12",
+          "time": "10:30",
+          "home": "HC Lány",
+          "away": "HC Středokluky",
+          "score": [
+            3,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "3:3",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-stredokluky---3-3.html"
+        },
+        {
+          "round": null,
+          "date": "2011-01-08",
+          "time": "12:00",
+          "home": "HC B.A./Č.J.",
+          "away": "HC Lány",
+          "score": [
+            2,
+            12
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "2:12",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-blue-angels-cerni-jestrabi---12-2.html"
+        },
+        {
+          "round": null,
+          "date": "2011-01-15",
+          "time": "10:30",
+          "home": "HC Lány",
+          "away": "HC Triss Kladno",
+          "score": [
+            1,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "1:3",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-triss-kladno---1-3.html"
+        },
+        {
+          "round": null,
+          "date": "2011-01-30",
+          "time": "11:45",
+          "home": "HC Lány",
+          "away": "HC Strix Chomutov",
+          "score": [
+            5,
+            10
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "5:10",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hs-strix-chomutov---5-10.html"
+        },
+        {
+          "round": null,
+          "date": "2011-02-05",
+          "time": "20:15",
+          "home": "HC Strix Chomutov",
+          "away": "HC Lány",
+          "score": [
+            7,
+            4
+          ],
+          "scoreNote": null,
+          "venue": "Chomutov",
+          "rawResult": "7:4",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-strix-chomutov---hc-lany-b---7-4.html"
+        },
+        {
+          "round": null,
+          "date": "2011-02-13",
+          "time": "09:45",
+          "home": "HC B.A./Č.J.",
+          "away": "HC Lány",
+          "score": [
+            4,
+            9
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "4:9",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-blue-angels-cerni-jestrabi---9-4.html"
+        },
+        {
+          "round": null,
+          "date": "2011-02-19",
+          "time": "10:30",
+          "home": "HC Lány",
+          "away": "HC Středokluky",
+          "score": [
+            5,
+            9
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "5:9",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-stredokluky---5-9.html"
+        },
+        {
+          "round": null,
+          "date": "2011-03-05",
+          "time": "11:15",
+          "home": "HC Lány",
+          "away": "HC Nové Strašecí",
+          "score": [
+            4,
+            6
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "4:6",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-nove-straseci--4-6.html"
+        },
+        {
+          "round": null,
+          "date": "2011-03-13",
+          "time": "11:00",
+          "home": "HC Lány",
+          "away": "HC Středokluky",
+          "score": [
+            3,
+            1
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "3:1",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-stredokluky---3-1.html"
+        },
+        {
+          "round": null,
+          "date": "2011-03-20",
+          "time": "18:00",
+          "home": "HC Lány",
+          "away": "HC Super-Bazar",
+          "score": [
+            7,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "7:3",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-super-bazar---7-3.html"
+        },
+        {
+          "round": null,
+          "date": "2011-04-03",
+          "time": "11:15",
+          "home": "HC Lány",
+          "away": "HC SKI Čnes",
+          "score": [
+            7,
+            2
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "7:2",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-ski-cnes----7-2.html"
+        },
+        {
+          "round": null,
+          "date": "2011-04-10",
+          "time": "11:30",
+          "home": "HC Lány",
+          "away": "HC Triss Kladno",
+          "score": [
+            4,
+            5
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "4:5",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-triss-kladno----4-5.html"
+        },
+        {
+          "round": null,
+          "date": "2011-04-23",
+          "time": "13:00",
+          "home": "HC Lány",
+          "away": "HC B.A./Č.J.",
+          "score": [
+            2,
+            2
+          ],
+          "scoreNote": null,
+          "venue": "Slaný",
+          "rawResult": "2:2",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-blue-angels-cerni-jestrabi--2-2.html"
+        }
+      ],
+      "standings": null,
+      "scoring": [
+        {
+          "rank": null,
+          "name": "Karel Akrmann",
+          "nameRaw": "Akrmann Karel",
+          "number": null,
+          "position": null,
+          "gp": 7,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Ivan Bergmann",
+          "nameRaw": "Bergmann Ivan",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Martin Bergmann",
+          "nameRaw": "Bergmann Martin",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Bratrů",
+          "nameRaw": "Bratrů Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 19,
+          "g": 4,
+          "a": 7,
+          "pts": 11,
+          "pim": 6
+        },
+        {
+          "rank": null,
+          "name": "Josef Černý",
+          "nameRaw": "Černý Josef",
+          "number": null,
+          "position": null,
+          "gp": 21,
+          "g": 4,
+          "a": 4,
+          "pts": 8,
+          "pim": 8
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Flégl",
+          "nameRaw": "Flégl Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 17,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Milan Hořejší",
+          "nameRaw": "Hořejší Milan",
+          "number": null,
+          "position": null,
+          "gp": 14,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Jan Jirásek",
+          "nameRaw": "Jirásek Jan",
+          "number": null,
+          "position": null,
+          "gp": 5,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "David Jirkovský",
+          "nameRaw": "Jirkovský David",
+          "number": null,
+          "position": null,
+          "gp": 7,
+          "g": 3,
+          "a": 3,
+          "pts": 6,
+          "pim": 6
+        },
+        {
+          "rank": null,
+          "name": "Radek Jirkovský",
+          "nameRaw": "Jirkovský Radek",
+          "number": null,
+          "position": null,
+          "gp": 16,
+          "g": 6,
+          "a": 4,
+          "pts": 10,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Michal Kolísek",
+          "nameRaw": "Kolísek Michal",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Milan Kos",
+          "nameRaw": "Kos Milan",
+          "number": null,
+          "position": null,
+          "gp": 10,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "pim": 12
+        },
+        {
+          "rank": null,
+          "name": "David Kotek",
+          "nameRaw": "Kotek David",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "František Kuna",
+          "nameRaw": "Kuna František",
+          "number": null,
+          "position": null,
+          "gp": 10,
+          "g": 12,
+          "a": 7,
+          "pts": 19,
+          "pim": 6
+        },
+        {
+          "rank": null,
+          "name": "Petr Linc",
+          "nameRaw": "Linc Petr",
+          "number": null,
+          "position": null,
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Aleš Lomberský",
+          "nameRaw": "Lomberský Aleš",
+          "number": null,
+          "position": null,
+          "gp": 20,
+          "g": 4,
+          "a": 12,
+          "pts": 16,
+          "pim": 6
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Lomberský",
+          "nameRaw": "Lomberský Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 13,
+          "g": 3,
+          "a": 4,
+          "pts": 7,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Ondřej Máslo",
+          "nameRaw": "Máslo Ondřej",
+          "number": null,
+          "position": null,
+          "gp": 18,
+          "g": 24,
+          "a": 9,
+          "pts": 33,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Milan Melen",
+          "nameRaw": "Melen Milan",
+          "number": null,
+          "position": null,
+          "gp": 10,
+          "g": 6,
+          "a": 5,
+          "pts": 11,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Michal Prokop",
+          "nameRaw": "Prokop Michal",
+          "number": null,
+          "position": null,
+          "gp": 11,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Miloslav Prokop",
+          "nameRaw": "Prokop Miloslav",
+          "number": null,
+          "position": null,
+          "gp": 19,
+          "g": 4,
+          "a": 5,
+          "pts": 9,
+          "pim": 10
+        },
+        {
+          "rank": null,
+          "name": "Otto Rudovský",
+          "nameRaw": "Rudovský Otto",
+          "number": null,
+          "position": null,
+          "gp": 10,
+          "g": 0,
+          "a": 6,
+          "pts": 6,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Jan Simnadl",
+          "nameRaw": "Simnadl Jan",
+          "number": null,
+          "position": null,
+          "gp": 7,
+          "g": 2,
+          "a": 1,
+          "pts": 3,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Václav Soukup",
+          "nameRaw": "Soukup Václav",
+          "number": null,
+          "position": null,
+          "gp": 6,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 8
+        },
+        {
+          "rank": null,
+          "name": "Jiří Švácha",
+          "nameRaw": "Švácha Jiří",
+          "number": null,
+          "position": null,
+          "gp": 14,
+          "g": 10,
+          "a": 7,
+          "pts": 17,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Martin Taraba",
+          "nameRaw": "Taraba Martin",
+          "number": null,
+          "position": null,
+          "gp": 6,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Petr Wostl",
+          "nameRaw": "Wostl Petr",
+          "number": null,
+          "position": null,
+          "gp": 14,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jan Slánička",
+          "nameRaw": "Slánička Jan",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jiří Hamouz",
+          "nameRaw": "Hamouz Jiří",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Lukáš Calta",
+          "nameRaw": "Calta Lukáš",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "David Balog",
+          "nameRaw": "Balog David",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Michal Jun",
+          "nameRaw": "Jun Michal",
+          "number": null,
+          "position": null,
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "David Čerman",
+          "nameRaw": "Čerman David",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 0
+        }
+      ],
+      "goalies": null,
+      "roster": null,
+      "trainings": null,
+      "extraTables": [],
+      "attachments": [
+        {
+          "title": "Soupiska hráčů",
+          "file": "/dokumenty/archiv/2010-11/71-soupiska-2010-2011-2.pdf",
+          "bytes": 2988617
+        },
+        {
+          "title": "PRŮBĚŽNÉ UMÍSTĚNÍ",
+          "url": "http://www.amhl.info/amhl.php?idsezony=11"
+        }
+      ]
+    },
+    {
+      "id": "dorost",
+      "team": "HC Lány dorost",
+      "league": "MOP dorostu",
+      "matches": [
+        {
+          "round": "1. turnaj",
+          "date": "2010-12-04",
+          "time": "09:10",
+          "home": "Kralovice",
+          "away": "HC Lány",
+          "score": [
+            2,
+            7
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "2:7",
+          "note": "utkání č. 2",
+          "periods": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "round": "1. turnaj",
+          "date": "2010-12-04",
+          "time": "10:20",
+          "home": "Žebrák",
+          "away": "HC Lány",
+          "score": [
+            3,
+            2
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "3:2",
+          "note": "utkání č. 3",
+          "periods": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "round": "1. turnaj",
+          "date": "2010-12-04",
+          "time": "13:50",
+          "home": "HC Lány",
+          "away": "Hořovice",
+          "score": [
+            3,
+            4
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "3:4",
+          "note": "utkání č. 6",
+          "periods": [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "round": "3. turnaj",
+          "date": "2011-01-29",
+          "time": "09:10",
+          "home": "HC Lány",
+          "away": "Kralovice",
+          "score": [
+            4,
+            2
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "4:2",
+          "note": "utkání č. 2",
+          "periods": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "round": "3. turnaj",
+          "date": "2011-01-29",
+          "time": "11:30",
+          "home": "Žebrák",
+          "away": "HC Lány",
+          "score": [
+            3,
+            1
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "3:1",
+          "note": "utkání č. 4",
+          "periods": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "round": "3. turnaj",
+          "date": "2011-01-29",
+          "time": "12:40",
+          "home": "HC Lány",
+          "away": "Hořovice",
+          "score": [
+            0,
+            8
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "0:8",
+          "note": "utkání č. 5",
+          "periods": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "standings": [
+        {
+          "rank": 1,
+          "team": "Hořovice",
+          "gp": 3,
+          "w": 3,
+          "d": 0,
+          "l": 0,
+          "gf": 20,
+          "ga": 9,
+          "pts": 6,
+          "raw": {
+            "#": "1.Hořovice",
+            "Počet utkání": "3",
+            "Výhry": "3",
+            "Remízy": "0",
+            "Porážky": "0",
+            "Skóre": "20:9",
+            "Body": "6"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "Žebrák",
+          "gp": 3,
+          "w": 1,
+          "d": 1,
+          "l": 1,
+          "gf": 8,
+          "ga": 10,
+          "pts": 3,
+          "raw": {
+            "#": "2.Žebrák",
+            "Počet utkání": "3",
+            "Výhry": "1",
+            "Remízy": "1",
+            "Porážky": "1",
+            "Skóre": "8:10",
+            "Body": "3"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "HC Lány",
+          "gp": 3,
+          "w": 1,
+          "d": 0,
+          "l": 2,
+          "gf": 12,
+          "ga": 9,
+          "pts": 2,
+          "raw": {
+            "#": "3.Lány",
+            "Počet utkání": "3",
+            "Výhry": "1",
+            "Remízy": "0",
+            "Porážky": "2",
+            "Skóre": "12:9",
+            "Body": "2"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "Kralovice",
+          "gp": 3,
+          "w": 0,
+          "d": 1,
+          "l": 2,
+          "gf": 7,
+          "ga": 19,
+          "pts": 1,
+          "raw": {
+            "#": "4.Kralovice",
+            "Počet utkání": "3",
+            "Výhry": "0",
+            "Remízy": "1",
+            "Porážky": "2",
+            "Skóre": "7:19",
+            "Body": "1"
+          }
+        }
+      ],
+      "scoring": [
+        {
+          "rank": null,
+          "name": "David Balog",
+          "nameRaw": "Balog David",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 5,
+          "a": 7,
+          "pts": 12,
+          "pim": 10
+        },
+        {
+          "rank": null,
+          "name": "Lukáš Calta",
+          "nameRaw": "Calta Lukáš",
+          "number": null,
+          "position": null,
+          "gp": 7,
+          "g": 2,
+          "a": 1,
+          "pts": 3,
+          "pim": 7
+        },
+        {
+          "rank": null,
+          "name": "David Čerman",
+          "nameRaw": "Čerman David",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "pim": 10
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Flégl",
+          "nameRaw": "Flégl Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 6
+        },
+        {
+          "rank": null,
+          "name": "Petr Havlíček",
+          "nameRaw": "Havlíček Petr",
+          "number": null,
+          "position": null,
+          "gp": 6,
+          "g": 3,
+          "a": 1,
+          "pts": 4,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Miloš Jelínek",
+          "nameRaw": "Jelínek Miloš",
+          "number": null,
+          "position": null,
+          "gp": 9,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 9
+        },
+        {
+          "rank": null,
+          "name": "Stanislav Jirásek",
+          "nameRaw": "Jirásek Stanislav",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Daniel Jirkovský",
+          "nameRaw": "Jirkovský Daniel",
+          "number": null,
+          "position": null,
+          "gp": 11,
+          "g": 3,
+          "a": 2,
+          "pts": 5,
+          "pim": 1
+        },
+        {
+          "rank": null,
+          "name": "Michal Jun",
+          "nameRaw": "Jun Michal",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 1
+        },
+        {
+          "rank": null,
+          "name": "Petr Kalivoda",
+          "nameRaw": "Kalivoda Petr",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Josef Křivonoska",
+          "nameRaw": "Křivonoska Josef",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "pim": 5
+        },
+        {
+          "rank": null,
+          "name": "Jakub Loskot",
+          "nameRaw": "Loskot Jakub",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "pim": 3
+        },
+        {
+          "rank": null,
+          "name": "Jiří Matějka",
+          "nameRaw": "Matějka Jiří",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 13,
+          "a": 3,
+          "pts": 16,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Pavel Pallas",
+          "nameRaw": "Pallas Pavel",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 2,
+          "a": 1,
+          "pts": 3,
+          "pim": 1
+        },
+        {
+          "rank": null,
+          "name": "Ondřej Pilař",
+          "nameRaw": "Pilař Ondřej",
+          "number": null,
+          "position": null,
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 1
+        },
+        {
+          "rank": null,
+          "name": "Dominik Poch",
+          "nameRaw": "Poch Dominik",
+          "number": null,
+          "position": null,
+          "gp": 2,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jan Sedláček",
+          "nameRaw": "Sedláček Jan",
+          "number": null,
+          "position": null,
+          "gp": 6,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "pim": 3
+        },
+        {
+          "rank": null,
+          "name": "Jan Simandl",
+          "nameRaw": "Simandl Jan",
+          "number": null,
+          "position": null,
+          "gp": 9,
+          "g": 4,
+          "a": 1,
+          "pts": 5,
+          "pim": 1
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Veselý",
+          "nameRaw": "Veselý Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Patrik Zuzjak",
+          "nameRaw": "Zuzjak Patrik",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        }
+      ],
+      "goalies": null,
+      "roster": null,
+      "trainings": null,
+      "extraTables": [
+        {
+          "title": "ROZPIS TURNAJŮ MOP DOROSTU V SEZÓNĚ 2010/2011",
+          "columns": [
+            "DATUM",
+            "ČAS",
+            "MÍSTO",
+            "POŘADATEL"
+          ],
+          "rows": [
+            [
+              "4.12.2010",
+              "8:00",
+              "ZS HOŘOVICE",
+              "HOŘOVICE"
+            ],
+            [
+              "AUTOBUS ODJÍŽDÍ V 7:00 HODIN Z AUTOBUSOVÉ ZASTÁVKY V LÁNECH NA NÁMĚSTÍ.",
+              "",
+              "",
+              ""
+            ],
+            [
+              "18.12.2010",
+              "8:00",
+              "ZS HOŘOVICE",
+              "ŽEBRÁK"
+            ],
+            [
+              "AUTOBUS ODJÍŽDÍ V 7:00 HODIN Z AUTOBUSOVÉ ZASTÁVKY V LÁNECH NA NÁMĚSTÍ.",
+              "",
+              "",
+              ""
+            ],
+            [
+              "29.1.2011",
+              "8:00",
+              "ZS HOŘOVICE",
+              "KRALOVICE"
+            ],
+            [
+              "AUTOBUS ODJÍŽDÍ V 7:00 HODIN Z AUTOBUSOVÉ ZASTÁVKY V LÁNECH NA NÁMĚSTÍ.",
+              "",
+              "",
+              ""
+            ],
+            [
+              "12.2.2011",
+              "9:00",
+              "ZS RAKOVNÍK",
+              "LÁNY"
+            ],
+            [
+              "AUTOBUS ODJÍŽDÍ V 7:30 HODIN Z AUTOBUSOVÉ ZASTÁVKY V LÁNECH NA NÁMĚSTÍ.",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "title": "4.12.2010",
+          "columns": [
+            "č.utk.",
+            "začátek",
+            "kdo - s kým",
+            "",
+            "výsledek utkání",
+            "třetiny",
+            "",
+            ""
+          ],
+          "rows": [
+            [
+              "1.",
+              "8:00",
+              "Hořovice",
+              "Žebrák",
+              "6:3",
+              "1:1",
+              "2:0",
+              "3:2"
+            ],
+            [
+              "2.",
+              "9:10",
+              "Královice",
+              "Lány",
+              "2:7",
+              "1:2",
+              "1:1",
+              "0:4"
+            ],
+            [
+              "3.",
+              "10:20",
+              "Žebrák",
+              "Lány",
+              "3:2",
+              "1:0",
+              "1:1",
+              "1:1"
+            ],
+            [
+              "4.",
+              "11:30",
+              "Hořovice",
+              "Královice",
+              "10:3",
+              "5:1",
+              "1:1",
+              "4:1"
+            ],
+            [
+              "5.",
+              "12:40",
+              "Královice",
+              "Žebrák",
+              "2:2",
+              "1:0",
+              "0:0",
+              "1:1"
+            ],
+            [
+              "6.",
+              "13:50",
+              "Lány",
+              "Hořovice",
+              "3:4",
+              "2:2",
+              "0:1",
+              "1:1"
+            ]
+          ]
+        },
+        {
+          "title": "18.12.2010",
+          "columns": [],
+          "rows": [
+            [
+              "Výsledky 2.turnaje MOP dorostu - sobota 18.12.2010 ZS Hořovice",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "č.utk.",
+              "začátek",
+              "kdo-s kým",
+              "",
+              "výsledek utkání",
+              "třetiny",
+              "",
+              ""
+            ],
+            [
+              "1.",
+              "8:00",
+              "Žebrák",
+              "Hořovice",
+              "5:3",
+              "1:0",
+              "3:1",
+              "1:2"
+            ],
+            [
+              "1.",
+              "9:10",
+              "Kralovice",
+              "Lány",
+              "2:4",
+              "1:1",
+              "1:2",
+              "0:1"
+            ],
+            [
+              "6.",
+              "10:20",
+              "Hořovice",
+              "Lány",
+              "1:4",
+              "0:3",
+              "1:1",
+              "0:0"
+            ],
+            [
+              "5.",
+              "11:30",
+              "Žebrák",
+              "Kralovice",
+              "8:1",
+              "4:0",
+              "2:1",
+              "2:0"
+            ],
+            [
+              "3.",
+              "12:40",
+              "Kralovice",
+              "Hořovice",
+              "1:7",
+              "0:3",
+              "0:1",
+              "1:3"
+            ],
+            [
+              "4.",
+              "13:50",
+              "Lány",
+              "Žebrák",
+              "odloženo",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "title": "18.12.2010",
+          "columns": [
+            "",
+            "Počet utkání",
+            "Výhry",
+            "Remízy",
+            "Porážky",
+            "Skóre",
+            "Body"
+          ],
+          "rows": [
+            [
+              "1.Hořovice",
+              "6",
+              "4",
+              "0",
+              "2",
+              "31:19",
+              "8"
+            ],
+            [
+              "2.Žebrák",
+              "5",
+              "3",
+              "1",
+              "1",
+              "21:14",
+              "7"
+            ],
+            [
+              "3.Lány",
+              "5",
+              "3",
+              "0",
+              "2",
+              "20:12",
+              "6"
+            ],
+            [
+              "4.Kralovice",
+              "6",
+              "0",
+              "1",
+              "5",
+              "11:38",
+              "1"
+            ]
+          ]
+        },
+        {
+          "title": "29.1.2011",
+          "columns": [
+            "č.utk.",
+            "začátek",
+            "kdo-s kým",
+            "",
+            "výsledek utkání",
+            "třetiny",
+            "",
+            ""
+          ],
+          "rows": [
+            [
+              "1.",
+              "8:00",
+              "Žebrák",
+              "Hořovice",
+              "0:8",
+              "0:2",
+              "0:2",
+              "0:4"
+            ],
+            [
+              "2.",
+              "9:10",
+              "Lány",
+              "Kralovice",
+              "4:2",
+              "0:0",
+              "2:0",
+              "2:2"
+            ],
+            [
+              "3.",
+              "10:20",
+              "Hořovice",
+              "Kralovice",
+              "7:0",
+              "4:0",
+              "3:0",
+              "0:0"
+            ],
+            [
+              "4.",
+              "11:30",
+              "Žebrák",
+              "Lány",
+              "3:1",
+              "0:0",
+              "1:0",
+              "2:1"
+            ],
+            [
+              "5.",
+              "12:40",
+              "Lány",
+              "Hořovice",
+              "0:8",
+              "0:3",
+              "0:5",
+              "0:0"
+            ],
+            [
+              "6.",
+              "13:50",
+              "Kralovice",
+              "Žebrák",
+              "1:3",
+              "1.1",
+              "0:2",
+              "0:0"
+            ]
+          ]
+        },
+        {
+          "title": "Tabulka MOP DOROST 2010-2011",
+          "columns": [
+            "Počet utkání",
+            "Výhry",
+            "Remízy",
+            "Porážky",
+            "Skóre",
+            "Body",
+            ""
+          ],
+          "rows": [
+            [
+              "1.Hořovice",
+              "9",
+              "7",
+              "0",
+              "2",
+              "54:19",
+              "14"
+            ],
+            [
+              "2.Žebrák",
+              "8",
+              "5",
+              "1",
+              "2",
+              "27:24",
+              "11"
+            ],
+            [
+              "3.Lány",
+              "8",
+              "4",
+              "0",
+              "4",
+              "25:25",
+              "8"
+            ],
+            [
+              "4.Kralovice",
+              "9",
+              "0",
+              "1",
+              "8",
+              "14:52",
+              "1"
+            ]
+          ]
+        },
+        {
+          "title": "Průběžné umístění",
+          "columns": [],
+          "rows": [
+            [
+              "Průběžné umístění po 1. turnaji",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Tabulka MOP DOROSTU 2010-2011",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "Počet utkání",
+              "Výhry",
+              "Remízy",
+              "Porážky",
+              "Skóre",
+              "Body"
+            ],
+            [
+              "1.Hořovice",
+              "3",
+              "3",
+              "0",
+              "0",
+              "20:09",
+              "6"
+            ],
+            [
+              "2.Žebrák",
+              "3",
+              "1",
+              "1",
+              "1",
+              "8:10",
+              "3"
+            ],
+            [
+              "3.Lány",
+              "3",
+              "1",
+              "0",
+              "2",
+              "12:09",
+              "2"
+            ],
+            [
+              "4.Kralovice",
+              "3",
+              "0",
+              "1",
+              "2",
+              "7:19",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "notes": "### 18.12.2010\n\nDorostenci sehráli druhý turnaj 18.12.2010 v Hořovicích. Bohužel pouze dva zápasy neboť na třetí už nezbyl čas. Bylo přednější uskutečnit hodinu veřejného bruslení pro 20 místních lidiček než dokončit mládežnický hokejový turnaj zastřešený svazem ledního hokeje. Pro nás to byla velká škoda, protože naši se sešli v dobré sestavě a předvedli super výkon. Nastoupili jsme s Michalem Junem v brance. I když máme dva dorostenecké gólmany a jednoho žákovského měli jsme trochu obavu abychom odjeli aspoň s jedním. V obraně hrál Flégl, Čerman a Simandl s Loskotem. Mohu s klidným svědomím říci že obě obranné dvojice odvedly velice solidní výkon. Díky jejich spolupráci s gólmanem, který nás opět podržel a předvedl vynikající zákroky, na které jsme si už tak trochu zvykly jsme obdržely pouze 3 góly. Do útoku jsme nastoupili s dvěmi kompletními řadami ve složení Jirkovský-Balog-Matějka, Pilař-Křivonoska-Jelínek a třetí formace Pallas-Poch kde se vždy střídal jeden člen z prvního útoku.\n\nPrvní zápas s Kralovicemi jsme odehráli ve velice pěkném tempu. Hned od první minuty se projevila v našich hráčích velká touha po vítězství. Sice hned ve 30 sekundě dostal náš brankář minutový trest za podražení, rozhodčí nastavili velice přísný metr, ale musím konstatovat, že pískali velice dobře a objektivně na obě strany. Po náhodném útoku ve třetí minutě jsme dostali smolnou branku a ta naše hráče nabudila. Hráli obětavě a po jednom z mnoha závarů před soupeřovou brankou v sedmé minutě Matějka vyrovnal. Druhou branku ještě před koncem třetiny přidal Křivonoska po hezké kombinaci s obranou dvojicí Simandl, Loskot. Druhá třetina nebyla herně nic moc. Asi to bylo díky velice pěkné individuelní akci Čermana, který projel celé hřiště a nechytatelnou střelou od modré čáry zvýšil na 3:1. Tento stav trochu ukolébal hráče a začali si poměrně brzo výsledek hlídat. To se nám nevyplatilo a koncem třetiny jsme dostali branku na 3:2. Do třetí třetiny nastoupili naši s větší chutí po výhře. V 5minutě Balog přidal 4gól a výsledek 4:2 si naši už pohlídali.\n\nStatistika: třetiny 2:1, 1:1, 1:0, branky: Matějka (Jirkovský,Flégl), Křivonoska (Simandl, Loskot),Čerman,Balog(Čerman,Jirkovský)\n\nDruhý zápas jsme odehráli proti domácím Hořovicím. Už fakt, že místo upraveného ledu, který nám byl na schůzi před zahájením turnajů slíben, nastoupili Lánští na rybník a ne na led. To je asi patřičně nabudilo a chtěli oplatit minulé prohry s tímto soupeřem. První třetina byla z naší strany z říše snů!! Domácí nevěděli kde jim hlava stojí, naši hráli ve veliké pohodě a ukázkově hokejových akcích jsme ji vyhráli 2:0. Několik krásných akcí jsme smolně nevyužili díky neupravenému ledu. Ve druhé třtině Hořovičtí začali jít tvrdě do všech osobních soubojů a mnoho zákroků bylo zákeřných. Bohužel ne všechny byly potrestány. To vedlo k vyhrocení zápasu a nechali jsme se trochu strhnout nečistou hrou soupeře. Musím pochválit naše hráče, že si nenechali nic líbit a po nájezdu do Michala Juna řádně vyčistili prostor před gólmanem a tvrdě potrestali provokující protihráče. Poch proměnil\\\njednu z mnoha svých gólových akcí a zvýšil na 3:0. Třetí třetinu jsme začali aktivně a hned ve druhé minutě ujel Balog s Matějkou. Po učebnicovém přečíslení a ukázkovou Balogovou nahrávkou měl s trochou štěstí Matějka již snadnou práci a zvýšil na 4:0. V té době jsme již hrály na dvě kompletní řady. Do hry už nezasáhl Jelínek a Pallas. Ke konci zápasu jsme sice dostali branku na 4:1, ale to už nemělo žádný vliv na velice pěkný výkon celého mužstva. V tomto zápasu se o branky podělili Matějka s Pochem, ovšem ve všech měl prsty Balog, který svou bojovností a přehledem všechny převyšoval a na všechny branky nahrál.\n\nStatistika: třetiny 2:0, 1:0, 1:1, branky: Matějka (Balog), Poch (Balog), Matějka (Balog), Poch (Balog).\n\nRadek Jirkovský\n\n### Rozpis tréninků\n\nROZPIS TRÉNINKŮ PRO SEZÓNU 2010/2011\\\n.\\\nAutobus odjíždí v 8:00 hodin z autobusové zastávky\n\nv Lánech na náměstí.\\\n.\n\n- **19.9.2010 - ZS RAKOVNÍK od 9:15 do 10:15 hod.**\n- **26.9.2010 - ZS RAKOVNÍK od 9:15 do 10:15 hod.**\n\n- **3.10.2010 - ZS RAKOVNÍK od 9:15 do 10:15 hod.**\n- **10.10.2010 - ZS RAKOVNÍK od 9:15 do 10:15 hod.**\n- **17.10.2010 - ZS RAKOVNÍK od 9:15 do 10:15 hod.**\n- **24.10.2010 - ZS RAKOVNÍK od 9:15 do 10:15 hod.**\n- **27.10.2010 - suchý trénink - Sokolovna Lány od 14:30 hod.** **(s sebou obuv na běh venku a čistou obuv do haly)**\n- **31.10.2010 - suchý trénink - Sokolovna Lány od 9:00 hod**.\n\n- **7.11.2010 - ZS RAKOVNÍK od 9:15 do 10:15 hod.**\n- **14.11.2010 - ZS RAKOVNÍK od 9:15 do 10:15 hod.**\n- **21.11.2010 - ZS RAKOVNÍK od 9:15 do 10:15 hod.**\n\n- **12.12.2010 - ZS RAKOVNÍK od 9:15 do 10:15 hod.**\n\n- **9.1.2011 - ZS RAKOVNÍK od 9:15 do 10:15 hod.**\n- **16.1.2011 - ZS RAKOVNÍK od 9:15 do 10:15 hod.**\n- **23.1.2011 - ZS RAKOVNÍK od 9:15 do 10:15 hod.**",
+      "attachments": [
+        {
+          "title": "12.2.2011 (obrázek)",
+          "file": "/dokumenty/archiv/2010-11/4-turnaj.jpg"
+        }
+      ]
+    }
+  ],
+  "tournaments": [
+    {
+      "title": "I. ročník turnaje o putovní pohár Antonína Bechyně",
+      "date": "2011-02-27",
+      "matches": [
+        {
+          "round": null,
+          "date": "2011-02-27",
+          "time": "09:45",
+          "home": "HC Lány",
+          "away": "Žebrák",
+          "score": [
+            0,
+            3
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "0:3",
+          "periods": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "round": null,
+          "date": "2011-02-27",
+          "time": "10:55",
+          "home": "Kralovice",
+          "away": "Hořovice",
+          "score": [
+            0,
+            11
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "0:11",
+          "periods": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "round": null,
+          "date": "2011-02-27",
+          "time": "12:05",
+          "home": "HC Lány",
+          "away": "Kralovice",
+          "score": [
+            6,
+            2
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "6:2",
+          "periods": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "round": null,
+          "date": "2011-02-27",
+          "time": "13:15",
+          "home": "Žebrák",
+          "away": "Hořovice",
+          "score": [
+            2,
+            2
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "2:2",
+          "periods": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "round": null,
+          "date": "2011-02-27",
+          "time": "14:25",
+          "home": "Kralovice",
+          "away": "Žebrák",
+          "score": [
+            3,
+            4
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "3:4",
+          "periods": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "round": null,
+          "date": "2011-02-27",
+          "time": "15:35",
+          "home": "HC Lány",
+          "away": "Hořovice",
+          "score": [
+            3,
+            2
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "3:2",
+          "periods": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ],
+      "standings": null,
+      "extraTables": [],
+      "sourceUrl": "https://hclany.estranky.cz/clanky/i.-rocnik-turnaje-o-putovni-pohar-antonina-bechyne.html",
+      "text": "### Výsledky turnaje\n\nV neděli 27.2. 2011 proběhl na rakovnickém zimním stadionu turnaj dorosteneckých družstev, který nesl jméno lánské hokejové legendy Antonína Bechyně. Tímto turnajem jsme chtěli vzdát hold člověku, který pro lánský hokej udělal strašně moc. Ať počítáme roky, kdy hrál jako aktivní hráč, nebo jeho trenérskou činnost, několik let předsedal hokejovému klubu a i teď ve věku krásných 85 let je stále aktivním členem výboru klubu.\n\nTurnaje se zúčastnila družstva hrající meziokresní přebor, konkrétně se jednalo o pořádající HC Lány, TJ Spartak Žebrák, HC Hořovice a 1.LHC Kralovice.\n\nJednotlivé zápasy turnaje nakonec určili, že na prvním místě se umístilo družstvo TJ Spartaku Žebrák, které si zároveň odvezlo i putovní pohár. Na druhém místě se umístilo pořádající družstvo HC Lány, třetí pozici obsadilo družstvo HC Hořovice a čestné uznání za účast v turnaji si nakonec odvezlo družstvo 1.LHC Kralovice.\n\nDalší oceněné vybírala komise složená z bývalých hráčů a funkcionářů HC Lány - Antonín Bechyně, Jaroslav Eiesenhammer, Jaroslav Slapnička a Lubor Zelenka. Během turnaje tito velikáni lánského hokeje sledovali výkony jednotlivých hráčů a gólmanů a určili tak nejlepšího hráče turnaje, kterým se stal hráč Spartaku Žebrák Martin Mencl a nejlepšího brankáře turnaje, kterým byl zvolen Michal Jun z HC Lány.\n\nDle ohlasů přihlížejících i samotných aktérů turnaje můžeme označit tento turnaj za velmi zdařilý. Doufejme, že se podaří sehnat dostatek finančních prostředků pro uspořádání dalších ročníků.\n\nV neposlední řadě bychom chtěli poděkovat všem, kteří se jakýmkoliv způsobem podíleli na organizaci tohoto turnaje a dále pak zúčastněním družstvům, fanouškům a hostům za nádhernou atmosféru, která v neděli na zimním stadionu v Rakovníku panovala.",
+      "attachments": [
+        {
+          "title": "Pozvánka",
+          "file": "/dokumenty/archiv/2010-11/91-pozvanka.jpg",
+          "bytes": 192401
+        },
+        {
+          "title": "Propozice turnaje",
+          "file": "/dokumenty/archiv/2010-11/93-propozice.pdf",
+          "bytes": 34577
+        },
+        {
+          "title": "Rozlosování turnaje",
+          "file": "/dokumenty/archiv/2010-11/92-rozpis.pdf",
+          "bytes": 29126
+        },
+        {
+          "title": "Fotogalerie - rakovnický deník",
+          "url": "http://rakovnicky.denik.cz/multimedia/galerie/2815432.html"
+        },
+        {
+          "title": "Fotogalerie",
+          "url": "https://www.rajce.idnes.cz/hclany/album/turnaj-dorostencu-o-putovni-pohar-antonina-bechyne-27-2-2011"
+        },
+        {
+          "title": "Přehled odehraných zápasů",
+          "file": "/dokumenty/archiv/2010-11/96-lany-prehled-zapasu.pdf",
+          "bytes": 34265
+        },
+        {
+          "title": "Kanadské bodování všech hráčů",
+          "file": "/dokumenty/archiv/2010-11/98-kanadske-bodovani.pdf",
+          "bytes": 34675
+        },
+        {
+          "title": "Přehled oceněných",
+          "file": "/dokumenty/archiv/2010-11/97-predani-cen.pdf",
+          "bytes": 35035
+        },
+        {
+          "title": "Fotogalerie - rakovnický deník",
+          "url": "http://rakovnicky.denik.cz/multimedia/galerie/2815432.html"
+        }
+      ]
+    }
+  ]
+}

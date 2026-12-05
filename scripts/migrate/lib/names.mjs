@@ -1,6 +1,20 @@
 // Name normalisation: players ("Příjmení Jméno" → "Jméno Příjmení") and team names
 // (our team → "HC Lány", ALL-CAPS opponents → normal capitalisation).
 
+import { report } from "./util.mjs";
+
+// Obvious typos on the old site (old → new); every applied fix is listed in the migration report.
+const TEAM_TYPOS = { "Královice": "Kralovice", "Lokomotova": "Lokomotiva", "Solopysky": "Solopisky" };
+const NAME_TYPOS = { "Bergamnn": "Bergmann" };
+function fixWord(w, table, where) {
+  const fixed = table[w];
+  if (fixed) {
+    report.add("Opravené překlepy", `${where}: „${w}“ → „${fixed}“`);
+    return fixed;
+  }
+  return w;
+}
+
 // Common Czech/Slovak given names (male + a few female). Used to decide the order of a two-part name.
 const GIVEN = new Set(
   `Adam Adolf Albert Aleš Alexandr Alexej Alois Antonín Arnošt Augustin Bedřich Blahoslav Bohdan Bohumil Bohumír
@@ -8,7 +22,7 @@ const GIVEN = new Set(
   Eduard Emil Erik Evžen Ferdinand Filip František Gabriel Hubert Hynek Igor Ivan Ivo Ilja Jakub Jan Jaromír
   Jaroslav Jindřich Jiří Jonáš Josef Július Kamil Karel Kevin Kristián Kryštof Ladislav Leoš Libor Lubomír Luboš
   Lubor Luděk Ludvík Lukáš Lumír Marcel Marek Marian Martin Matěj Matouš Matyáš Michael Michal Mikuláš Milan Miloslav
-  Miloš Miroslav Mojmír Nikolas Norbert Oldřich Ondřej Oskar Ota Otakar Otto Patrik Pavel Petr Přemysl Prokop Radek
+  Miloš Miroslav Mojmír Nikolas Norbert Oldřich Ondřej Oskar Ota Otakar Otto Patrik Pavel Petr Přemysl Radek
   Radim Radomír Radovan René Richard Robert Robin Roman Rostislav Rudolf Samuel Sebastián Silvestr Slavomír Stanislav
   Svatopluk Šimon Štefan Štěpán Tadeáš Teodor Tibor Tobiáš Tomáš Vavřinec Václav Viktor Vilém Vít Vítězslav Vladimír
   Vladislav Vlastimil Vlastislav Vojtěch Vratislav Zbyněk Zdeněk Zdenek Jiri Tomas Lukas Ales Vaclav Matej Ondrej
@@ -24,6 +38,8 @@ const SUFFIX = /^(ml\.?|st\.?|nejml\.?|jr\.?|sr\.?|I{1,3}\.?)$/i;
 
 /** "PŘÍJMENÍ" → "Příjmení" (keeps already mixed-case words, handles hyphens). */
 export function titleCaseWord(w) {
+  // Lower-case given names ("stanislav") get a capital letter.
+  if (w.length > 1 && w === w.toLowerCase() && /^\p{Ll}/u.test(w) && !/^(ml|st)\.?$/.test(w)) return w.charAt(0).toUpperCase() + w.slice(1);
   if (w !== w.toUpperCase() || w.length <= 1) return w;
   return w
     .toLowerCase()
@@ -40,12 +56,15 @@ export function titleCaseWord(w) {
 export function normalizePlayer(raw, hint = null) {
   let s = (raw || "")
     .replace(/[ \s]+/g, " ")
-    .replace(/\s*\(C\)|\s*\(A\)|\s*\[C\]|\s*\[A\]/g, "")
+    .replace(/\s*[([](C|A|G|B)[)\]]/gi, "")
     .replace(/^[\d.]+\s+/, "") // leading rank "1. "
     .replace(/[*,;]+$/, "")
     .trim();
   if (!s) return { name: "", swapped: false, ambiguous: false };
+  // Missing space between surname and given name ("HlavatýMichal").
+  s = s.replace(/(\p{Ll})(\p{Lu}\p{Ll})/gu, "$1 $2");
   let parts = s.split(" ").filter(Boolean).map((w) => (/^(ml|st)\.?$/i.test(w) ? w.toLowerCase().replace(/\.?$/, ".") : titleCaseWord(w)));
+  parts = parts.map((w) => fixWord(w, NAME_TYPOS, "jméno hráče"));
   const suffix = [];
   while (parts.length > 1 && SUFFIX.test(parts[parts.length - 1])) suffix.unshift(parts.pop());
   // Suffix placed in the middle ("Kestner ml. Jan").
@@ -101,7 +120,7 @@ export function normalizeTeam(name) {
   const s = (name || "").replace(/[ \s]+/g, " ").replace(/\s*\*+$/, "").trim();
   if (!s) return s;
   if (isOurTeam(s)) return "HC Lány";
-  const words = s.split(" ");
+  const words = s.split(" ").map((w) => fixWord(w, TEAM_TYPOS, "název soupeře"));
   const letters = s.replace(/[^\p{L}]/gu, "");
   const allCaps = letters && letters === letters.toUpperCase();
   if (!allCaps) {
@@ -112,7 +131,7 @@ export function normalizeTeam(name) {
     .map((w, i) => {
       const bare = w.replace(/[.,()]/g, "");
       if (ACRONYM.has(bare) || /\d/.test(w) || bare.length <= 2 && i === 0) return w;
-      if (/^[A-ZÁ-Ž]\.$/.test(w)) return w; // initial "N."
+      if (/^[A-ZÁ-Ž]\.$/.test(w) || /[./]\p{L}/u.test(w)) return w; // initials, "B.A./Č.J."
       return titleCaseWord(w);
     })
     .join(" ");

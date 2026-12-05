@@ -55,6 +55,8 @@ for (const file of files) {
       if (m && (row.gf == null || row.ga == null)) {
         row.gf = Number(m[1]); row.ga = Number(m[2]);
         found.repaired.push(`${where}: ${row.team} skóre „${rawScore}“ → ${row.gf}:${row.ga}`);
+      } else if (m && !/^\s*\d+:\d+\s*$/.test(rawScore)) {
+        found.repaired.push(`${where}: ${row.team} skóre „${rawScore}“ → ${row.gf}:${row.ga}`);
       } else if (!m && rawScore.trim()) found.unmatched.push(`${where}: tabulka, ${row.team}, skóre „${rawScore}“`);
     }
     if ((c.standings ?? []).length && (c.standings ?? []).every((r) => r.gf == null) && !(c.standings ?? []).some((r) => Object.keys(r.raw ?? {}).some((k) => /sk[oó]re|score|branky/i.test(k)))) {
@@ -94,6 +96,11 @@ for (const file of files) {
       const expected = fx?.expect;
       const ok = !expected || Object.entries(expected).every(([k, v]) => rec[k] === v);
       found.computed.push(`${where}: HC Lány dopočteno z rozpisu – ${rec.gp} z., ${rec.w}-${rec.d}-${rec.l}, ${rec.gf}:${rec.ga}, ${rec.pts} b. → ${st.find((r) => r.computed).rank}. místo${ok ? "" : ` (POZOR: neodpovídá očekávání ${JSON.stringify(expected)})`}`);
+    }
+    // already computed in an earlier run: report it again (the script is idempotent)
+    else if (st.some((r) => r.computed)) {
+      const r = st.find((x) => x.computed);
+      found.computed.push(`${where}: HC Lány dopočteno z rozpisu – ${r.gp} z., ${r.w}-${r.d}-${r.l}, ${r.gf}:${r.ga}, ${r.pts} b. → ${r.rank}. místo`);
     }
   }
   if (JSON.stringify(season) !== before) await writeFile(path, `${JSON.stringify(season, null, 2)}\n`);

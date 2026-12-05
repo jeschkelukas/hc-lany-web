@@ -19,7 +19,7 @@ export async function readPage(url) {
   const doc = parse(r.text);
   const article = find(doc, "div.article") || doc;
   const area = find(article, "div.editor-area");
-  const h2 = find(article, "span.span-a-title") || find(article, "h2");
+  const h2 = find(article, "span.span-a-title");
   const og = findAll(doc, "meta").find((m) => m.attrs.property === "og:title");
   const titleTag = find(doc, "title");
   let title = h2 ? text(h2) : "";

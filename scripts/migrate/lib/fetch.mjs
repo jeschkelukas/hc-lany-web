@@ -11,6 +11,9 @@ export const CACHE_DIR = join(ROOT, ".cache", "estranky");
 const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
 const DELAY_MS = 1100;
+// MIGRATE_OFFLINE=1: serve only from the cache, never touch the network (uncached URLs fail
+// with status 0 and are not cached), e.g. to re-parse while another run is downloading.
+const OFFLINE = process.env.MIGRATE_OFFLINE === "1";
 
 let lastHit = 0;
 let chain = Promise.resolve();
@@ -39,6 +42,10 @@ export function fetchCached(url, { binary = false } = {}) {
       const buffer = meta.ok ? await readFile(base + ".body") : Buffer.alloc(0);
       stats.cached++;
       return { ...meta, buffer };
+    }
+    if (OFFLINE) {
+      stats.failed.push({ url, status: "offline" });
+      return { ok: false, status: 0, contentType: "", url, buffer: Buffer.alloc(0) };
     }
     const wait = lastHit + DELAY_MS - Date.now();
     if (wait > 0) await sleep(wait);

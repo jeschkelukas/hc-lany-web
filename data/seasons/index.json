@@ -1,0 +1,128 @@
+[
+  {
+    "id": "2006-07",
+    "label": "2006/07",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2006_2007.html"
+  },
+  {
+    "id": "2007-08",
+    "label": "2007/08",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2007_2008.html"
+  },
+  {
+    "id": "2008-09",
+    "label": "2008/09",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2008_2009.html"
+  },
+  {
+    "id": "2009-10",
+    "label": "2009/10",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2009_2010.html"
+  },
+  {
+    "id": "2010-11",
+    "label": "2010/11",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2010-2011.html"
+  },
+  {
+    "id": "2011-12",
+    "label": "2011/12",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2011-2012.html"
+  },
+  {
+    "id": "2012-13",
+    "label": "2012/13",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2012-2013.html"
+  },
+  {
+    "id": "2013-14",
+    "label": "2013/14",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2013-2014.html"
+  },
+  {
+    "id": "2014-15",
+    "label": "2014/15",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2014-2015.html"
+  },
+  {
+    "id": "2015-16",
+    "label": "2015/16",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2015-2016.html"
+  },
+  {
+    "id": "2016-17",
+    "label": "2016/17",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2016-2017.html"
+  },
+  {
+    "id": "2017-18",
+    "label": "2017/18",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2017-2018.html"
+  },
+  {
+    "id": "2018-19",
+    "label": "2018/19",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2018-2019.html"
+  },
+  {
+    "id": "2019-20",
+    "label": "2019/20",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2019-2020.html"
+  },
+  {
+    "id": "2020-21",
+    "label": "2020/21",
+    "status": "cancelled",
+    "note": "Sezóna se neodehrála kvůli pandemii covid-19."
+  },
+  {
+    "id": "2021-22",
+    "label": "2021/22",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2021-2022.html"
+  },
+  {
+    "id": "2022-23",
+    "label": "2022/23",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2022-2023.html"
+  },
+  {
+    "id": "2023-24",
+    "label": "2023/24",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2023-2024.html"
+  },
+  {
+    "id": "2024-25",
+    "label": "2024/25",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2024-2025.html"
+  },
+  {
+    "id": "2025-26",
+    "label": "2025/26",
+    "status": "archived",
+    "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2025-2026.html"
+  },
+  {
+    "id": "2026-27",
+    "label": "2026/27",
+    "status": "current",
+    "note": "Aktuální sezóna – data z GameStats."
+  }
+]

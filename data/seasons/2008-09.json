@@ -1,0 +1,2050 @@
+{
+  "id": "2008-09",
+  "label": "2008/09",
+  "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2008_2009.html",
+  "competitions": [
+    {
+      "id": "a",
+      "team": "HC Lány A",
+      "league": "Meziokresní přebor",
+      "matches": [
+        {
+          "round": null,
+          "date": "2008-11-09",
+          "time": "13:45",
+          "home": "HC Lány",
+          "away": "HC Důl",
+          "score": [
+            8,
+            6
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "8:6"
+        },
+        {
+          "round": null,
+          "date": "2008-11-16",
+          "time": "13:30",
+          "home": "HC Lány",
+          "away": "TOS Žebrák",
+          "score": [
+            9,
+            1
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "9:1"
+        },
+        {
+          "round": null,
+          "date": "2008-11-30",
+          "time": "13:45",
+          "home": "HC Lány",
+          "away": "Velc Žilina",
+          "score": [
+            8,
+            4
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "8:4"
+        },
+        {
+          "round": null,
+          "date": "2008-12-07",
+          "time": "14:30",
+          "home": "SKP Beroun",
+          "away": "HC Lány",
+          "score": [
+            4,
+            2
+          ],
+          "scoreNote": null,
+          "venue": "ZS Beroun",
+          "rawResult": "4:2"
+        },
+        {
+          "round": null,
+          "date": "2008-12-14",
+          "time": "13:30",
+          "home": "HC Důl",
+          "away": "HC Lány",
+          "score": [
+            1,
+            8
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "1:8"
+        },
+        {
+          "round": null,
+          "date": "2008-12-20",
+          "time": "18:30",
+          "home": "TOS Žebrák",
+          "away": "HC Lány",
+          "score": [
+            3,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "ZS Hořovice",
+          "rawResult": "3:3"
+        },
+        {
+          "round": null,
+          "date": "2009-01-11",
+          "time": "13:30",
+          "home": "Velc Žilina",
+          "away": "HC Lány",
+          "score": [
+            2,
+            10
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "2:10"
+        },
+        {
+          "round": null,
+          "date": "2009-01-18",
+          "time": "13:30",
+          "home": "HC Lány",
+          "away": "SKP Beroun",
+          "score": [
+            6,
+            0
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "6:0"
+        },
+        {
+          "round": null,
+          "date": "2009-01-24",
+          "time": "16:15",
+          "home": "HC Lány",
+          "away": "HK Příbram B",
+          "score": [
+            10,
+            8
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "10:8"
+        },
+        {
+          "round": null,
+          "date": "2009-02-01",
+          "time": "19:00",
+          "home": "HC Lány",
+          "away": "Sp. Hořovice",
+          "score": [
+            2,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "2:3"
+        },
+        {
+          "round": null,
+          "date": "2009-02-07",
+          "time": "18:30",
+          "home": "HK Příbram A",
+          "away": "HC Lány",
+          "score": [
+            5,
+            4
+          ],
+          "scoreNote": null,
+          "venue": "ZS Příbram",
+          "rawResult": "5:4"
+        },
+        {
+          "round": null,
+          "date": "2009-02-14",
+          "time": "18:30",
+          "home": "HK Příbram B",
+          "away": "HC Lány",
+          "score": [
+            1,
+            7
+          ],
+          "scoreNote": null,
+          "venue": "ZS Příbram",
+          "rawResult": "1:7"
+        },
+        {
+          "round": null,
+          "date": "2009-02-26",
+          "time": "20:00",
+          "home": "Sp. Hořovice",
+          "away": "HC Lány",
+          "score": null,
+          "scoreNote": null,
+          "venue": "ZS Hořovice",
+          "rawResult": ""
+        },
+        {
+          "round": null,
+          "date": "2009-03-01",
+          "time": "19:00",
+          "home": "HC Lány",
+          "away": "HK Příbram A",
+          "score": null,
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": ""
+        }
+      ],
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC Lány",
+          "gp": 8,
+          "w": 6,
+          "d": 1,
+          "l": 1,
+          "gf": 54,
+          "ga": 21,
+          "pts": 13,
+          "raw": {
+            "mužstvo": "HC Lány A",
+            "počet utkání": "8",
+            "výhry": "6",
+            "remízy": "1",
+            "prohry": "1",
+            "skóre": "54:21",
+            "body": "13"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "HC SKP Beroun",
+          "gp": 8,
+          "w": 5,
+          "d": 0,
+          "l": 3,
+          "gf": 23,
+          "ga": 26,
+          "pts": 10,
+          "raw": {
+            "mužstvo": "HC SKP Beroun",
+            "počet utkání": "8",
+            "výhry": "5",
+            "remízy": "0",
+            "prohry": "3",
+            "skóre": "23:26",
+            "body": "10"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "Sp.TOS Žebrák",
+          "gp": 8,
+          "w": 4,
+          "d": 1,
+          "l": 3,
+          "gf": 38,
+          "ga": 31,
+          "pts": 9,
+          "raw": {
+            "mužstvo": "Sp.TOS Žebrák",
+            "počet utkání": "8",
+            "výhry": "4",
+            "remízy": "1",
+            "prohry": "3",
+            "skóre": "38:31",
+            "body": "9"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HC Důl Kladno",
+          "gp": 8,
+          "w": 4,
+          "d": 0,
+          "l": 4,
+          "gf": 31,
+          "ga": 35,
+          "pts": 8,
+          "raw": {
+            "mužstvo": "HC Důl Kladno",
+            "počet utkání": "8",
+            "výhry": "4",
+            "remízy": "0",
+            "prohry": "4",
+            "skóre": "31:35",
+            "body": "8"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "Velc Žilina",
+          "gp": 8,
+          "w": 0,
+          "d": 0,
+          "l": 8,
+          "gf": 21,
+          "ga": 54,
+          "pts": 0,
+          "raw": {
+            "mužstvo": "Velc Žilina",
+            "počet utkání": "8",
+            "výhry": "0",
+            "remízy": "0",
+            "prohry": "8",
+            "skóre": "21:54",
+            "body": "0"
+          }
+        }
+      ],
+      "scoring": null,
+      "goalies": null,
+      "roster": null,
+      "trainings": null,
+      "extraTables": [
+        {
+          "title": "Průběžné umístění",
+          "columns": [
+            "mužstvo",
+            "počet utkání",
+            "výhry",
+            "remízy",
+            "prohry",
+            "skóre",
+            "body"
+          ],
+          "rows": [
+            [
+              "Sp.Hořovice",
+              "10",
+              "8",
+              "0",
+              "2",
+              "41:24",
+              "16"
+            ],
+            [
+              "Sp.TOS Žebrák",
+              "10",
+              "6",
+              "2",
+              "2",
+              "40:36",
+              "14"
+            ],
+            [
+              "HK Příbram A",
+              "10",
+              "6",
+              "1",
+              "3",
+              "41:35",
+              "13"
+            ],
+            [
+              "HC Lány A",
+              "10",
+              "4",
+              "1",
+              "5",
+              "43:29",
+              "9"
+            ],
+            [
+              "HC SKP Beroun",
+              "10",
+              "3",
+              "0",
+              "7",
+              "28:43",
+              "6"
+            ],
+            [
+              "HK Příbram B",
+              "10",
+              "1",
+              "0",
+              "9",
+              "30:55",
+              "2"
+            ]
+          ]
+        },
+        {
+          "title": "kolo",
+          "columns": [],
+          "rows": [
+            [
+              "jméno a příjmení",
+              "1.",
+              "2.",
+              "3.",
+              "4.",
+              "5.",
+              "6.",
+              "7.",
+              "8.",
+              "9.",
+              "10.",
+              "celkem"
+            ],
+            [
+              "Michl Ondřej",
+              "2",
+              "3",
+              "",
+              "",
+              "2",
+              "",
+              "",
+              "",
+              "",
+              "2",
+              "9"
+            ],
+            [
+              "Rebeka Radek",
+              "",
+              "",
+              "",
+              "2",
+              "",
+              "",
+              "1",
+              "",
+              "4",
+              "2",
+              "9"
+            ],
+            [
+              "Husák Ladislav",
+              "1",
+              "2",
+              "",
+              "1",
+              "",
+              "",
+              "",
+              "",
+              "1",
+              "",
+              "5"
+            ],
+            [
+              "Slapnička Luděk",
+              "2",
+              "",
+              "",
+              "",
+              "",
+              "1",
+              "",
+              "",
+              "1",
+              "",
+              "4"
+            ],
+            [
+              "Bergmann Ivan",
+              "1",
+              "1",
+              "",
+              "",
+              "",
+              "1",
+              "",
+              "",
+              "",
+              "1",
+              "4"
+            ],
+            [
+              "Fišer Jaroslav",
+              "",
+              "1",
+              "",
+              "1",
+              "",
+              "1",
+              "",
+              "",
+              "1",
+              "",
+              "4"
+            ],
+            [
+              "Šafránek Petr",
+              "",
+              "",
+              "",
+              "2",
+              "",
+              "",
+              "1",
+              "",
+              "1",
+              "",
+              "4"
+            ],
+            [
+              "Hamouz Jiří",
+              "",
+              "1",
+              "",
+              "1",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "1",
+              "3"
+            ],
+            [
+              "Štoss Petr",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "2",
+              "",
+              "",
+              "1",
+              "",
+              "3"
+            ],
+            [
+              "Dvořák",
+              "2",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "2"
+            ],
+            [
+              "Jirásek Jan",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "1",
+              "",
+              "",
+              "1",
+              "",
+              "2"
+            ],
+            [
+              "Štross Martin",
+              "",
+              "1",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "1"
+            ],
+            [
+              "Kožíšek",
+              "",
+              "",
+              "",
+              "1",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "1"
+            ],
+            [
+              "Suchánek Václav",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "1",
+              "",
+              "",
+              "",
+              "",
+              "1"
+            ],
+            [
+              "Kestner Jan",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "1",
+              "",
+              "",
+              "",
+              "",
+              "1"
+            ],
+            [
+              "Kindl Jan",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "1",
+              "",
+              "",
+              "",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "standingsNote": "KONEČNÁ TABULKA MOP",
+      "notes": "### Přehled vstřelených branek\n\n**Přehled vstřelených branek HC Lány A v základní části MOP Kladno - Beroun v sezóně 2008/2009**"
+    },
+    {
+      "id": "b",
+      "team": "HC Lány B",
+      "league": "AMHL Slaný",
+      "matches": [
+        {
+          "round": null,
+          "date": "2008-10-05",
+          "time": "10:15",
+          "home": "B.Angels/Č.Jestřábi",
+          "away": "HC Lány",
+          "score": [
+            2,
+            1
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "2:1"
+        },
+        {
+          "round": null,
+          "date": "2008-10-12",
+          "time": "19:30",
+          "home": "HC Lány",
+          "away": "SKI Čnes",
+          "score": [
+            3,
+            2
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "3:2"
+        },
+        {
+          "round": null,
+          "date": "2008-11-02",
+          "time": "19:30",
+          "home": "HC Lány",
+          "away": "Super - Bazar",
+          "score": [
+            3,
+            10
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "3:10"
+        },
+        {
+          "round": null,
+          "date": "2008-11-09",
+          "time": "19:30",
+          "home": "HC Lány",
+          "away": "HC Triss Kladno",
+          "score": [
+            6,
+            1
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "6:1"
+        },
+        {
+          "round": null,
+          "date": "2008-11-22",
+          "time": "15:15",
+          "home": "HC Lány",
+          "away": "HC Středokluky",
+          "score": [
+            4,
+            9
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "4:9"
+        },
+        {
+          "round": null,
+          "date": "2008-12-14",
+          "time": "20:00",
+          "home": "HC Lány",
+          "away": "HC Nové Strašecí",
+          "score": [
+            3,
+            4
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "3:4"
+        },
+        {
+          "round": null,
+          "date": "2009-01-11",
+          "time": "14:15",
+          "home": "HC Lány",
+          "away": "HC Triss Kladno",
+          "score": [
+            4,
+            7
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "4:7"
+        },
+        {
+          "round": null,
+          "date": "2009-01-17",
+          "time": "11:15",
+          "home": "B.Angels/Č.Jestřábi",
+          "away": "HC Lány",
+          "score": [
+            4,
+            8
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "4:8"
+        },
+        {
+          "round": null,
+          "date": "2009-02-01",
+          "time": "12:00",
+          "home": "HC Lány",
+          "away": "HC Středokluky",
+          "score": [
+            2,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "2:3"
+        },
+        {
+          "round": null,
+          "date": "2009-02-15",
+          "time": "14:45",
+          "home": "HC Nové Strašecí",
+          "away": "HC Lány",
+          "score": [
+            1,
+            9
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "1:9"
+        },
+        {
+          "round": null,
+          "date": "2009-02-22",
+          "time": "13:15",
+          "home": "HC Lány",
+          "away": "SKI Čnes",
+          "score": [
+            4,
+            4
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "4:4"
+        },
+        {
+          "round": null,
+          "date": "2009-03-01",
+          "time": "18:30",
+          "home": "HC Lány",
+          "away": "Super - Bazar",
+          "score": [
+            3,
+            8
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "3:8"
+        },
+        {
+          "round": null,
+          "date": "2009-03-08",
+          "time": "12:45",
+          "home": "HC Lány",
+          "away": "HC Triss Kladno",
+          "score": [
+            5,
+            5
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "5:5"
+        },
+        {
+          "round": null,
+          "date": "2009-03-14",
+          "time": "14:15",
+          "home": "B.Angels/Č.Jestřábi",
+          "away": "HC Lány",
+          "score": [
+            2,
+            7
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "2:7"
+        },
+        {
+          "round": null,
+          "date": "2009-03-22",
+          "time": "14:15",
+          "home": "HC Lány",
+          "away": "SKI Čnes",
+          "score": [
+            4,
+            1
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "4:1"
+        },
+        {
+          "round": null,
+          "date": "2009-04-26",
+          "time": "18:00",
+          "home": "HC Nové Strašecí",
+          "away": "HC Lány",
+          "score": [
+            4,
+            1
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "4:1"
+        },
+        {
+          "round": null,
+          "date": "2009-05-03",
+          "time": "18:00",
+          "home": "Super - Bazar",
+          "away": "HC Lány",
+          "score": [
+            10,
+            2
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "10:2"
+        },
+        {
+          "round": null,
+          "date": "2009-05-09",
+          "time": "12:45",
+          "home": "HC Lány",
+          "away": "HC Středokluky",
+          "score": [
+            6,
+            9
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "6:9"
+        }
+      ],
+      "standings": null,
+      "scoring": [
+        {
+          "rank": null,
+          "name": "Ivan Bergmann",
+          "nameRaw": "Bergmann Ivan",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 4,
+          "a": 1,
+          "pts": 5,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Bratrů",
+          "nameRaw": "Bratrů Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 13,
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Josef Černý",
+          "nameRaw": "Černý Josef",
+          "number": null,
+          "position": null,
+          "gp": 17,
+          "g": 4,
+          "a": 4,
+          "pts": 8,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Jiří Dolhý",
+          "nameRaw": "Dolhý Jiří",
+          "number": null,
+          "position": null,
+          "gp": 2,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Milan Hořejší",
+          "nameRaw": "Hořejší Milan",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 2,
+          "a": 6,
+          "pts": 8,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Jan Jirásek",
+          "nameRaw": "Jirásek Jan",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 2,
+          "a": 6,
+          "pts": 8,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Radek Jirkovský",
+          "nameRaw": "Jirkovský Radek",
+          "number": null,
+          "position": null,
+          "gp": 14,
+          "g": 6,
+          "a": 3,
+          "pts": 9,
+          "pim": 14
+        },
+        {
+          "rank": null,
+          "name": "Michal Kolísek",
+          "nameRaw": "Kolísek Michal",
+          "number": null,
+          "position": null,
+          "gp": 11,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Milan Kos",
+          "nameRaw": "Kos Milan",
+          "number": null,
+          "position": null,
+          "gp": 14,
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "pim": 9
+        },
+        {
+          "rank": null,
+          "name": "Vladimír Kos",
+          "nameRaw": "Kos Vladimír",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "David Kotek",
+          "nameRaw": "Kotek David",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 2,
+          "a": 0,
+          "pts": 2,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "František Kuna",
+          "nameRaw": "Kuna František",
+          "number": null,
+          "position": null,
+          "gp": 8,
+          "g": 5,
+          "a": 3,
+          "pts": 8,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Aleš Lomberský",
+          "nameRaw": "Lomberský Aleš",
+          "number": null,
+          "position": null,
+          "gp": 18,
+          "g": 2,
+          "a": 5,
+          "pts": 7,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Lomberský",
+          "nameRaw": "Lomberský Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 11,
+          "g": 4,
+          "a": 1,
+          "pts": 5,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Petr Maňkoš",
+          "nameRaw": "Maňkoš Petr",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Ondřej Máslo",
+          "nameRaw": "Máslo Ondřej",
+          "number": null,
+          "position": null,
+          "gp": 18,
+          "g": 22,
+          "a": 7,
+          "pts": 29,
+          "pim": 20
+        },
+        {
+          "rank": null,
+          "name": "Milan Melen",
+          "nameRaw": "Melen Milan",
+          "number": null,
+          "position": null,
+          "gp": 10,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Martin Náprstek",
+          "nameRaw": "Náprstek Martin",
+          "number": null,
+          "position": null,
+          "gp": 15,
+          "g": 2,
+          "a": 1,
+          "pts": 3,
+          "pim": 18
+        },
+        {
+          "rank": null,
+          "name": "Luboš Novák",
+          "nameRaw": "Novák Luboš",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Lukáš Petrus",
+          "nameRaw": "Petrus Lukáš",
+          "number": null,
+          "position": null,
+          "gp": 0,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Michal Prokop",
+          "nameRaw": "Prokop Michal",
+          "number": null,
+          "position": null,
+          "gp": 15,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "pim": 10
+        },
+        {
+          "rank": null,
+          "name": "Miloslav Prokop",
+          "nameRaw": "Prokop Miloslav",
+          "number": null,
+          "position": null,
+          "gp": 13,
+          "g": 3,
+          "a": 3,
+          "pts": 6,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Otto Rudovský",
+          "nameRaw": "Rudovský Otto",
+          "number": null,
+          "position": null,
+          "gp": 6,
+          "g": 1,
+          "a": 4,
+          "pts": 5,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Václav Soukup",
+          "nameRaw": "Soukup Václav",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 6,
+          "a": 4,
+          "pts": 10,
+          "pim": 29
+        },
+        {
+          "rank": null,
+          "name": "Jiří Švácha ml.",
+          "nameRaw": "Švácha Jiří ml.",
+          "number": null,
+          "position": null,
+          "gp": 6,
+          "g": 4,
+          "a": 1,
+          "pts": 5,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Martin Taraba",
+          "nameRaw": "Taraba Martin",
+          "number": null,
+          "position": null,
+          "gp": 11,
+          "g": 1,
+          "a": 4,
+          "pts": 5,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Petr Vonásek",
+          "nameRaw": "Vonásek Petr",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Petr Wostl",
+          "nameRaw": "Wostl Petr",
+          "number": null,
+          "position": null,
+          "gp": 11,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        }
+      ],
+      "goalies": null,
+      "roster": [
+        {
+          "name": "Ivan Bergmann",
+          "nameRaw": "Bergmann Ivan",
+          "number": "20",
+          "position": "Obránce",
+          "stick": "L"
+        },
+        {
+          "name": "Tomáš Bratrů",
+          "nameRaw": "Bratrů Tomáš",
+          "number": "18",
+          "position": "Obránce",
+          "stick": "P"
+        },
+        {
+          "name": "Josef Černý",
+          "nameRaw": "Černý Josef",
+          "number": "17",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Milan Hořejší",
+          "nameRaw": "Hořejší Milan",
+          "number": "6",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Jan Jirásek",
+          "nameRaw": "Jirásek Jan",
+          "number": "15",
+          "position": "Obránce",
+          "stick": "P"
+        },
+        {
+          "name": "Radek Jirkovský",
+          "nameRaw": "Jirkovský Radek",
+          "number": "12",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Michal Kolísek",
+          "nameRaw": "Kolísek Michal",
+          "number": "25",
+          "position": "gólman",
+          "stick": "L"
+        },
+        {
+          "name": "Milan Kos",
+          "nameRaw": "Kos Milan",
+          "number": "9",
+          "position": "Obránce",
+          "stick": "L"
+        },
+        {
+          "name": "Vladimír Kos",
+          "nameRaw": "Kos Vladimír",
+          "number": "16",
+          "position": "Obránce",
+          "stick": "L"
+        },
+        {
+          "name": "David Kotek",
+          "nameRaw": "Kotek David",
+          "number": "21",
+          "position": "Útočník",
+          "stick": "P"
+        },
+        {
+          "name": "František Kuna",
+          "nameRaw": "Kuna František",
+          "number": "19",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Aleš Lomberský",
+          "nameRaw": "Lomberský Aleš",
+          "number": "8",
+          "position": "Obránce",
+          "stick": "P"
+        },
+        {
+          "name": "Tomáš Lomberský",
+          "nameRaw": "Lomberský Tomáš",
+          "number": "13",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Petr Maňkoš",
+          "nameRaw": "Maňkoš Petr",
+          "number": "10",
+          "position": "Útočník",
+          "stick": "P"
+        },
+        {
+          "name": "Ondřej Máslo",
+          "nameRaw": "Máslo Ondřej",
+          "number": "23",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Milan Melen",
+          "nameRaw": "Melen Milan",
+          "number": "14",
+          "position": "Útočník",
+          "stick": "P"
+        },
+        {
+          "name": "Martin Náprstek",
+          "nameRaw": "Náprstek Martin",
+          "number": "11",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Luboš Novák",
+          "nameRaw": "Novák Luboš",
+          "number": "1",
+          "position": "gólman",
+          "stick": "L"
+        },
+        {
+          "name": "Lukáš Petrus",
+          "nameRaw": "Petrus Lukáš",
+          "number": "4",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Michal Prokop",
+          "nameRaw": "Prokop Michal",
+          "number": "24",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Miloslav Prokop",
+          "nameRaw": "Prokop Miloslav",
+          "number": "22",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Václav Soukup",
+          "nameRaw": "Soukup Václav",
+          "number": "7",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Jiří Švácha",
+          "nameRaw": "Švácha Jiří",
+          "number": "5",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Martin Taraba",
+          "nameRaw": "Taraba Martin",
+          "number": "3",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Petr Wostl",
+          "nameRaw": "Wostl Petr",
+          "number": "2",
+          "position": "gólman",
+          "stick": "L"
+        }
+      ],
+      "trainings": null,
+      "extraTables": [],
+      "attachments": [
+        {
+          "title": "průběžné umístění",
+          "url": "http://www.amhl.info/amhl.php?idsezony=9"
+        }
+      ]
+    },
+    {
+      "id": "zaci",
+      "team": "HC Lány žáci",
+      "league": "Meziokresní přebor",
+      "matches": [
+        {
+          "round": "2. turnaj",
+          "date": "2008-12-20",
+          "time": "09:00",
+          "home": "Kralovice",
+          "away": "HC Lány",
+          "score": [
+            1,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "ZS Hořovice",
+          "rawResult": "1:3",
+          "periods": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "note": "výsledek z PDF 2. turnaj"
+        },
+        {
+          "round": "2. turnaj",
+          "date": "2008-12-20",
+          "time": "10:00",
+          "home": "Žebrák",
+          "away": "HC Lány",
+          "score": [
+            2,
+            10
+          ],
+          "scoreNote": null,
+          "venue": "ZS Hořovice",
+          "rawResult": "2:10",
+          "periods": [
+            [
+              2,
+              1
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "note": "výsledek z PDF 2. turnaj"
+        },
+        {
+          "round": "2. turnaj",
+          "date": "2008-12-20",
+          "time": "13:00",
+          "home": "HC Lány",
+          "away": "Hořovice",
+          "score": [
+            5,
+            0
+          ],
+          "scoreNote": "kont.",
+          "venue": "ZS Hořovice",
+          "rawResult": "5:0 kont.",
+          "note": "výsledek z PDF 2. turnaj"
+        },
+        {
+          "round": "3. turnaj",
+          "date": "2009-01-10",
+          "time": "09:00",
+          "home": "HC Lány",
+          "away": "Kralovice",
+          "score": [
+            2,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "ZS Hořovice",
+          "rawResult": "2:3",
+          "periods": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "note": "výsledek z PDF 3. turnaj"
+        },
+        {
+          "round": "3. turnaj",
+          "date": "2009-01-10",
+          "time": "11:00",
+          "home": "Berounské Lvice",
+          "away": "HC Lány",
+          "score": [
+            2,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "ZS Hořovice",
+          "rawResult": "2:3",
+          "periods": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "note": "výsledek z PDF 3. turnaj"
+        },
+        {
+          "round": "3. turnaj",
+          "date": "2009-01-10",
+          "time": "12:00",
+          "home": "HC Lány",
+          "away": "Hořovice",
+          "score": [
+            2,
+            5
+          ],
+          "scoreNote": null,
+          "venue": "ZS Hořovice",
+          "rawResult": "2:5",
+          "periods": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "note": "výsledek z PDF 3. turnaj"
+        },
+        {
+          "round": "4. turnaj",
+          "date": "2009-01-24",
+          "time": "09:00",
+          "home": "HC Lány",
+          "away": "Žebrák",
+          "score": [
+            2,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "ZS Hořovice",
+          "rawResult": "2:3",
+          "periods": [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "note": "výsledek z PDF 4. turnaj"
+        },
+        {
+          "round": "4. turnaj",
+          "date": "2009-01-24",
+          "time": "11:00",
+          "home": "Berounské Lvice",
+          "away": "HC Lány",
+          "score": [
+            5,
+            2
+          ],
+          "scoreNote": null,
+          "venue": "ZS Hořovice",
+          "rawResult": "5:2",
+          "periods": [
+            [
+              3,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "note": "výsledek z PDF 4. turnaj"
+        },
+        {
+          "round": "4. turnaj",
+          "date": "2009-01-24",
+          "time": "12:00",
+          "home": "HC Lány",
+          "away": "Hořovice",
+          "score": [
+            4,
+            2
+          ],
+          "scoreNote": null,
+          "venue": "ZS Hořovice",
+          "rawResult": "4:2",
+          "periods": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "note": "výsledek z PDF 4. turnaj"
+        }
+      ],
+      "standings": null,
+      "scoring": null,
+      "goalies": null,
+      "roster": [
+        {
+          "name": "Tibor Beluš",
+          "nameRaw": "Beluš Tibor",
+          "number": "8",
+          "position": "Obránce"
+        },
+        {
+          "name": "Ondřej Brádka",
+          "nameRaw": "Brádka Ondřej",
+          "number": "18",
+          "position": "Útočník"
+        },
+        {
+          "name": "David Čerman",
+          "nameRaw": "Čerman David",
+          "number": "15",
+          "position": "Obránce"
+        },
+        {
+          "name": "Jan Doskočil",
+          "nameRaw": "Doskočil Jan",
+          "number": "3",
+          "position": "Brankář"
+        },
+        {
+          "name": "Petr Havlíček",
+          "nameRaw": "Havlíček Petr",
+          "number": "9",
+          "position": "Útočník"
+        },
+        {
+          "name": "Michal Hlavatý",
+          "nameRaw": "HlavatýMichal",
+          "number": "17",
+          "position": "Útočník"
+        },
+        {
+          "name": "Miloš Jelínek",
+          "nameRaw": "Jelínek Miloš",
+          "number": "11",
+          "position": "Obránce"
+        },
+        {
+          "name": "Daniel Jirkovský",
+          "nameRaw": "Jirkovský Daniel",
+          "number": "12",
+          "position": "Útočník"
+        },
+        {
+          "name": "Luboš Jungmann",
+          "nameRaw": "Jungmann Luboš",
+          "number": "10",
+          "position": "Útočník"
+        },
+        {
+          "name": "David Keller",
+          "nameRaw": "Keller David",
+          "number": "20",
+          "position": "Útočník"
+        },
+        {
+          "name": "Tomáš Masák",
+          "nameRaw": "Masák Tomáš",
+          "number": "13",
+          "position": "Obránce"
+        },
+        {
+          "name": "Petr Mašek",
+          "nameRaw": "Mašek Petr",
+          "number": "2",
+          "position": "Brankář"
+        },
+        {
+          "name": "Michal Moravec",
+          "nameRaw": "Moravec Michal",
+          "number": "7",
+          "position": "Útočník"
+        },
+        {
+          "name": "Jakub Ondřej",
+          "nameRaw": "Ondřej Jakub",
+          "number": "4",
+          "position": "Útočník"
+        },
+        {
+          "name": "Štefan Rigo",
+          "nameRaw": "Rigo Štefan",
+          "number": "6",
+          "position": "Útočník"
+        },
+        {
+          "name": "Jan Sedláček",
+          "nameRaw": "Sedláček Jan",
+          "number": "5",
+          "position": "Útočník"
+        },
+        {
+          "name": "Tomáš Švácha",
+          "nameRaw": "Švácha Tomáš",
+          "number": "16",
+          "position": "Obránce"
+        },
+        {
+          "name": "David Balog",
+          "nameRaw": "Balog David",
+          "number": "19",
+          "position": null
+        },
+        {
+          "name": "Patrik Zuzjak",
+          "nameRaw": "Zuzjak Patrik",
+          "number": "1",
+          "position": "Brankář"
+        }
+      ],
+      "trainings": null,
+      "extraTables": [
+        {
+          "title": "Rozpis turnaje žáků",
+          "columns": [],
+          "rows": [
+            [
+              "",
+              "datum konání",
+              "začátek turnaje",
+              "místo konání"
+            ],
+            [
+              "1. turnaj",
+              "6.12.2008",
+              "8:00",
+              "ZS Hořovice"
+            ],
+            [
+              "2. turnaj",
+              "20.12.2008",
+              "8:00",
+              "ZS Hořovice"
+            ],
+            [
+              "3. turnaj",
+              "10.1.2009",
+              "8:00",
+              "ZS Hořovice"
+            ],
+            [
+              "4. turnaj",
+              "24.1.2009",
+              "8:00",
+              "ZS Hořovice"
+            ]
+          ]
+        },
+        {
+          "title": "MEZIOKRESNÍ PŘEBOR ŽÁKŮ 2008 / 2009",
+          "columns": [],
+          "rows": [
+            [
+              "1. TURNAJ 6.12.2008 - ZS Hořovice",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Pořadatel turnaje : Spartak Žebrák",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Fotogelerie: / 1.LHC Kralovice / Berounské Lvice / Spartak Žebrák",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "Meziokresní přebor žáků 2008/2009",
+              "",
+              "Spartak Žebrák",
+              "1.LHC Kralovice",
+              "HC Lány",
+              "Berounské Lvice",
+              "SKORE",
+              "BODY",
+              "POŘADÍ"
+            ],
+            [
+              "1",
+              "Spartak Žebrák",
+              "",
+              "",
+              "0:6",
+              "3:2",
+              "5:4",
+              "8:12",
+              "4",
+              "1"
+            ],
+            [
+              "2",
+              "1.LHC Kralovice",
+              "",
+              "6:0",
+              "",
+              "2:2",
+              "0:3",
+              "8:5",
+              "3",
+              "3"
+            ],
+            [
+              "3",
+              "HC Lány",
+              "",
+              "2:3",
+              "2:2",
+              "",
+              "2:4",
+              "6:9",
+              "1",
+              "4"
+            ],
+            [
+              "4",
+              "Berounské Lvice",
+              "",
+              "4:5",
+              "3:0",
+              "4:2",
+              "",
+              "11:7",
+              "4",
+              "2"
+            ],
+            [
+              "Pořadí utkání",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "začátek",
+              "mužstva",
+              "",
+              "",
+              "",
+              "výsledek",
+              "třetiny",
+              "",
+              ""
+            ],
+            [
+              "1.",
+              "8:00",
+              "Spartak Žebrák : Berounské Lvice",
+              "",
+              "",
+              "",
+              "5:4",
+              "0:2",
+              "1:0",
+              "4:2"
+            ],
+            [
+              "2.",
+              "9:00",
+              "1.LHC Kralovice : HC Lány",
+              "",
+              "",
+              "",
+              "2:2",
+              "2:2",
+              "0:0",
+              "0:0"
+            ],
+            [
+              "3.",
+              "10:00",
+              "Berounské Lvice : HC Lány",
+              "",
+              "",
+              "",
+              "4:2",
+              "0:0",
+              "2:2",
+              "2:0"
+            ],
+            [
+              "4.",
+              "11:00",
+              "Spartak Žebrák : 1.LHC Kralovice",
+              "",
+              "",
+              "",
+              "0:6",
+              "0:1",
+              "0:2",
+              "0:3"
+            ],
+            [
+              "5.",
+              "12:00",
+              "1.LHC Kralovice : Berounské Lvice",
+              "",
+              "",
+              "",
+              "0:3",
+              "0:1",
+              "0:0",
+              "0:2"
+            ],
+            [
+              "6.",
+              "13:00",
+              "HC Lány : Spartak Žebrák",
+              "",
+              "",
+              "",
+              "2:3",
+              "1:2",
+              "1:1",
+              "0:0"
+            ]
+          ]
+        }
+      ],
+      "notes": "### Rozpis tréninků\n\n**od 9:00 hod. do 10:00 hod.**\n\nSpartak Žebrák pořádá turnaj žáků.\n\n1.2.2009 - ZS Rakovník\n\nod 15:30 hod. do 19:30 hod\n\nODJEZD VE 14:30 hodin\n\n**od 9:15 hod. do 10:15 hod.**\n\n### Rozpis turnaje žáků\n\n**Odjezd na turnaje je vždy v 7:00 hodin z autobusové zastávky v Lánech na náměstí.**",
+      "attachments": [
+        {
+          "title": "2. turnaj",
+          "file": "/dokumenty/archiv/2008-09/36-2-turnaj-zaku.pdf",
+          "bytes": 72947
+        },
+        {
+          "title": "3. turnaj",
+          "file": "/dokumenty/archiv/2008-09/37-3-turnaj-zaku.pdf",
+          "bytes": 72635
+        },
+        {
+          "title": "4. turnaj",
+          "file": "/dokumenty/archiv/2008-09/40-4-turnaj-zaku.pdf",
+          "bytes": 72969
+        },
+        {
+          "title": "1.LHC Kralovice",
+          "url": "http://hclanyzaci.rajce.idnes.cz/HC_Lany_1.LHC_Kralovice_2_2/"
+        },
+        {
+          "title": "Berounské Lvice",
+          "url": "http://hclanyzaci.rajce.idnes.cz/HC_Lany_Berounske_Lvice_2_4/"
+        },
+        {
+          "title": "Spartak Žebrák",
+          "url": "http://hclanyzaci.rajce.idnes.cz/HC_Lany_Spartak_Zebrak_2_3/"
+        }
+      ]
+    }
+  ]
+}

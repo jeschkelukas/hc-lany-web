@@ -45,3 +45,26 @@ export async function saveFile(url, dest) {
 }
 
 export { copyFile };
+
+/**
+ * Best full-size URL for an estranky image. /img/mid|small|tiny/<id>/ share the photo-album id space
+ * with /img/original/<id>/, but /img/picture/<id>/ (article pictures) does NOT – an original URL built
+ * from a picture id returns an unrelated photo. The original is accepted only if its aspect ratio
+ * matches the smaller version.
+ */
+export async function bestImageUrl(src) {
+  const m = /^(https?:\/\/hclany\.estranky\.cz)\/img\/(mid|small|tiny|thumb)\/(\d+)\/(.+)$/.exec(src);
+  if (!m) return src;
+  const orig = `${m[1]}/img/original/${m[3]}/${m[4]}`;
+  const [a, b] = [await fetchCached(src, { binary: true }), await fetchCached(orig, { binary: true })];
+  if (!b.ok) return src;
+  if (!a.ok) return orig;
+  try {
+    const [ma, mb] = [await sharp(a.buffer).metadata(), await sharp(b.buffer).metadata()];
+    const ra = ma.width / ma.height;
+    const rb = mb.width / mb.height;
+    return Math.abs(ra - rb) / ra < 0.03 ? orig : src;
+  } catch {
+    return src;
+  }
+}

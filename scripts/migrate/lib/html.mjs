@@ -31,7 +31,7 @@ const NAMED = {
   bdquo: "„", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", sbquo: "‚", laquo: "«", raquo: "»", uarr: "↑",
   darr: "↓", rarr: "→", larr: "←", copy: "©", reg: "®", trade: "™", deg: "°", times: "×", divide: "÷",
   middot: "·", bull: "•", euro: "€", shy: "", zwnj: "", zwj: "", ensp: " ", emsp: " ", thinsp: " ",
-  frac12: "½", frac14: "¼", frac34: "¾", sup2: "²", sup3: "³", plusmn: "±", sect: "§", para: "¶", ordm: "º",
+  uml: "¨", frac12: "½", frac14: "¼", frac34: "¾", sup2: "²", sup3: "³", plusmn: "±", sect: "§", para: "¶", ordm: "º",
   aacute: "á", Aacute: "Á", eacute: "é", Eacute: "É", iacute: "í", Iacute: "Í", oacute: "ó", Oacute: "Ó",
   uacute: "ú", Uacute: "Ú", yacute: "ý", Yacute: "Ý", ecaron: "ě", Ecaron: "Ě", scaron: "š", Scaron: "Š",
   ccaron: "č", Ccaron: "Č", rcaron: "ř", Rcaron: "Ř", zcaron: "ž", Zcaron: "Ž", dcaron: "ď", Dcaron: "Ď",
@@ -54,7 +54,8 @@ export function decode(s) {
       return cp1252[code] ?? String.fromCodePoint(code);
     }
     if (e in NAMED) return NAMED[e];
-    unknownEntities.add(e);
+    // "&version=" in query strings or "Pa&Ha" in text are not entities; report only "&xyz;".
+    if (m.endsWith(";")) unknownEntities.add(e);
     return m;
   });
 }

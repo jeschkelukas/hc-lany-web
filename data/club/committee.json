@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Aleš Lomberský",
+    "roles": [
+      "předseda klubu",
+      "zapisovatel"
+    ],
+    "photo": "ales-lombersky.jpg"
+  },
+  {
+    "name": "Aleš Reichl",
+    "roles": [
+      "hospodář klubu"
+    ],
+    "photo": null
+  },
+  {
+    "name": "Miroslav Jirásek",
+    "roles": [
+      "člen výboru"
+    ],
+    "photo": null
+  },
+  {
+    "name": "Jaroslav Rozsypal",
+    "roles": [
+      "člen výboru"
+    ],
+    "photo": null
+  },
+  {
+    "name": "Radek Jirkovský",
+    "roles": [
+      "člen výboru"
+    ],
+    "photo": "radek-jirkovsky.jpg"
+  }
+]

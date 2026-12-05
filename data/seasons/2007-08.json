@@ -1,0 +1,963 @@
+{
+  "id": "2007-08",
+  "label": "2007/08",
+  "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2007_2008.html",
+  "competitions": [
+    {
+      "id": "a",
+      "team": "HC Lány A",
+      "league": null,
+      "matches": [
+        {
+          "round": null,
+          "date": "2007-11-04",
+          "time": "13:45",
+          "home": "V&M Ford",
+          "away": "HC Lány",
+          "score": [
+            0,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "0:3"
+        },
+        {
+          "round": null,
+          "date": "2007-11-11",
+          "time": "13:00",
+          "home": "HC Lány",
+          "away": "HC Důl",
+          "score": [
+            6,
+            5
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "6:5"
+        },
+        {
+          "round": null,
+          "date": "2007-11-18",
+          "time": "19:00",
+          "home": "HC Lány",
+          "away": "SK Velc Žilina",
+          "score": [
+            9,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "9:3"
+        },
+        {
+          "round": null,
+          "date": "2007-11-25",
+          "time": "13:30",
+          "home": "HC Lány",
+          "away": "V&M Ford",
+          "score": null,
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": ""
+        },
+        {
+          "round": null,
+          "date": null,
+          "time": null,
+          "home": "HC Důl",
+          "away": "HC Lány",
+          "score": null,
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "",
+          "note": "1.-2.12."
+        },
+        {
+          "round": null,
+          "date": null,
+          "time": null,
+          "home": "SK Velc Žilina",
+          "away": "HC Lány",
+          "score": null,
+          "scoreNote": null,
+          "venue": "ZS Kladno",
+          "rawResult": "",
+          "note": "8.-9.12."
+        }
+      ],
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC Důl",
+          "gp": 12,
+          "w": 9,
+          "d": 0,
+          "l": 3,
+          "gf": 73,
+          "ga": 36,
+          "pts": 18,
+          "raw": {
+            "pořadí": "1.",
+            "mužstvo": "HC Důl",
+            "počet zápasů": "12",
+            "výhry": "9",
+            "remízy": "0",
+            "prohry": "3",
+            "skore": "73 : 36",
+            "body": "18"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "HC Lány",
+          "gp": 12,
+          "w": 9,
+          "d": 0,
+          "l": 3,
+          "gf": 69,
+          "ga": 41,
+          "pts": 18,
+          "raw": {
+            "pořadí": "2.",
+            "mužstvo": "HC Lány",
+            "počet zápasů": "12",
+            "výhry": "9",
+            "remízy": "0",
+            "prohry": "3",
+            "skore": "69 : 41",
+            "body": "18"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "HC Ford V & M",
+          "gp": 12,
+          "w": 4,
+          "d": 0,
+          "l": 8,
+          "gf": 38,
+          "ga": 68,
+          "pts": 8,
+          "raw": {
+            "pořadí": "3.",
+            "mužstvo": "HC Ford V & M",
+            "počet zápasů": "12",
+            "výhry": "4",
+            "remízy": "0",
+            "prohry": "8",
+            "skore": "38 : 68",
+            "body": "8"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "Velc Žilina",
+          "gp": 12,
+          "w": 2,
+          "d": 0,
+          "l": 10,
+          "gf": 39,
+          "ga": 74,
+          "pts": 4,
+          "raw": {
+            "pořadí": "4.",
+            "mužstvo": "Velc Žilina",
+            "počet zápasů": "12",
+            "výhry": "2",
+            "remízy": "0",
+            "prohry": "10",
+            "skore": "39 : 74",
+            "body": "4"
+          }
+        }
+      ],
+      "scoring": null,
+      "goalies": null,
+      "roster": [
+        {
+          "name": "Tomáš Cepák",
+          "nameRaw": "Cepák Tomáš",
+          "number": null,
+          "position": "Brankář",
+          "stick": "L"
+        },
+        {
+          "name": "David Dudášik",
+          "nameRaw": "Dudášik David",
+          "number": "16",
+          "position": "Obránce",
+          "stick": "P"
+        },
+        {
+          "name": "Jaroslav Fišer",
+          "nameRaw": "Fišer Jaroslav",
+          "number": "11",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Jiří Hamouz",
+          "nameRaw": "Hamouz Jiří",
+          "number": "12",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Petr Hamouz",
+          "nameRaw": "Hamouz Petr",
+          "number": "14",
+          "position": "Obránce",
+          "stick": "L"
+        },
+        {
+          "name": "Vladislav Husák",
+          "nameRaw": "Husák Vladislav",
+          "number": "77",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Jaroslav Jeništa",
+          "nameRaw": "Jeništa Jaroslav",
+          "number": null,
+          "position": "Obránce",
+          "stick": "L"
+        },
+        {
+          "name": "Jan Jirásek",
+          "nameRaw": "Jirásek Jan",
+          "number": "55",
+          "position": "Útočník",
+          "stick": "P"
+        },
+        {
+          "name": "Jan Kestner",
+          "nameRaw": "Kestner Jan",
+          "number": "13",
+          "position": "Obránce",
+          "stick": "L"
+        },
+        {
+          "name": "Jan Kindl",
+          "nameRaw": "Kindl Jan",
+          "number": "3",
+          "position": "Obránce",
+          "stick": "P"
+        },
+        {
+          "name": "Michal Kolísek",
+          "nameRaw": "Kolísek Michal",
+          "number": null,
+          "position": "Brankář",
+          "stick": "L"
+        },
+        {
+          "name": "Radek Rebeka",
+          "nameRaw": "Rebeka Radek",
+          "number": "31",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Ivo Rybář",
+          "nameRaw": "Rybář Ivo",
+          "number": null,
+          "position": "Útočník",
+          "stick": "P"
+        },
+        {
+          "name": "Vít Rybář",
+          "nameRaw": "Rybář Vít",
+          "number": "8",
+          "position": "Útočník",
+          "stick": "P"
+        },
+        {
+          "name": "Luděk Slapnička",
+          "nameRaw": "Slapnička Luděk",
+          "number": "36",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Václav Suchánek",
+          "nameRaw": "Suchánek Václav",
+          "number": "71",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Petr Šafránek",
+          "nameRaw": "Šafránek Petr",
+          "number": "88",
+          "position": "Obránce",
+          "stick": "L"
+        },
+        {
+          "name": "Martin Štross",
+          "nameRaw": "Štross Martin",
+          "number": "15",
+          "position": "Obránce",
+          "stick": "P"
+        },
+        {
+          "name": "Petr Štross",
+          "nameRaw": "Štross Petr",
+          "number": "17",
+          "position": "Obránce",
+          "stick": "L"
+        }
+      ],
+      "trainings": null,
+      "extraTables": [],
+      "standingsNote": "KONEČNÁ TABULKA OP",
+      "notes": "### Konečná tabulka\n\nPozn.: o umístění na 1. a 2. místě rozhodly vzájemné zápasy ( body 4:4, score 17:14 pro Důl )"
+    },
+    {
+      "id": "b",
+      "team": "HC Lány B",
+      "league": "AMHL Slaný",
+      "matches": [],
+      "standings": null,
+      "scoring": [
+        {
+          "rank": null,
+          "name": "Tomáš Bratrů",
+          "nameRaw": "Bratrů Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 19,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "pim": 24
+        },
+        {
+          "rank": null,
+          "name": "Josef Černý",
+          "nameRaw": "Černý Josef",
+          "number": null,
+          "position": null,
+          "gp": 19,
+          "g": 3,
+          "a": 1,
+          "pts": 4,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Milan Hořejší",
+          "nameRaw": "Hořejší Milan",
+          "number": null,
+          "position": null,
+          "gp": 11,
+          "g": 2,
+          "a": 3,
+          "pts": 5,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Radek Jirkovský",
+          "nameRaw": "Jirkovský Radek",
+          "number": null,
+          "position": null,
+          "gp": 15,
+          "g": 4,
+          "a": 7,
+          "pts": 11,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Michal Kolísek",
+          "nameRaw": "Kolísek Michal",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Milan Kos",
+          "nameRaw": "Kos Milan",
+          "number": null,
+          "position": null,
+          "gp": 14,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "pim": 14
+        },
+        {
+          "rank": null,
+          "name": "Vladimír Kos",
+          "nameRaw": "Kos Vladimír",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 6
+        },
+        {
+          "rank": null,
+          "name": "David Kotek",
+          "nameRaw": "Kotek David",
+          "number": null,
+          "position": null,
+          "gp": 7,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "pim": 8
+        },
+        {
+          "rank": null,
+          "name": "František Kuna",
+          "nameRaw": "Kuna František",
+          "number": null,
+          "position": null,
+          "gp": 15,
+          "g": 16,
+          "a": 5,
+          "pts": 21,
+          "pim": 12
+        },
+        {
+          "rank": null,
+          "name": "Lukáš Lev",
+          "nameRaw": "Lev Lukáš",
+          "number": null,
+          "position": null,
+          "gp": 7,
+          "g": 8,
+          "a": 5,
+          "pts": 13,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Aleš Lomberský",
+          "nameRaw": "Lomberský Aleš",
+          "number": null,
+          "position": null,
+          "gp": 20,
+          "g": 4,
+          "a": 2,
+          "pts": 6,
+          "pim": 8
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Lomberský",
+          "nameRaw": "Lomberský Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 14,
+          "g": 3,
+          "a": 1,
+          "pts": 4,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Petr Maňkoš",
+          "nameRaw": "Maňkoš Petr",
+          "number": null,
+          "position": null,
+          "gp": 8,
+          "g": 4,
+          "a": 10,
+          "pts": 14,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Milan Melen",
+          "nameRaw": "Melen Milan",
+          "number": null,
+          "position": null,
+          "gp": 7,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Martin Náprstek",
+          "nameRaw": "Náprstek Martin",
+          "number": null,
+          "position": null,
+          "gp": 19,
+          "g": 2,
+          "a": 3,
+          "pts": 5,
+          "pim": 10
+        },
+        {
+          "rank": null,
+          "name": "Pavel Němec",
+          "nameRaw": "Němec Pavel",
+          "number": null,
+          "position": null,
+          "gp": 5,
+          "g": 2,
+          "a": 4,
+          "pts": 6,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Luboš Novák",
+          "nameRaw": "Novák Luboš",
+          "number": null,
+          "position": null,
+          "gp": 13,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Roman Omrai",
+          "nameRaw": "Omrai Roman",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Jiří Pergler",
+          "nameRaw": "Pergler Jiří",
+          "number": null,
+          "position": null,
+          "gp": null,
+          "g": null,
+          "a": null,
+          "pts": null,
+          "pim": null
+        },
+        {
+          "rank": null,
+          "name": "Lukáš Petrus",
+          "nameRaw": "Petrus Lukáš",
+          "number": null,
+          "position": null,
+          "gp": 6,
+          "g": 8,
+          "a": 4,
+          "pts": 12,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Michal Prokop",
+          "nameRaw": "Prokop Michal",
+          "number": null,
+          "position": null,
+          "gp": 18,
+          "g": 2,
+          "a": 1,
+          "pts": 3,
+          "pim": 16
+        },
+        {
+          "rank": null,
+          "name": "Miloslav Prokop",
+          "nameRaw": "Prokop Miloslav",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "pim": 6
+        },
+        {
+          "rank": null,
+          "name": "Karel Průša",
+          "nameRaw": "Průša Karel",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 4,
+          "a": 2,
+          "pts": 6,
+          "pim": null
+        },
+        {
+          "rank": null,
+          "name": "Václav Soukup",
+          "nameRaw": "Soukup Václav",
+          "number": null,
+          "position": null,
+          "gp": 19,
+          "g": 6,
+          "a": 3,
+          "pts": 9,
+          "pim": 8
+        },
+        {
+          "rank": null,
+          "name": "Jiří Švácha ml.",
+          "nameRaw": "Švácha Jiří ml.",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 8,
+          "a": 3,
+          "pts": 11,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Martin Taraba",
+          "nameRaw": "Taraba Martin",
+          "number": null,
+          "position": null,
+          "gp": 11,
+          "g": 2,
+          "a": 2,
+          "pts": 4,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Petr Wostl",
+          "nameRaw": "Wostl Petr",
+          "number": null,
+          "position": null,
+          "gp": 16,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        }
+      ],
+      "goalies": null,
+      "roster": [
+        {
+          "name": "Tomáš Bratrů",
+          "nameRaw": "Bratrů Tomáš",
+          "number": "18",
+          "position": "Obránce",
+          "stick": "P"
+        },
+        {
+          "name": "Josef Černý",
+          "nameRaw": "Černý Josef",
+          "number": "15",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Milan Hořejší",
+          "nameRaw": "Hořejší Milan",
+          "number": "6",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Radek Jirkovský",
+          "nameRaw": "Jirkovský Radek",
+          "number": "12",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Milan Kos",
+          "nameRaw": "Kos Milan",
+          "number": "9",
+          "position": "Obránce",
+          "stick": "L"
+        },
+        {
+          "name": "Milan Melen",
+          "nameRaw": "Melen Milan",
+          "number": "14",
+          "position": "Útočník",
+          "stick": "P"
+        },
+        {
+          "name": "David Kotek",
+          "nameRaw": "Kotek David",
+          "number": "21",
+          "position": "Útočník",
+          "stick": "P"
+        },
+        {
+          "name": "František Kuna",
+          "nameRaw": "Kuna František",
+          "number": "19",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Lukáš Lev",
+          "nameRaw": "Lev Lukáš",
+          "number": "20",
+          "position": "Útočník",
+          "stick": "P"
+        },
+        {
+          "name": "Aleš Lomberský",
+          "nameRaw": "Lomberský Aleš",
+          "number": "8",
+          "position": "Obránce",
+          "stick": "P"
+        },
+        {
+          "name": "Tomáš Lomberský",
+          "nameRaw": "Lomberský Tomáš",
+          "number": "13",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Petr Maňkoš",
+          "nameRaw": "Maňkoš Petr",
+          "number": "10",
+          "position": "Útočník",
+          "stick": "P"
+        },
+        {
+          "name": "Martin Náprstek",
+          "nameRaw": "Náprstek Martin",
+          "number": "11",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Pavel Němec",
+          "nameRaw": "Němec Pavel",
+          "number": "24",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Luboš Novák",
+          "nameRaw": "Novák Luboš",
+          "number": "1",
+          "position": "gólman",
+          "stick": "L"
+        },
+        {
+          "name": "Roman Omrai",
+          "nameRaw": "Omrai Roman",
+          "number": "16",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Michal Kolísek",
+          "nameRaw": "Kolísek Michal",
+          "number": "4",
+          "position": "gólman",
+          "stick": "L"
+        },
+        {
+          "name": "Lukáš Petrus",
+          "nameRaw": "Petrus Lukáš",
+          "number": "25",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Michal Prokop",
+          "nameRaw": "Prokop Michal",
+          "number": "22",
+          "position": "Obránce",
+          "stick": "L"
+        },
+        {
+          "name": "Miloslav Prokop",
+          "nameRaw": "Prokop Miloslav",
+          "number": "23",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Karel Průša",
+          "nameRaw": "Průša Karel",
+          "number": "17",
+          "position": "Útočník",
+          "stick": "P"
+        },
+        {
+          "name": "Václav Soukup",
+          "nameRaw": "Soukup Václav",
+          "number": "7",
+          "position": "Obránce",
+          "stick": "L"
+        },
+        {
+          "name": "Jiří Švácha",
+          "nameRaw": "Švácha Jiří",
+          "number": "5",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Martin Taraba",
+          "nameRaw": "Taraba Martin",
+          "number": "3",
+          "position": "Útočník",
+          "stick": "L"
+        },
+        {
+          "name": "Petr Wostl",
+          "nameRaw": "Wostl Petr",
+          "number": "2",
+          "position": "gólman",
+          "stick": "L"
+        }
+      ],
+      "trainings": null,
+      "extraTables": [],
+      "attachments": [
+        {
+          "title": "rozpis zápasů",
+          "url": "http://www.amhl.info/amhl.php?idsezony=8"
+        },
+        {
+          "title": "průběžné umístění",
+          "url": "http://www.amhl.info/amhl.php?idsezony=8"
+        }
+      ]
+    },
+    {
+      "id": "zaci",
+      "team": "HC Lány žáci",
+      "league": null,
+      "matches": [],
+      "standings": null,
+      "scoring": null,
+      "goalies": null,
+      "roster": [
+        {
+          "name": "Tibor Beluš",
+          "nameRaw": "Beluš Tibor",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Michal Hlavatý",
+          "nameRaw": "Hlavatý Michal",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Miloš Jelínek",
+          "nameRaw": "Jelínek Miloš",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Stanislav Jirásek",
+          "nameRaw": "Jirásek stanislav",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Daniel Jirkovský",
+          "nameRaw": "Jirkovský Daniel",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Luboš Jungman",
+          "nameRaw": "Jungman Luboš",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "David Keller",
+          "nameRaw": "Keller David",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "David Mareda",
+          "nameRaw": "Mareda David",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Tomáš Masák",
+          "nameRaw": "Masák Tomáš",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Petr Mašek",
+          "nameRaw": "Mašek petr",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Michal Moravec",
+          "nameRaw": "Moravec Michal",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Ondřej Adam",
+          "nameRaw": "Ondřej Adam",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Ondřej Jakub",
+          "nameRaw": "Ondřej Jakub",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Ondřej Putík",
+          "nameRaw": "Putík Ondřej",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Štefan Rigo",
+          "nameRaw": "Rigo Štefan",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Jan Sedláček",
+          "nameRaw": "Sedláček Jan",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Tomáš Švácha",
+          "nameRaw": "Švácha Tomáš",
+          "number": null,
+          "position": null
+        },
+        {
+          "name": "Patrik Zuzjak",
+          "nameRaw": "Zuzjak Patrik",
+          "number": null,
+          "position": null
+        }
+      ],
+      "trainings": null,
+      "extraTables": [],
+      "notes": "### Rozpis tréninků\n\n**Autobus odjíždí vždy hodinu před začátkem tréninku z autobusové zastávky v Lánech na náměstí.**\n\nod 13:30 hod. do 14:30 hod.\n\nod 9:00 hod. do 10:10 hod.\n\npřátelské utkání s TJ Tatranem Sedlčany - odjezd v 8:00 hod.\n\npřátelské utkání s HC Berounské Lvice - odjezd bude upřesněn"
+    }
+  ]
+}

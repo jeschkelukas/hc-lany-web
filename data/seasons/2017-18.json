@@ -1,0 +1,904 @@
+{
+  "id": "2017-18",
+  "label": "2017/18",
+  "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2017-2018.html",
+  "competitions": [
+    {
+      "id": "a",
+      "team": "HC Lány A",
+      "league": null,
+      "matches": [
+        {
+          "round": null,
+          "date": "2017-10-21",
+          "time": "17:30",
+          "home": "HC Lány",
+          "away": "HK Příbram 99",
+          "score": [
+            2,
+            7
+          ],
+          "scoreNote": null,
+          "venue": "Kladno",
+          "rawResult": "2:7",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---hk-pribram-99--2-7.html"
+        },
+        {
+          "round": null,
+          "date": "2017-10-28",
+          "time": "17:00",
+          "home": "Slavoj Obecnice",
+          "away": "HC Lány",
+          "score": [
+            8,
+            4
+          ],
+          "scoreNote": null,
+          "venue": "Příbram",
+          "rawResult": "8:4",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/tj-slavoj-obecnice---hc-lany-a--8-4.html"
+        },
+        {
+          "round": null,
+          "date": "2017-11-05",
+          "time": "13:45",
+          "home": "HC Lány",
+          "away": "Sokol Solopisky",
+          "score": [
+            6,
+            9
+          ],
+          "scoreNote": null,
+          "venue": "Kladno",
+          "rawResult": "6:9",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---tj-sokol-solopisky--6-9.html"
+        },
+        {
+          "round": null,
+          "date": "2017-11-11",
+          "time": "16:30",
+          "home": "SK Černošice B",
+          "away": "HC Lány",
+          "score": [
+            10,
+            0
+          ],
+          "scoreNote": null,
+          "venue": "Černošice",
+          "rawResult": "10:0",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/sk-cernosice-b---hc-lany-a---10-0.html"
+        },
+        {
+          "round": null,
+          "date": "2017-11-18",
+          "time": "12:30",
+          "home": "HC Lány",
+          "away": "Slavoj Obecnice",
+          "score": [
+            3,
+            9
+          ],
+          "scoreNote": null,
+          "venue": "Kladno",
+          "rawResult": "3:9",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---tj-slavoj-obecnice---3-9.html"
+        },
+        {
+          "round": null,
+          "date": "2017-11-25",
+          "time": "16:30",
+          "home": "HT Mníšek p. Brdy",
+          "away": "HC Lány",
+          "score": [
+            14,
+            8
+          ],
+          "scoreNote": null,
+          "venue": "Černošice",
+          "rawResult": "14.8",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/ht-mnisek-p.-brdy---hc-lany-a--14-8.html"
+        },
+        {
+          "round": null,
+          "date": "2017-12-03",
+          "time": "15:45",
+          "home": "HC Lány",
+          "away": "SK Černošice B",
+          "score": [
+            7,
+            6
+          ],
+          "scoreNote": null,
+          "venue": "Kladno",
+          "rawResult": "7:6",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---sk-cernosice-b--7-6.html"
+        },
+        {
+          "round": null,
+          "date": "2018-01-25",
+          "time": "19:00",
+          "home": "HK Příbram 99",
+          "away": "HC Lány",
+          "score": [
+            5,
+            4
+          ],
+          "scoreNote": null,
+          "venue": "Příbram",
+          "rawResult": "5:4",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-pribram-99---hc-lany-a--5-4.html"
+        },
+        {
+          "round": null,
+          "date": "2017-12-17",
+          "time": "16:30",
+          "home": "Sokol Solopisky",
+          "away": "HC Lány",
+          "score": [
+            17,
+            2
+          ],
+          "scoreNote": null,
+          "venue": "Černošice",
+          "rawResult": "17:2",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/tj-sokol-solopisky---hc-lany-a---17-2.html"
+        },
+        {
+          "round": null,
+          "date": "2018-01-06",
+          "time": "17:00",
+          "home": "Slavoj Obecnice",
+          "away": "HC Lány",
+          "score": [
+            11,
+            7
+          ],
+          "scoreNote": null,
+          "venue": "Příbram",
+          "rawResult": "11:7",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/tj-slavoj-obecnice---hc-lany-a--11-7.html"
+        },
+        {
+          "round": null,
+          "date": "2018-01-14",
+          "time": "13:45",
+          "home": "HC Lány",
+          "away": "HT Mníšek p. Brdy",
+          "score": [
+            3,
+            11
+          ],
+          "scoreNote": null,
+          "venue": "Kladno",
+          "rawResult": "3:11",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---ht-mnisek-pod-brdy-3-11.html"
+        },
+        {
+          "round": null,
+          "date": "2018-01-21",
+          "time": "19:00",
+          "home": "HC Lány",
+          "away": "HK Příbram 99",
+          "score": [
+            2,
+            4
+          ],
+          "scoreNote": null,
+          "venue": "Kladno",
+          "rawResult": "2:4",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---hk-pribram-99--2-4.html"
+        },
+        {
+          "round": null,
+          "date": "2018-01-28",
+          "time": "16:30",
+          "home": "SK Černošice B",
+          "away": "HC Lány",
+          "score": [
+            2,
+            5
+          ],
+          "scoreNote": null,
+          "venue": "Černošice",
+          "rawResult": "2:5",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/sk-cernosice-b---hc-lany-a---2-5.html"
+        },
+        {
+          "round": null,
+          "date": "2018-02-03",
+          "time": "16:30",
+          "home": "HT Mníšek p. Brdy",
+          "away": "HC Lány",
+          "score": [
+            12,
+            5
+          ],
+          "scoreNote": null,
+          "venue": "Černošice",
+          "rawResult": "12:5",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/ht-mnisek-pod-brdy---hc-lany-a--12-5.html"
+        },
+        {
+          "round": null,
+          "date": "2018-02-11",
+          "time": "13:45",
+          "home": "HC Lány",
+          "away": "Sokol Solopisky",
+          "score": [
+            5,
+            13
+          ],
+          "scoreNote": null,
+          "venue": "Kladno",
+          "rawResult": "5:13",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---tj-sokol-solopisky--5-13.html"
+        },
+        {
+          "round": null,
+          "date": "2018-03-09",
+          "time": "19:15",
+          "home": "HC Lány",
+          "away": "Slavoj Obecnice",
+          "score": [
+            14,
+            2
+          ],
+          "scoreNote": null,
+          "venue": "Kladno",
+          "rawResult": "14:2",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---tj-slavoj-obecnice---14-2.html"
+        },
+        {
+          "round": null,
+          "date": "2018-02-24",
+          "time": "17:10",
+          "home": "HT Příbram 99",
+          "away": "HC Lány",
+          "score": [
+            8,
+            5
+          ],
+          "scoreNote": null,
+          "venue": "Příbram",
+          "rawResult": "8:5",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hk-pribram---hc-lany-a--8-5.html"
+        },
+        {
+          "round": null,
+          "date": "2018-03-04",
+          "time": "13:45",
+          "home": "HC Lány",
+          "away": "SK Černošice B",
+          "score": [
+            5,
+            5
+          ],
+          "scoreNote": null,
+          "venue": "Kladno",
+          "rawResult": "5:5",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---sk-cernosice-b--5-5.html"
+        },
+        {
+          "round": null,
+          "date": "2018-03-11",
+          "time": "13:30",
+          "home": "Sokol Solopisky",
+          "away": "HC Lány",
+          "score": [
+            4,
+            9
+          ],
+          "scoreNote": null,
+          "venue": "Černošice",
+          "rawResult": "4:9",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/tj-sokol-solopisky---hc-lany-a--9-4.html"
+        },
+        {
+          "round": null,
+          "date": "2018-03-17",
+          "time": "19:15",
+          "home": "HC Lány",
+          "away": "HT Mníšek p. Brdy",
+          "score": [
+            4,
+            9
+          ],
+          "scoreNote": null,
+          "venue": "Kladno",
+          "rawResult": "4:9",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---ht-mnisek-pod-brdy--4-9.html"
+        }
+      ],
+      "standings": null,
+      "scoring": null,
+      "goalies": null,
+      "roster": null,
+      "trainings": null,
+      "extraTables": []
+    },
+    {
+      "id": "b",
+      "team": "HC Lány B",
+      "league": null,
+      "matches": [
+        {
+          "round": null,
+          "date": "2017-10-08",
+          "time": "15:00",
+          "home": "HC Ovce",
+          "away": "HC Lány",
+          "score": [
+            7,
+            2
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "7 : 2",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-ovce-kamenne-zehrovice--2-7.html"
+        },
+        {
+          "round": null,
+          "date": "2017-10-22",
+          "time": "14:15",
+          "home": "N. Strašecí",
+          "away": "HC Lány",
+          "score": [
+            11,
+            2
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "11 : 2",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---sk-viktoria-nove-straseci--2-11.html"
+        },
+        {
+          "round": null,
+          "date": "2017-10-28",
+          "time": "19:30",
+          "home": "HC Lány",
+          "away": "HC Jeneč",
+          "score": [
+            5,
+            2
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "5 : 2",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-jenec---5-2.html"
+        },
+        {
+          "round": null,
+          "date": "2017-11-05",
+          "time": "16:30",
+          "home": "HC Lány",
+          "away": "HC Rowing",
+          "score": [
+            7,
+            4
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "7 : 4",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-rowing---7-4.html"
+        },
+        {
+          "round": null,
+          "date": "2017-11-19",
+          "time": "10:45",
+          "home": "HC Lány",
+          "away": "HC SKI Čnes",
+          "score": [
+            3,
+            14
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "3 :14",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-ski-cnes--3-14.html"
+        },
+        {
+          "round": null,
+          "date": "2017-12-02",
+          "time": "20:00",
+          "home": "HC Lány",
+          "away": "HC Rowing",
+          "score": [
+            5,
+            2
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "5 : 2",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-rowing---5-2.html"
+        },
+        {
+          "round": null,
+          "date": "2017-12-17",
+          "time": "11:00",
+          "home": "HC Lány",
+          "away": "HC.B. Středokluky",
+          "score": [
+            5,
+            3
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "5 : 3",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-blue-stredokluky--5-3.html"
+        },
+        {
+          "round": null,
+          "date": "2018-01-07",
+          "time": "12:30",
+          "home": "HC Lány",
+          "away": "HC Eternal",
+          "score": [
+            3,
+            8
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "3 : 8",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-eternal---3-8.html"
+        },
+        {
+          "round": null,
+          "date": "2018-01-14",
+          "time": "17:30",
+          "home": "HC Lány",
+          "away": "HC SKI Čnes",
+          "score": [
+            4,
+            8
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "4 : 8",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-ski-cnes--4-8.html"
+        },
+        {
+          "round": null,
+          "date": "2018-01-21",
+          "time": "12:15",
+          "home": "HC Lány",
+          "away": "HC Ovce",
+          "score": [
+            1,
+            8
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "1 : 8",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-ovce-kamenne-zehrovice--1-8.html"
+        },
+        {
+          "round": null,
+          "date": "2018-01-28",
+          "time": "11:45",
+          "home": "HC Lány",
+          "away": "HC Jeneč",
+          "score": [
+            9,
+            4
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "9 : 4",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-jenec---9-4.html"
+        },
+        {
+          "round": null,
+          "date": "2018-02-03",
+          "time": "13:00",
+          "home": "HC Lány",
+          "away": "SK V. N. Strašecí",
+          "score": [
+            3,
+            1
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "3: 1",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---sk-viktoria-nove-straseci--3-1.html"
+        },
+        {
+          "round": null,
+          "date": "2018-02-25",
+          "time": "10:45",
+          "home": "HC Lány",
+          "away": "HC B. Středokluky",
+          "score": [
+            4,
+            9
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "4 : 9",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-blue-stredokluky--4-9.html"
+        },
+        {
+          "round": null,
+          "date": "2018-03-18",
+          "time": "13:15",
+          "home": "HC Lány",
+          "away": "HC Eternal",
+          "score": [
+            7,
+            19
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "7 :19",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-eternal---7-19.html"
+        }
+      ],
+      "standings": null,
+      "scoring": [
+        {
+          "rank": null,
+          "name": "Michal Benetka",
+          "nameRaw": "Benetka Michal",
+          "number": null,
+          "position": null,
+          "gp": 5,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Martin Bergman",
+          "nameRaw": "Bergman Martin",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Bratrů",
+          "nameRaw": "Bratrů Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 0,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Cepák",
+          "nameRaw": "Cepák Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 6,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "David Čerman",
+          "nameRaw": "Čerman David",
+          "number": null,
+          "position": null,
+          "gp": 8,
+          "g": 2,
+          "a": 1,
+          "pts": 3,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Josef Černý",
+          "nameRaw": "Černý Josef",
+          "number": null,
+          "position": null,
+          "gp": 13,
+          "g": 7,
+          "a": 2,
+          "pts": 9,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jakub Evan",
+          "nameRaw": "Evan Jakub",
+          "number": null,
+          "position": null,
+          "gp": 6,
+          "g": 4,
+          "a": 5,
+          "pts": 9,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Milan Hořejší",
+          "nameRaw": "Hořejší Milan",
+          "number": null,
+          "position": null,
+          "gp": 6,
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Miroslav Jelínek",
+          "nameRaw": "Jelínek Miroslav",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jan Jirásek",
+          "nameRaw": "Jirásek Jan",
+          "number": null,
+          "position": null,
+          "gp": 5,
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Daniel Jirkovský",
+          "nameRaw": "Jirkovský Daniel",
+          "number": null,
+          "position": null,
+          "gp": 9,
+          "g": 6,
+          "a": 3,
+          "pts": 9,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Radek Jirkovský",
+          "nameRaw": "Jirkovský Radek",
+          "number": null,
+          "position": null,
+          "gp": 8,
+          "g": 1,
+          "a": 4,
+          "pts": 5,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "František Kuna",
+          "nameRaw": "Kuna František",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 4,
+          "a": 0,
+          "pts": 4,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Aleš Lomberský",
+          "nameRaw": "Lomberský Aleš",
+          "number": null,
+          "position": null,
+          "gp": 14,
+          "g": 2,
+          "a": 8,
+          "pts": 10,
+          "pim": 6
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Lomberský",
+          "nameRaw": "Lomberský Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 6,
+          "g": 6,
+          "a": 0,
+          "pts": 6,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Ondřej Máslo",
+          "nameRaw": "Máslo Ondřej",
+          "number": null,
+          "position": null,
+          "gp": 2,
+          "g": 0,
+          "a": 3,
+          "pts": 3,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Martin Náprstek",
+          "nameRaw": "Náprstek Martin",
+          "number": null,
+          "position": null,
+          "gp": 12,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "pim": 11
+        },
+        {
+          "rank": null,
+          "name": "Ondřej Pilař",
+          "nameRaw": "Pilař Ondřej",
+          "number": null,
+          "position": null,
+          "gp": 7,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Michal Prokop",
+          "nameRaw": "Prokop Michal",
+          "number": null,
+          "position": null,
+          "gp": 6,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Miloslav Prokop",
+          "nameRaw": "Prokop Miloslav",
+          "number": null,
+          "position": null,
+          "gp": 8,
+          "g": 4,
+          "a": 2,
+          "pts": 6,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Otto Rudovský",
+          "nameRaw": "Rudovský Otto",
+          "number": null,
+          "position": null,
+          "gp": 10,
+          "g": 10,
+          "a": 8,
+          "pts": 18,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Václav Soukup",
+          "nameRaw": "Soukup Václav",
+          "number": null,
+          "position": null,
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jan Slánička",
+          "nameRaw": "Slánička Jan",
+          "number": null,
+          "position": null,
+          "gp": 13,
+          "g": 4,
+          "a": 2,
+          "pts": 6,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Jiří Suk",
+          "nameRaw": "Suk Jiří",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jan Šťastný",
+          "nameRaw": "Šťastný Jan",
+          "number": null,
+          "position": null,
+          "gp": 0,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jiří Švácha",
+          "nameRaw": "Švácha Jiří",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Petr Švamberg",
+          "nameRaw": "Švamberg Petr",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 2,
+          "a": 0,
+          "pts": 2,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Martin Taraba",
+          "nameRaw": "Taraba Martin",
+          "number": null,
+          "position": null,
+          "gp": 10,
+          "g": 2,
+          "a": 2,
+          "pts": 4,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Jiří Toman",
+          "nameRaw": "Toman Jiří",
+          "number": null,
+          "position": null,
+          "gp": 7,
+          "g": 1,
+          "a": 3,
+          "pts": 4,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Petr Wostl",
+          "nameRaw": "Wostl Petr",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        }
+      ],
+      "goalies": null,
+      "roster": null,
+      "trainings": null,
+      "extraTables": []
+    }
+  ]
+}

@@ -54,7 +54,7 @@ export function analyzeTable(table, { pageLabel = "", baseUrl } = {}) {
       headerIdx = i;
       break;
     }
-    if (nonEmpty.length === 1 && headerIdx < 0 && !looksLikeDataRow(data[i].cells)) titles.push(nonEmpty[0]);
+    if (nonEmpty.length === 1 && headerIdx < 0 && !looksLikeDataRow(data[i].cells) && !/(\d+|\b[IVX]+)\s*\.\s*(kolo|turnaj)/i.test(nonEmpty[0])) titles.push(nonEmpty[0]);
     else break;
   }
   const header = headerIdx >= 0 ? data[headerIdx].cells : null;
@@ -72,6 +72,7 @@ function classify(header, body, pageLabel, title) {
   const h = (header || []).map((c) => norm(c));
   const has = (re) => h.some((c) => re.test(c));
   const label = norm(pageLabel + " " + title);
+  if (/ucast|potvrz/.test(label)) return "other";
   if (header) {
     if ((has(/^domaci/) && has(/^hoste/)) || has(/kdo.*s kym/) || (h.filter((c) => c === "tym").length >= 2)) return "schedule";
     if (has(/obdrzen|prumer|uspesnost|ciste konto|nuly|chytane/)) return "goalies";

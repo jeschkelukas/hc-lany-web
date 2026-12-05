@@ -1,0 +1,1296 @@
+{
+  "id": "2021-22",
+  "label": "2021/22",
+  "sourceUrl": "https://hclany.estranky.cz/clanky/sezona-2021-2022.html",
+  "competitions": [
+    {
+      "id": "amhl-slany",
+      "team": "HC Lány",
+      "league": "AMHL Slaný",
+      "matches": [
+        {
+          "round": null,
+          "date": "2021-10-17",
+          "time": "17:30",
+          "home": "SKI Čnes",
+          "away": "HC Lány",
+          "score": [
+            7,
+            5
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "7 : 5"
+        },
+        {
+          "round": null,
+          "date": "2021-10-24",
+          "time": "16:30",
+          "home": "HC Lány",
+          "away": "Středokluky",
+          "score": [
+            3,
+            7
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "3 : 7"
+        },
+        {
+          "round": null,
+          "date": "2021-11-14",
+          "time": "14:30",
+          "home": "HC Lány",
+          "away": "Eternal",
+          "score": [
+            3,
+            17
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "3 : 17"
+        },
+        {
+          "round": null,
+          "date": "2021-11-20",
+          "time": "14:30",
+          "home": "HC Lány",
+          "away": "SKI Čnes",
+          "score": [
+            4,
+            13
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "4 : 13"
+        },
+        {
+          "round": null,
+          "date": null,
+          "time": null,
+          "home": "Středokluky",
+          "away": "HC Lány",
+          "score": null,
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": ""
+        },
+        {
+          "round": null,
+          "date": "2022-02-06",
+          "time": "11:15",
+          "home": "Eternal",
+          "away": "HC Lány",
+          "score": [
+            4,
+            9
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "4 : 9"
+        },
+        {
+          "round": null,
+          "date": "2022-02-26",
+          "time": "14:30",
+          "home": "SKI Čnes",
+          "away": "HC Lány",
+          "score": [
+            5,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "ZS Slaný",
+          "rawResult": "5 : 3"
+        }
+      ],
+      "standings": null,
+      "scoring": [
+        {
+          "rank": null,
+          "name": "Martin Bergmann",
+          "nameRaw": "Bergmann Martin",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 2,
+          "a": 0,
+          "pts": 2,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Bratrů",
+          "nameRaw": "Bratrů Tomáš",
+          "number": null,
+          "position": null,
+          "gp": null,
+          "g": null,
+          "a": null,
+          "pts": null,
+          "pim": null
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Cepák",
+          "nameRaw": "Cepák Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "David Čerman",
+          "nameRaw": "Čerman David",
+          "number": null,
+          "position": null,
+          "gp": 5,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Josef Černý",
+          "nameRaw": "Černý Josef",
+          "number": null,
+          "position": null,
+          "gp": 5,
+          "g": 2,
+          "a": 0,
+          "pts": 2,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Milan Hořejší",
+          "nameRaw": "Hořejší Milan",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Vladislav Husák",
+          "nameRaw": "Husák Vladislav",
+          "number": null,
+          "position": null,
+          "gp": 5,
+          "g": 2,
+          "a": 3,
+          "pts": 5,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Miroslav Jelínek",
+          "nameRaw": "Jelínek Miroslav",
+          "number": null,
+          "position": null,
+          "gp": null,
+          "g": null,
+          "a": null,
+          "pts": null,
+          "pim": null
+        },
+        {
+          "rank": null,
+          "name": "Jan Jirásek",
+          "nameRaw": "Jirásek Jan",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Daniel Jirkovský",
+          "nameRaw": "Jirkovský Daniel",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 3,
+          "a": 1,
+          "pts": 4,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Radek Jirkovský",
+          "nameRaw": "Jirkovský Radek",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Jan Kestner",
+          "nameRaw": "Kestner Jan",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Michal Köhler",
+          "nameRaw": "Köhler Michal",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 2,
+          "a": 2,
+          "pts": 4,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Miroslav Kožíšek",
+          "nameRaw": "Kožíšek Miroslav",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 1,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "František Kuna",
+          "nameRaw": "Kuna František",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Aleš Lomberský",
+          "nameRaw": "Lomberský Aleš",
+          "number": null,
+          "position": null,
+          "gp": 5,
+          "g": 4,
+          "a": 0,
+          "pts": 4,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Lomberský",
+          "nameRaw": "Lomberský Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 2,
+          "a": 2,
+          "pts": 4,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Martin Náprstek",
+          "nameRaw": "Náprstek Martin",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Zdeněk Nedvěd",
+          "nameRaw": "Nedvěd Zdeněk",
+          "number": null,
+          "position": null,
+          "gp": 2,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Pavel Paluba",
+          "nameRaw": "Paluba Pavel",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Michal Prokop",
+          "nameRaw": "Prokop Michal",
+          "number": null,
+          "position": null,
+          "gp": null,
+          "g": null,
+          "a": null,
+          "pts": null,
+          "pim": null
+        },
+        {
+          "rank": null,
+          "name": "Miloslav Prokop",
+          "nameRaw": "Prokop Miloslav",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Luděk Slapnička",
+          "nameRaw": "Slapnička Luděk",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Václav Suchánek",
+          "nameRaw": "Suchánek Václav",
+          "number": null,
+          "position": null,
+          "gp": 3,
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jiří Švácha",
+          "nameRaw": "Švácha Jiří",
+          "number": null,
+          "position": null,
+          "gp": null,
+          "g": null,
+          "a": null,
+          "pts": null,
+          "pim": null
+        },
+        {
+          "rank": null,
+          "name": "Jan Švagr",
+          "nameRaw": "Švagr Jan (G)",
+          "number": null,
+          "position": "Brankář",
+          "gp": 3,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Martin Taraba",
+          "nameRaw": "Taraba Martin",
+          "number": null,
+          "position": null,
+          "gp": 2,
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jiří Toman",
+          "nameRaw": "Toman Jiří",
+          "number": null,
+          "position": null,
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Martin Tůma",
+          "nameRaw": "Tůma Martin (G)",
+          "number": null,
+          "position": "Brankář",
+          "gp": 2,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Gustav Weiss",
+          "nameRaw": "Weiss Gustav",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 0,
+          "a": 3,
+          "pts": 3,
+          "pim": 0
+        }
+      ],
+      "goalies": null,
+      "roster": null,
+      "trainings": null,
+      "extraTables": [],
+      "notes": "SOUTĚŽ SE VE SLANÉM NEDOHRÁLA."
+    },
+    {
+      "id": "bnb-cup",
+      "team": "HC Lány",
+      "league": "BNB Cup Rakovník",
+      "matches": [
+        {
+          "round": "1. kolo",
+          "date": "2021-10-07",
+          "time": "22:00",
+          "home": "Šanov",
+          "away": "HC Lány",
+          "score": [
+            1,
+            12
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "1 : 12",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/sanov---hc-lany---1---12.html"
+        },
+        {
+          "round": "2. kolo",
+          "date": "2021-10-14",
+          "time": "22:00",
+          "home": "Old Stars",
+          "away": "HC Lány",
+          "score": [
+            2,
+            8
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "2 : 8",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/old-stars---hc-lany--2---8.html"
+        },
+        {
+          "round": "3. kolo",
+          "date": "2021-10-22",
+          "time": "20:15",
+          "home": "HC Lány",
+          "away": "Mladotice",
+          "score": [
+            10,
+            1
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "10 : 1",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-lany----mladotice---10---1.html"
+        },
+        {
+          "round": "4. kolo",
+          "date": "2021-10-25",
+          "time": "21:45",
+          "home": "Rynholec",
+          "away": "HC Lány",
+          "score": [
+            5,
+            11
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "5 : 11",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/tj-banik-rynholec---hc-lany--5---11.html"
+        },
+        {
+          "round": "5. kolo",
+          "date": "2021-11-04",
+          "time": "22:00",
+          "home": "HC Lány",
+          "away": "Nové Strašecí",
+          "score": [
+            9,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "9 : 3",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-lany---sk-vitoria-nove-straseci--9---3.html"
+        },
+        {
+          "round": "6. kolo",
+          "date": "2021-11-11",
+          "time": "22:00",
+          "home": "Abisko",
+          "away": "HC Lány",
+          "score": [
+            6,
+            4
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "6 : 4",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-abisko---hc-lany--6---4.html"
+        },
+        {
+          "round": "7. kolo",
+          "date": "2021-11-19",
+          "time": "21:45",
+          "home": "HC Lány",
+          "away": "Divé Svině",
+          "score": [
+            5,
+            0
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "5 : 0"
+        },
+        {
+          "round": "8. kolo",
+          "date": "2021-11-22",
+          "time": "21:45",
+          "home": "Kralovicko",
+          "away": "HC Lány",
+          "score": [
+            2,
+            7
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "2 : 7",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-kralovicko---hc-lany---2---7.html"
+        },
+        {
+          "round": "9. kolo",
+          "date": "2021-12-02",
+          "time": "22:00",
+          "home": "HC Lány",
+          "away": "Lokomotiva",
+          "score": [
+            15,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "15 : 3",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-lany---lokomotiva---15---3.html"
+        },
+        {
+          "round": "10. kolo",
+          "date": "2021-12-10",
+          "time": "20:15",
+          "home": "HC Lány",
+          "away": "Šanov",
+          "score": [
+            3,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "3 : 3",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-lany---hc-sanov--3----3.html"
+        },
+        {
+          "round": "11. kolo",
+          "date": "2021-12-17",
+          "time": "21:45",
+          "home": "HC Lány",
+          "away": "Old Stars",
+          "score": [
+            14,
+            0
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "14 : 0",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-lany---old-stars---14-0.html"
+        },
+        {
+          "round": "12. kolo",
+          "date": "2022-01-03",
+          "time": "21:45",
+          "home": "Mladotice",
+          "away": "HC Lány",
+          "score": [
+            3,
+            9
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "3 : 9",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-mladotice---hc-lany-3---9.html"
+        },
+        {
+          "round": "13. kolo",
+          "date": "2022-01-14",
+          "time": "20:15",
+          "home": "HC Lány",
+          "away": "Rynholec",
+          "score": [
+            9,
+            2
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "9 : 2",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-lany---hc-rynholec--9---2.html"
+        },
+        {
+          "round": "14. kolo",
+          "date": "2022-01-20",
+          "time": "22:00",
+          "home": "Nové Strašecí",
+          "away": "HC Lány",
+          "score": [
+            1,
+            1
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "1 : 1",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-nove-straseci----hc-lany---1---1.html"
+        },
+        {
+          "round": "15. kolo",
+          "date": "2022-01-24",
+          "time": "21:45",
+          "home": "HC Lány",
+          "away": "Abisko",
+          "score": [
+            7,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "7 : 3",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-lany----hc-abisko--7---3.html"
+        },
+        {
+          "round": "16. kolo",
+          "date": "2022-02-01",
+          "time": "22:00",
+          "home": "Divé Svině",
+          "away": "HC Lány",
+          "score": [
+            3,
+            14
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "3 : 14",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-dive-svine---hc-lany--3---14.html"
+        },
+        {
+          "round": "17. kolo",
+          "date": "2022-02-18",
+          "time": "21:45",
+          "home": "HC Lány",
+          "away": "Kralovicko",
+          "score": [
+            1,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "1 : 3",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-lany---hc-kralovicko---1-3.html"
+        },
+        {
+          "round": "18. kolo",
+          "date": "2022-02-25",
+          "time": "20:15",
+          "home": "Lokomotiva",
+          "away": "HC Lány",
+          "score": [
+            2,
+            1
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "2 : 1",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-lokomotiva---hc-lany--2---1.html"
+        },
+        {
+          "round": "19. kolo",
+          "date": "2022-02-28",
+          "time": "21:45",
+          "home": "Abisko",
+          "away": "HC Lány",
+          "score": [
+            5,
+            12
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "5 : 12",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-abisko---hc-lany---5---12.html"
+        },
+        {
+          "round": "20. kolo",
+          "date": "2022-03-08",
+          "time": "22:00",
+          "home": "Nové Strašecí",
+          "away": "HC Lány",
+          "score": [
+            2,
+            6
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "2 : 6",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-nove-straseci---hc-lany--2---6.html"
+        },
+        {
+          "round": "21. kolo",
+          "date": "2022-03-18",
+          "time": "20:15",
+          "home": "Rynholec",
+          "away": "HC Lány",
+          "score": [
+            4,
+            3
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "4 : 3",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-rynholec---hc-lany--4-3.html"
+        },
+        {
+          "round": "23. kolo",
+          "date": "2022-03-29",
+          "time": "21:00",
+          "home": "Mladotice",
+          "away": "HC Lány",
+          "score": [
+            3,
+            13
+          ],
+          "scoreNote": null,
+          "venue": "Rakovník",
+          "rawResult": "3 : 13",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/bnb-cup/hc-mladotice---hc-lany---3-13.html"
+        }
+      ],
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC Lány",
+          "gp": 22,
+          "w": 16,
+          "d": 2,
+          "l": 4,
+          "gf": 174,
+          "ga": 57,
+          "pts": 34,
+          "raw": {
+            "pořadí": "1.",
+            "mužstvo": "Lány",
+            "počet zápasů": "22",
+            "výhry": "16",
+            "remízy": "2",
+            "prohry": "4",
+            "skóre": "174:57",
+            "body": "34"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "Nové Strašecí",
+          "gp": 22,
+          "w": 13,
+          "d": 2,
+          "l": 7,
+          "gf": 99,
+          "ga": 78,
+          "pts": 28,
+          "raw": {
+            "pořadí": "2.",
+            "mužstvo": "Nové Strašecí",
+            "počet zápasů": "22",
+            "výhry": "13",
+            "remízy": "2",
+            "prohry": "7",
+            "skóre": "99:78",
+            "body": "28"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "Rynholec",
+          "gp": 22,
+          "w": 14,
+          "d": 0,
+          "l": 8,
+          "gf": 134,
+          "ga": 104,
+          "pts": 28,
+          "raw": {
+            "pořadí": "3.",
+            "mužstvo": "Rynholec",
+            "počet zápasů": "22",
+            "výhry": "14",
+            "remízy": "0",
+            "prohry": "8",
+            "skóre": "134:104",
+            "body": "28"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "Mladotice",
+          "gp": 22,
+          "w": 12,
+          "d": 1,
+          "l": 9,
+          "gf": 77,
+          "ga": 91,
+          "pts": 25,
+          "raw": {
+            "pořadí": "4.",
+            "mužstvo": "Mladotice",
+            "počet zápasů": "22",
+            "výhry": "12",
+            "remízy": "1",
+            "prohry": "9",
+            "skóre": "77:91",
+            "body": "25"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "Abisko",
+          "gp": 22,
+          "w": 10,
+          "d": 1,
+          "l": 11,
+          "gf": 128,
+          "ga": 122,
+          "pts": 21,
+          "raw": {
+            "pořadí": "5.",
+            "mužstvo": "Abisko",
+            "počet zápasů": "22",
+            "výhry": "10",
+            "remízy": "1",
+            "prohry": "11",
+            "skóre": "128:122",
+            "body": "21"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "Kralovicko",
+          "gp": 22,
+          "w": 13,
+          "d": 1,
+          "l": 8,
+          "gf": 87,
+          "ga": 65,
+          "pts": 27,
+          "raw": {
+            "pořadí": "6.",
+            "mužstvo": "Kralovicko",
+            "počet zápasů": "22",
+            "výhry": "13",
+            "remízy": "1",
+            "prohry": "8",
+            "skóre": "87:65",
+            "body": "27"
+          }
+        },
+        {
+          "rank": 7,
+          "team": "Lokomotiva",
+          "gp": 22,
+          "w": 9,
+          "d": 2,
+          "l": 11,
+          "gf": 87,
+          "ga": 94,
+          "pts": 20,
+          "raw": {
+            "pořadí": "7.",
+            "mužstvo": "Lokomotiva",
+            "počet zápasů": "22",
+            "výhry": "9",
+            "remízy": "2",
+            "prohry": "11",
+            "skóre": "87:94",
+            "body": "20"
+          }
+        },
+        {
+          "rank": 8,
+          "team": "Šanov",
+          "gp": 22,
+          "w": 5,
+          "d": 5,
+          "l": 11,
+          "gf": 66,
+          "ga": 93,
+          "pts": 16,
+          "raw": {
+            "pořadí": "8.",
+            "mužstvo": "Šanov",
+            "počet zápasů": "22",
+            "výhry": "5",
+            "remízy": "5",
+            "prohry": "11",
+            "skóre": "66:93",
+            "body": "16"
+          }
+        },
+        {
+          "rank": 9,
+          "team": "Old Stars",
+          "gp": 22,
+          "w": 7,
+          "d": 2,
+          "l": 13,
+          "gf": 73,
+          "ga": 119,
+          "pts": 16,
+          "raw": {
+            "pořadí": "9.",
+            "mužstvo": "Old Stars",
+            "počet zápasů": "22",
+            "výhry": "7",
+            "remízy": "2",
+            "prohry": "13",
+            "skóre": "73:119",
+            "body": "16"
+          }
+        },
+        {
+          "rank": 10,
+          "team": "Divé Svině",
+          "gp": 22,
+          "w": 2,
+          "d": 1,
+          "l": 19,
+          "gf": 43,
+          "ga": 147,
+          "pts": 5,
+          "raw": {
+            "pořadí": "10.",
+            "mužstvo": "Divé Svině",
+            "počet zápasů": "22",
+            "výhry": "2",
+            "remízy": "1",
+            "prohry": "19",
+            "skóre": "43:147",
+            "body": "5"
+          }
+        }
+      ],
+      "scoring": [
+        {
+          "rank": null,
+          "name": "Jan Braun",
+          "nameRaw": "Braun Jan",
+          "number": null,
+          "position": null,
+          "gp": 9,
+          "g": 4,
+          "a": 5,
+          "pts": 9,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Cepák",
+          "nameRaw": "Cepák Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 17,
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "David Čerman",
+          "nameRaw": "Čerman David",
+          "number": null,
+          "position": null,
+          "gp": 11,
+          "g": 4,
+          "a": 3,
+          "pts": 6,
+          "pim": 6
+        },
+        {
+          "rank": null,
+          "name": "Václav Hamouz",
+          "nameRaw": "Hamouz Václav",
+          "number": null,
+          "position": null,
+          "gp": 8,
+          "g": 1,
+          "a": 4,
+          "pts": 5,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Milan Hořejší",
+          "nameRaw": "Hořejší Milan",
+          "number": null,
+          "position": null,
+          "gp": 13,
+          "g": 5,
+          "a": 5,
+          "pts": 10,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Miroslav Jelínek",
+          "nameRaw": "Jelínek Miroslav",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jan Jirásek",
+          "nameRaw": "Jirásek Jan",
+          "number": null,
+          "position": null,
+          "gp": 13,
+          "g": 10,
+          "a": 16,
+          "pts": 26,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Daniel Jirkovský",
+          "nameRaw": "Jirkovský Daniel",
+          "number": null,
+          "position": null,
+          "gp": 16,
+          "g": 16,
+          "a": 19,
+          "pts": 35,
+          "pim": 6
+        },
+        {
+          "rank": null,
+          "name": "Radek Jirkovský",
+          "nameRaw": "Jirkovský Radek",
+          "number": null,
+          "position": null,
+          "gp": 14,
+          "g": 9,
+          "a": 6,
+          "pts": 15,
+          "pim": 6
+        },
+        {
+          "rank": null,
+          "name": "Jan Kestner",
+          "nameRaw": "Kestner Jan",
+          "number": null,
+          "position": null,
+          "gp": 18,
+          "g": 3,
+          "a": 7,
+          "pts": 10,
+          "pim": 14
+        },
+        {
+          "rank": null,
+          "name": "Miroslav Kožíšek",
+          "nameRaw": "Kožíšek Miroslav",
+          "number": null,
+          "position": null,
+          "gp": null,
+          "g": null,
+          "a": null,
+          "pts": null,
+          "pim": null
+        },
+        {
+          "rank": null,
+          "name": "Michal Köhler",
+          "nameRaw": "Köhler Michal",
+          "number": null,
+          "position": null,
+          "gp": 20,
+          "g": 45,
+          "a": 23,
+          "pts": 68,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Aleš Lomberský",
+          "nameRaw": "Lomberský Aleš",
+          "number": null,
+          "position": null,
+          "gp": 19,
+          "g": 15,
+          "a": 19,
+          "pts": 34,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Tomáš Lomberský",
+          "nameRaw": "Lomberský Tomáš",
+          "number": null,
+          "position": null,
+          "gp": 19,
+          "g": 18,
+          "a": 13,
+          "pts": 31,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Martin Náprstek",
+          "nameRaw": "Náprstek Martin",
+          "number": null,
+          "position": null,
+          "gp": 10,
+          "g": 5,
+          "a": 0,
+          "pts": 5,
+          "pim": 4
+        },
+        {
+          "rank": null,
+          "name": "Zdeněk Nedvěd",
+          "nameRaw": "Nedvěd Zdeněk",
+          "number": null,
+          "position": null,
+          "gp": 4,
+          "g": 3,
+          "a": 7,
+          "pts": 10,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Jiří Suk",
+          "nameRaw": "Suk Jiří",
+          "number": null,
+          "position": null,
+          "gp": 10,
+          "g": 7,
+          "a": 15,
+          "pts": 22,
+          "pim": 2
+        },
+        {
+          "rank": null,
+          "name": "Jiří Švácha",
+          "nameRaw": "Švácha Jiří",
+          "number": null,
+          "position": null,
+          "gp": 13,
+          "g": 16,
+          "a": 18,
+          "pts": 34,
+          "pim": 8
+        },
+        {
+          "rank": null,
+          "name": "Jiří Švácha st.",
+          "nameRaw": "Švácha Jiří st.",
+          "number": null,
+          "position": null,
+          "gp": null,
+          "g": null,
+          "a": null,
+          "pts": null,
+          "pim": null
+        },
+        {
+          "rank": null,
+          "name": "Martin Taraba",
+          "nameRaw": "Taraba Martin",
+          "number": null,
+          "position": null,
+          "gp": 16,
+          "g": 7,
+          "a": 4,
+          "pts": 11,
+          "pim": 8
+        },
+        {
+          "rank": null,
+          "name": "Jiří Toman",
+          "nameRaw": "Toman Jiří",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "pim": 0
+        },
+        {
+          "rank": null,
+          "name": "Gustav Weiss",
+          "nameRaw": "Weiss Gustav",
+          "number": null,
+          "position": null,
+          "gp": 1,
+          "g": 1,
+          "a": 2,
+          "pts": 3,
+          "pim": 0
+        }
+      ],
+      "goalies": null,
+      "roster": null,
+      "trainings": null,
+      "extraTables": [],
+      "standingsNote": "KONEČNÁ TABULKA - 2. skupina"
+    }
+  ]
+}

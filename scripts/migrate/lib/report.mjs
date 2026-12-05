@@ -40,6 +40,10 @@ export function parseGoals(s) {
     if ((ch === "," || ch === ";") && depth === 0) {
       items.push(cur);
       cur = "";
+    } else if (ch === ")" && depth === 0 && /^\s+\p{Lu}/u.test(src.slice(i + 1))) {
+      // Missing comma between two goals: "Šťastný (Prokop S.) Taraba (Jirkovský R.)".
+      items.push(cur + ch);
+      cur = "";
     } else cur += ch;
   }
   items.push(cur);
@@ -55,7 +59,15 @@ export function parseGoals(s) {
       .filter((a) => a && !/^(bez asistence|sám|sam|-|–)$/i.test(a));
     // Time stamps like "12:34 Novák" or "Novák 12:34" are dropped from the name.
     scorer = scorer.replace(/^\d{1,2}[:.]\d{2}\.?\s*/, "").replace(/\s+\d{1,2}[:.]\d{2}\.?$/, "").replace(/^\d+\.\s*/, "");
-    if (!scorer) continue;
+    if (!scorer || /^[\/\-–—]+$/.test(scorer)) continue;
+    // "4x Šafránek P." / "Karas 2" / "Novák 2x": several goals by one player (order and assists unknown).
+    const mult = /^(\d{1,2})\s*[x×]\s*(.+)$/i.exec(scorer) || /^(.+?)\s+(\d{1,2})\s*[x×]?$/i.exec(scorer);
+    if (mult) {
+      const n = Number(/^\d/.test(mult[1]) ? mult[1] : mult[2]);
+      const who = (/^\d/.test(mult[1]) ? mult[2] : mult[1]).trim();
+      for (let k = 0; k < n; k++) goals.push({ scorer: who, assists: k === 0 ? assists : [] });
+      continue;
+    }
     goals.push({ scorer, assists });
   }
   return goals;
@@ -72,6 +84,9 @@ export function parseReport({ title, lines, contextYear = null }) {
   // Some reports have the score line only in the body, e.g. first line "HC Lány B - HC Triss Kladno 4:0".
   let head = t;
   if (!head) {
+    // Articles covering several matches (tournaments) are not single match reports.
+    const heads = lines.map((l) => parseTitle(l)).filter(Boolean);
+    if (heads.length !== 1) return null;
     for (const l of lines.slice(0, 4)) {
       head = parseTitle(l);
       if (head) break;
@@ -120,7 +135,7 @@ export function parseReport({ title, lines, contextYear = null }) {
     raw.push(lineupEntry.raw);
     lineup = lineupEntry.value
       .split(/[,;–—]|\s-\s/)
-      .map((x) => x.replace(/\.$/, "").replace(/\s+/g, " ").trim())
+      .map((x) => x.replace(/(\p{L}{2,})\.$/u, "$1").replace(/\s+/g, " ").trim())
       .filter((x) => x && x.length < 40);
   }
   if (!goalEntries.length && !per && !pen) return null;

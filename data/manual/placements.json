@@ -6,8 +6,33 @@
       "competitionId": "bnb-cup",
       "competition": "BNB Cup 2. liga",
       "stages": [
-        { "stage": "základní část", "place": 2, "teams": 10, "gp": 18, "w": 14, "d": 0, "l": 4, "gf": 117, "ga": 63, "pts": 28, "source": "https://bnbcup.leaguerepublic.com/fg/1_147099368.html" },
-        { "stage": "nadstavba, skupina A", "place": 3, "teams": 5, "gp": 22, "w": 15, "d": 1, "l": 6, "gf": 144, "ga": 92, "pts": 31, "source": "https://bnbcup.leaguerepublic.com/fg/1_482007861.html", "note": "bilance celkem za základní část i nadstavbu" }
+        {
+          "stage": "základní část",
+          "place": 2,
+          "teams": 10,
+          "gp": 18,
+          "w": 14,
+          "d": 0,
+          "l": 4,
+          "gf": 117,
+          "ga": 63,
+          "pts": 28,
+          "source": "https://bnbcup.leaguerepublic.com/fg/1_147099368.html"
+        },
+        {
+          "stage": "nadstavba, skupina A",
+          "place": 3,
+          "teams": 5,
+          "gp": 22,
+          "w": 15,
+          "d": 1,
+          "l": 6,
+          "gf": 144,
+          "ga": 92,
+          "pts": 31,
+          "source": "https://bnbcup.leaguerepublic.com/fg/1_482007861.html",
+          "note": "bilance celkem za základní část i nadstavbu"
+        }
       ]
     },
     {
@@ -15,14 +40,107 @@
       "competitionId": "bnb-cup",
       "competition": "BNB Cup 1. liga",
       "stages": [
-        { "stage": null, "place": 8, "teams": 8, "gp": 21, "w": 4, "d": 1, "l": 16, "gf": 88, "ga": 146, "pts": 9, "source": "https://bnbcup.leaguerepublic.com/fg/1_774191913.html" }
+        {
+          "stage": null,
+          "place": 8,
+          "teams": 8,
+          "gp": 21,
+          "w": 4,
+          "d": 1,
+          "l": 16,
+          "gf": 88,
+          "ga": 146,
+          "pts": 9,
+          "source": "https://bnbcup.leaguerepublic.com/fg/1_774191913.html"
+        }
       ]
     },
     {
-      "seasonId": "2022-23",
-      "competitionId": "bnb-cup",
+      "seasonId": "2012-13",
+      "competitionId": "b",
+      "competition": "AMHL Slaný",
       "stages": [
-        { "stage": null, "place": 5, "teams": 8, "approx": true, "gp": 21, "w": 8, "d": 2, "l": 11, "gf": 93, "ga": 121, "pts": 18, "note": "dopočteno z rozpisu, tabulka na starém webu chybná (HC Sýkořice dvakrát, Lány chybí); stejně bodů má Team Klando" }
+        {
+          "stage": "základní část",
+          "place": 2,
+          "teams": 7,
+          "approx": true,
+          "source": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-super-bazar--1-3.html",
+          "note": "Z textu po posledním utkání základní části (17. 3. 2013, prohra 1:3 se Super-Bazarem): „Nevydařené utkání znamená druhou příčku.“ Počet týmů (7) podle rozpisu; tabulka na webu není."
+        },
+        {
+          "stage": "play-off",
+          "place": 3,
+          "approx": true,
+          "source": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-super-bazar--4-6.html",
+          "note": "Prohra v semifinále 4:6 se Super-Bazarem (14. 4. 2013): „…ukončili tak velmi vydařenou sezonu na děleném třetím místě.“"
+        }
+      ]
+    },
+    {
+      "seasonId": "2012-13",
+      "competitionId": "dorost",
+      "competition": "Meziokresní přebor dorostu",
+      "stages": [
+        {
+          "stage": null,
+          "place": 1,
+          "teams": 3,
+          "approx": true,
+          "source": "https://hclany.estranky.cz/clanky/dorostenci/iv.-turnaj-mop-dorostu-v-sezone-2012-2013.html",
+          "note": "Z textu: „Lánský dorost obhájil mistra MOP a vyhrál i pohár A. Bechyně.“ (poslední turnaj 9. 3. 2013, výhra 14:1 nad Žebrákem, Kralovice nedorazily). Potvrzuje to tabulka v PDF z turnaje 2. 3. 2013 (https://hclany.estranky.cz/file/158/6.turnaj-2.3.13-kralovice.pdf, nadepsaná „po 5. turnaji“): Lány 10 z., 10 v., 0 r., 0 p., skóre 84:18, 20 b., Žebrák 10 b., Kralovice 0 b. Konečná tabulka po posledním turnaji na webu není. Zápis výborové schůze 11. 3. 2013 (https://hclany.estranky.cz/file/160/zapis-c.17_12.pdf): „I v tomto posledním turnaji zvítězili suverénním způsobem naši dorostenci.“"
+        }
+      ]
+    },
+    {
+      "seasonId": "2011-12",
+      "competitionId": "a",
+      "competition": "Meziokresní přebor mužů",
+      "stages": [
+        {
+          "stage": "konečné pořadí",
+          "place": 5,
+          "approx": true,
+          "source": "https://hclany.estranky.cz/file/137/zapis-c.18_11.pdf",
+          "note": "Ze zápisu výborové schůze 23. 4. 2012: „„A“ mužstvo skončilo v play-off na konečném pátém pořadí.“ Zápis z 2. 4. 2012 (https://hclany.estranky.cz/file/135/zapis-c.17_11.pdf): „Celkově se „A“ mužstvo umístilo na 5. místě ze dvou skupin meziokresního přeboru a ve finálové skupině získalo celkově 13 bodů.“ Tabulka na webu není, počet týmů neuveden."
+        }
+      ]
+    },
+    {
+      "seasonId": "2011-12",
+      "competitionId": "b",
+      "competition": "AMHL Slaný",
+      "stages": [
+        {
+          "stage": "základní část",
+          "place": 7,
+          "teams": 7,
+          "approx": true,
+          "source": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-blue-stredokluky--1-5.html",
+          "note": "Z textu po posledním utkání základní části (5. 2. 2012, prohra 1:5 se Středokluky): „Tato prohra nám přisoudila poslední příčku ve vyrovnané tabulce.“ Počet týmů (7) podle rozpisu B-mužstva; tabulka na webu není."
+        },
+        {
+          "stage": "play-off",
+          "place": 4,
+          "approx": true,
+          "source": "https://hclany.estranky.cz/file/137/zapis-c.18_11.pdf",
+          "note": "Ze zápisu výborové schůze 23. 4. 2012: „Konečné umístění HC Lány „B“ v AMHL Slaný je 4. místo.“ V předkole play-off vyřazen Atraps Kladno (3:9, 11:2), v semifinále prohra se Strix Chomutov (2:4, 1:11)."
+        }
+      ]
+    },
+    {
+      "seasonId": "2011-12",
+      "competitionId": "dorost",
+      "competition": "Meziokresní přebor dorostu",
+      "stages": [
+        {
+          "stage": null,
+          "place": 1,
+          "teams": 3,
+          "approx": true,
+          "source": "https://hclany.estranky.cz/clanky/dorostenci/iv.-turnaj-mop-dorostu.html",
+          "note": "Z textu článku o posledním (IV.) turnaji 18. 2. 2012: „…všem hráčům, kteří se podíleli na získání prvního místa v této dorostenecké soutěži“. Soupeři Spartak Žebrák a 1. LHC Kralovice; konečná tabulka na webu není. Zápis výborové schůze 20. 2. 2012 (https://hclany.estranky.cz/file/120/zapis-c.12_11.pdf): „Tímto vítězstvím jsme se stali meziokresním přeborníkem.“"
+        }
       ]
     }
   ]
