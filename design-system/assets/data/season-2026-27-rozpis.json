@@ -1,0 +1,165 @@
+{
+  "league": "2. liga 2026/27",
+  "venue": "Zimní stadion Rakovník",
+  "matches": [
+    {
+      "kickoff": "2026-11-13 20:15",
+      "home": "HC Lány",
+      "away": "Kralovice 1944",
+      "score": [
+        4,
+        6
+      ],
+      "live": false,
+      "note": "",
+      "slug": "2026-11-13-kralovice-1944"
+    },
+    {
+      "kickoff": "2026-11-16 21:45",
+      "home": "Sýkořice",
+      "away": "HC Lány",
+      "score": [
+        5,
+        2
+      ],
+      "live": false,
+      "note": "",
+      "slug": "2026-11-16-sykorice"
+    },
+    {
+      "kickoff": "2026-11-20 21:50",
+      "home": "Mladotice",
+      "away": "HC Lány",
+      "score": [
+        1,
+        10
+      ],
+      "live": false,
+      "note": "",
+      "slug": "2026-11-20-mladotice"
+    },
+    {
+      "kickoff": "2026-11-26 22:05",
+      "home": "HC Lány",
+      "away": "Old Stars",
+      "score": [
+        5,
+        4
+      ],
+      "live": false,
+      "note": "",
+      "slug": "2026-11-26-old-stars"
+    },
+    {
+      "kickoff": "2026-12-04 21:50",
+      "home": "Rynholec",
+      "away": "HC Lány",
+      "score": [
+        3,
+        13
+      ],
+      "live": false,
+      "note": "",
+      "slug": "2026-12-04-rynholec"
+    },
+    {
+      "kickoff": "2026-12-18 20:15",
+      "home": "HC Lány",
+      "away": "Nové Strašecí",
+      "score": null,
+      "live": false,
+      "note": "",
+      "slug": "2026-12-18-nove-straseci"
+    },
+    {
+      "kickoff": "2027-01-07 20:30",
+      "home": "Delfins Zátiší",
+      "away": "HC Lány",
+      "score": null,
+      "live": false,
+      "note": "",
+      "slug": "2027-01-07-delfins-zatisi"
+    },
+    {
+      "kickoff": "2027-01-14 22:05",
+      "home": "HC Lány",
+      "away": "Lokomotiva",
+      "score": null,
+      "live": false,
+      "note": "",
+      "slug": "2027-01-14-lokomotiva"
+    },
+    {
+      "kickoff": "2027-01-21 20:30",
+      "home": "HC Lány",
+      "away": "Sýkořice",
+      "score": null,
+      "live": false,
+      "note": "",
+      "slug": "2027-01-21-sykorice"
+    },
+    {
+      "kickoff": "2027-01-28 20:30",
+      "home": "Kralovice 1944",
+      "away": "HC Lány",
+      "score": null,
+      "live": false,
+      "note": "",
+      "slug": "2027-01-28-kralovice-1944"
+    },
+    {
+      "kickoff": "2027-02-11 22:05",
+      "home": "HC Lány",
+      "away": "Mladotice",
+      "score": null,
+      "live": false,
+      "note": "",
+      "slug": "2027-02-11-mladotice"
+    },
+    {
+      "kickoff": "2027-02-19 21:50",
+      "home": "Old Stars",
+      "away": "HC Lány",
+      "score": null,
+      "live": false,
+      "note": "",
+      "slug": "2027-02-19-old-stars"
+    },
+    {
+      "kickoff": "2027-02-25 22:05",
+      "home": "HC Lány",
+      "away": "Rynholec",
+      "score": null,
+      "live": false,
+      "note": "",
+      "slug": "2027-02-25-rynholec"
+    },
+    {
+      "kickoff": "2027-03-11 20:30",
+      "home": "Nové Strašecí",
+      "away": "HC Lány",
+      "score": null,
+      "live": false,
+      "note": "",
+      "slug": "2027-03-11-nove-straseci"
+    },
+    {
+      "kickoff": "2027-03-19 20:15",
+      "home": "HC Lány",
+      "away": "Delfins Zátiší",
+      "score": null,
+      "live": false,
+      "note": "",
+      "slug": "2027-03-19-delfins-zatisi"
+    },
+    {
+      "kickoff": "2027-03-26 21:50",
+      "home": "Lokomotiva",
+      "away": "HC Lány",
+      "score": null,
+      "live": false,
+      "note": "",
+      "slug": "2027-03-26-lokomotiva"
+    }
+  ]
+}

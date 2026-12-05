@@ -1,0 +1,82 @@
+{
+  "name": "HC Lány",
+  "legalName": "Hokejový klub Lány, z.s.",
+  "founded": "sezóna 1934/35 (první mužstvo, hrálo na zámeckém rybníku); od 1940/41 samostatný klub HC Lány",
+  "town": "Lány u Rakovníka – obec se zámkem Lány, letním sídlem prezidenta republiky (zámek je i ve znaku klubu)",
+  "homeRink": {
+    "name": "Zimní stadion Rakovník",
+    "note": "HC Lány nemá vlastní zimák, domácí i venkovní zápasy BNB Cupu se hrají v Rakovníku"
+  },
+  "competition": {
+    "name": "BNB Cup – 2. liga 2026/27",
+    "type": "amatérská (hobby) liga v Rakovníku",
+    "format": "třetiny po 15 minutách, výsledky a statistiky na GameStats",
+    "liveDataSource": "https://mini.gamestats.cz/i/bnb-cup (rozpis, tabulka, sestavy, průběh, hráči)"
+  },
+  "events": [
+    {
+      "name": "Winter Classic",
+      "description": "přátelské utkání pod širým nebem proti SK Viktoria Nové Strašecí na zimním stadionu v Dobříši; tradice od ledna 2026 (výhra 10:4), 2. ročník 9. 1. 2027",
+      "photos": "https://www.rajce.idnes.cz/hclany/album/winter-classic-2026"
+    },
+    { "name": "Sběr železného šrotu", "description": "každoroční klubová brigáda (článek na starém webu)" }
+  ],
+  "contact": {
+    "address": "Berounská 56, 270 61 Lány",
+    "phone": "731 189 216",
+    "email": "hclany@seznam.cz"
+  },
+  "links": {
+    "oldWebsite": "https://hclany.estranky.cz/",
+    "photos": "https://hclany.rajce.idnes.cz/",
+    "videos": "https://www.youtube.com/user/lomberaci/playlists",
+    "gamestats": "https://mini.gamestats.cz/i/bnb-cup"
+  },
+  "brand": {
+    "logo": "assets/logo/hc-lany-logo.jpg – štít s nápisem „H. C. LÁNY“, v kruhu zámek Lány se žlutou vlajkou, okraj trikolóra (bílá, červená, modrá). Totéž logo je na dresech a na GameStats.",
+    "secondaryMark": "assets/logo/obec-lany-znak.jpeg – znak Obce Lány (zelený štít s jetelem), je na rukávu dresu; použít jen jako partnera/obec, ne jako logo klubu",
+    "colorsSampled": {
+      "logoNavy": "#2E2D6E",
+      "logoRed": "#E0392B",
+      "logoSky": "#67BDEA",
+      "logoCastleCream": "#DBD8AA",
+      "homeJerseyYellow": "#F5C518 (dres je sytě žlutý, na fotkách tlumený světlem)",
+      "homeJerseyBlue": "#2F3F94 (rukávy, ramena, čísla)",
+      "darkJerseyNavy": "#212455",
+      "darkJerseyBlack": "#161726",
+      "obecGreen": "#00704A"
+    },
+    "jerseys": {
+      "home": "žlutý dres s královsky modrými rameny a rukávy, modrá čísla, logo HC Lány na prsou, znak obce na rukávu (fotky Winter Classic)",
+      "dark": "tmavě modrý dres se žlutými detaily (fotky HC Lány – HC Mladotice 2022) → inspirace pro dark mode"
+    }
+  },
+  "sponsors": [
+    { "name": "Obec Lány", "url": "http://www.obec-lany.cz/" },
+    { "name": "Hospoda Narpa Lány", "url": "http://www.narpa.cz/" },
+    { "name": "Renesance s.r.o.", "url": "http://zbrane.renesancecz.cz/" },
+    { "name": "Stekostav", "url": "http://www.steko-stav.cz/" },
+    { "name": "Hořejší interiéry", "url": "http://www.horejsi-interiery.cz/" },
+    { "name": "Autotreid spol. s r.o.", "url": "http://www.autotreid.cz/" },
+    { "name": "Open solution s.r.o.", "url": "http://www.opensolution.cz/" },
+    { "name": "Ludvík Hnízdil – zemní a výkopové práce Beroun" },
+    { "name": "Destro spol. s r.o.", "url": "http://destro.cz/" },
+    { "name": "Pa & Ha s.r.o.", "url": "http://www.pa-ha.cz/" }
+  ],
+  "documents": [
+    "Stanovy HC Lány (PDF)",
+    "Registrační řád (PDF)",
+    "Přestupní řád (PDF)",
+    "Pravidla ledního hokeje (PDF, více částí)",
+    "Kniha příkladů k pravidlům (PDF)",
+    "Zápisy ze schůzí výboru HC (seznam s daty)"
+  ],
+  "oldSiteSections": [
+    "Úvod (novinky / reporty ze zápasů: skóre, střelci s asistencemi, třetiny, vyloučení)",
+    "Rozpis utkání", "Kanadské bodování", "Tabulka soutěže",
+    "Fotogalerie (odkaz na Rajče)", "Videa ze zápasů (odkaz na YouTube)",
+    "HC Lány v uplynulých sezónách (archiv 2006/07 – dnes)",
+    "Zápisy ze schůzí výboru", "Výbor HC Lány", "Historie HC Lány", "Dokumenty", "Podporují nás",
+    "Kontakt", "Oblíbené odkazy (AMHL Slaný, Hokej.cz, HC Kladno, SK Lány, Obec Lány…)"
+  ]
+}

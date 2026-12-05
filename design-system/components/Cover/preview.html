@@ -1,0 +1,40 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>Cover</title>
+<style>
+  html, body { margin: 0; background: var(--surface); }
+  .cover { position: relative; width: 960px; height: 300px; overflow: hidden; background: var(--surface); }
+  .cover svg { position: absolute; inset: 0; }
+  .yellow { fill: var(--jersey-yellow); }
+  .blue { fill: var(--jersey-blue); }
+  .navy { fill: var(--crest-navy); }
+  .red { fill: var(--crest-red); }
+  .sky { fill: var(--crest-sky); }
+  .numeral { fill: var(--jersey-yellow); font-family: var(--font-display); font-weight: 800; font-size: 260px; }
+  .r-lg { rx: var(--radius-lg); }
+  .r-md { rx: var(--radius-md); }
+  .name { position: absolute; left: 40px; bottom: 64px; max-width: 440px; margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 112px; line-height: .92; color: var(--ink); text-transform: uppercase; }
+  .tag { position: absolute; left: 42px; bottom: 32px; max-width: 440px; margin: 0; font-family: var(--font-text); font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <svg width="960" height="300" viewBox="0 0 960 300" aria-hidden="true">
+    <!-- blocks: jersey-yellow 200×328 slab, jersey-blue 270×196, crest-navy 152×100, crest-sky 80×100, crest-red 24×100 strip
+         arrangement: one tall yellow slab bleeding top and bottom, blue slab bleeding off the right edge, navy and tint blocks below it bleeding off the bottom; space-5 (24px) gutters
+         pattern: oversized jersey numeral "34" (founded 1934) in the display face, yellow, clipped by the blue block — the shirt number is the club's most recognisable shape
+         scales: gaps space-5 = 24px, radii radius-lg on free corners, radius-md on the red strip -->
+    <defs><clipPath id="blueclip"><rect x="704" y="0" width="256" height="196"/></clipPath></defs>
+    <rect class="yellow r-lg" x="480" y="-14" width="200" height="328"/>
+    <rect class="blue r-lg" x="704" y="0" width="270" height="196"/>
+    <text class="numeral" x="716" y="246" clip-path="url(#blueclip)">34</text>
+    <rect class="navy r-lg" x="704" y="220" width="152" height="100"/>
+    <rect class="red r-md" x="868" y="220" width="24" height="100"/>
+    <rect class="sky r-lg" x="904" y="220" width="80" height="100"/>
+  </svg>
+  <p class="name">HC Lány</p>
+  <p class="tag">Hokej v Lánech od roku 1934. Barvy domácího dresu, BNB Cup, Rakovník.</p>
+</div>
+</body>
+</html>

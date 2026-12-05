@@ -1,0 +1,451 @@
+{
+  "note": "Example of one archived season scraped from the old site (hclany.estranky.cz). Every past season should have the same three views: schedule/results, league table, scoring. Team names as written by the old site.",
+  "season": "2022/2023",
+  "league": "BNB Cup Rakovník",
+  "rozpis": [
+    {
+      "": "1. KOLO",
+      "DATUM": "4.10.2022",
+      "ČAS": "20:30",
+      "DOMÁCÍ": "HC LÁNY",
+      "HOSTÉ": "HT 99",
+      "VÝSLEDEK": "2 : 10"
+    },
+    {
+      "": "2. KOLO",
+      "DATUM": "12.10.2022",
+      "ČAS": "20:15",
+      "DOMÁCÍ": "BNB",
+      "HOSTÉ": "HC LÁNY",
+      "VÝSLEDEK": "4 : 0"
+    },
+    {
+      "": "3. KOLO",
+      "DATUM": "18.10.2022",
+      "ČAS": "20:30",
+      "DOMÁCÍ": "HC LÁNY",
+      "HOSTÉ": "PRŮHON",
+      "VÝSLEDEK": "3 : 3"
+    },
+    {
+      "": "4. KOLO",
+      "DATUM": "27.10.2022",
+      "ČAS": "22:00",
+      "DOMÁCÍ": "HC LÁNY",
+      "HOSTÉ": "LODENICE",
+      "VÝSLEDEK": "6 : 5"
+    },
+    {
+      "": "5. KOLO",
+      "DATUM": "3.11.2022",
+      "ČAS": "20:30",
+      "DOMÁCÍ": "HC OVCE",
+      "HOSTÉ": "HC LÁNY",
+      "VÝSLEDEK": "4 : 1"
+    },
+    {
+      "": "6. KOLO",
+      "DATUM": "10.11.2022",
+      "ČAS": "22:00",
+      "DOMÁCÍ": "HC LÁNY",
+      "HOSTÉ": "TEAM KLADNO",
+      "VÝSLEDEK": "3 : 9"
+    },
+    {
+      "": "7. KOLO",
+      "DATUM": "15.11.2022",
+      "ČAS": "20:30",
+      "DOMÁCÍ": "SÝKOŘICE",
+      "HOSTÉ": "HC LÁNY",
+      "VÝSLEDEK": "10 : 5"
+    },
+    {
+      "": "8. KOLO",
+      "DATUM": "24.11.2022",
+      "ČAS": "20:30",
+      "DOMÁCÍ": "HT 99",
+      "HOSTÉ": "HC LÁNY",
+      "VÝSLEDEK": "10 : 3"
+    },
+    {
+      "": "9. KOLO",
+      "DATUM": "30.11.2022",
+      "ČAS": "20:15",
+      "DOMÁCÍ": "HC LÁNY",
+      "HOSTÉ": "BNB",
+      "VÝSLEDEK": "5 : 6"
+    },
+    {
+      "": "10. KOLO",
+      "DATUM": "6.12.2022",
+      "ČAS": "20:30",
+      "DOMÁCÍ": "PRŮHON",
+      "HOSTÉ": "HC LÁNY",
+      "VÝSLEDEK": "4 : 7"
+    },
+    {
+      "": "11. KOLO",
+      "DATUM": "15.12.2022",
+      "ČAS": "22:00",
+      "DOMÁCÍ": "HC LÁNY",
+      "HOSTÉ": "LODENICE",
+      "VÝSLEDEK": "10 : 3"
+    },
+    {
+      "": "12. KOLO",
+      "DATUM": "3.1.2023",
+      "ČAS": "20:30",
+      "DOMÁCÍ": "HC LÁNY",
+      "HOSTÉ": "HC OVCE",
+      "VÝSLEDEK": "3 : 8"
+    },
+    {
+      "": "13. KOLO",
+      "DATUM": "12.1.2023",
+      "ČAS": "22:00",
+      "DOMÁCÍ": "TEAM KLADNO",
+      "HOSTÉ": "HC LÁNY",
+      "VÝSLEDEK": "3 : 5"
+    },
+    {
+      "": "14. KOLO",
+      "DATUM": "17.1.2023",
+      "ČAS": "20:30",
+      "DOMÁCÍ": "HC LÁNY",
+      "HOSTÉ": "SÝKOŘICE",
+      "VÝSLEDEK": "6 : 6"
+    },
+    {
+      "": "15. KOLO",
+      "DATUM": "24.1.2023",
+      "ČAS": "20:30",
+      "DOMÁCÍ": "HC LÁNY",
+      "HOSTÉ": "HT 99",
+      "VÝSLEDEK": "2 : 9"
+    },
+    {
+      "": "16. KOLO",
+      "DATUM": "1.2.2023",
+      "ČAS": "20:15",
+      "DOMÁCÍ": "BNB",
+      "HOSTÉ": "HC LÁNY",
+      "VÝSLEDEK": "8 : 2"
+    },
+    {
+      "": "17. KOLO",
+      "DATUM": "9.2.2023",
+      "ČAS": "20:30",
+      "DOMÁCÍ": "HC LÁNY",
+      "HOSTÉ": "PRŮHON",
+      "VÝSLEDEK": "5 : 0 kont."
+    },
+    {
+      "": "18. KOLO",
+      "DATUM": "23.2.2023",
+      "ČAS": "22:00",
+      "DOMÁCÍ": "HC LÁNY",
+      "HOSTÉ": "LODENICE",
+      "VÝSLEDEK": "5 : 3"
+    },
+    {
+      "": "19. KOLO",
+      "DATUM": "28.2.2023",
+      "ČAS": "20:30",
+      "DOMÁCÍ": "HC OVCE",
+      "HOSTÉ": "HC LÁNY",
+      "VÝSLEDEK": "4 : 7"
+    },
+    {
+      "": "20. KOLO",
+      "DATUM": "9.3.2023",
+      "ČAS": "22:00",
+      "DOMÁCÍ": "HC LÁNY",
+      "HOSTÉ": "TEAM KLADNO",
+      "VÝSLEDEK": "4 : 5"
+    },
+    {
+      "": "21. KOLO",
+      "DATUM": "14.3.2023",
+      "ČAS": "20:30",
+      "DOMÁCÍ": "SÝKOŘICE",
+      "HOSTÉ": "HC LÁNY",
+      "VÝSLEDEK": "7 : 9"
+    }
+  ],
+  "tabulka": [
+    {
+      "POŘ": "1.",
+      "MUŽSTVO": "HT 99",
+      "UTK.": "21",
+      "VÝHRA": "18",
+      "REMÍZA": "0",
+      "PROHRA": "3",
+      "SKÓRE": "133:65",
+      "BODY": "36"
+    },
+    {
+      "POŘ": "2.",
+      "MUŽSTVO": "HC OVCE",
+      "UTK.": "21",
+      "VÝHRA": "17",
+      "REMÍZA": "1",
+      "PROHRA": "3",
+      "SKÓRE": "153:59",
+      "BODY": "35"
+    },
+    {
+      "POŘ": "3.",
+      "MUŽSTVO": "BNB",
+      "UTK.": "21",
+      "VÝHRA": "16",
+      "REMÍZA": "1",
+      "PROHRA": "4",
+      "SKÓRE": "132::64",
+      "BODY": "33"
+    },
+    {
+      "POŘ": "4.",
+      "MUŽSTVO": "TEAM KLANDO",
+      "UTK.": "21",
+      "VÝHRA": "9",
+      "REMÍZA": "0",
+      "PROHRA": "13",
+      "SKÓRE": "107:90",
+      "BODY": "18"
+    },
+    {
+      "POŘ": "5.",
+      "MUŽSTVO": "HC SÝKOŘICE",
+      "UTK.": "21",
+      "VÝHRA": "6",
+      "REMÍZA": "2",
+      "PROHRA": "13",
+      "SKÓRE": "125:155",
+      "BODY": "14"
+    },
+    {
+      "POŘ": "6.",
+      "MUŽSTVO": "HC SÝKOŘICE",
+      "UTK.": "21",
+      "VÝHRA": "6",
+      "REMÍZA": "2",
+      "PROHRA": "13",
+      "SKÓRE": "94:128",
+      "BODY": "14"
+    },
+    {
+      "POŘ": "7.",
+      "MUŽSTVO": "PIVÁTI PRŮHON",
+      "UTK.": "21",
+      "VÝHRA": "2",
+      "REMÍZA": "0",
+      "PROHRA": "19",
+      "SKÓRE": "82:141",
+      "BODY": "4"
+    },
+    {
+      "POŘ": "8.",
+      "MUŽSTVO": "LODENICE",
+      "UTK.": "21",
+      "VÝHRA": "1",
+      "REMÍZA": "0",
+      "PROHRA": "20",
+      "SKÓRE": "55:183",
+      "BODY": "2"
+    }
+  ],
+  "bodovani": [
+    {
+      "JMÉNO": "Braun Jan",
+      "ZÁPASY": "13",
+      "GÓLY": "0",
+      "ASISTENCE": "2",
+      "BODY": "2",
+      "TRESTY": "10"
+    },
+    {
+      "JMÉNO": "Cepák Tomáš",
+      "ZÁPASY": "17",
+      "GÓLY": "0",
+      "ASISTENCE": "0",
+      "BODY": "0",
+      "TRESTY": "0"
+    },
+    {
+      "JMÉNO": "Čerman David",
+      "ZÁPASY": "10",
+      "GÓLY": "2",
+      "ASISTENCE": "0",
+      "BODY": "2",
+      "TRESTY": "14"
+    },
+    {
+      "JMÉNO": "Černý Josef",
+      "ZÁPASY": "13",
+      "GÓLY": "1",
+      "ASISTENCE": "0",
+      "BODY": "1",
+      "TRESTY": "2"
+    },
+    {
+      "JMÉNO": "Hořejší Milan",
+      "ZÁPASY": "11",
+      "GÓLY": "0",
+      "ASISTENCE": "0",
+      "BODY": "0",
+      "TRESTY": "4"
+    },
+    {
+      "JMÉNO": "Husák Vladislav",
+      "ZÁPASY": "4",
+      "GÓLY": "0",
+      "ASISTENCE": "1",
+      "BODY": "1",
+      "TRESTY": "0"
+    },
+    {
+      "JMÉNO": "Chýský Václav",
+      "ZÁPASY": "16",
+      "GÓLY": "9",
+      "ASISTENCE": "7",
+      "BODY": "16",
+      "TRESTY": "16"
+    },
+    {
+      "JMÉNO": "Jelínek Miroslav",
+      "ZÁPASY": "1",
+      "GÓLY": "0",
+      "ASISTENCE": "0",
+      "BODY": "0",
+      "TRESTY": "0"
+    },
+    {
+      "JMÉNO": "Jirásek Jan",
+      "ZÁPASY": "14",
+      "GÓLY": "4",
+      "ASISTENCE": "4",
+      "BODY": "8",
+      "TRESTY": "2"
+    },
+    {
+      "JMÉNO": "Jirkovský Daniel",
+      "ZÁPASY": "10",
+      "GÓLY": "11",
+      "ASISTENCE": "3",
+      "BODY": "14",
+      "TRESTY": "4"
+    },
+    {
+      "JMÉNO": "Jirkovský Radek",
+      "ZÁPASY": "14",
+      "GÓLY": "3",
+      "ASISTENCE": "6",
+      "BODY": "9",
+      "TRESTY": "4"
+    },
+    {
+      "JMÉNO": "Kestner Jan",
+      "ZÁPASY": "13",
+      "GÓLY": "1",
+      "ASISTENCE": "0",
+      "BODY": "1",
+      "TRESTY": "8"
+    },
+    {
+      "JMÉNO": "Köhler Michael",
+      "ZÁPASY": "19",
+      "GÓLY": "14",
+      "ASISTENCE": "14",
+      "BODY": "28",
+      "TRESTY": "4"
+    },
+    {
+      "JMÉNO": "Lomberský Aleš",
+      "ZÁPASY": "19",
+      "GÓLY": "4",
+      "ASISTENCE": "4",
+      "BODY": "8",
+      "TRESTY": "4"
+    },
+    {
+      "JMÉNO": "Lomberský Tomáš",
+      "ZÁPASY": "12",
+      "GÓLY": "2",
+      "ASISTENCE": "3",
+      "BODY": "5",
+      "TRESTY": "6"
+    },
+    {
+      "JMÉNO": "Náprstek Martin",
+      "ZÁPASY": "18",
+      "GÓLY": "1",
+      "ASISTENCE": "2",
+      "BODY": "3",
+      "TRESTY": "10"
+    },
+    {
+      "JMÉNO": "Nedvěd Zdeněk",
+      "ZÁPASY": "6",
+      "GÓLY": "4",
+      "ASISTENCE": "6",
+      "BODY": "10",
+      "TRESTY": "2"
+    },
+    {
+      "JMÉNO": "Suk Jiří",
+      "ZÁPASY": "9",
+      "GÓLY": "3",
+      "ASISTENCE": "5",
+      "BODY": "8",
+      "TRESTY": "0"
+    },
+    {
+      "JMÉNO": "Štechmiler Jaroslav",
+      "ZÁPASY": "10",
+      "GÓLY": "4",
+      "ASISTENCE": "7",
+      "BODY": "11",
+      "TRESTY": "2"
+    },
+    {
+      "JMÉNO": "Sýkora Jan",
+      "ZÁPASY": "2",
+      "GÓLY": "",
+      "ASISTENCE": "",
+      "BODY": "",
+      "TRESTY": ""
+    },
+    {
+      "JMÉNO": "Škripko Jan",
+      "ZÁPASY": "1",
+      "GÓLY": "",
+      "ASISTENCE": "",
+      "BODY": "",
+      "TRESTY": ""
+    },
+    {
+      "JMÉNO": "Šťastný Jan",
+      "ZÁPASY": "6",
+      "GÓLY": "6",
+      "ASISTENCE": "6",
+      "BODY": "12",
+      "TRESTY": "6"
+    },
+    {
+      "JMÉNO": "Švácha Jiří",
+      "ZÁPASY": "15",
+      "GÓLY": "8",
+      "ASISTENCE": "9",
+      "BODY": "17",
+      "TRESTY": "4"
+    },
+    {
+      "JMÉNO": "Taraba Martin",
+      "ZÁPASY": "13",
+      "GÓLY": "1",
+      "ASISTENCE": "1",
+      "BODY": "2",
+      "TRESTY": "0"
+    }
+  ]
+}

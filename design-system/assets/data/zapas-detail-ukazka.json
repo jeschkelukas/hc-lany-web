@@ -1,0 +1,485 @@
+{
+  "note": "Real match HC Lány at Rynholec, 2026-12-04. Periods are 15 min. Goals only (GameStats has no penalty events); penalties and notes are hand-entered.",
+  "match": {
+    "kickoff": "2026-12-04 21:50",
+    "home": "Rynholec",
+    "away": "HC Lány",
+    "score": [
+      3,
+      13
+    ],
+    "live": false,
+    "note": ""
+  },
+  "periods": [
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "events": [
+    {
+      "time": "06:53",
+      "team": "LAN",
+      "side": "away",
+      "period": 0,
+      "type": "goal",
+      "score": [
+        0,
+        1
+      ],
+      "scorer": "Švácha Jiří",
+      "assists": [
+        "Hořejší Milan"
+      ]
+    },
+    {
+      "time": "07:13",
+      "team": "RYN",
+      "side": "home",
+      "period": 0,
+      "type": "goal",
+      "score": [
+        1,
+        1
+      ],
+      "scorer": "Šíma Kuba",
+      "assists": [
+        "Fišer Jaroslav"
+      ]
+    },
+    {
+      "time": "09:16",
+      "team": "LAN",
+      "side": "away",
+      "period": 0,
+      "type": "goal",
+      "score": [
+        1,
+        2
+      ],
+      "scorer": "Hořejší Milan",
+      "assists": [
+        "Hauf Ivan"
+      ]
+    },
+    {
+      "time": "12:25",
+      "team": "LAN",
+      "side": "away",
+      "period": 0,
+      "type": "goal",
+      "score": [
+        1,
+        3
+      ],
+      "scorer": "Köhler Michael",
+      "assists": [
+        "Jeschke Lukáš"
+      ]
+    },
+    {
+      "time": "14:28",
+      "team": "LAN",
+      "side": "away",
+      "period": 0,
+      "type": "goal",
+      "score": [
+        1,
+        4
+      ],
+      "scorer": "Köhler Michael",
+      "assists": [
+        "Hauf Ivan"
+      ]
+    },
+    {
+      "time": "14:44",
+      "team": "LAN",
+      "side": "away",
+      "period": 0,
+      "type": "goal",
+      "score": [
+        1,
+        5
+      ],
+      "scorer": "Köhler Michael",
+      "assists": [
+        "Jeschke Lukáš"
+      ]
+    },
+    {
+      "time": "16:53",
+      "team": "LAN",
+      "side": "away",
+      "period": 1,
+      "type": "goal",
+      "score": [
+        1,
+        6
+      ],
+      "scorer": "Köhler Michael",
+      "assists": [
+        "Jeschke Lukáš"
+      ]
+    },
+    {
+      "time": "17:19",
+      "team": "LAN",
+      "side": "away",
+      "period": 1,
+      "type": "goal",
+      "score": [
+        1,
+        7
+      ],
+      "scorer": "Köhler Michael",
+      "assists": []
+    },
+    {
+      "time": "23:37",
+      "team": "LAN",
+      "side": "away",
+      "period": 1,
+      "type": "goal",
+      "score": [
+        1,
+        8
+      ],
+      "scorer": "Hauf Ivan",
+      "assists": [
+        "Jeschke Lukáš"
+      ]
+    },
+    {
+      "time": "23:46",
+      "team": "LAN",
+      "side": "away",
+      "period": 1,
+      "type": "goal",
+      "score": [
+        1,
+        9
+      ],
+      "scorer": "Brejník Petr",
+      "assists": [
+        "Jeschke Lukáš"
+      ]
+    },
+    {
+      "time": "23:58",
+      "team": "LAN",
+      "side": "away",
+      "period": 1,
+      "type": "goal",
+      "score": [
+        1,
+        10
+      ],
+      "scorer": "Köhler Michael",
+      "assists": []
+    },
+    {
+      "time": "26:29",
+      "team": "RYN",
+      "side": "home",
+      "period": 1,
+      "type": "goal",
+      "score": [
+        2,
+        10
+      ],
+      "scorer": "Vojtěch Lukáš",
+      "assists": [
+        "Čáp Lukáš"
+      ]
+    },
+    {
+      "time": "27:38",
+      "team": "LAN",
+      "side": "away",
+      "period": 1,
+      "type": "goal",
+      "score": [
+        2,
+        11
+      ],
+      "scorer": "Švácha Jiří",
+      "assists": [
+        "Hauf Ivan"
+      ]
+    },
+    {
+      "time": "28:10",
+      "team": "RYN",
+      "side": "home",
+      "period": 1,
+      "type": "goal",
+      "score": [
+        3,
+        11
+      ],
+      "scorer": "Šíma Kuba",
+      "assists": [
+        "Čáp Lukáš"
+      ]
+    },
+    {
+      "time": "38:18",
+      "team": "LAN",
+      "side": "away",
+      "period": 2,
+      "type": "goal",
+      "score": [
+        3,
+        12
+      ],
+      "scorer": "Hauf Ivan",
+      "assists": [
+        "Köhler Michael"
+      ]
+    },
+    {
+      "time": "43:34",
+      "team": "LAN",
+      "side": "away",
+      "period": 2,
+      "type": "goal",
+      "score": [
+        3,
+        13
+      ],
+      "scorer": "Köhler Michael",
+      "assists": [
+        "Jeschke Lukáš"
+      ]
+    }
+  ],
+  "lineups": [
+    {
+      "team": "Rynholec",
+      "players": [
+        {
+          "number": "1",
+          "name": "Šroubek Jan",
+          "id": "1a1a21d34e6d00dc03b62",
+          "position": "Brankář",
+          "g": 0,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "8",
+          "name": "Slánička Jan",
+          "id": "1a1a22144f8fd29819419",
+          "position": "Obránce",
+          "g": 0,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "24",
+          "name": "Vojtěch Lukáš",
+          "id": "1a1a23087fce16afd7f1c",
+          "position": "Obránce",
+          "g": 1,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "80",
+          "name": "Štěpánek Martin",
+          "id": "1a1a22ebcac39edbca2cb",
+          "position": "Obránce",
+          "g": 0,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "10",
+          "name": "Čáp Lukáš",
+          "id": "1a1a22d718b8d388aaa6b",
+          "position": "Útočník",
+          "g": 0,
+          "a": 2,
+          "pim": 0
+        },
+        {
+          "number": "13",
+          "name": "Ševčík Jakub",
+          "id": "1a1a2247ab4e989a814a7",
+          "position": "Útočník",
+          "g": 0,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "17",
+          "name": "Fišer Jaroslav",
+          "id": "1a1a220cba90919a64682",
+          "position": "Útočník",
+          "g": 0,
+          "a": 1,
+          "pim": 0
+        },
+        {
+          "number": "18",
+          "name": "Šíma Kuba",
+          "id": "1a1a22f19a232ec069b0f",
+          "position": "Útočník",
+          "g": 2,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "30",
+          "name": "Jungmann Luboš",
+          "id": "1a1a21fd4f08ca414159e",
+          "position": "Útočník",
+          "g": 0,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "34",
+          "name": "Prokop Michal",
+          "id": "1a1a22e4c4c0b20df4437",
+          "position": "Útočník",
+          "g": 0,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "88",
+          "name": "Jelínek David",
+          "id": "1a1a21eb3f724c1a6f7c3",
+          "position": "Útočník",
+          "g": 0,
+          "a": 0,
+          "pim": 0
+        }
+      ]
+    },
+    {
+      "team": "HC Lány",
+      "players": [
+        {
+          "number": "2",
+          "name": "Cepák Tomáš",
+          "id": "1a18e23bc27c545dc010a",
+          "position": "Brankář",
+          "g": 0,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "4",
+          "name": "Hauf Ivan",
+          "id": "1a18e2da1cda414b97eac",
+          "position": "Obránce",
+          "g": 2,
+          "a": 3,
+          "pim": 0
+        },
+        {
+          "number": "8",
+          "name": "Lomberský Aleš",
+          "id": "1a18af6b0fa380219ae8e",
+          "position": "Obránce",
+          "g": 0,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "23",
+          "name": "Kestner Jan",
+          "id": "1a18e380430706c511dd4",
+          "position": "Obránce",
+          "g": 0,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "6",
+          "name": "Ungrman Petr",
+          "id": "1a18e463366064b8b9938",
+          "position": "Útočník",
+          "g": 0,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "9",
+          "name": "Hořejší Milan",
+          "id": "1a18e308224bf7a2f7da3",
+          "position": "Útočník",
+          "g": 1,
+          "a": 1,
+          "pim": 0
+        },
+        {
+          "number": "16",
+          "name": "Švácha Jiří",
+          "id": "1a18e4530856333f3b87b",
+          "position": "Útočník",
+          "g": 2,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "17",
+          "name": "Černý Josef",
+          "id": "1a18e296839c16e07188b",
+          "position": "Útočník",
+          "g": 0,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "18",
+          "name": "Jeschke Lukáš",
+          "id": "1a18e329c0a2202977231",
+          "position": "Útočník",
+          "g": 0,
+          "a": 6,
+          "pim": 0
+        },
+        {
+          "number": "20",
+          "name": "Brejník Petr",
+          "id": "1a18e28c22278ef5bbc58",
+          "position": "Útočník",
+          "g": 1,
+          "a": 0,
+          "pim": 0
+        },
+        {
+          "number": "25",
+          "name": "Köhler Michael",
+          "id": "1a18e38acc0caa306e056",
+          "position": "Útočník",
+          "g": 7,
+          "a": 1,
+          "pim": 0
+        }
+      ]
+    }
+  ],
+  "extras": {
+    "notes": [
+      {
+        "player": "Brejník Petr",
+        "text": "vstřelil svůj první gól v BNB Cupu. Skóroval ve 2. třetině v čase 8:46 a zvýšil na 9:1 pro Lány."
+      }
+    ]
+  },
+  "goalieNote": "Cepák Tomáš: 3 GA in this game, season average 3,80 GA/game"
+}

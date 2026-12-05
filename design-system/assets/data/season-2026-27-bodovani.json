@@ -1,0 +1,122 @@
+{
+  "league": "2. liga 2026/27",
+  "players": [
+    {
+      "name": "Jeschke Lukáš",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/2855ef0bd525311f936b72d2.jpg",
+      "leagueRank": "3",
+      "gp": 4,
+      "g": 2,
+      "a": 12,
+      "pts": 14
+    },
+    {
+      "name": "Hauf Ivan",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/b64842c7737b36df78c64930.jpg",
+      "leagueRank": "4",
+      "gp": 4,
+      "g": 5,
+      "a": 7,
+      "pts": 12
+    },
+    {
+      "name": "Köhler Michael",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/f4ba2b9fe6ed1bfd16fb0296.jpg",
+      "leagueRank": "11",
+      "gp": 1,
+      "g": 7,
+      "a": 1,
+      "pts": 8
+    },
+    {
+      "name": "Hořejší Milan",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/17381d6d1cc270670bf4be98.jpg",
+      "leagueRank": "14",
+      "gp": 4,
+      "g": 4,
+      "a": 2,
+      "pts": 6
+    },
+    {
+      "name": "Švácha Jiří",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/6c6b332f3b13794126c80bb4.jpg",
+      "leagueRank": "19",
+      "gp": 3,
+      "g": 4,
+      "a": 1,
+      "pts": 5
+    },
+    {
+      "name": "Ungrman Petr",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/c8b07125db3563c4d4798e0b.jpg",
+      "leagueRank": "20",
+      "gp": 4,
+      "g": 4,
+      "a": 1,
+      "pts": 5
+    },
+    {
+      "name": "Pokorný Radek",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/ab3a1207a00454050aa63511.jpg",
+      "leagueRank": "30",
+      "gp": 2,
+      "g": 2,
+      "a": 2,
+      "pts": 4
+    },
+    {
+      "name": "Štechmiler Jaroslav",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/48ca9a3aee75139a9b33dab7.jpg",
+      "leagueRank": "37",
+      "gp": 4,
+      "g": 3,
+      "a": 0,
+      "pts": 3
+    },
+    {
+      "name": "Hoffmann Marek",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/2c0c50f638593c99f1b28818.jpg",
+      "leagueRank": "44",
+      "gp": 2,
+      "g": 1,
+      "a": 2,
+      "pts": 3
+    },
+    {
+      "name": "Náprstek Martin",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/3484b20d4344a75a1172f5d6.jpg",
+      "leagueRank": "61",
+      "gp": 3,
+      "g": 1,
+      "a": 1,
+      "pts": 2
+    },
+    {
+      "name": "Lomberský Aleš",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/730040eaf3c025a1405a1b68.jpg",
+      "leagueRank": "73",
+      "gp": 5,
+      "g": 0,
+      "a": 2,
+      "pts": 2
+    },
+    {
+      "name": "Brejník Petr",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/13e63f41a02ef41f373db406.jpg",
+      "leagueRank": "86",
+      "gp": 3,
+      "g": 1,
+      "a": 0,
+      "pts": 1
+    },
+    {
+      "name": "Taraba Martin",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/c969dc5ece39f11d30eb873e.jpg",
+      "leagueRank": "103",
+      "gp": 4,
+      "g": 0,
+      "a": 1,
+      "pts": 1
+    }
+  ]
+}

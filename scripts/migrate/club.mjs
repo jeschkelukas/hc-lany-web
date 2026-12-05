@@ -8,8 +8,9 @@ import { toMarkdown } from "./lib/markdown.mjs";
 import { saveImage, saveFile, bestImageUrl } from "./lib/images.mjs";
 import { SITE, ROOT, writeJson, writeText, report, slugify, parseCzDate } from "./lib/util.mjs";
 
-const VYBOR_EMBED = "/Volumes/Jezour_HD/hc-lany/embeds/vybor.html";
-const HISTORY_MD = "/Volumes/Jezour_HD/hc-lany-web-brief/content/historie-hc-lany.md";
+// Local copies next to this repository (old widgets repo and the project brief); override with env.
+const VYBOR_EMBED = process.env.MIGRATE_VYBOR_EMBED ?? join(ROOT, "../hc-lany/embeds/vybor.html");
+const HISTORY_MD = process.env.MIGRATE_HISTORY_MD ?? join(ROOT, "../hc-lany-web-brief/content/historie-hc-lany.md");
 
 export async function migrateClub() {
   const out = {};

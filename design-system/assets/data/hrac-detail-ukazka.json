@@ -1,0 +1,64 @@
+{
+  "note": "Player detail sample. Real current-season data from GameStats; career rows come from the season archive (older seasons from the old site tables). Show current season, career table by season (each season links to that season archive), game log, photo, number, position.",
+  "name": "Lukáš Jeschke",
+  "number": 18,
+  "position": "Útočník",
+  "photoUrl": "https://mini.gamestats.cz/uploads/players/2855ef0bd525311f936b72d2.jpg",
+  "season": {
+    "season": "2026/27",
+    "league": "BNB Cup 2. liga",
+    "gp": 4,
+    "g": 2,
+    "a": 12,
+    "pts": 14,
+    "pim": 0,
+    "leagueRank": 3
+  },
+  "gameLog": [
+    {
+      "date": "2026-12-04",
+      "opponent": "Rynholec",
+      "home": false,
+      "score": "13:3",
+      "result": "W",
+      "g": 0,
+      "a": 6,
+      "pts": 6,
+      "pim": 0
+    },
+    {
+      "date": "2026-11-26",
+      "opponent": "Old Stars",
+      "home": true,
+      "score": "5:4",
+      "result": "W",
+      "g": 0,
+      "a": 3,
+      "pts": 3,
+      "pim": 0
+    },
+    {
+      "date": "2026-11-16",
+      "opponent": "Sýkořice",
+      "home": false,
+      "score": "2:5",
+      "result": "L",
+      "g": 0,
+      "a": 1,
+      "pts": 1,
+      "pim": 0
+    },
+    {
+      "date": "2026-11-13",
+      "opponent": "Kralovice 1944",
+      "home": true,
+      "score": "4:6",
+      "result": "L",
+      "g": 2,
+      "a": 2,
+      "pts": 4,
+      "pim": 0
+    }
+  ],
+  "careerPlaceholderNote": "Career rows for earlier seasons (2006/07–2025/26) will be filled from the archive; design the table for 1–20 rows incl. seasons with team A/B split and a missing 2020/21 (covid)."
+}

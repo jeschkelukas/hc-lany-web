@@ -1,0 +1,122 @@
+{
+  "league": "2. liga 2026/27",
+  "teams": [
+    {
+      "logoUrl": "https://mini.gamestats.cz/uploads/teams/88f3942d0efd42267a21157b.webp",
+      "rank": "1",
+      "name": "Delfins Zátiší",
+      "gp": 4,
+      "w": 3,
+      "otw": 0,
+      "d": 1,
+      "otl": 0,
+      "l": 0,
+      "score": "24:10",
+      "pts": 7
+    },
+    {
+      "logoUrl": null,
+      "rank": "2",
+      "name": "Kralovice 1944",
+      "gp": 5,
+      "w": 3,
+      "otw": 0,
+      "d": 1,
+      "otl": 0,
+      "l": 1,
+      "score": "27:16",
+      "pts": 7
+    },
+    {
+      "logoUrl": "https://mini.gamestats.cz/uploads/teams/97713e9bc08ec8e44adf4c59.jpg",
+      "rank": "3",
+      "name": "Nové Strašecí",
+      "gp": 5,
+      "w": 3,
+      "otw": 0,
+      "d": 1,
+      "otl": 0,
+      "l": 1,
+      "score": "26:27",
+      "pts": 7
+    },
+    {
+      "logoUrl": "https://mini.gamestats.cz/uploads/teams/2b6d980b59d6e8eee30fa02b.jpg",
+      "rank": "4",
+      "name": "HC Lány",
+      "gp": 5,
+      "w": 3,
+      "otw": 0,
+      "d": 0,
+      "otl": 0,
+      "l": 2,
+      "score": "34:19",
+      "pts": 6
+    },
+    {
+      "logoUrl": "https://mini.gamestats.cz/uploads/teams/fb4e866d32b1da70b3c31c0d.jpg",
+      "rank": "5",
+      "name": "Old Stars",
+      "gp": 4,
+      "w": 2,
+      "otw": 0,
+      "d": 0,
+      "otl": 0,
+      "l": 2,
+      "score": "32:21",
+      "pts": 4
+    },
+    {
+      "logoUrl": null,
+      "rank": "6",
+      "name": "Sýkořice",
+      "gp": 4,
+      "w": 2,
+      "otw": 0,
+      "d": 0,
+      "otl": 0,
+      "l": 2,
+      "score": "15:13",
+      "pts": 4
+    },
+    {
+      "logoUrl": null,
+      "rank": "7",
+      "name": "Rynholec",
+      "gp": 4,
+      "w": 1,
+      "otw": 0,
+      "d": 0,
+      "otl": 0,
+      "l": 3,
+      "score": "19:28",
+      "pts": 2
+    },
+    {
+      "logoUrl": "https://mini.gamestats.cz/uploads/teams/37a4e02825ba79fdca1c8954.png",
+      "rank": "8",
+      "name": "Mladotice",
+      "gp": 5,
+      "w": 1,
+      "otw": 0,
+      "d": 0,
+      "otl": 0,
+      "l": 4,
+      "score": "13:39",
+      "pts": 2
+    },
+    {
+      "logoUrl": null,
+      "rank": "9",
+      "name": "Lokomotiva",
+      "gp": 4,
+      "w": 0,
+      "otw": 0,
+      "d": 1,
+      "otl": 0,
+      "l": 3,
+      "score": "11:28",
+      "pts": 1
+    }
+  ]
+}

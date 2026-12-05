@@ -1,0 +1,88 @@
+{
+  "note": "Season archive the site must offer (season switcher on tables, scoring, schedule, player pages). Older seasons sometimes split into teams A/B/dorost, 2021/22 into AMHL Slaný + BNB Cup Rakovník.",
+  "seasons": [
+    {
+      "season": "2006/2007",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2006_2007.html"
+    },
+    {
+      "season": "2007/2008",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2007_2008.html"
+    },
+    {
+      "season": "2008/2009",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2008_2009.html"
+    },
+    {
+      "season": "2009/2010",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2009_2010.html"
+    },
+    {
+      "season": "2010/2011",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2010-2011.html"
+    },
+    {
+      "season": "2011/2012",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2011-2012.html"
+    },
+    {
+      "season": "2012/2013",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2012-2013.html"
+    },
+    {
+      "season": "2013/2014",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2013-2014.html"
+    },
+    {
+      "season": "2014/2015",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2014-2015.html"
+    },
+    {
+      "season": "2016/2017",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2016-2017.html"
+    },
+    {
+      "season": "2017/2018",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2017-2018.html"
+    },
+    {
+      "season": "2018/2019",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2018-2019.html"
+    },
+    {
+      "season": "2019/2020",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2019-2020.html"
+    },
+    {
+      "season": "2020/2021",
+      "note": "neodehrála se (covid-19)"
+    },
+    {
+      "season": "2021/2022",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2021-2022.html"
+    },
+    {
+      "season": "2022/2023",
+      "oldUrl": "https://hclany.estranky.cz/clanky/sezona-2022-2023.html"
+    },
+    {
+      "season": "2023/2024"
+    },
+    {
+      "season": "2024/2025"
+    },
+    {
+      "season": "2025/2026"
+    },
+    {
+      "season": "2026/2027",
+      "current": true,
+      "league": "BNB Cup 2. liga 2026/27",
+      "source": "GameStats (live data)"
+    }
+  ],
+  "tournaments": [
+    "I. turnaj o putovní pohár A. Bechyně",
+    "II. turnaj o putovní pohár A. Bechyně"
+  ]
+}

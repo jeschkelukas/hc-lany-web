@@ -1,0 +1,71 @@
+# HC Lány design system
+
+The visual language of the HC Lány website: colours from the club's jerseys and crest, typography, spacing, components and the rules for using them. The website in `src/` is built from it. The design documents are written in Czech, like the website.
+
+| | |
+| --- | --- |
+| **Brand book** (tone, colours, type, layout, photos, logo, navigation) | [`brand-book.md`](brand-book.md) |
+| **Tokens** (the single source of colours, type, spacing, radii, shadows) | [`tokens.json`](tokens.json) → [`tokens.css`](tokens.css) |
+| **Components** (rule of use + standalone preview for each) | [`components/`](components/) |
+| **Site structure** (pages, URLs, data sources) | [`web.md`](web.md) |
+| **Club history** (source text for the history timeline) | [`historie.md`](historie.md) |
+| **Original brief** that started the system | [`zadani-PROMPT.md`](zadani-PROMPT.md) |
+| **Assets** (logo, selected photos, player portraits, sample data) | [`assets/`](assets/) |
+
+## Online version
+
+The interactive design system (foundations, every component in all states, page templates in light and dark mode, mobile and desktop) lives as a Claude artifact:
+
+- Design system: `https://claude.ai/artifact/VnaUpUYeNELUBQhEndXyoZ` (private: the owner has to share it before others can open it)
+- The two directions it started from: `https://claude.ai/artifact/YbHrfRJzC7dWYtkroPMfcD`
+
+This folder is the versioned copy of it. When the two differ, this folder and the code win.
+
+## Two directions, one chosen
+
+The brief asked for two or three directions first. Two were drawn, each as a home page and a match detail on a phone, light and dark:
+
+| | A – „Dres“ (chosen) | B – „Tradice“ |
+| --- | --- | --- |
+| Idea | A modern sports site in the colours of the home jersey | A proud club since 1934, built from the crest |
+| Colours | Jersey yellow `#f5c518`, royal blue `#2f3f94`, crest navy; dark mode from the dark away jersey | Navy, castle cream, crest tricolour as a repeated motif; dark mode night blue with cream text and gold |
+| Type | Barlow Condensed + Barlow | Big Shoulders Display + Archivo |
+| Shapes | Rounded cards, photo with a dark gradient | Sharp corners, rules, poster type, shield-shaped opponent crests |
+
+The club picked **A – Dres**. Some ideas from B stayed: the tricolour (as a small static accent), the blue duotone for player photos and the crest watermark.
+
+## How the tokens reach the website
+
+```
+design-system/tokens.json          edit here (colour pairs carry a light and a dark value)
+        │  npm run tokens          (scripts/tokens.mjs)
+        ├──────────────► src/styles/tokens.css     CSS custom properties used by the site
+        └──────────────► design-system/tokens.css  the same file, for the component previews
+src/styles/global.css               shared classes (hl-btn, hl-chip, hl-table, hl-duo, hl-tricolor…)
+src/components/*.astro              the components, named as in components/ (MatchCard, StandingsTable…)
+```
+
+- `:root` holds the light theme, `[data-theme="dark"]` and `prefers-color-scheme: dark` the dark one; the theme switch (System / Light / Dark) only sets `data-theme`.
+- The generated CSS files are committed and never edited by hand.
+- Component previews (`components/*/preview.html`) open straight from disk; they load `../../tokens.css` and `../bundle.css`.
+
+## How to change the system
+
+1. **A colour or spacing value**: edit `tokens.json`, run `npm run tokens`, check both themes (`npm run dev`, switch the theme in the header). Text colour pairs must keep WCAG AA contrast; the only deliberate exception is written in the brand book (white letters on result badges in dark mode).
+2. **A rule** (how something is used): edit `brand-book.md` or the component's `README.md`, then the component in `src/components/`.
+3. **A new component**: add `components/<Name>/README.md` (when to use it, when not, states) and a `preview.html`, then the `.astro` component with the same name.
+4. Keep the online version in step if it is still being used for reviews.
+
+## Changes since the online version (December 2026)
+
+Decisions made while building the site, already written into the brand book and the component READMEs:
+
+- **Result badges in dark mode**: the lighter fills stay (win `#4ccb8f`, loss `#ff7a6b`, draw `#a6abcb`, live `#ff5c4d`) with **white letters** – the club's choice, below AA contrast; the letter carries the meaning.
+- **Form column**: newest result on the left, marked only by a larger size (no white ring), older ones dimmed, hint „← nejnovější“, legend, every dot labelled and linked to the match.
+- **Player photos**: blue duotone everywhere, full colour on hover and keyboard focus through one shared class (`hl-duo-host`), full colour on touch screens; micro photos as in the old widgets (18×24 px in line-ups, 21×28 px in the timeline and tables, 3 px corners). No blue placeholder blocks: a silhouette for small sizes, the jersey number on a blue gradient with the crest watermark for cards.
+- **News cards**: preview by type (mini scoreboard for match reports, date and time for training and club notices, a topic photo, or a text card); title underlined only on hover/focus.
+- **Navigation**: Zápasy · Tabulka · Statistiky · Soupiska · Aktuality · Galerie · O klubu; no „Úvod“ item (the logo leads home); „Minulé sezóny“ linked from the footer, the season switchers and O klubu. No bottom tab bar – a „Menu“ button below 900 px.
+- **Competition names** from one place: „BNB Cup 1. liga“ (2021/22–2024/25), „BNB Cup 2. liga“ (2025/26 on).
+- **No home/away**: every BNB Cup game is played at the Rakovník rink, so there are no „Doma/Venku“ filters or texts; game logs say „proti <soupeř>“; only games elsewhere (Winter Classic in Dobříš) show their venue.
+- **Hero**: the front of the jersey with the crest, text and gradient on the right; the optional cloth wave moves only the jersey, never the face.
+- **Tricolour**: static, three equal thirds or a small accent, never like a progress bar.
