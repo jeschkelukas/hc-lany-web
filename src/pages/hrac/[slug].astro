@@ -7,7 +7,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ResultBadge from "../../components/ResultBadge.astro";
 import Icon from "../../components/Icon.astro";
 import { people, type Person } from "../../lib/people";
-import { currentPlayers, CURRENT_SEASON_ID, CURRENT_SEASON_LABEL, GOALIE, playerGamestatsUrl } from "../../lib/current";
+import { currentPlayers, CURRENT_SEASON_ID, CURRENT_SEASON_LABEL, GOALIE, LEAGUE_LABEL, playerGamestatsUrl } from "../../lib/current";
 import { playerPhoto, assetsIn } from "../../lib/images";
 import { decimal, formatDate, slugify, splitName, sumBy } from "../../lib/format";
 import { seasonById } from "../../lib/archive";
@@ -28,7 +28,7 @@ const portrait = portraits.find((p) => p.file.replace(/\.\w+$/, "") === slugify(
 // Career: current season from GameStats on top, then the archive (newest first).
 const career = [
   ...(cur && (cur.gp ?? 0) > 0 ? [{
-    seasonId: CURRENT_SEASON_ID, seasonLabel: CURRENT_SEASON_LABEL, competitionId: "bnb-cup", competition: "BNB Cup 2. liga", team: "HC Lány",
+    seasonId: CURRENT_SEASON_ID, seasonLabel: CURRENT_SEASON_LABEL, competitionId: "bnb-cup", competition: LEAGUE_LABEL, team: "HC Lány",
     gp: cur.gp, g: cur.g, a: cur.a, pts: cur.pts, pim: cur.pim,
     goalie: cur.goalie ? { gp: cur.goalie.gp, ga: cur.goalie.ga, gaa: cur.goalie.gaa, so: cur.goalie.so } : null, current: true,
   }] : []),

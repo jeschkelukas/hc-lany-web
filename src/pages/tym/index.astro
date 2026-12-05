@@ -2,7 +2,7 @@
 // Roster of the current season grouped by position, then every player in the club's history A–Z.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PlayerCard from "../../components/PlayerCard.astro";
-import { currentPlayers, CURRENT_SEASON_LABEL, GOALIE } from "../../lib/current";
+import { currentPlayers, CURRENT_SEASON_LABEL, GOALIE, LEAGUE_LABEL } from "../../lib/current";
 import { people } from "../../lib/people";
 import { playerHref } from "../../lib/players";
 import { seasonLabel } from "../../lib/format";
@@ -22,7 +22,7 @@ const letters = [...new Set(history.map((p) => p.name.split(" ").at(-1)!.charAt(
 ---
 <BaseLayout title="Tým" description={`Soupiska HC Lány, sezóna ${CURRENT_SEASON_LABEL}, a hráči v historii klubu.`}>
   <div class="hl-container">
-    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">Sezóna {CURRENT_SEASON_LABEL} · BNB Cup</span><h1 class="hl-h1">Tým</h1></div></div>
+    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">Sezóna {CURRENT_SEASON_LABEL} · {LEAGUE_LABEL}</span><h1 class="hl-h1">Tým</h1></div></div>
     {groups.map((g) => (
       <section class="pos" aria-labelledby={`pos-${g.label}`}>
         <h2 class="hl-h2" id={`pos-${g.label}`}>{g.label}</h2>

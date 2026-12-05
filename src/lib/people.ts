@@ -1,6 +1,7 @@
 // People: every player who ever played for HC Lány, merged across seasons (src/lib/identity.mjs),
 // with the career by season from the archive and GameStats, and confirmed outside careers.
 // Reads the raw season files (not archive.ts) to stay free of import cycles.
+import { competitionName } from "./competition";
 import snapshotJson from "../../data/gamestats/snapshot.json";
 import identitiesJson from "../../data/players/identities.json";
 import { buildIdentities, fold } from "./identity.mjs";
@@ -70,7 +71,7 @@ export const people: Person[] = identities.map((p) => {
       for (const x of [line, ro]) { if (x?.position) positions.add(x.position); if (x?.number) numbers.add(x.number); }
       if (gk) positions.add("Brankář");
       career.push({
-        seasonId: s.id, seasonLabel: seasonLabel(s.id), competitionId: c.id, competition: c.league ?? c.team, team: c.team,
+        seasonId: s.id, seasonLabel: seasonLabel(s.id), competitionId: c.id, competition: competitionName(c.league, c.team), team: c.team,
         gp: line?.gp ?? gk?.gp ?? null, g: line?.g ?? null, a: line?.a ?? null, pts: line?.pts ?? (line ? (line.g ?? 0) + (line.a ?? 0) : null), pim: line?.pim ?? null,
         goalie: gk ? { gp: gk.gp, ga: gk.ga, gaa: gk.gaa ?? (gk.ga != null && gk.gp ? gk.ga / gk.gp : null), so: gk.so } : null,
         current: false,

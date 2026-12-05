@@ -2,6 +2,7 @@
 // `npm run data:update`) and the hand-entered data in data/manual/. Ports the logic of the old
 // widgets: the club's draw with bye weeks and moved games, friendlies, hand-entered penalties and
 // notes (HC Lány-first), goals per period, goalies' goals against and season average.
+import { competitionName } from "./competition";
 import snapshotJson from "../../data/gamestats/snapshot.json";
 import seasonJson from "../../data/manual/season-2026-27.json";
 import extrasJson from "../../data/manual/match-extras.json";
@@ -16,8 +17,11 @@ const extras = (extrasJson as any).games as Record<string, { periods?: string[];
 
 export const CURRENT_SEASON_ID: string = season.season;
 export const CURRENT_SEASON_LABEL: string = season.label;
-export const CURRENT_LEAGUE: string = season.league;
-export const LEAGUE_LABEL: string = snapshot.league ?? season.league;
+/** GameStats league name as published ("2. liga 2026/27"); compared by the automation, not shown. */
+export const CURRENT_LEAGUE_RAW: string = snapshot.league ?? season.league;
+/** Display name ("BNB Cup 2. liga"), see src/lib/competition.ts. */
+export const LEAGUE_LABEL: string = competitionName(CURRENT_LEAGUE_RAW);
+export const CURRENT_LEAGUE = LEAGUE_LABEL;
 export const UPDATED_AT: string | null = snapshot.updatedAt ?? null;
 export const GAMESTATS_URL = "https://mini.gamestats.cz/i/bnb-cup";
 export const GOALIE = "Brankář";

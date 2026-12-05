@@ -10,6 +10,7 @@ import { TEAM, seasonLabel, seasonOfDate, slugify } from "./format";
 import { orient, resultOf, type MatchView, type Score, type Side } from "./model";
 import type { ArchiveCompetition, ArchiveMatch, ArchiveSeason, ArchiveTraining, RawTable, SeasonIndexEntry } from "./schema";
 import { playerHref } from "./players";
+import { competitionLabel as labelOf, competitionName } from "./competition";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const files = import.meta.glob<{ default: unknown }>("../../data/seasons/*.json", { eager: true });
@@ -100,7 +101,7 @@ const toMatch = (season: ArchiveSeason, c: ArchiveCompetition, a: ArchiveMatch &
     slug: null,
     seasonId: season.id,
     competitionId: c.id,
-    competition: c.league ?? c.team,
+    competition: competitionName(c.league, c.team),
     team: c.team,
     date: a.date,
     time: a.time,
@@ -143,7 +144,7 @@ const toGoalies = (c: ArchiveCompetition): GoalieRow[] => (c.goalies ?? []).map(
   gaa: g.gaa ?? (g.ga != null && g.gp ? g.ga / g.gp : null), so: g.so, photo: null,
 }));
 
-const competitionLabel = (c: ArchiveCompetition) => (c.league && c.team !== TEAM ? `${c.team} · ${c.league}` : c.league ?? c.team);
+const competitionLabel = (c: ArchiveCompetition) => labelOf(c.league, c.team);
 
 // ------------------------------------------------------------------ seasons
 
@@ -250,7 +251,7 @@ for (const entry of allNews) {
     archiveCompetitions.push(comp);
   }
   const m: MatchView = {
-    key: `rep:${entry.id}`, slug: null, seasonId, competitionId: "reporty", competition: entry.data.category === "bnb-cup" ? "BNB Cup" : "Zápas z reportu",
+    key: `rep:${entry.id}`, slug: null, seasonId, competitionId: "reporty", competition: entry.data.category === "bnb-cup" ? competitionName("BNB Cup") : "Zápas z reportu",
     team: TEAM, date, time: null, planned: null, round: null, home: TEAM, away: r.opponent, ours: "home", opponent: r.opponent,
     score: r.score as Score, scoreNote: null, status: "played", result: resultOf(r.score as Score, "home"), liveNote: null, exhibition: null,
     venue: null, periods: null, periodsEstimated: false, penalties: null, notes: [], goals: null, lineups: null, scorers: [],
