@@ -1,7 +1,8 @@
 // Photo gallery: albums downloaded from the old website (data/gallery/albums.json, photos in
 // src/assets/gallery/<slug>/) and links to Rajče albums and YouTube playlists (data/gallery/external.json).
 import type { ImageMetadata } from "astro";
-import type { Album, ExternalAlbum } from "./schema";
+import type { Album, ExternalAlbum, VideoItem } from "./schema";
+import { isHiddenMedia } from "./news";
 import { assetOrNull } from "./images";
 import { fixUrl } from "./external-links.mjs";
 
@@ -33,10 +34,15 @@ export const albumSections = raw.filter((a) => !a.parent).map((top) => ({
 })).filter((s) => s.albums.length > 0);
 
 export interface ExternalView extends ExternalAlbum { image: ImageMetadata | null }
-const external: ExternalView[] = read<ExternalAlbum[]>("external", []).map((e) => ({ ...e, url: fixUrl(e.url), image: assetOrNull(e.thumbnail ? `gallery/external/${e.thumbnail}` : null) }));
+const external: ExternalView[] = read<ExternalAlbum[]>("external", []).filter((e) => !isHiddenMedia(e.url)).map((e) => ({ ...e, url: fixUrl(e.url), image: assetOrNull(e.thumbnail ? `gallery/external/${e.thumbnail}` : null) }));
 const byDate = (a: ExternalView, b: ExternalView) => (b.date ?? "").localeCompare(a.date ?? "") || b.title.localeCompare(a.title, "cs");
 export const rajceAlbums = external.filter((e) => e.kind === "rajce").sort(byDate);
 export const youtubeLists = external.filter((e) => e.kind === "youtube").sort(byDate);
+/** Latest single videos from the channel feed, newest first. */
+export interface VideoView extends VideoItem { image: ImageMetadata | null }
+export const latestVideos: VideoView[] = read<VideoItem[]>("videos", []).filter((v) => !isHiddenMedia(v.url))
+  .map((v) => ({ ...v, image: assetOrNull(v.thumbnail ? `gallery/external/${v.thumbnail}` : null) }))
+  .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")).slice(0, 8);
 
 /** Album about a given topic (e.g. "winter-classic-2026") for links from other pages. */
 export const albumHref = (needle: string): string | null => {

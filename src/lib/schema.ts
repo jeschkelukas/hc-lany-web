@@ -216,6 +216,9 @@ export interface Album {
   sourceUrl: string;
   /** Files in src/assets/gallery/<slug>/, in the old album's order. */
   photos: { file: string; caption?: string }[];
+  /** Folder structure of the old website: the album this one was nested in, and its sub-albums. */
+  parent?: string;
+  children?: string[];
 }
 
 export interface ExternalAlbum {
@@ -226,3 +229,6 @@ export interface ExternalAlbum {
   count?: number | null;
   thumbnail?: string | null; // file in src/assets/gallery/external/ if a preview could be saved
 }
+
+/** A single video from the club's YouTube channel (data/gallery/videos.json, scripts/media/update.mjs). */
+export interface VideoItem { id: string; title: string; url: string; date?: string | null; thumbnail?: string | null }

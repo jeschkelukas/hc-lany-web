@@ -52,17 +52,24 @@ jobs:
         env:
           REFRESH_GAMES: ${{ inputs.refresh_games == true && '1' || '' }}
           DAILY: ${{ steps.gate.outputs.daily == 'true' && '1' || '' }}
+      # New Rajče albums and YouTube videos (public feeds, no keys): once an hour, see scripts/media/.
+      - id: media
+        run: node scripts/media/due.mjs
+        env:
+          FORCE: ${{ inputs.force }}
+      - if: steps.media.outputs.due == 'true'
+        run: npm run media:update || echo "::warning::media feeds could not be read, the next hour will try again"
       # Commit only real changes (not just a new timestamp); git history is the backup of every state.
       - id: changed
-        if: steps.gate.outputs.full == 'true'
+        if: steps.gate.outputs.full == 'true' || steps.media.outputs.due == 'true'
         run: node scripts/data-changed.mjs
       - name: Commit data
         if: steps.changed.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/gamestats src/assets/gamestats
-          git commit -m "data: GameStats $(date -u +%Y-%m-%dT%H:%MZ)"
+          git add data/gamestats src/assets/gamestats data/gallery src/assets/gallery/external src/content/news src/content/news-en
+          git commit -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase --quiet && git push --quiet || echo "::warning::data push failed, the next run will try again"
 
   keepalive:

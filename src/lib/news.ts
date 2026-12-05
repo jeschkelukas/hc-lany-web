@@ -2,7 +2,11 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 
 export type NewsEntry = CollectionEntry<"news">;
-export const allNews: NewsEntry[] = (await getCollection("news")).sort((a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id));
+import hiddenMedia from "../../data/manual/media-hidden.json";
+const hidden = new Set<string>(hiddenMedia.hide ?? []);
+/** Hidden in data/manual/media-hidden.json: automatic articles about a hidden album or video. */
+export const isHiddenMedia = (url: string | undefined | null) => !!url && (hidden.has(url) || hidden.has(url.replace(/^.*[?&]v=/, "")));
+export const allNews: NewsEntry[] = (await getCollection("news")).filter((n) => !isHiddenMedia(n.data.auto?.url)).sort((a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id));
 
 export const CATEGORY_LABEL: Record<string, string> = { "hc-lany": "HC Lány", "bnb-cup": "BNB Cup", klub: "Klub", ostatni: "Ostatní" };
 

@@ -3,7 +3,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Card from "../../components/Card.astro";
 import Icon from "../../components/Icon.astro";
-import { albums, albumSections, rajceAlbums, youtubeLists } from "../../lib/gallery";
+import { albums, albumSections, latestVideos, rajceAlbums, youtubeLists } from "../../lib/gallery";
 import { LINKS } from "../../lib/nav";
 import { formatDate, plural } from "../../lib/format";
 
@@ -59,6 +59,15 @@ const rajce = rajceAlbums.filter((e) => e !== rajceAll);
         <h2 class="hl-h2" id="h-videa">Videa ze zápasů</h2>
         <a class="hl-btn hl-btn--ghost" href={LINKS.youtube} target="_blank" rel="noopener">Kanál na YouTube<Icon name="external" size={16} label="(otevře se v novém panelu)" /></a>
       </div>
+      {latestVideos.length > 0 && (
+        <Fragment>
+          <h3 class="hl-h3">Nejnovější videa</h3>
+          <div class="hl-grid" style="--min: 240px">
+            {latestVideos.map((v) => <Card href={v.url} title={v.title} eyebrow={v.date ? formatDate(v.date, { weekday: false }) : "Video"} image={v.image} kind="video" source="YouTube" />)}
+          </div>
+          <h3 class="hl-h3">Playlisty</h3>
+        </Fragment>
+      )}
       {youtubeLists.length > 0 ? (
         <div class="hl-grid" style="--min: 240px">
           {youtubeLists.map((e) => <Card href={e.url} title={e.title} eyebrow={e.count ? videos(e.count) : "Playlist"} image={e.image} kind="video" source="YouTube" />)}

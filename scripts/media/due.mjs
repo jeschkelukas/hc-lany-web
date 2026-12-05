@@ -1,0 +1,7 @@
+// Is the hourly media check due? GitHub Actions runs every 15 minutes (cron-job.org at :02, :17,
+// :32, :47); the media feeds are read only on the first run of each hour (UTC minute < 15) or when
+// forced. Writes due=true|false to the step outputs.
+import { appendFileSync } from "node:fs";
+const due = process.env.FORCE === "true" || new Date().getUTCMinutes() < 15;
+console.log(due ? "media check due" : "media check not due (runs once an hour)");
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `due=${due}\n`);

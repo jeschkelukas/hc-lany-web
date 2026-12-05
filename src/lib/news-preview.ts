@@ -141,7 +141,7 @@ export const NEWS_FILTERS: { id: NewsTopic | null; label: string }[] = [
   { id: null, label: "Vše" }, { id: "reporty", label: "Reporty" }, { id: "klub", label: "Klub" }, { id: "akce", label: "Akce" },
 ];
 const EVENT = /turnaj|cup\b|pohár|classic|přátelské|šrot|vyjížďk|bál|ples|\bpf\b/i;
-export const newsTopic = (n: NewsEntry): NewsTopic => (matchPreview(n) ? "reporty" : EVENT.test(n.data.title) ? "akce" : "klub");
+export const newsTopic = (n: NewsEntry): NewsTopic => n.data.topic ?? (matchPreview(n) ? "reporty" : EVENT.test(n.data.title) ? "akce" : "klub");
 
 export const NEWS_PAGE = 24;
 export const newsOf = (topic: NewsTopic | null): NewsEntry[] => (topic ? allNews.filter((n) => newsTopic(n) === topic) : allNews);

@@ -22,7 +22,8 @@
     "tokens": "node scripts/tokens.mjs",
     "links:fix": "node scripts/fix-links.mjs",
     "links:external": "node scripts/check-external.mjs",
-    "gallery:check": "node scripts/migrate/verify-gallery.mjs"
+    "gallery:check": "node scripts/migrate/verify-gallery.mjs",
+    "media:update": "node scripts/media/update.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",

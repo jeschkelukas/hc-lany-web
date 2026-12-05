@@ -57,6 +57,23 @@ pushes – roughly 15–40 builds a month against the free limit of 500 builds a
 requested only on match days and cached for 30 s: a few hundred function requests per game, far below
 the free 100,000 requests a day.
 
+## New albums and videos (Rajče, YouTube)
+
+`scripts/media/update.mjs` (`npm run media:update`) reads two public feeds – the Rajče RSS of the
+club's latest albums (`https://www.rajce.idnes.cz/export/user/hclany/albums.rss`) and the Atom feed
+of the YouTube channel (`https://www.youtube.com/feeds/videos.xml?user=lomberaci`) – no API key, two
+requests plus a thumbnail per new item. A new album goes to `data/gallery/external.json`, a new video
+to `data/gallery/videos.json`; each gets a news item in Czech (`src/content/news/`) and English
+(`src/content/news-en/`): „Nové fotky: <album>“, „Nové video: <title>“ (videos uploaded on one day
+form one item, as the club uploads matches in parts). Topic "Akce".
+
+- **Idempotent**: handled items are listed in `data/gallery/feeds.json`; the first run only records
+  what is there. Delete an entry to process it again.
+- **Hide** an item: its URL or video id in `data/manual/media-hidden.json` – it disappears from the
+  gallery and its news item from the site (the file stays in git).
+- **Once an hour**: the workflow runs every 15 minutes, `scripts/media/due.mjs` lets the media check
+  run only on the first run of each hour (or when forced). A feed error only warns; the next hour tries again.
+
 ## CPU budget (`/api/live`)
 
 Pages Functions on the free plan get **10 ms of CPU per request** (waiting for the network does not

@@ -21,7 +21,8 @@ The website of **HC Lány**, an amateur ice hockey club from Lány near Rakovní
 - **Player profiles** for current and former players: career in HC Lány season by season, game log, goalie stats, careers in other clubs where publicly documented.
 - **News** with 460+ articles and match reports migrated from the old club website, filters and an RSS feed.
 - **Club**: history since 1934, committee, documents, meeting minutes, partners, contact.
-- **Gallery**: photo albums and links to the club's Rajče albums and YouTube videos.
+- **Gallery**: 54 photo albums from the old club website (884 photos) with a lightbox, links to the club's Rajče albums, YouTube videos and Instagram.
+- **New albums and videos announce themselves**: once an hour the workflow reads the public Rajče and YouTube feeds; a new album or video is added to the gallery and gets a short news item („Nové fotky: …“ / „Nové video: …“). No API keys.
 - Light and dark theme (follows the system or a manual choice), mobile first, accessible (keyboard, screen readers, WCAG AA contrast with one documented exception), no tracking.
 
 ## Technology
@@ -59,6 +60,8 @@ npm run cf:dev           # dist/ + the /api/live function via wrangler (no accou
 | `npm run links:external` | Checks every external link in `dist/`. |
 | `npm run bench:fixtures`, `npm run bench:cpu` | Measures the CPU time of `/api/live` against real pages (it has to stay well under the 10 ms of the free plan). |
 | `npm run migrate` | Re-runs the migration from the old website (slow and polite; not needed for normal work). |
+| `npm run media:update` | Reads the Rajče and YouTube feeds; adds new albums / videos and their news items (once an hour in GitHub Actions). |
+| `npm run gallery:check` | Compares the local photo albums with the originals on the old website. |
 | `npm run players` | Lists player names that might be the same person (decisions go to `data/players/identities.json`). |
 
 ## Repository layout
@@ -89,6 +92,7 @@ public/               files served as they are (documents, redirects of old URLs
 - **Fixtures and exhibition games** of the current season: `data/manual/season-2026-27.json`; penalties and notes of a game: `data/manual/match-extras.json`.
 - **News**: add a Markdown file to `src/content/news/` (frontmatter `title`, `date`, `category`, optional `cover`, `excerpt`, `match`).
 - **Club data**: `data/club/*.json`, documents in `public/dokumenty/`.
+- **Hide an album or video** that appeared automatically: add its URL (or YouTube id) to `data/manual/media-hidden.json`.
 - **Corrections of past tables**: `data/manual/table-fixes.json` and `data/manual/league-tables.json` (with sources).
 - **Player identities**: `data/players/identities.json` (`merge` / `separate`); careers in other clubs: `data/players/external.json` (hockey data with a public source only).
 
