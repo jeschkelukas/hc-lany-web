@@ -1,0 +1,293 @@
+{
+  "_comment": "Final tables from LeagueRepublic (https://bnbcup.leaguerepublic.com, read in the browser, December 2026). Its only season '2024/2025' (seasonID 987213408) holds two seasons: groups 'I. Liga' belong to 2024/25, groups '… 25/26' to 2025/26. adjusted = the site marks the row '* Úprava provedena' (points adjusted by the league). Used by src/lib/archive.ts when the old website has no table.",
+  "tables": [
+    {
+      "seasonId": "2024-25",
+      "competitionId": "bnb-cup",
+      "stage": null,
+      "title": "BNB Cup 1. liga",
+      "source": "https://bnbcup.leaguerepublic.com/fg/1_774191913.html",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HT 99",
+          "gp": 21,
+          "w": 18,
+          "d": 1,
+          "l": 2,
+          "gf": 152,
+          "ga": 63,
+          "pts": 37
+        },
+        {
+          "rank": 2,
+          "team": "Velc Žilina",
+          "gp": 21,
+          "w": 16,
+          "d": 1,
+          "l": 4,
+          "gf": 128,
+          "ga": 53,
+          "pts": 33
+        },
+        {
+          "rank": 3,
+          "team": "BNB",
+          "gp": 21,
+          "w": 13,
+          "d": 0,
+          "l": 8,
+          "gf": 139,
+          "ga": 88,
+          "pts": 26
+        },
+        {
+          "rank": 4,
+          "team": "Team Kladno",
+          "gp": 21,
+          "w": 12,
+          "d": 1,
+          "l": 8,
+          "gf": 82,
+          "ga": 71,
+          "pts": 25
+        },
+        {
+          "rank": 5,
+          "team": "Kaňouři Vraný",
+          "gp": 21,
+          "w": 6,
+          "d": 3,
+          "l": 12,
+          "gf": 97,
+          "ga": 144,
+          "pts": 15
+        },
+        {
+          "rank": 6,
+          "team": "Lodenice",
+          "gp": 21,
+          "w": 6,
+          "d": 1,
+          "l": 14,
+          "gf": 93,
+          "ga": 136,
+          "pts": 13
+        },
+        {
+          "rank": 7,
+          "team": "Průhon",
+          "gp": 21,
+          "w": 4,
+          "d": 2,
+          "l": 15,
+          "gf": 76,
+          "ga": 154,
+          "pts": 10
+        },
+        {
+          "rank": 8,
+          "team": "HC Lány",
+          "gp": 21,
+          "w": 4,
+          "d": 1,
+          "l": 16,
+          "gf": 88,
+          "ga": 146,
+          "pts": 9
+        }
+      ]
+    },
+    {
+      "seasonId": "2025-26",
+      "competitionId": "bnb-cup",
+      "stage": "základní část",
+      "title": "BNB Cup 2. liga – základní část",
+      "source": "https://bnbcup.leaguerepublic.com/fg/1_147099368.html",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Gladiators",
+          "gp": 18,
+          "w": 15,
+          "d": 1,
+          "l": 2,
+          "gf": 119,
+          "ga": 44,
+          "pts": 31
+        },
+        {
+          "rank": 2,
+          "team": "HC Lány",
+          "gp": 18,
+          "w": 14,
+          "d": 0,
+          "l": 4,
+          "gf": 117,
+          "ga": 63,
+          "pts": 28
+        },
+        {
+          "rank": 3,
+          "team": "Old Stars",
+          "gp": 18,
+          "w": 12,
+          "d": 0,
+          "l": 6,
+          "gf": 88,
+          "ga": 52,
+          "pts": 24
+        },
+        {
+          "rank": 4,
+          "team": "Nové Strašecí",
+          "gp": 18,
+          "w": 12,
+          "d": 0,
+          "l": 6,
+          "gf": 95,
+          "ga": 61,
+          "pts": 24
+        },
+        {
+          "rank": 5,
+          "team": "Kralovice 1944",
+          "gp": 18,
+          "w": 10,
+          "d": 1,
+          "l": 7,
+          "gf": 72,
+          "ga": 53,
+          "pts": 21
+        },
+        {
+          "rank": 6,
+          "team": "Lokomotiva",
+          "gp": 18,
+          "w": 8,
+          "d": 1,
+          "l": 9,
+          "gf": 77,
+          "ga": 84,
+          "pts": 17
+        },
+        {
+          "rank": 7,
+          "team": "Mladotice",
+          "gp": 18,
+          "w": 5,
+          "d": 1,
+          "l": 12,
+          "gf": 51,
+          "ga": 82,
+          "pts": 11
+        },
+        {
+          "rank": 8,
+          "team": "Sýkořice",
+          "gp": 18,
+          "w": 3,
+          "d": 1,
+          "l": 14,
+          "gf": 106,
+          "ga": 101,
+          "pts": 7,
+          "adjusted": true
+        },
+        {
+          "rank": 9,
+          "team": "Rynholec",
+          "gp": 18,
+          "w": 3,
+          "d": 0,
+          "l": 15,
+          "gf": 61,
+          "ga": 100,
+          "pts": 6,
+          "adjusted": true
+        },
+        {
+          "rank": 10,
+          "team": "Delfins Zátiší",
+          "gp": 18,
+          "w": 0,
+          "d": 0,
+          "l": 18,
+          "gf": 19,
+          "ga": 165,
+          "pts": 0
+        }
+      ]
+    },
+    {
+      "seasonId": "2025-26",
+      "competitionId": "bnb-cup",
+      "stage": "nadstavba, skupina A",
+      "title": "BNB Cup 2. liga – nadstavba, skupina A",
+      "source": "https://bnbcup.leaguerepublic.com/fg/1_482007861.html",
+      "note": "Bilance včetně základní části (22 zápasů); body upravené ligou (na LeagueRepublic označeno „Úprava provedena“).",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Gladiators",
+          "gp": 22,
+          "w": 16,
+          "d": 2,
+          "l": 4,
+          "gf": 135,
+          "ga": 63,
+          "pts": 34,
+          "adjusted": true
+        },
+        {
+          "rank": 2,
+          "team": "Old Stars",
+          "gp": 22,
+          "w": 16,
+          "d": 0,
+          "l": 6,
+          "gf": 113,
+          "ga": 64,
+          "pts": 32,
+          "adjusted": true
+        },
+        {
+          "rank": 3,
+          "team": "HC Lány",
+          "gp": 22,
+          "w": 15,
+          "d": 1,
+          "l": 6,
+          "gf": 144,
+          "ga": 92,
+          "pts": 31,
+          "adjusted": true
+        },
+        {
+          "rank": 4,
+          "team": "Nové Strašecí",
+          "gp": 22,
+          "w": 14,
+          "d": 0,
+          "l": 8,
+          "gf": 111,
+          "ga": 78,
+          "pts": 28,
+          "adjusted": true
+        },
+        {
+          "rank": 5,
+          "team": "Kralovice 1944",
+          "gp": 22,
+          "w": 11,
+          "d": 1,
+          "l": 10,
+          "gf": 82,
+          "ga": 72,
+          "pts": 23,
+          "adjusted": true
+        }
+      ]
+    }
+  ]
+}

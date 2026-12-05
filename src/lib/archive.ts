@@ -8,7 +8,7 @@ import { currentMatches, currentPlayers, currentStandings, CURRENT_SEASON_ID, CU
 import { currentGoalies, currentScoring, rankRows, type GoalieRow, type ScoringRow } from "./stats";
 import { TEAM, seasonLabel, seasonOfDate, slugify } from "./format";
 import { orient, resultOf, type MatchView, type Score, type Side } from "./model";
-import type { ArchiveCompetition, ArchiveMatch, ArchiveSeason, ArchiveTraining, RawTable, SeasonIndexEntry } from "./schema";
+import type { ArchiveCompetition, ArchiveMatch, ArchiveSeason, ArchiveStanding, ArchiveTraining, RawTable, SeasonIndexEntry } from "./schema";
 import { playerHref } from "./players";
 import { competitionLabel as labelOf, competitionName } from "./competition";
 
@@ -30,6 +30,9 @@ export interface CompetitionView {
   extraTables: RawTable[];
   fromReports?: boolean;
   standingsNote?: string;
+  /** Tables by stage (base season, play-off group) from data/manual/league-tables.json; the last is
+   *  the final one and is also `standings`. */
+  stages?: { title: string; stage: string | null; standings: StandingRow[]; source: string | null; note: string | null }[];
 }
 
 export interface SeasonView {
@@ -161,6 +164,13 @@ const toGoalies = (c: ArchiveCompetition): GoalieRow[] => (c.goalies ?? []).map(
   gaa: g.gaa ?? (g.ga != null && g.gp ? g.ga / g.gp : null), so: g.so, photo: photoOfName(g.name),
 }));
 
+// Final tables from LeagueRepublic for seasons where the old website has none.
+interface LeagueTable { seasonId: string; competitionId: string; stage: string | null; title: string; source?: string; note?: string; rows: ArchiveStanding[] }
+const leagueTablesFile = import.meta.glob<{ default: { tables: LeagueTable[] } }>("../../data/manual/league-tables.json", { eager: true });
+const leagueTables: LeagueTable[] = Object.values(leagueTablesFile)[0]?.default.tables ?? [];
+const stagesOf = (seasonId: string, c: ArchiveCompetition) => (c.standings?.length ? [] : leagueTables.filter((t) => t.seasonId === seasonId && t.competitionId === c.id))
+  .map((t) => ({ title: t.title, stage: t.stage, standings: toStandings({ ...c, standings: t.rows }), source: t.source ?? null, note: t.note ?? null }));
+
 const competitionLabel = (c: ArchiveCompetition, seasonId: string) => labelOf(c.league, c.team, seasonId);
 
 // ------------------------------------------------------------------ seasons
@@ -189,11 +199,13 @@ const seasonViews: SeasonView[] = index.map((entry) => {
   }
   const file = seasonFile(entry.id);
   const competitions = (file?.competitions ?? []).map((c) => {
+    const stages = stagesOf(entry.id, c);
     const view: CompetitionView = {
       id: c.id, seasonId: entry.id, team: c.team, league: c.league, label: competitionLabel(c, entry.id),
       matches: c.matches.map((m, i) => toMatch(file!, c, m, i)),
-      standings: toStandings(c), scoring: toScoring(c), goalies: toGoalies(c),
+      standings: stages.length ? stages.at(-1)!.standings : toStandings(c), scoring: toScoring(c), goalies: toGoalies(c),
       trainings: c.trainings ?? [], extraTables: c.extraTables ?? [], standingsNote: c.standingsNote,
+      stages: stages.length ? stages : undefined,
     };
     archiveCompetitions.push(view);
     return view;
