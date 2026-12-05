@@ -103,6 +103,9 @@ for (const file of files) {
       found.computed.push(`${where}: HC Lány dopočteno z rozpisu – ${r.gp} z., ${r.w}-${r.d}-${r.l}, ${r.gf}:${r.ga}, ${r.pts} b. → ${r.rank}. místo`);
     }
   }
+  // privacy: no private phone numbers in texts copied from the old site (the club's own number stays)
+  const scrubbed = JSON.stringify(season).replace(/,?\s*na tel(?:efonu|\.)?\s*(?:\+420\s?)?\d{3}\s?\d{3}\s?\d{3}/g, "");
+  if (scrubbed !== JSON.stringify(season)) Object.assign(season, JSON.parse(scrubbed));
   if (JSON.stringify(season) !== before) await writeFile(path, `${JSON.stringify(season, null, 2)}\n`);
 }
 
