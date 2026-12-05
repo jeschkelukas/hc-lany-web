@@ -14,6 +14,8 @@ export const contact: Contact = {
   email: "hclany@seznam.cz",
   ...read<Partial<Contact>>("contact", {}),
 };
+// Tolerate small glitches from the migration ("Berounská 56, , 270 61 Lány").
+contact.address = contact.address.replace(/(,\s*)+,/g, ",").replace(/\s+/g, " ").trim();
 
 const FALLBACK_PARTNERS: Partner[] = [
   { name: "Obec Lány", url: "http://www.obec-lany.cz/", main: true },
@@ -30,7 +32,8 @@ const FALLBACK_PARTNERS: Partner[] = [
 
 export const partners: Partner[] = read<Partner[]>("partners", FALLBACK_PARTNERS);
 export const committee: CommitteeMember[] = read<CommitteeMember[]>("committee", []);
-export const documents: DocumentItem[] = read<DocumentItem[]>("documents", []);
+// A group heading without letters (a "_____" separator on the old page) is no heading.
+export const documents: DocumentItem[] = read<DocumentItem[]>("documents", []).map((d) => ({ ...d, group: d.group && /\p{L}/u.test(d.group) ? d.group : undefined }));
 export const minutes: MinutesItem[] = read<MinutesItem[]>("minutes", []);
 export const links: LinkItem[] = read<LinkItem[]>("links", []);
 export const historyImages: { file: string; caption?: string }[] = read("history-images", []);

@@ -1,0 +1,19 @@
+{
+  "_comment": "Exhibition games of past seasons that are not in any league schedule. `article` is the id of the news article (src/content/news/<id>.md) about the game.",
+  "games": [
+    {
+      "seasonId": "2025-26",
+      "label": "Winter Classic",
+      "edition": 1,
+      "venue": "Zimní stadion Dobříš",
+      "place": "Dobříš",
+      "map": "https://maps.app.goo.gl/dA5oLW4G2pE94ee38",
+      "date": "2026-01-17",
+      "time": null,
+      "home": "HC Lány",
+      "away": "Nové Strašecí",
+      "score": [10, 4],
+      "article": "winter-classic-2026"
+    }
+  ]
+}

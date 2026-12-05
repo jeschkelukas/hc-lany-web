@@ -191,6 +191,32 @@ const seasonViews: SeasonView[] = index.map((entry) => {
   return { ...entry, sourceUrl: entry.sourceUrl ?? file?.sourceUrl, intro: file?.intro, competitions, tournaments };
 });
 
+// Exhibition games of past seasons (data/manual/archive-exhibitions.json), e.g. Winter Classic 2026.
+interface ArchiveExhibition { seasonId: string; label: string; edition?: number; venue: string; place: string; map?: string; date: string; time: string | null; home: string; away: string; score: Score | null; article?: string }
+const exhibitionsFile = import.meta.glob<{ default: { games: ArchiveExhibition[] } }>("../../data/manual/archive-exhibitions.json", { eager: true });
+for (const x of Object.values(exhibitionsFile)[0]?.default.games ?? []) {
+  const season = seasonViews.find((s) => s.id === x.seasonId);
+  if (!season || season.status === "current") continue;
+  let comp = season.competitions.find((c) => c.id === "exhibice");
+  if (!comp) {
+    comp = { id: "exhibice", seasonId: season.id, team: TEAM, league: "Exhibice", label: "Exhibiční utkání", matches: [], standings: [], scoring: [], goalies: [], trainings: [], extraTables: [] };
+    season.competitions.push(comp);
+    archiveCompetitions.push(comp);
+  }
+  const ours: Side | null = isOurs(x.home) ? "home" : isOurs(x.away) ? "away" : null;
+  const m: MatchView = {
+    key: `ex:${season.id}:${comp.matches.length}`, slug: null, seasonId: season.id, competitionId: comp.id, competition: x.edition ? `${x.label} ${x.date.slice(0, 4)}` : x.label,
+    team: TEAM, date: x.date, time: x.time, planned: null, round: null, home: x.home, away: x.away, ours,
+    opponent: ours === "home" ? x.away : x.home, score: x.score, scoreNote: null, status: x.score ? "played" : "unknown", result: resultOf(x.score, ours), liveNote: null,
+    exhibition: { label: x.label, edition: x.edition, venue: x.venue, place: x.place, map: x.map, article: x.article },
+    venue: x.venue, periods: null, periodsEstimated: false, penalties: null, notes: [], goals: null, lineups: null, scorers: [],
+    gamestatsUrl: null, reportSlug: null, report: null, source: "archive",
+  };
+  const article = x.article ? allNews.find((n) => n.id === x.article) : undefined;
+  if (article) attachReport(m, article);
+  comp.matches.push(m);
+}
+
 // Link reports: first the explicit link from the old schedule, then by score/opponent/date.
 const allArchiveMatches = archiveCompetitions.flatMap((c) => c.matches);
 for (const m of allArchiveMatches as (MatchView & { _reportSource?: string })[]) {
