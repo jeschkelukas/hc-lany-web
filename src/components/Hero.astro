@@ -20,11 +20,11 @@ const { image, alt, eyebrow, title, flutter = false, position = "50% 40%" } = As
 <style>
   .hl-hero { position: relative; width: 100%; min-height: 380px; border-radius: var(--radius-lg); overflow: hidden; color: var(--on-band); display: flex; align-items: flex-end; background: var(--surface-band); isolation: isolate; }
   .hl-hero :global(picture), .hl-hero :global(.hl-hero__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hl-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--overlay) 28%, transparent 80%); z-index: 2; pointer-events: none; }
+  .hl-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--overlay) 30%, rgb(14 15 40 / .5) 100%); z-index: 2; pointer-events: none; }
   .hl-hero__body { position: relative; z-index: 3; padding: var(--space-6) var(--space-4) var(--space-5); max-width: 680px; display: flex; flex-direction: column; gap: var(--space-3); }
   @media (min-width: 720px) { .hl-hero { min-height: 460px; } .hl-hero__body { padding: var(--space-8) var(--space-6) var(--space-6); } }
   .hl-hero__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 8vw, 64px); line-height: .92; letter-spacing: -.01em; text-transform: uppercase; margin: 0; text-wrap: balance; }
-  .hl-hero .hl-eyebrow { color: var(--accent); }
+  .hl-hero .hl-eyebrow { color: var(--accent); text-shadow: 0 1px 3px rgb(0 0 0 / .7); }
   .hl-hero :global(p) { margin: 0; font-size: 18px; line-height: 26px; color: var(--on-band); }
   .hl-hero :global(.hl-btn--on-band:focus-visible), .hl-hero :global(.hl-btn:focus-visible) { outline-color: var(--accent); }
 </style>
