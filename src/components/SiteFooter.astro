@@ -1,11 +1,12 @@
 ---
-// Footer on the band: logo, contact, where we play, links out (Rajče, YouTube, GameStats).
+// Footer on the band: logo, contact, where we play, the club's channels (Instagram, YouTube, Rajče), GameStats.
 import { Image } from "astro:assets";
 import logo from "../assets/brand/hc-lany-logo.jpg";
 import { contact, VENUES } from "../lib/club";
 import { FOOTER_NAV, LINKS } from "../lib/nav";
 import { UPDATED_AT } from "../lib/current";
 import ThemeSwitch from "./ThemeSwitch.astro";
+import SocialLinks from "./SocialLinks.astro";
 const updated = UPDATED_AT ? new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Prague" }).format(new Date(UPDATED_AT)) : null;
 ---
 <footer class="hl-footer">
@@ -34,9 +35,8 @@ const updated = UPDATED_AT ? new Intl.DateTimeFormat("cs-CZ", { day: "numeric", 
       </nav>
     </div>
     <div>
-      <h2>Jinde</h2>
-      <a href={LINKS.rajce} target="_blank" rel="noopener">Fotky na Rajčeti</a>
-      <a href={LINKS.youtube} target="_blank" rel="noopener">Videa na YouTube</a>
+      <h2>Sledujte nás</h2>
+      <SocialLinks />
       <a href={LINKS.gamestats} target="_blank" rel="noopener">Statistiky na GameStats</a>
     </div>
   </div>

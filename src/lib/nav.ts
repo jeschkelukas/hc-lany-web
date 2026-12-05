@@ -17,6 +17,7 @@ export const FOOTER_NAV: NavItem[] = [...NAV.slice(0, 3), { href: "/sezony/", la
 export const LINKS = {
   rajce: "https://hclany.rajce.idnes.cz/",
   youtube: "https://www.youtube.com/user/lomberaci/playlists",
+  instagram: "https://www.instagram.com/hc.lany/",
   gamestats: "https://mini.gamestats.cz/i/bnb-cup",
   oldSite: "https://hclany.estranky.cz/",
 };

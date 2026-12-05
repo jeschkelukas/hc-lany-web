@@ -1,0 +1,34 @@
+---
+// The club's channels: Instagram, YouTube, Rajče. Links only – no embedded feed (Instagram would need
+// an API token). variant "icons": round icon buttons (header); "list": icon + label (footer, drawer,
+// contact, gallery).
+import Icon from "./Icon.astro";
+import { LINKS } from "../lib/nav";
+interface Props { variant?: "icons" | "list"; class?: string }
+const { variant = "list", class: cls } = Astro.props;
+const items = [
+  { href: LINKS.instagram, icon: "instagram", label: "Instagram", hint: "@hc.lany" },
+  { href: LINKS.youtube, icon: "youtube", label: "YouTube", hint: "videa ze zápasů" },
+  { href: LINKS.rajce, icon: "image", label: "Rajče", hint: "fotoalba" },
+] as const;
+---
+<ul class:list={["hl-social", `hl-social--${variant}`, cls]}>
+  {items.map((i) => (
+    <li><a href={i.href} target="_blank" rel="noopener" aria-label={variant === "icons" ? `${i.label} (otevře se v novém panelu)` : undefined}>
+      <Icon name={i.icon} size={variant === "icons" ? 18 : 20} />
+      {variant === "list" && <span>{i.label}<small>{i.hint}</small></span>}
+      {variant === "list" && <Icon name="external" size={14} label="(otevře se v novém panelu)" />}
+    </a></li>
+  ))}
+</ul>
+<style>
+  .hl-social { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-2); }
+  .hl-social a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-2); }
+  .hl-social--icons a { width: 32px; height: 32px; justify-content: center; border-radius: 50%; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+  .hl-social--icons a:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  .hl-social--list { flex-direction: column; gap: var(--space-2); }
+  .hl-social--list a { min-height: 32px; }
+  .hl-social--list a:hover span { text-decoration: underline; }
+  .hl-social--list span { display: inline-flex; align-items: baseline; gap: var(--space-2); }
+  .hl-social--list small { font-size: 13px; opacity: .75; }
+</style>

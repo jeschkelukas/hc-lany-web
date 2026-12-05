@@ -3,6 +3,7 @@
 // meetings, partners and contact. Data comes from data/club/ (migrated from the old website).
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import SocialLinks from "../../components/SocialLinks.astro";
 import Icon from "../../components/Icon.astro";
 import Crest from "../../components/Crest.astro";
 import { marked } from "../../lib/markdown";
@@ -156,6 +157,8 @@ const toc = [
             <li><Icon name="mail" size={18} /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
             {(contact.other ?? []).map((o) => <li><Icon name="info" size={18} /><span>{o}</span></li>)}
           </ul>
+          <h3 class="hl-h3">Sledujte nás</h3>
+          <SocialLinks />
         </div>
         <div class="hl-panel card">
           <h3 class="hl-h3">Kde nás najdete</h3>

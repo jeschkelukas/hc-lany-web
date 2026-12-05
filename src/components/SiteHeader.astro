@@ -4,6 +4,7 @@
 // opening a large list. Sticky at the top.
 import { Image } from "astro:assets";
 import logo from "../assets/brand/hc-lany-logo.jpg";
+import SocialLinks from "./SocialLinks.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
 import Ticker from "./Ticker.astro";
 import { NAV } from "../lib/nav";
@@ -31,6 +32,7 @@ const context: Record<string, string> = {
     <nav class="hl-nav" aria-label="Hlavní navigace">
       {NAV.map((item) => <a href={item.href} aria-current={isActive(item.href, item.also) ? "page" : undefined}>{item.label}</a>)}
     </nav>
+    <SocialLinks variant="icons" class="hl-header__social" />
     <div class="hl-header__theme"><ThemeSwitch variant="band" /></div>
     <button class="hl-menu-btn" type="button" aria-expanded="false" aria-controls="site-drawer" data-menu-btn>
       <i aria-hidden="true"></i><span data-menu-label>Menu</span>
@@ -44,6 +46,7 @@ const context: Record<string, string> = {
         </a>
       ))}
       <div class="hl-drawer__theme"><span>Režim</span><ThemeSwitch variant="band" /></div>
+      <div class="hl-drawer__social"><span>Sledujte nás</span><SocialLinks /></div>
     </nav>
   </div>
   {ticker && <Ticker />}
@@ -63,6 +66,10 @@ const context: Record<string, string> = {
   .hl-nav a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
   .hl-nav a:focus-visible, .hl-drawer a:focus-visible, .hl-header__brand:focus-visible, .hl-menu-btn:focus-visible { outline-color: var(--accent); }
   .hl-header__theme { display: none; }
+  .hl-header :global(.hl-header__social) { display: none; }
+  .hl-drawer__social { display: flex; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-4); color: var(--on-band-muted); font-size: 14px; }
+  .hl-drawer .hl-drawer__social :global(a) { font-family: var(--font-text); font-size: 16px; font-weight: 600; text-transform: none; padding: 0; border: 0; color: var(--on-band); }
+  @media (min-width: 1200px) { .hl-header :global(.hl-header__social) { display: flex; } }
   .hl-header__theme :global(.theme__text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .hl-header__theme :global(.theme button) { min-height: 32px; min-width: 32px; padding: 0 6px; }
   .hl-menu-btn { display: inline-flex; margin-left: auto; min-height: 44px; padding: 0 var(--space-3); gap: var(--space-2); align-items: center; border: 1px solid var(--on-band-muted); border-radius: var(--radius-md); background: transparent; color: var(--on-band); font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
