@@ -1,7 +1,8 @@
 ---
 // Goalies: Z, V/R/P, OG (goals against), Ø (per game, decimal comma), ČK (shutouts).
-// GameStats records neither shots nor ice time, so there is no save percentage.
+// GameStats records neither shots nor ice time, so there is no save percentage. Portraits as in scoring.
 import { decimal } from "../lib/format";
+import PlayerFace from "./PlayerFace.astro";
 import type { GoalieRow } from "../lib/stats";
 interface Props { rows: GoalieRow[]; caption: string }
 const { rows, caption } = Astro.props;
@@ -18,8 +19,8 @@ const hasWdl = rows.some((r) => r.w != null);
     </tr></thead>
     <tbody>
       {rows.map((r) => (
-        <tr>
-          <td class="hl-l">{r.href ? <a href={r.href}>{r.name}</a> : r.name}{r.number && <span class="hl-dim"> #{r.number}</span>}</td>
+        <tr class="hl-duo-host">
+          <td class="hl-l"><span class="hl-twho"><PlayerFace file={r.photo} width={21} height={28} class="hl-tface" />{r.href ? <a href={r.href}>{r.name}</a> : <span>{r.name}</span>}{r.number && <span class="hl-dim">#{r.number}</span>}</span></td>
           <td>{n(r.gp)}</td>
           {hasWdl && <Fragment><td>{n(r.w)}</td><td>{n(r.d)}</td><td>{n(r.l)}</td></Fragment>}
           <td>{n(r.ga)}</td><td class="hl-strong" data-v={r.gaa ?? 99}>{r.gaa == null ? "–" : decimal(r.gaa)}</td><td>{n(r.so)}</td>

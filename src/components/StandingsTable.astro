@@ -61,9 +61,8 @@ const cols: [string, string][] = [["Z", "Zápasy"], ["V", "Výhry"], ...(ot ? [[
   .standings__formrow .fb, .standings__formrow a.fb:visited { color: var(--on-result); }
   .standings__formrow .fb { text-decoration: none; min-width: 20px; height: 20px; font-size: 12px; }
   .standings__formrow a.fb:hover, .standings__formrow a.fb:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
-  /* Newest: a little bigger with a ring; older ones step back by size and saturation. */
+  /* Newest: a little bigger; older ones step back by saturation. */
   .standings__formrow .fb--0 { min-width: 24px; height: 24px; font-size: 13px; margin-right: 2px; }
-  .standings__formrow .fb--0 { box-shadow: 0 0 0 2px var(--surface-raised), 0 0 0 3.5px var(--ink); }
   .standings__formrow .fb--2 { filter: saturate(.85); }
   .standings__formrow .fb--3 { filter: saturate(.7); }
   .standings__formrow .fb--4 { filter: saturate(.55); }

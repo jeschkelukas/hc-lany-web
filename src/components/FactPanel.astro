@@ -9,8 +9,8 @@ const { note } = Astro.props;
 const player = note.player ? currentPlayers.find((p) => p.name === note.player) : null;
 const href = playerHref(note.player);
 ---
-<aside class="hl-fact">
-  {note.player && <PlayerFace file={player?.photo} number={note.number ?? player?.number} width={56} height={72} class="hl-fact__face" />}
+<aside class="hl-fact hl-duo-host">
+  {note.player && <PlayerFace file={player?.photo} width={33} height={44} class="hl-fact__face" />}
   <div class="hl-fact__text">
     <span class="hl-badge hl-badge--accent">★ Zajímavost</span>
     <p class="hl-fact__body">
@@ -20,7 +20,7 @@ const href = playerHref(note.player);
 </aside>
 <style>
   .hl-fact { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; gap: var(--space-3); align-items: flex-start; }
-  .hl-fact :global(.hl-fact__face) { border-radius: var(--radius-sm); flex: none; }
+  .hl-fact :global(.hl-fact__face) { border-radius: 4px; flex: none; margin-top: 2px; }
   .hl-fact__text { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; min-width: 0; }
   .hl-fact__body { margin: 0; font-size: 16px; line-height: 24px; }
   .hl-fact__who { font-family: var(--font-display); font-weight: 700; font-size: 19px; }

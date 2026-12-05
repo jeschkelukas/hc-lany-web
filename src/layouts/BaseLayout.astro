@@ -50,6 +50,16 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
           var t = localStorage.getItem("hl-theme");
           if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
         } catch (e) {}
+        // Images fade in once loaded (on a neutral surface, no coloured skeletons). Without JS they
+        // simply show; load/error events are caught from the start, finished images marked later.
+        var d = document, root = d.documentElement;
+        root.classList.add("js");
+        var done = function (e) { var t = e.target; if (t && t.tagName === "IMG") t.classList.add("is-loaded"); };
+        d.addEventListener("load", done, true);
+        d.addEventListener("error", done, true);
+        var sweep = function () { d.querySelectorAll("img:not(.is-loaded)").forEach(function (i) { if (i.complete) i.classList.add("is-loaded"); }); };
+        d.addEventListener("DOMContentLoaded", sweep);
+        window.addEventListener("load", sweep);
       })();
     </script>
   </head>

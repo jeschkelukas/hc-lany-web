@@ -10,7 +10,7 @@ const { rows } = Astro.props;
     const Tag = r.href ? "a" : "div";
     return (
       <li>
-        <Tag href={r.href ?? undefined} class:list={["hl-scorer", { "hl-scorer--lead": i === 0 }]}>
+        <Tag href={r.href ?? undefined} class:list={["hl-scorer", "hl-duo-host", { "hl-scorer--lead": i === 0 }]}>
           <span class="hl-scorer__rank">{i + 1}</span>
           <PlayerFace file={r.photo} number={r.number} width={48} height={56} class="hl-scorer__face" />
           <span class="hl-scorer__name">{r.name}<small>{[r.position, r.number && `#${r.number}`].filter(Boolean).join(" · ")}</small></span>

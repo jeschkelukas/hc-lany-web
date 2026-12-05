@@ -4,7 +4,7 @@
 // a report whose game is not in any schedule (seasons the old site has no page for) becomes a
 // game of its own, so its result and scorers are not lost.
 import { allNews, type NewsEntry } from "./news";
-import { currentMatches, currentStandings, CURRENT_SEASON_ID, CURRENT_SEASON_LABEL, LEAGUE_LABEL, type StandingRow } from "./current";
+import { currentMatches, currentPlayers, currentStandings, CURRENT_SEASON_ID, CURRENT_SEASON_LABEL, LEAGUE_LABEL, type StandingRow } from "./current";
 import { currentGoalies, currentScoring, rankRows, type GoalieRow, type ScoringRow } from "./stats";
 import { TEAM, seasonLabel, seasonOfDate, slugify } from "./format";
 import { orient, resultOf, type MatchView, type Score, type Side } from "./model";
@@ -142,17 +142,22 @@ const toStandings = (c: ArchiveCompetition): StandingRow[] => {
   }));
 };
 
+// Archive rows get the GameStats photo of the same person (matched through the player identity,
+// so name variants from old tables still find it); everyone else gets the silhouette.
+const photoByHref = new Map(currentPlayers.filter((p) => p.photo).map((p) => [playerHref(p.name), p.photo] as const));
+const photoOfName = (name: string) => { const h = playerHref(name); return h ? photoByHref.get(h) ?? null : null; };
+
 const toScoring = (c: ArchiveCompetition): ScoringRow[] => {
   const rows = (c.scoring ?? []).filter((p) => p.gp !== 0 || (p.pts ?? 0) > 0).map((p) => ({
     rank: null, name: p.name, href: playerHref(p.name), number: p.number, position: p.position,
-    gp: p.gp, g: p.g, a: p.a, pts: p.pts ?? ((p.g ?? 0) + (p.a ?? 0)), pim: p.pim, leagueRank: null, photo: null,
+    gp: p.gp, g: p.g, a: p.a, pts: p.pts ?? ((p.g ?? 0) + (p.a ?? 0)), pim: p.pim, leagueRank: null, photo: photoOfName(p.name),
   }));
   return rankRows(rows);
 };
 
 const toGoalies = (c: ArchiveCompetition): GoalieRow[] => (c.goalies ?? []).map((g) => ({
   name: g.name, href: playerHref(g.name), number: null, gp: g.gp, w: null, d: null, l: null, ga: g.ga,
-  gaa: g.gaa ?? (g.ga != null && g.gp ? g.ga / g.gp : null), so: g.so, photo: null,
+  gaa: g.gaa ?? (g.ga != null && g.gp ? g.ga / g.gp : null), so: g.so, photo: photoOfName(g.name),
 }));
 
 const competitionLabel = (c: ArchiveCompetition) => labelOf(c.league, c.team);

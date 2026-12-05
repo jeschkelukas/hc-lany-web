@@ -71,8 +71,8 @@ const toc = [
           {committee.map((m) => {
             const photo = assetOrNull(m.photo ? `club/committee/${m.photo}` : null);
             return (
-              <li class="member hl-panel">
-                {photo ? <Image src={photo} alt="" width={96} height={96} class="hl-duo face" /> : <span class="face face--ph" aria-hidden="true">{initials(m.name)}</span>}
+              <li class="member hl-panel hl-duo-host">
+                {photo ? <span class="hl-duo face"><Image src={photo} alt="" width={128} height={128} /></span> : <span class="face face--ph" aria-hidden="true">{initials(m.name)}</span>}
                 <div><strong class="name">{m.name}</strong><span class="hl-muted roles">{m.roles.join(", ")}</span></div>
               </li>
             );
@@ -189,7 +189,7 @@ const toc = [
   .committee { list-style: none; margin: 0; padding: 0; }
   .member { display: flex; align-items: center; gap: var(--space-4); }
   .member :global(.face), .face { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
-  .face--ph { display: grid; place-items: center; background: var(--jersey-blue); color: var(--accent); font-family: var(--font-display); font-weight: 700; font-size: 22px; }
+  .face--ph { display: grid; place-items: center; background: var(--surface-sunken); color: var(--ink-muted); font-family: var(--font-display); font-weight: 700; font-size: 22px; }
   .name { display: block; font-family: var(--font-display); font-size: 20px; line-height: 1.15; }
   .roles { display: block; font-size: 15px; }
   .docs { display: flex; flex-direction: column; gap: var(--space-3); }

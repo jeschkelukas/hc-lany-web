@@ -1,6 +1,7 @@
 ---
-// Roster card: duotone photo on jersey blue (colour on hover), big jersey number in accent, first
-// name and position small, surname in capitals; season line Z G A B (goalies Z OG Ø).
+// Roster card: duotone photo (colour on hover), big jersey number in accent, first name and position
+// small, surname in capitals; season line Z G A B (goalies Z OG Ø). Without a photo the number sits on
+// a soft jersey-blue gradient with the crest as a watermark (PlayerFace variant "card").
 import PlayerFace from "./PlayerFace.astro";
 import { decimal, splitName } from "../lib/format";
 interface Props {
@@ -15,9 +16,9 @@ const cells = goalie
   ? [["Z", v(stats?.gp)], ["OG", v(stats?.ga)], ["Ø", stats?.gaa == null ? "–" : decimal(stats.gaa)]]
   : [["Z", v(stats?.gp)], ["G", v(stats?.g)], ["A", v(stats?.a)], ["B", v(stats?.pts)]];
 ---
-<Tag href={href ?? undefined} class="hl-player">
+<Tag href={href ?? undefined} class="hl-player hl-duo-host">
   <div class="hl-player__media">
-    <PlayerFace file={photo} number={photo ? null : number} width={240} height={260} class="hl-player__photo" alt="" />
+    <PlayerFace file={photo} number={photo ? null : number} width={240} height={260} class="hl-player__photo" alt="" variant="card" />
     {photo && number != null && <span class="hl-player__number" aria-hidden="true">{number}</span>}
   </div>
   <div class="hl-player__body">
@@ -32,7 +33,7 @@ const cells = goalie
 <style>
   .hl-player { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-raised); box-shadow: var(--shadow-card); text-decoration: none; color: var(--ink); display: flex; flex-direction: column; min-width: 0; }
   a.hl-player:hover .hl-player__last { text-decoration: underline; text-underline-offset: 3px; }
-  .hl-player__media { position: relative; aspect-ratio: 11 / 12; background: var(--jersey-blue); overflow: hidden; }
+  .hl-player__media { position: relative; aspect-ratio: 11 / 12; background: var(--surface-sunken); overflow: hidden; }
   .hl-player__media :global(.hl-player__photo) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; font-size: 96px !important; }
   .hl-player__number { position: absolute; right: var(--space-3); top: var(--space-2); font-family: var(--font-display); font-weight: 800; font-size: 64px; line-height: .85; color: var(--accent); text-shadow: 0 2px 12px rgba(0, 0, 0, .35); font-variant-numeric: tabular-nums; }
   .hl-player__body { padding: var(--space-3) var(--space-4) var(--space-4); display: flex; flex-direction: column; }

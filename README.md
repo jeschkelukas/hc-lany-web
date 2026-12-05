@@ -233,9 +233,10 @@ idle, never delays the content, pauses when off screen or in a background tab, a
 - Tokens → CSS custom properties: light in `:root`, dark in `[data-theme="dark"]` and in
   `prefers-color-scheme: dark` when the user keeps "Systém".
 - Result and state badges (V / R / P in tables, form, ticker and game logs; LIVE) carry white
-  text in both themes. The dark theme uses darker fills so white stays ≥ 4.5:1: win `#18804e`
-  (4.96:1), loss `#c93a2d` (5.09:1), draw `#5d6283` (5.93:1), live `#d4301f` (4.95:1); the fills
-  keep ≥ 2.7:1 against `surface-raised` and always carry their letter. Source of truth:
+  text in both themes. The dark theme keeps the lighter fills – win `#4ccb8f`, loss `#ff7a6b`,
+  draw `#a6abcb`, live `#ff5c4d` – with white letters (`on-result`, `on-live` = `#ffffff`). That is
+  an explicit decision of the club even though white on these fills is below 4.5:1 (about 1.9–3:1);
+  the letter (V/R/P, LIVE) always carries the meaning, never the colour alone. Source of truth:
   `src/styles/design/tokens.json` → `npm run tokens`.
 - Theme switch Systém / Světlý / Tmavý in the menu, stored in `localStorage` (`hl-theme`), applied
   by an inline script before the first paint (no flash).

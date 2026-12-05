@@ -15,7 +15,8 @@ import ytImage from "../assets/photos/dark-jerseys/akce-tmave-021.jpg";
 import { currentMatches, currentStandings, CURRENT_LEAGUE, CURRENT_SEASON_LABEL } from "../lib/current";
 import { lastResult, liveMatch, nextMatch, upcomingMatches } from "../lib/site";
 import { currentScoring } from "../lib/stats";
-import { allNews, CATEGORY_LABEL, excerptOf } from "../lib/news";
+import { allNews, CATEGORY_LABEL } from "../lib/news";
+import { cardText, newsPreview } from "../lib/news-preview";
 import { albumHref } from "../lib/gallery";
 import { formatDate } from "../lib/format";
 import { HERO_FLUTTER, LINKS } from "../lib/nav";
@@ -79,7 +80,7 @@ const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
       <section class="hl-section" aria-labelledby="novinky-title">
         <div class="hl-section-head"><h2 class="hl-h2" id="novinky-title">Novinky</h2><a class="hl-btn hl-btn--ghost" href="/novinky/">Všechny novinky<Icon name="arrow" size={18} /></a></div>
         <div class="hl-grid home__news">
-          {news.map((n, i) => <Card href={`/novinky/${n.id}/`} title={n.data.title} eyebrow={`${CATEGORY_LABEL[n.data.category]} · ${formatDate(n.data.date, { weekday: false })}`} text={excerptOf(n)} image={n.data.cover} imageAlt={n.data.coverAlt ?? ""} wide={i === 0} />)}
+          {news.map((n, i) => <Card href={`/novinky/${n.id}/`} title={n.data.title} eyebrow={`${CATEGORY_LABEL[n.data.category]} · ${formatDate(n.data.date, { weekday: false })}`} text={cardText(n)} image={n.data.cover} imageAlt={n.data.coverAlt ?? ""} preview={newsPreview(n)} wide={i === 0} />)}
         </div>
       </section>
     )}

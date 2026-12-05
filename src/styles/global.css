@@ -145,13 +145,34 @@ a { color: var(--link); }
 .hl-chip[aria-pressed="true"], .hl-chip[aria-current="page"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
 
 /* Player photo treatment: GameStats headshots have mixed backgrounds, so lists and cards show them
-   as a blue duotone; the profile header shows full colour. */
-.hl-duo { position: relative; background: var(--jersey-blue); overflow: hidden; isolation: isolate; }
-.hl-duo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.08) brightness(1.06); mix-blend-mode: luminosity; opacity: .92; display: block; transition: filter .25s, opacity .25s; }
-a:hover .hl-duo img, a:focus-visible .hl-duo img { filter: none; mix-blend-mode: normal; opacity: 1; }
-.hl-duo__num { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; color: var(--accent); font-size: 1.1em; line-height: 1; }
+   as a blue duotone (colour on hover); the profile header shows full colour. While loading, the
+   frame is a neutral surface-sunken area; the photo fades in (see the script in BaseLayout). */
+.hl-duo { position: relative; display: block; flex: none; background: var(--jersey-blue); overflow: hidden; isolation: isolate; transition: background-color .35s ease; }
+.hl-duo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.08) brightness(1.06); mix-blend-mode: luminosity; opacity: .92; display: block; transition: filter .25s, opacity .35s ease; }
+.js .hl-duo:not(:has(img.is-loaded)) { background: var(--surface-sunken); }
+.js .hl-duo img:not(.is-loaded) { opacity: 0; }
+/* One shared rule: a row, card or link that holds a duotone photo gets .hl-duo-host; hovering it or
+   focusing anything inside it (keyboard) shows the photo in full colour. Touch screens (no hover)
+   show colour right away. */
+.hl-duo-host:hover .hl-duo img, .hl-duo-host:focus-within .hl-duo img, .hl-duo-host:focus-visible .hl-duo img,
+.hl-duo-host:hover img.hl-duo, .hl-duo-host:focus-within img.hl-duo { filter: none; mix-blend-mode: normal; opacity: 1; }
+@media (hover: none) { .hl-duo img, img.hl-duo { filter: none; mix-blend-mode: normal; opacity: 1; } }
+/* No photo: a quiet silhouette (small sizes) or the number on a soft gradient with the crest (cards). */
+.hl-noface { position: relative; display: block; flex: none; overflow: hidden; background: var(--surface-sunken); color: color-mix(in srgb, var(--ink-muted) 45%, transparent); }
+.hl-noface__sil { position: absolute; inset: 18% 8% 0; width: 84%; height: 82%; fill: currentColor; }
+.hl-noface--card { background: linear-gradient(165deg, var(--jersey-blue) 0%, color-mix(in srgb, var(--jersey-blue) 45%, var(--surface-raised)) 100%); color: var(--on-band); display: grid; place-items: center; }
+.hl-noface--card .hl-noface__sil { inset: 30% 22% 0; width: 56%; height: 70%; opacity: .35; }
+.hl-noface__num { position: relative; font-family: var(--font-display); font-weight: 800; font-size: 1em; line-height: 1; color: var(--on-band); opacity: .92; font-variant-numeric: tabular-nums; text-shadow: 0 2px 16px rgb(0 0 0 / .2); }
+.hl-noface__mark { position: absolute; right: -12%; bottom: -14%; width: 62%; height: auto; aspect-ratio: 1; border-radius: 50%; opacity: .12; filter: grayscale(1); pointer-events: none; }
+/* Micro portraits in tables (scoring, goalies, line-ups): 21×28, 3 px corners, as on the old site. */
+.hl-tface { border-radius: 3px; }
+.hl-twho { display: inline-flex; align-items: center; gap: var(--space-2); vertical-align: middle; }
 .hl-face { width: 40px; height: 48px; border-radius: var(--radius-sm); flex: none; }
 .hl-face--round { width: 36px; height: 36px; border-radius: 50%; }
+/* Lazy images (cards, gallery, crests) fade in on a neutral area with a fixed aspect ratio. */
+.js img[loading="lazy"]:not(.is-loaded) { opacity: 0; }
+img[loading="lazy"] { transition: opacity .35s ease; }
+@media (prefers-reduced-motion: reduce) { img[loading="lazy"], .hl-duo img, .hl-duo { transition: none; } }
 
 /* Breadcrumbs */
 .hl-crumbs { font-size: 14px; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }

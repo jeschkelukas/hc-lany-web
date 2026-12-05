@@ -1,6 +1,6 @@
 ---
 // Canadian scoring: #, Hráč, Z, G, A, B (bold), TM, Liga (league-wide rank). Sorted by points then
-// goals; players without a game are left out. Small duotone photo from 720 px.
+// goals; players without a game are left out. A 21×28 duotone portrait (silhouette without a photo).
 import PlayerFace from "./PlayerFace.astro";
 import type { ScoringRow } from "../lib/stats";
 interface Props { rows: ScoringRow[]; caption: string; showLeague?: boolean; showPim?: boolean }
@@ -18,11 +18,11 @@ const head: [string, string][] = [["Z", "Zápasy"], ["G", "Góly"], ["A", "Asist
     </tr></thead>
     <tbody>
       {rows.map((r, i) => (
-        <tr data-href={r.href ?? undefined} class:list={{ "hl-row-link": r.href }}>
+        <tr data-href={r.href ?? undefined} class:list={["hl-duo-host", { "hl-row-link": r.href }]}>
           <td class="hl-l" data-v={-i}>
             <span class="scoring__who">
               <span class="scoring__rank">{r.rank ?? ""}</span>
-              <PlayerFace file={r.photo} number={r.number} width={36} height={36} class="hl-face--round scoring__face" />
+              <PlayerFace file={r.photo} width={21} height={28} class="hl-tface" />
               {r.href ? <a href={r.href}>{r.name}</a> : <span>{r.name}</span>}
               {r.number && <span class="scoring__num">#{r.number}</span>}
             </span>
@@ -39,7 +39,5 @@ const head: [string, string][] = [["Z", "Zápasy"], ["G", "Góly"], ["A", "Asist
   .scoring__who { display: flex; align-items: center; gap: var(--space-2); }
   .scoring__rank { width: 3ch; text-align: right; color: var(--ink-muted); flex: none; }
   .scoring__num { color: var(--ink-muted); font-size: 13px; }
-  .scoring :global(.scoring__face) { display: none; }
-  @media (min-width: 720px) { .scoring :global(.scoring__face) { display: block; } }
 </style>
 <script>import "../scripts/sortable";</script>

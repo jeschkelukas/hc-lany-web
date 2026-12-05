@@ -3,8 +3,9 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Card from "../Card.astro";
 import Icon from "../Icon.astro";
-import { CATEGORY_LABEL, excerptOf, NEWS_PAGE_SIZE, newsPages, newsPageHref, yearPage, type NewsEntry } from "../../lib/news";
+import { CATEGORY_LABEL, NEWS_PAGE_SIZE, newsPages, newsPageHref, yearPage, type NewsEntry } from "../../lib/news";
 import { formatDate } from "../../lib/format";
+import { cardText, newsPreview } from "../../lib/news-preview";
 interface Props { items: NewsEntry[]; page: number }
 const { items, page } = Astro.props;
 const total = newsPages;
@@ -26,7 +27,7 @@ const years = yearPage();
           const first = i === 0 || items[i - 1]!.data.date.slice(0, 4) !== year;
           return (
             <div class="item" id={first ? `rok-${year}` : undefined}>
-              <Card href={`/novinky/${n.id}/`} title={n.data.title} eyebrow={`${CATEGORY_LABEL[n.data.category]} · ${formatDate(n.data.date, { weekday: false })}`} text={excerptOf(n)} image={n.data.cover} imageAlt={n.data.coverAlt ?? ""} headingLevel={2} />
+              <Card href={`/novinky/${n.id}/`} title={n.data.title} eyebrow={`${CATEGORY_LABEL[n.data.category]} · ${formatDate(n.data.date, { weekday: false })}`} text={cardText(n)} image={n.data.cover} imageAlt={n.data.coverAlt ?? ""} preview={newsPreview(n)} headingLevel={2} />
             </div>
           );
         })}
