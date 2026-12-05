@@ -1,0 +1,23 @@
+---
+// League table(s) of one season; archived seasons may have several competitions (A, B, dorost).
+import StandingsTable from "../StandingsTable.astro";
+import SeasonSwitcher from "../SeasonSwitcher.astro";
+import { playedSeasons, type SeasonView } from "../../lib/archive";
+interface Props { season: SeasonView }
+const { season } = Astro.props;
+const switcher = playedSeasons.filter((s) => s.competitions.some((c) => c.standings.length)).map((s) => ({ id: s.id, label: s.label, href: s.status === "current" ? "/tabulka/" : `/tabulka/${s.id}/` }));
+const comps = season.competitions.filter((c) => c.standings.length);
+---
+<div class="hl-page-head">
+  <div class="hl-page-head__text"><span class="hl-eyebrow">Sezóna {season.label}</span><h1 class="hl-h1">Tabulka</h1></div>
+  <SeasonSwitcher base="/tabulka/" current={season.id} seasons={switcher} />
+</div>
+{comps.length === 0 && <p class="hl-empty">Pro tuto sezónu nemáme tabulku.</p>}
+{comps.map((c) => (
+  <section class="table-block" aria-labelledby={`t-${c.id}`}>
+    <h2 class="hl-h3" id={`t-${c.id}`}>{c.label}</h2>
+    <StandingsTable rows={c.standings} caption={`Tabulka ${c.label}, sezóna ${season.label}`} />
+  </section>
+))}
+<p class="hl-table-note">Z zápasy, V výhry, VP výhry v prodloužení, R remízy, PP prohry v prodloužení, P prohry, B body. {season.status === "current" ? "Zdroj: GameStats." : "Zdroj: archiv starého webu klubu."}</p>
+<style>.table-block { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-6); }</style>

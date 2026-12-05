@@ -1,0 +1,136 @@
+{
+  "ivan-hauf": {
+    "name": "Ivan Hauf",
+    "entries": [
+      {
+        "season": "1999/00",
+        "club": "PZ Kladno (junioři)",
+        "league": "Liga juniorů A",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.hokej.cz/hrac/ivan-hauf/8472/career"
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/ivan-hauf/8472/career"
+    ],
+    "checkedAt": "2026-12-05"
+  },
+  "lukas-jeschke": {
+    "name": "Lukáš Jeschke",
+    "entries": [
+      {
+        "season": "2005/06",
+        "club": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu",
+        "gp": 11,
+        "g": 2,
+        "a": 2,
+        "pts": 4,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.hokej.cz/hrac/lukas-jeschke/10974/career"
+      },
+      {
+        "season": "2005/06",
+        "club": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu – play-off",
+        "gp": 5,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.hokej.cz/hrac/lukas-jeschke/10974/career"
+      },
+      {
+        "season": "2008/09",
+        "club": "HC Roudnice nad Labem",
+        "league": "2. liga – Západ",
+        "gp": 30,
+        "g": 3,
+        "a": 6,
+        "pts": 9,
+        "pim": 22,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.hokej.cz/hrac/lukas-jeschke/10974/career"
+      },
+      {
+        "season": "2009/10",
+        "club": "HC Roudnice nad Labem",
+        "league": "2. liga – Západ",
+        "gp": 10,
+        "g": 1,
+        "a": 0,
+        "pts": 1,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.hokej.cz/hrac/lukas-jeschke/10974/career"
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/lukas-jeschke/10974/career"
+    ],
+    "checkedAt": "2026-12-05"
+  },
+  "petr-ungrman": {
+    "name": "Petr Ungrman",
+    "entries": [
+      {
+        "season": "2021/22",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup (Prague Hockey Masters)",
+        "gp": 23,
+        "g": 10,
+        "a": 12,
+        "pts": 22,
+        "pim": 5.25,
+        "gaa": null,
+        "svp": null,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59"
+      },
+      {
+        "season": "2022/23",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup (Prague Hockey Masters)",
+        "gp": 2,
+        "g": 4,
+        "a": 0,
+        "pts": 4,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72"
+      },
+      {
+        "season": "2023/24",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup (Prague Hockey Masters)",
+        "gp": 10,
+        "g": 4,
+        "a": 3,
+        "pts": 7,
+        "pim": 5.25,
+        "gaa": null,
+        "svp": null,
+        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54"
+      }
+    ],
+    "sources": [
+      "https://www.phmcup.cz/hracske-statistiky/",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54"
+    ],
+    "checkedAt": "2026-12-05"
+  }
+}

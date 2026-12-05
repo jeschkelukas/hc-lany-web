@@ -83,6 +83,10 @@ export interface MatchView {
   scorers: { name: string; g: number; a: number; pts: number }[];
   gamestatsUrl: string | null;
   reportSlug: string | null;
+  /** Scorers, periods and penalties as written in the club's report (archive games). */
+  report: ReportView | null;
+  /** Free note from the old schedule ("víkend 28.–29. 10. 2006"). */
+  note?: string | null;
   source: "gamestats" | "archive";
   halfBreak?: boolean;
 }
@@ -105,3 +109,10 @@ export const parsePair = (text: unknown): Score | null => {
 };
 
 export const PERIOD_NAMES = ["1. třetina", "2. třetina", "3. třetina", "Prodloužení", "Nájezdy"];
+
+export interface ReportView {
+  goals: { scorer: string; assists: string[] }[]; // Lány goals, names as the club wrote them
+  periods: Score[] | null; // home:away
+  penalties: Score | null; // home:away
+  raw: string[];
+}

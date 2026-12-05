@@ -1,0 +1,32 @@
+---
+// Goalies: Z, V/R/P, OG (goals against), Ø (per game, decimal comma), ČK (shutouts).
+// GameStats records neither shots nor ice time, so there is no save percentage.
+import { decimal } from "../lib/format";
+import type { GoalieRow } from "../lib/stats";
+interface Props { rows: GoalieRow[]; caption: string }
+const { rows, caption } = Astro.props;
+const n = (v: number | null) => (v == null ? "–" : v);
+const hasWdl = rows.some((r) => r.w != null);
+---
+<div class="hl-table-wrap">
+  <table class="hl-table" data-sortable>
+    <caption class="visually-hidden">{caption}</caption>
+    <thead><tr>
+      <th scope="col" class="hl-l">Brankář</th><th scope="col" title="Zápasy"><button type="button">Z</button></th>
+      {hasWdl && <Fragment><th scope="col" title="Výhry"><button type="button">V</button></th><th scope="col" title="Remízy"><button type="button">R</button></th><th scope="col" title="Prohry"><button type="button">P</button></th></Fragment>}
+      <th scope="col" title="Obdržené góly"><button type="button">OG</button></th><th scope="col" title="Průměr obdržených gólů na zápas"><button type="button">Ø</button></th><th scope="col" title="Čistá konta"><button type="button">ČK</button></th>
+    </tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <td class="hl-l">{r.href ? <a href={r.href}>{r.name}</a> : r.name}{r.number && <span class="hl-dim"> #{r.number}</span>}</td>
+          <td>{n(r.gp)}</td>
+          {hasWdl && <Fragment><td>{n(r.w)}</td><td>{n(r.d)}</td><td>{n(r.l)}</td></Fragment>}
+          <td>{n(r.ga)}</td><td class="hl-strong" data-v={r.gaa ?? 99}>{r.gaa == null ? "–" : decimal(r.gaa)}</td><td>{n(r.so)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="hl-table-note">Ø = obdržené góly na zápas. GameStats nezapisuje střely, proto chybí úspěšnost zákroků.</p>
+<script>import "../scripts/sortable";</script>

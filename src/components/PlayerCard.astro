@@ -1,0 +1,45 @@
+---
+// Roster card: duotone photo on jersey blue (colour on hover), big jersey number in accent, first
+// name and position small, surname in capitals; season line Z G A B (goalies Z OG Ø).
+import PlayerFace from "./PlayerFace.astro";
+import { decimal, splitName } from "../lib/format";
+interface Props {
+  href: string | null; name: string; number: number | string | null; position: string | null; photo: string | null;
+  stats: { gp: number | null; g?: number; a?: number; pts?: number; ga?: number; gaa?: number | null } | null; goalie?: boolean;
+}
+const { href, name, number, position, photo, stats, goalie = false } = Astro.props;
+const { first, last } = splitName(name);
+const Tag = href ? "a" : "div";
+const v = (x: number | null | undefined) => (x == null ? "–" : x);
+const cells = goalie
+  ? [["Z", v(stats?.gp)], ["OG", v(stats?.ga)], ["Ø", stats?.gaa == null ? "–" : decimal(stats.gaa)]]
+  : [["Z", v(stats?.gp)], ["G", v(stats?.g)], ["A", v(stats?.a)], ["B", v(stats?.pts)]];
+---
+<Tag href={href ?? undefined} class="hl-player">
+  <div class="hl-player__media">
+    <PlayerFace file={photo} number={photo ? null : number} width={240} height={260} class="hl-player__photo" alt="" />
+    {photo && number != null && <span class="hl-player__number" aria-hidden="true">{number}</span>}
+  </div>
+  <div class="hl-player__body">
+    <span class="hl-player__first">{first}{position && ` · ${position}`}</span>
+    <span class="hl-player__last">{last}</span>
+    {number != null && <span class="visually-hidden">číslo {number}</span>}
+    <dl class="hl-player__stats" style={`grid-template-columns: repeat(${cells.length}, 1fr)`}>
+      {cells.map(([k, val]) => <div><dt>{k}</dt><dd>{val}</dd></div>)}
+    </dl>
+  </div>
+</Tag>
+<style>
+  .hl-player { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-raised); box-shadow: var(--shadow-card); text-decoration: none; color: var(--ink); display: flex; flex-direction: column; min-width: 0; }
+  a.hl-player:hover .hl-player__last { text-decoration: underline; text-underline-offset: 3px; }
+  .hl-player__media { position: relative; aspect-ratio: 11 / 12; background: var(--jersey-blue); overflow: hidden; }
+  .hl-player__media :global(.hl-player__photo) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; font-size: 96px !important; }
+  .hl-player__number { position: absolute; right: var(--space-3); top: var(--space-2); font-family: var(--font-display); font-weight: 800; font-size: 64px; line-height: .85; color: var(--accent); text-shadow: 0 2px 12px rgba(0, 0, 0, .35); font-variant-numeric: tabular-nums; }
+  .hl-player__body { padding: var(--space-3) var(--space-4) var(--space-4); display: flex; flex-direction: column; }
+  .hl-player__first { font-size: 14px; line-height: 18px; color: var(--ink-muted); }
+  .hl-player__last { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1; text-transform: uppercase; overflow-wrap: anywhere; }
+  .hl-player__stats { display: grid; margin: var(--space-3) 0 0; border-top: 1px solid var(--line); padding-top: var(--space-2); text-align: center; }
+  .hl-player__stats dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .hl-player__stats dt { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--ink-muted); order: 2; }
+  .hl-player__stats div { display: flex; flex-direction: column; }
+</style>

@@ -1,0 +1,50 @@
+---
+// League table: #, Tým, Z, V, VP, R, PP, P, Skóre, B (+ Forma from 720 px). Our row highlighted,
+// sticky header, first column pinned, sortable. Archive seasons pass their own columns.
+import Crest from "./Crest.astro";
+import { RESULT_LETTER, RESULT_WORD } from "../lib/model";
+import type { StandingRow } from "../lib/current";
+interface Props { rows: StandingRow[]; caption: string; compact?: boolean; sortable?: boolean; showForm?: boolean; showOt?: boolean }
+const { rows, caption, compact = false, sortable = true, showForm = true, showOt = true } = Astro.props;
+const anyForm = showForm && rows.some((r) => r.form.length);
+const ot = showOt && rows.some((r) => r.otw != null || r.otl != null);
+const n = (v: number | null) => (v == null ? "–" : v);
+const cols: [string, string][] = [["Z", "Zápasy"], ["V", "Výhry"], ...(ot ? [["VP", "Výhry v prodloužení"] as [string, string]] : []), ["R", "Remízy"], ...(ot ? [["PP", "Prohry v prodloužení"] as [string, string]] : []), ["P", "Prohry"]];
+---
+<div class="hl-table-wrap">
+  <table class="hl-table standings" data-sortable={sortable ? "" : undefined}>
+    <caption class="visually-hidden">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="hl-l">{sortable ? <button type="button"># Tým</button> : "# Tým"}</th>
+        {cols.map(([c, t]) => <th scope="col" title={t}>{sortable ? <button type="button">{c}</button> : c}</th>)}
+        <th scope="col" title="Skóre (vstřelené:obdržené)">{sortable ? <button type="button">Skóre</button> : "Skóre"}</th>
+        <th scope="col" title="Body" aria-sort={sortable ? "descending" : undefined}>{sortable ? <button type="button">B</button> : "B"}</th>
+        {anyForm && !compact && <th scope="col" class="hl-l standings__form">Forma</th>}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr class:list={{ "hl-ours": r.ours }}>
+          <td class="hl-l" data-v={-(r.rank ?? 99)}><span class="hl-teamcell"><span class="standings__rank">{r.rank ? `${r.rank}.` : ""}</span><Crest team={r.team} size={24} /><span class="standings__name">{r.team}</span></span></td>
+          <td>{n(r.gp)}</td><td>{n(r.w)}</td>{ot && <td>{n(r.otw)}</td>}<td>{n(r.d)}</td>{ot && <td>{n(r.otl)}</td>}<td>{n(r.l)}</td>
+          <td data-v={r.gf != null && r.ga != null ? r.gf - r.ga : 0}>{r.scoreText}</td>
+          <td class="hl-strong">{n(r.pts)}</td>
+          {anyForm && !compact && (
+            <td class="hl-l standings__form">
+              <span class="hl-form" aria-label={`Forma: ${r.form.map((f) => RESULT_WORD[f]).join(", ")}`}>{r.form.map((f) => <span class={`hl-result hl-result--${f}`} aria-hidden="true">{RESULT_LETTER[f]}</span>)}</span>
+            </td>
+          )}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<style>
+  .standings td:first-child { min-width: 150px; max-width: 46vw; }
+  .standings__rank { width: 2ch; text-align: right; color: var(--ink-muted); flex: none; }
+  .standings__name { overflow: hidden; text-overflow: ellipsis; }
+  .standings__form { display: none; }
+  @media (min-width: 720px) { .standings__form { display: table-cell; } }
+</style>
+<script>import "../scripts/sortable";</script>

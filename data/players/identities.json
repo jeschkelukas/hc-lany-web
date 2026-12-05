@@ -1,0 +1,1 @@
+{ "_comment": "Decisions about player identities (see data/players/needs-review.json). merge: names of one person; separate: names that are different people.", "merge": [], "separate": [] }

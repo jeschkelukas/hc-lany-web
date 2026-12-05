@@ -124,6 +124,7 @@ const buildMatches = (): MatchView[] => {
       scorers: (m.kickoff ? matchScorers[m.kickoff] ?? [] : []).map((s) => ({ ...s, name: flipName(s.name) })),
       gamestatsUrl: game?.url ?? m.url ?? null,
       reportSlug: null,
+      report: null,
       halfBreak,
     };
   };
@@ -156,7 +157,7 @@ const buildMatches = (): MatchView[] => {
       competition: e.label,
       venue: e.venue,
       periods: null, periodsEstimated: false, penalties: null, notes: [], goals: null, lineups: null, scorers: [],
-      gamestatsUrl: null, reportSlug: null,
+      gamestatsUrl: null, reportSlug: null, report: null,
     });
   }
   return out.sort((a, b) => `${a.date ?? "9"} ${a.time ?? ""}`.localeCompare(`${b.date ?? "9"} ${b.time ?? ""}`));

@@ -1,8 +1,122 @@
 ---
+// Home: hero with the next game or event (waving jersey), match center (next game, last result,
+// live), standings around HC Lány, top scorers, news, Winter Classic, photos and videos, partners.
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
 import MatchCard from "../components/MatchCard.astro";
-import { currentMatches } from "../lib/current";
+import StandingsTable from "../components/StandingsTable.astro";
+import ScorerList from "../components/ScorerList.astro";
+import Card from "../components/Card.astro";
+import Icon from "../components/Icon.astro";
+import heroImage from "../assets/photos/winter-classic/hero-zada-dres-hc-lany-20.jpg";
+import wcImage from "../assets/photos/winter-classic/tymove-foto-winter-classic.jpg";
+import rajceImage from "../assets/photos/winter-classic/akce-033.jpg";
+import ytImage from "../assets/photos/dark-jerseys/akce-tmave-021.jpg";
+import { currentMatches, currentStandings, CURRENT_LEAGUE, CURRENT_SEASON_LABEL } from "../lib/current";
+import { lastResult, liveMatch, nextMatch, upcomingMatches } from "../lib/site";
+import { currentScoring } from "../lib/stats";
+import { allNews, CATEGORY_LABEL, excerptOf } from "../lib/news";
+import { formatDate } from "../lib/format";
+import { HERO_FLUTTER, LINKS } from "../lib/nav";
+
+const live = liveMatch();
+const next = nextMatch();
+const last = lastResult();
+const featured = live ?? next;
+const after = upcomingMatches(4).filter((m) => m !== featured).slice(0, last ? 2 : 3);
+const winterClassic = currentMatches.find((m) => m.exhibition);
+
+const eyebrow = featured
+  ? live
+    ? `Právě se hraje · ${live.liveNote ?? CURRENT_LEAGUE}`
+    : [featured.exhibition ? featured.exhibition.label : CURRENT_LEAGUE, featured.round, featured.date && formatDate(featured.date), featured.time].filter(Boolean).join(" · ")
+  : `Sezóna ${CURRENT_SEASON_LABEL}`;
+const heroTitle = featured ? `${featured.home} – ${featured.away}` : "Hokej v Lánech od roku 1934";
+const heroText = featured
+  ? featured.exhibition
+    ? `${featured.exhibition.edition ? `${featured.exhibition.edition}. ročník zápasu pod širým nebem` : "Zápas pod širým nebem"}, ${featured.exhibition.venue}${featured.exhibition.ice ? `, led ${featured.exhibition.ice}` : ""}.`
+    : `${featured.ours === "home" ? "Hrajeme doma" : "Hrajeme venku"}, ${featured.venue ?? "Zimní stadion Rakovník"}.`
+  : "Sezóna skončila. Výsledky, tabulky a statistiky najdete v archivu.";
+
+const ours = currentStandings.findIndex((t) => t.ours);
+const slice = ours >= 0 ? currentStandings.slice(Math.max(0, Math.min(ours - 2, currentStandings.length - 5)), Math.max(0, Math.min(ours - 2, currentStandings.length - 5)) + 5) : currentStandings.slice(0, 5);
+const news = allNews.slice(0, 4);
 ---
 <BaseLayout title="HC Lány" ticker>
-  <div class="hl-container hl-grid" style="padding-top:24px">{currentMatches.map((m) => <MatchCard match={m} />)}</div>
+  <div class="hl-container home">
+    <Hero image={heroImage} alt="Záda žlutého dresu HC Lány s číslem 20" eyebrow={eyebrow} title={heroTitle} flutter={HERO_FLUTTER} position="50% 45%">
+      <p>{heroText}</p>
+      <div class="home__cta">
+        {featured?.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${featured.slug}/`}>{live ? "Sledovat zápas" : "Detail zápasu"}</a>}
+        <a class="hl-btn hl-btn--on-band" href="/zapasy/">Rozpis zápasů</a>
+      </div>
+    </Hero>
+
+    <section class="hl-section" aria-labelledby="match-center">
+      <div class="hl-section-head"><h2 class="hl-h2" id="match-center">Zápasy</h2><a class="hl-btn hl-btn--ghost" href="/zapasy/">Celý rozpis<Icon name="arrow" size={18} /></a></div>
+      <div class="hl-grid" style="--min: 260px">
+        {live && <MatchCard match={live} eyebrow="Právě se hraje" />}
+        {!live && next && <MatchCard match={next} eyebrow={`Příští zápas · ${next.round ?? next.exhibition?.label ?? ""}`} />}
+        {last && <MatchCard match={last} eyebrow={`Poslední výsledek · ${last.round ?? ""}`} />}
+        {after.map((m) => <MatchCard match={m} />)}
+      </div>
+    </section>
+
+    <div class="home__two hl-section">
+      <section aria-labelledby="tabulka-title">
+        <div class="hl-section-head"><h2 class="hl-h2" id="tabulka-title">Tabulka</h2><a class="hl-btn hl-btn--ghost" href="/tabulka/">Celá tabulka<Icon name="arrow" size={18} /></a></div>
+        <StandingsTable rows={slice} caption={`${CURRENT_LEAGUE}, výřez tabulky okolo HC Lány`} compact sortable={false} />
+      </section>
+      <section aria-labelledby="strelci-title">
+        <div class="hl-section-head"><h2 class="hl-h2" id="strelci-title">Nejproduktivnější</h2><a class="hl-btn hl-btn--ghost" href="/statistiky/">Statistiky<Icon name="arrow" size={18} /></a></div>
+        {currentScoring.length ? <ScorerList rows={currentScoring.slice(0, 3)} /> : <p class="hl-empty">Sezóna ještě nezačala.</p>}
+      </section>
+    </div>
+
+    {news.length > 0 && (
+      <section class="hl-section" aria-labelledby="novinky-title">
+        <div class="hl-section-head"><h2 class="hl-h2" id="novinky-title">Novinky</h2><a class="hl-btn hl-btn--ghost" href="/novinky/">Všechny novinky<Icon name="arrow" size={18} /></a></div>
+        <div class="hl-grid home__news">
+          {news.map((n, i) => <Card href={`/novinky/${n.id}/`} title={n.data.title} eyebrow={`${CATEGORY_LABEL[n.data.category]} · ${formatDate(n.data.date, { weekday: false })}`} text={excerptOf(n)} image={n.data.cover} imageAlt={n.data.coverAlt ?? ""} wide={i === 0} />)}
+        </div>
+      </section>
+    )}
+
+    {winterClassic && (
+      <section class="hl-section wc" aria-labelledby="wc-title">
+        <div class="wc__text">
+          <span class="hl-eyebrow">Mimosoutěžní zápas · {winterClassic.exhibition!.venue}</span>
+          <h2 class="hl-h2" id="wc-title">Winter Classic{winterClassic.exhibition!.edition ? ` ${winterClassic.exhibition!.edition}` : ""}</h2>
+          <p>Zápas pod širým nebem proti Novému Strašecí. První ročník v lednu 2026 jsme vyhráli 10:4. {winterClassic.date && `Další se hraje ${formatDate(winterClassic.date)}${winterClassic.exhibition?.ice ? `, led ${winterClassic.exhibition.ice}` : ""}.`}</p>
+          <div class="home__cta">
+            {winterClassic.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${winterClassic.slug}/`}>O zápase</a>}
+            <a class="hl-btn hl-btn--on-band" href="/galerie/">Fotky z prvního ročníku</a>
+          </div>
+        </div>
+        <div class="wc__img"><Card href="/galerie/" title="Winter Classic 2026" eyebrow="Fotogalerie" image={wcImage} imageAlt="Týmové foto HC Lány a Nového Strašecí na Winter Classic 2026 v Dobříši" kind="album" /></div>
+      </section>
+    )}
+
+    <section class="hl-section" aria-labelledby="media-title">
+      <div class="hl-section-head"><h2 class="hl-h2" id="media-title">Fotky a videa</h2><a class="hl-btn hl-btn--ghost" href="/galerie/">Galerie<Icon name="arrow" size={18} /></a></div>
+      <div class="hl-grid">
+        <Card href={LINKS.rajce} title="Alba na Rajčeti" eyebrow="Fotogalerie" text="Fotky ze zápasů, turnajů a akcí klubu." image={rajceImage} imageAlt="Hráči HC Lány v souboji u mantinelu" kind="album" source="Rajče" />
+        <Card href={LINKS.youtube} title="Videa ze zápasů" eyebrow="YouTube" text="Sestřihy a celé zápasy HC Lány." image={ytImage} imageAlt="HC Lány v tmavých dresech v útoku" kind="video" source="YouTube" />
+        <Card href="/archiv/" title="Archiv sezón od 2006/07" eyebrow="Archiv" text="Rozpisy, tabulky a bodování všech ročníků." kind="link" />
+      </div>
+    </section>
+  </div>
 </BaseLayout>
+<style>
+  .home { padding-top: var(--space-4); }
+  .home__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+  .home__two { display: grid; gap: var(--space-7); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .home__two { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-6); } }
+  .home__news { --min: 260px; }
+  .wc { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); background: var(--surface-band); color: var(--on-band); border-radius: var(--radius-lg); padding: var(--space-5) var(--space-4); }
+  @media (min-width: 720px) { .wc { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); padding: var(--space-6); align-items: center; } }
+  .wc__text { display: flex; flex-direction: column; gap: var(--space-3); }
+  .wc .hl-eyebrow { color: var(--accent); }
+  .wc p { color: var(--on-band-muted); font-size: 17px; line-height: 26px; margin: 0; }
+  .wc :global(.hl-btn:focus-visible) { outline-color: var(--accent); }
+</style>

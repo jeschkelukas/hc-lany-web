@@ -1,0 +1,174 @@
+---
+// Player profile: header with the colour photo and giant jersey number, current season, career in
+// HC Lány by season (each season links to its archive), outside career (confirmed only, with source),
+// and the current season's games. Goalies get OG and Ø instead of G/A/B.
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ResultBadge from "../../components/ResultBadge.astro";
+import Icon from "../../components/Icon.astro";
+import { people, type Person } from "../../lib/people";
+import { currentPlayers, CURRENT_SEASON_ID, CURRENT_SEASON_LABEL, GOALIE, playerGamestatsUrl } from "../../lib/current";
+import { playerPhoto, assetsIn } from "../../lib/images";
+import { decimal, formatDate, slugify, splitName, sumBy } from "../../lib/format";
+import { seasonById } from "../../lib/archive";
+
+export const getStaticPaths = () => people.map((person) => ({ params: { slug: person.slug }, props: { person } }));
+interface Props { person: Person }
+const { person } = Astro.props;
+const cur = person.gsName ? currentPlayers.find((p) => p.gsName === person.gsName) : undefined;
+const { first, last } = splitName(person.name);
+const isGoalie = cur ? cur.position === GOALIE : person.positions.includes("Brankář") && !person.career.some((c) => (c.pts ?? 0) > 0);
+const position = cur?.position ?? person.positions.find((p) => p) ?? null;
+const number = cur?.number ?? person.numbers.at(-1) ?? null;
+
+// Portrait: a club photo from src/assets/hraci/<surname>-<first>.jpg, else the GameStats photo.
+const portraits = assetsIn("hraci");
+const portrait = portraits.find((p) => p.file.replace(/\.\w+$/, "") === slugify(`${last} ${first}`))?.image ?? playerPhoto(cur?.photo);
+
+// Career: current season from GameStats on top, then the archive (newest first).
+const career = [
+  ...(cur && (cur.gp ?? 0) > 0 ? [{
+    seasonId: CURRENT_SEASON_ID, seasonLabel: CURRENT_SEASON_LABEL, competitionId: "bnb-cup", competition: "BNB Cup 2. liga", team: "HC Lány",
+    gp: cur.gp, g: cur.g, a: cur.a, pts: cur.pts, pim: cur.pim,
+    goalie: cur.goalie ? { gp: cur.goalie.gp, ga: cur.goalie.ga, gaa: cur.goalie.gaa, so: cur.goalie.so } : null, current: true,
+  }] : []),
+  ...[...person.career].reverse(),
+];
+const archiveHref = (seasonId: string) => (seasonId === CURRENT_SEASON_ID ? "/statistiky/" : seasonById(seasonId)?.status === "archived" ? `/archiv/${seasonId}/` : null);
+const totals = { gp: sumBy(career, (c) => c.gp), g: sumBy(career, (c) => c.g), a: sumBy(career, (c) => c.a), pts: sumBy(career, (c) => c.pts), pim: sumBy(career, (c) => c.pim) };
+const seasonsCount = new Set(career.map((c) => c.seasonId)).size;
+const latest = career[0];
+const headline = isGoalie && latest?.goalie
+  ? [["Z", latest.goalie.gp ?? "–"], ["OG", latest.goalie.ga ?? "–"], ["Ø", latest.goalie.gaa == null ? "–" : decimal(latest.goalie.gaa)], ["ČK", latest.goalie.so ?? "–"]]
+  : [["Z", latest?.gp ?? "–"], ["G", latest?.g ?? "–"], ["A", latest?.a ?? "–"], ["B", latest?.pts ?? "–"]];
+const n = (v: number | null | undefined) => (v == null ? "–" : v);
+const gameLog = cur?.gameLog ?? [];
+---
+<BaseLayout title={person.name} description={`${person.name}${position ? `, ${position.toLowerCase()}` : ""} HC Lány. Kariéra v klubu po sezónách${cur ? " a zápasy aktuální sezóny" : ""}.`}>
+  <div class="hl-container player">
+    <nav aria-label="Drobečková navigace"><ol class="hl-crumbs"><li><a href="/tym/">Tým</a></li><li aria-current="page">{person.name}</li></ol></nav>
+    <header class="hl-profile">
+      {number != null && <span class="hl-profile__bgnum" aria-hidden="true">{number}</span>}
+      <div class="hl-profile__media">
+        {portrait ? <Image src={portrait} alt={`${person.name}, portrét`} widths={[320, 480, 640]} sizes="(min-width: 520px) 240px, 100vw" class="hl-profile__photo" loading="eager" />
+          : <span class="hl-profile__nophoto" aria-hidden="true">{number ?? ""}</span>}
+      </div>
+      <div class="hl-profile__info">
+        <span class="hl-eyebrow">{[cur ? `Sezóna ${CURRENT_SEASON_LABEL}` : latest ? `Naposledy ${latest.seasonLabel}` : "HC Lány", number != null && `#${number}`].filter(Boolean).join(" · ")}</span>
+        <h1 class="hl-profile__name"><span>{first}</span> {last}</h1>
+        <p class="hl-profile__meta">
+          {[position, cur?.leagueRank && `${cur.leagueRank}. v bodování ligy`, seasonsCount > 0 && `${seasonsCount} ${seasonsCount === 1 ? "sezóna" : seasonsCount < 5 ? "sezóny" : "sezón"} v HC Lány`].filter(Boolean).join(" · ")}
+        </p>
+        {latest && (
+          <dl class="hl-profile__stats" aria-label={`Statistiky sezóny ${latest.seasonLabel}`}>
+            {headline.map(([k, v]) => <div><dd>{v}</dd><dt>{k}</dt></div>)}
+          </dl>
+        )}
+      </div>
+    </header>
+
+    <section aria-labelledby="kariera">
+      <h2 class="hl-h2" id="kariera">Kariéra v HC Lány</h2>
+      {career.length === 0 ? <p class="hl-empty">Zatím bez odehraného zápasu.</p> : (
+        <div class="hl-table-wrap">
+          <table class="hl-table">
+            <caption class="visually-hidden">Kariéra {person.name} v HC Lány po sezónách</caption>
+            <thead><tr><th scope="col" class="hl-l">Sezóna</th><th scope="col" class="hl-l">Soutěž</th>
+              {isGoalie ? <Fragment><th scope="col" title="Zápasy">Z</th><th scope="col" title="Obdržené góly">OG</th><th scope="col" title="Průměr">Ø</th><th scope="col" title="Body">B</th></Fragment>
+                : <Fragment><th scope="col" title="Zápasy">Z</th><th scope="col" title="Góly">G</th><th scope="col" title="Asistence">A</th><th scope="col" title="Body">B</th><th scope="col" title="Trestné minuty">TM</th></Fragment>}
+            </tr></thead>
+            <tbody>
+              {career.map((c) => {
+                const href = archiveHref(c.seasonId);
+                return (
+                  <tr class:list={{ "hl-ours": c.current }}>
+                    <td class="hl-l">{href ? <a href={href}>{c.seasonLabel}</a> : c.seasonLabel}</td>
+                    <td class="hl-l">{c.competition}{c.team !== "HC Lány" && <span class="hl-dim"> · {c.team.replace("HC Lány ", "")}</span>}</td>
+                    {isGoalie ? <Fragment><td>{n(c.goalie?.gp ?? c.gp)}</td><td>{n(c.goalie?.ga)}</td><td>{c.goalie?.gaa == null ? "–" : decimal(c.goalie.gaa)}</td><td>{n(c.pts)}</td></Fragment>
+                      : <Fragment><td>{n(c.gp)}</td><td>{n(c.g)}</td><td>{n(c.a)}</td><td class="hl-strong">{n(c.pts)}</td><td>{n(c.pim)}</td></Fragment>}
+                  </tr>
+                );
+              })}
+            </tbody>
+            {!isGoalie && career.length > 1 && (
+              <tfoot><tr><td class="hl-l"><b>Celkem</b></td><td class="hl-l hl-dim">{seasonsCount} sezón</td><td>{totals.gp}</td><td>{totals.g}</td><td>{totals.a}</td><td class="hl-strong">{totals.pts}</td><td>{totals.pim}</td></tr></tfoot>
+            )}
+          </table>
+        </div>
+      )}
+      <p class="hl-table-note">Starší sezóny podle archivu starého webu klubu; některé ročníky nemají všechny údaje (–).</p>
+    </section>
+
+    {person.external.length > 0 && (
+      <section aria-labelledby="jinde">
+        <h2 class="hl-h2" id="jinde">Mimo HC Lány</h2>
+        <div class="hl-table-wrap">
+          <table class="hl-table">
+            <caption class="visually-hidden">Kariéra {person.name} mimo HC Lány</caption>
+            <thead><tr><th scope="col" class="hl-l">Sezóna</th><th scope="col" class="hl-l">Klub</th><th scope="col" class="hl-l">Soutěž</th><th scope="col">Z</th><th scope="col">G</th><th scope="col">A</th><th scope="col">B</th><th scope="col" class="hl-l">Zdroj</th></tr></thead>
+            <tbody>
+              {[...person.external].sort((a, b) => b.season.localeCompare(a.season)).map((e) => (
+                <tr><td class="hl-l">{e.season}</td><td class="hl-l">{e.club}</td><td class="hl-l">{e.league}</td><td>{n(e.gp)}</td><td>{n(e.g)}</td><td>{n(e.a)}</td><td class="hl-strong">{n(e.pts)}</td>
+                  <td class="hl-l"><a href={e.source} target="_blank" rel="noopener">{new URL(e.source).hostname.replace(/^www\./, "")}</a></td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="hl-table-note">Jen ověřené záznamy z veřejných hokejových databází, s odkazem na zdroj.</p>
+      </section>
+    )}
+
+    {gameLog.length > 0 && (
+      <section aria-labelledby="zapasy">
+        <h2 class="hl-h2" id="zapasy">Zápasy sezóny {CURRENT_SEASON_LABEL}</h2>
+        <div class="hl-table-wrap">
+          <table class="hl-table">
+            <caption class="visually-hidden">Zápasy {person.name} v sezóně {CURRENT_SEASON_LABEL}</caption>
+            <thead><tr><th scope="col" class="hl-l">Datum</th><th scope="col" class="hl-l">Soupeř</th><th scope="col" class="hl-c">Výsledek</th>
+              {isGoalie ? <th scope="col" title="Obdržené góly">OG</th> : <Fragment><th scope="col">G</th><th scope="col">A</th><th scope="col">B</th></Fragment>}</tr></thead>
+            <tbody>
+              {gameLog.map((r) => {
+                const m = r.match;
+                const ourScore = m.score ? (m.ours === "home" ? m.score : [m.score[1], m.score[0]]) : null;
+                return (
+                  <tr data-href={m.slug ? `/zapas/${m.slug}/` : undefined} class:list={{ "hl-row-link": m.slug }}>
+                    <td class="hl-l">{m.slug ? <a href={`/zapas/${m.slug}/`}>{formatDate(m.date!, { year: false })}</a> : formatDate(m.date!, { year: false })}</td>
+                    <td class="hl-l">{m.ours === "home" ? "vs" : "@"} {m.opponent}</td>
+                    <td class="hl-c"><span class="log-res"><ResultBadge result={m.result} size="s" />{ourScore && `${ourScore[0]}:${ourScore[1]}`}</span></td>
+                    {isGoalie ? <td>{n(r.ga)}</td> : <Fragment><td>{r.g}</td><td>{r.a}</td><td class="hl-strong">{r.pts}</td></Fragment>}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p class="hl-table-note">vs doma, @ venku. Výsledek z pohledu HC Lány.</p>
+      </section>
+    )}
+
+    {cur && <p><a class="hl-btn hl-btn--ghost" href={playerGamestatsUrl(cur.id)!} target="_blank" rel="noopener">Profil na GameStats<Icon name="external" size={16} /></a></p>}
+  </div>
+  <script>import "../../scripts/sortable";</script>
+</BaseLayout>
+<style>
+  .player { display: flex; flex-direction: column; gap: var(--space-6); padding-top: var(--space-4); }
+  .player section { display: flex; flex-direction: column; gap: var(--space-3); }
+  .hl-profile { position: relative; overflow: hidden; background: var(--surface-band); color: var(--on-band); border-radius: var(--radius-lg); display: grid; grid-template-columns: minmax(0, 1fr); isolation: isolate; }
+  @media (min-width: 520px) { .hl-profile { grid-template-columns: 220px minmax(0, 1fr); min-height: 280px; } }
+  @media (min-width: 900px) { .hl-profile { grid-template-columns: 260px minmax(0, 1fr); } }
+  .hl-profile__bgnum { position: absolute; right: -8px; bottom: -28px; font-family: var(--font-display); font-weight: 800; font-size: clamp(180px, 30vw, 280px); line-height: .8; color: var(--accent); opacity: .14; pointer-events: none; z-index: 0; }
+  .hl-profile__media { position: relative; z-index: 1; min-height: 260px; background: var(--jersey-blue); }
+  .hl-profile__media :global(.hl-profile__photo) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .hl-profile__nophoto { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 120px; color: var(--accent); }
+  .hl-profile__info { position: relative; z-index: 1; padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+  .hl-profile .hl-eyebrow { color: var(--accent); }
+  .hl-profile__name { font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 8vw, 56px); line-height: .95; text-transform: uppercase; margin: 0; overflow-wrap: anywhere; }
+  .hl-profile__name span { display: block; }
+  .hl-profile__meta { margin: 0; color: var(--on-band-muted); font-size: 15px; }
+  .hl-profile__stats { display: flex; flex-wrap: wrap; gap: var(--space-5); margin: auto 0 0; padding-top: var(--space-4); }
+  .hl-profile__stats div { display: flex; flex-direction: column; }
+  .hl-profile__stats dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 36px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .hl-profile__stats dt { order: 2; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--on-band-muted); }
+  tfoot td { border-top: 2px solid var(--line-strong); font-weight: 700; }
+  .log-res { display: inline-flex; gap: var(--space-2); align-items: center; }
+</style>

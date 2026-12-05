@@ -1,4 +1,5 @@
 // Cross-page selections: next game, last result, our place in the table, ticker.
+import "./archive"; // links club reports to games before any page renders
 import { currentMatches, currentStandings } from "./current";
 import { pragueToday } from "./format";
 import type { MatchView } from "./model";

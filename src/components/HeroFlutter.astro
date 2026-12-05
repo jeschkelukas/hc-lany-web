@@ -1,0 +1,122 @@
+---
+// Waving jersey: a small WebGL fragment shader that displaces the hero photo with slow, layered
+// cloth waves and a faint light/shadow along the folds. Progressive enhancement only:
+// - the photo is a normal <picture> and shows at once; the canvas fades in after the page has loaded
+//   and the browser is idle, so it never delays loading;
+// - skipped with prefers-reduced-motion, without WebGL, on Save-Data, or if the image fails;
+// - paused when the hero is off screen or the tab is hidden.
+// To remove it: set HERO_FLUTTER = false in src/lib/nav.ts (or delete this component).
+---
+<canvas class="hl-flutter" aria-hidden="true" data-flutter></canvas>
+<style>
+  .hl-flutter { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+  .hl-flutter.is-on { opacity: 1; }
+</style>
+<script>
+  const VERT = `attribute vec2 p; varying vec2 v; void main(){ v = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
+  // Cover-fit the texture like object-fit: cover (with the same object-position), then displace.
+  const FRAG = `precision mediump float;
+    varying vec2 v; uniform sampler2D t; uniform float time; uniform vec2 res; uniform vec2 img; uniform vec2 pos;
+    float wave(vec2 q, float tm){
+      return sin(q.x * 5.0 + tm * 1.1 + sin(q.y * 2.6 + tm * 0.6) * 1.4) * 0.55
+           + sin(q.y * 7.0 - tm * 1.5 + q.x * 3.2) * 0.3
+           + sin((q.x + q.y) * 11.0 + tm * 2.1) * 0.12;
+    }
+    void main(){
+      float rs = res.x / res.y, ri = img.x / img.y;
+      vec2 scale = rs > ri ? vec2(1.0, ri / rs) : vec2(rs / ri, 1.0);
+      vec2 uv = vec2(v.x, 1.0 - v.y) * scale + (1.0 - scale) * pos;
+      float tm = time;
+      float w = wave(uv, tm);
+      float e = 0.002;
+      float dx = (wave(uv + vec2(e, 0.0), tm) - w) / e;
+      float dy = (wave(uv + vec2(0.0, e), tm) - w) / e;
+      // Stronger toward the edges and the bottom, calmer in the middle where the number is.
+      float amp = 0.0035 + 0.003 * smoothstep(0.15, 0.6, abs(uv.x - 0.5)) + 0.002 * uv.y;
+      vec2 d = vec2(dx, dy) * amp * 0.12 + vec2(w * amp * 0.5, w * amp * 0.35);
+      vec3 c = texture2D(t, clamp(uv + d, 0.001, 0.999)).rgb;
+      float shade = 1.0 + clamp(dx * 0.006 - dy * 0.004, -0.08, 0.08);
+      gl_FragColor = vec4(c * shade, 1.0);
+    }`;
+
+  const start = () => {
+    const canvas = document.querySelector<HTMLCanvasElement>("[data-flutter]");
+    const hero = canvas?.closest<HTMLElement>("[data-hero]");
+    const imgEl = hero?.querySelector<HTMLImageElement>("[data-hero-img]");
+    if (!canvas || !hero || !imgEl) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    const gl = canvas.getContext("webgl", { alpha: false, antialias: false, premultipliedAlpha: false, powerPreference: "low-power" });
+    if (!gl) return;
+
+    const shader = (type: number, src: string) => {
+      const s = gl.createShader(type)!;
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+    };
+    const vs = shader(gl.VERTEX_SHADER, VERT);
+    const fs = shader(gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) return;
+    const prog = gl.createProgram()!;
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "p");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const u = (n: string) => gl.getUniformLocation(prog, n);
+    const uTime = u("time"), uRes = u("res"), uImg = u("img"), uPos = u("pos");
+
+    // The same (already cached) file the <picture> chose.
+    const tex = new Image();
+    tex.decoding = "async";
+    tex.src = imgEl.currentSrc || imgEl.src;
+    tex.onload = () => {
+      const texture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      const [px, py] = (getComputedStyle(imgEl).objectPosition || "50% 50%").split(" ").map((s) => (Number.parseFloat(s) || 50) / 100);
+      gl.uniform2f(uImg, tex.naturalWidth, tex.naturalHeight);
+      gl.uniform2f(uPos, px ?? 0.5, py ?? 0.5);
+
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const w = Math.round(hero.clientWidth * dpr), h = Math.round(hero.clientHeight * dpr);
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(uRes, w, h);
+      };
+      resize();
+      new ResizeObserver(resize).observe(hero);
+
+      let visible = true, raf = 0;
+      const t0 = performance.now();
+      const frame = (now: number) => {
+        gl.uniform1f(uTime, (now - t0) / 1000);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
+      };
+      const resume = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); };
+      new IntersectionObserver(([entry]) => { visible = Boolean(entry?.isIntersecting); resume(); }).observe(hero);
+      document.addEventListener("visibilitychange", resume);
+      canvas.addEventListener("webglcontextlost", () => canvas.classList.remove("is-on"));
+      resume();
+      requestAnimationFrame(() => canvas.classList.add("is-on"));
+    };
+  };
+
+  const idle = (fn: () => void) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 300));
+  if (document.readyState === "complete") idle(start);
+  else window.addEventListener("load", () => idle(start), { once: true });
+</script>
