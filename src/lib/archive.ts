@@ -298,6 +298,11 @@ export const matchOfReport = (newsId: string): MatchView | undefined =>
 
 // ------------------------------------------------------------------ season summaries
 
+interface PlacementStage { stage: string | null; place: number | null; teams: number | null; approx?: boolean; gp?: number; w?: number; d?: number; l?: number; gf?: number; ga?: number; pts?: number; source?: string; note?: string }
+interface Placement { seasonId: string; competitionId: string; competition?: string; stages: PlacementStage[] }
+const placementsFile = import.meta.glob<{ default: { placements: Placement[] } }>("../../data/manual/placements.json", { eager: true });
+const placements: Placement[] = Object.values(placementsFile)[0]?.default.placements ?? [];
+
 export interface CompetitionSummary {
   competitionId: string;
   label: string;
@@ -308,6 +313,11 @@ export interface CompetitionSummary {
   w: number; d: number; l: number; games: number;
   gf: number | null; ga: number | null; pts: number | null;
   hasTable: boolean;
+  approx: boolean;
+  stage: string | null; // stage of the final place ("nadstavba, skupina A")
+  earlier: { stage: string | null; place: number | null; teams: number | null }[]; // earlier stages
+  note: string | null;
+  source: string | null;
 }
 
 /** Our place and record in one competition: from the table when there is one, else from the games. */
@@ -330,12 +340,30 @@ export const summaryOf = (c: CompetitionView, final = c.seasonId !== CURRENT_SEA
     ga: useRow ? row!.ga : played.length ? fromGames.ga : null,
     pts: row?.pts ?? null,
     hasTable: !!row,
+    approx: false, stage: null, earlier: [], note: null, source: null,
+  };
+};
+
+/** summaryOf, completed by data/manual/placements.json where the archive table is missing or wrong. */
+const withPlacement = (x: CompetitionSummary, seasonId: string): CompetitionSummary => {
+  const p = placements.find((q) => q.seasonId === seasonId && q.competitionId === x.competitionId);
+  const last = p?.stages.at(-1);
+  if (!p || !last) return x;
+  return {
+    ...x,
+    label: p.competition ? (x.team === TEAM ? p.competition : `${x.team} · ${p.competition}`) : x.label,
+    place: last.place, teams: last.teams,
+    w: last.w ?? x.w, d: last.d ?? x.d, l: last.l ?? x.l, games: last.gp ?? x.games,
+    gf: last.gf ?? x.gf, ga: last.ga ?? x.ga, pts: last.pts ?? x.pts,
+    hasTable: true, approx: !!last.approx, stage: last.stage,
+    earlier: p.stages.slice(0, -1).map((q) => ({ stage: q.stage, place: q.place, teams: q.teams })),
+    note: last.note ?? null, source: last.source ?? null,
   };
 };
 
 /** Competitions with a schedule or table (exhibitions and report-only games are not a season). */
 export const seasonSummaries = (s: SeasonView): CompetitionSummary[] =>
-  s.competitions.filter((c) => c.id !== "exhibice" && !c.fromReports && (c.standings.length || c.matches.length)).map((c) => summaryOf(c, s.status !== "current"));
+  s.competitions.filter((c) => c.id !== "exhibice" && !c.fromReports && (c.standings.length || c.matches.length)).map((c) => withPlacement(summaryOf(c, s.status !== "current"), s.id));
 
 /** The A team's place, for season pickers and the chart. */
 export const mainPlace = (s: SeasonView): CompetitionSummary | null => {
