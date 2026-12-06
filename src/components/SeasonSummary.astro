@@ -2,23 +2,25 @@
 // One line per competition: our place (the most prominent fact), record, score and points.
 // "konečné 4. místo z 9 · V 3 · R 0 · P 2 · skóre 34:19 · 6 bodů"; "průběžně" while the season runs.
 import type { CompetitionSummary } from "../lib/archive";
-import { plural } from "../lib/format";
+import { count } from "../lib/format";
+import { useI18n, tx, dict } from "../i18n";
+const { t } = useI18n();
 interface Props { summary: CompetitionSummary; showLabel?: boolean }
 const { summary: x, showLabel = true } = Astro.props;
 const facts = [
-  x.games > 0 ? `V ${x.w} · R ${x.d} · P ${x.l}` : null,
-  x.gf != null && x.ga != null ? `skóre ${x.gf}:${x.ga}` : null,
-  x.pts != null ? plural(x.pts, "bod", "body", "bodů") : null,
+  x.games > 0 ? t.summary.wdl(x.w, x.d, x.l) : null,
+  x.gf != null && x.ga != null ? t.summary.score(x.gf, x.ga) : null,
+  x.pts != null ? count(x.pts, dict("cs").units.points, [t.units.points[0], t.units.points[1]]) : null,
 ].filter(Boolean);
 ---
 <span class="sum">
   {showLabel && <span class="sum__comp">{x.label}</span>}
   {x.place
-    ? <strong class="sum__place">{x.approx ? "cca" : x.final ? "konečné" : "průběžně"} {x.place}. místo{x.teams && ` z ${x.teams}`}{x.stage && <span class="sum__stage"> · {x.stage}</span>}</strong>
-    : <span class="sum__none">tabulka nedostupná</span>}
-  {x.earlier.map((e) => e.place && <span class="sum__earlier">{e.stage ?? "předchozí fáze"}: {e.place}. místo{e.teams && ` z ${e.teams}`}</span>)}
+    ? <strong class="sum__place">{x.approx ? t.summary.approx : x.final ? t.summary.final : t.summary.running} {t.summary.place(x.place)}{x.teams && t.summary.of(x.teams)}{x.stage && <span class="sum__stage"> · {tx(x.stage)}</span>}</strong>
+    : <span class="sum__none">{t.summary.noTable}</span>}
+  {x.earlier.map((e) => e.place && <span class="sum__earlier">{tx(e.stage) ?? t.summary.earlier}: {t.summary.place(e.place)}{e.teams && t.summary.of(e.teams)}</span>)}
   {facts.length > 0 && <span class="sum__facts hl-num">{facts.join(" · ")}</span>}
-  {(x.note || x.source) && <span class="sum__note">{x.note}{x.note && x.source && " · "}{x.source && <a href={x.source} target="_blank" rel="noopener">zdroj tabulky</a>}</span>}
+  {(x.note || x.source) && <span class="sum__note">{tx(x.note)}{x.note && x.source && " · "}{x.source && <a href={x.source} target="_blank" rel="noopener">{t.summary.tableSource}</a>}</span>}
 </span>
 <style>
   .sum { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-3); }

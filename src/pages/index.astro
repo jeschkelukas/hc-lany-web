@@ -20,6 +20,10 @@ import { cardText, newsPreview } from "../lib/news-preview";
 import { albumHref } from "../lib/gallery";
 import { formatDate } from "../lib/format";
 import { HERO_FLUTTER, LINKS } from "../lib/nav";
+import { newsTitle } from "../lib/news";
+import { useI18n, tx } from "../i18n";
+const { t } = useI18n();
+const H = t.home;
 
 const live = liveMatch();
 const next = nextMatch();
@@ -31,15 +35,15 @@ const winterClassic = currentMatches.find((m) => m.exhibition);
 
 const eyebrow = featured
   ? live
-    ? `Právě se hraje · ${live.liveNote ?? CURRENT_LEAGUE}`
-    : [featured.exhibition ? featured.exhibition.label : CURRENT_LEAGUE, featured.round, featured.date && formatDate(featured.date), featured.time].filter(Boolean).join(" · ")
-  : `Sezóna ${CURRENT_SEASON_LABEL}`;
-const heroTitle = featured ? `${featured.home} – ${featured.away}` : "Hokej v Lánech od roku 1934";
+    ? `${H.playingNow} · ${tx(live.liveNote) ?? CURRENT_LEAGUE}`
+    : [featured.exhibition ? tx(featured.exhibition.label) : CURRENT_LEAGUE, tx(featured.round), featured.date && formatDate(featured.date), featured.time].filter(Boolean).join(" · ")
+  : H.season(CURRENT_SEASON_LABEL);
+const heroTitle = featured ? `${featured.home} – ${featured.away}` : H.heroTitle;
 const heroText = featured
   ? featured.exhibition
-    ? `${featured.exhibition.edition ? `${featured.exhibition.edition}. ročník zápasu pod širým nebem` : "Zápas pod širým nebem"}, ${featured.exhibition.venue}${featured.exhibition.ice ? `, led ${featured.exhibition.ice}` : ""}.`
-    : `${featured.venue ?? "Zimní stadion Rakovník"}.`
-  : "Sezóna skončila. Výsledky, tabulky a statistiky najdete v minulých sezónách.";
+    ? `${H.openAir(featured.exhibition.edition ?? null)}, ${tx(featured.exhibition.venue)}${featured.exhibition.ice ? `, ${H.ice(featured.exhibition.ice)}` : ""}.`
+    : `${tx(featured.venue ?? "Zimní stadion Rakovník")}.`
+  : H.seasonOver;
 
 const ours = currentStandings.findIndex((t) => t.ours);
 const slice = ours >= 0 ? currentStandings.slice(Math.max(0, Math.min(ours - 2, currentStandings.length - 5)), Math.max(0, Math.min(ours - 2, currentStandings.length - 5)) + 5) : currentStandings.slice(0, 5);
@@ -48,41 +52,41 @@ const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
 ---
 <BaseLayout title="HC Lány" ticker>
   <div class="hl-container home">
-    <Hero image={heroImage} alt="Hráč HC Lány ve žlutém dresu s logem klubu na Winter Classic" eyebrow={eyebrow} title={heroTitle} flutter={HERO_FLUTTER}
+    <Hero image={heroImage} alt={H.heroAlt} eyebrow={eyebrow} title={heroTitle} flutter={HERO_FLUTTER}
       layout="right" position="30% 95%" mobilePosition="45% 60%"
       flutterMask={{ x0: 0.22, x1: 0.8, y0: 0.47, face: { x: 0.53, y: 0.31, rx: 0.17, ry: 0.27 } }}>
       <p>{heroText}</p>
       <div class="home__cta">
-        {featured?.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${featured.slug}/`}>{live ? "Sledovat zápas" : "Detail zápasu"}</a>}
-        <a class="hl-btn hl-btn--on-band" href="/zapasy/">Rozpis zápasů</a>
+        {featured?.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${featured.slug}/`}>{live ? t.match.follow : t.match.detail}</a>}
+        <a class="hl-btn hl-btn--on-band" href="/zapasy/">{H.schedule}</a>
       </div>
     </Hero>
 
     <section class="hl-section" aria-labelledby="match-center">
-      <div class="hl-section-head"><h2 class="hl-h2" id="match-center">Zápasy</h2><a class="hl-btn hl-btn--ghost" href="/zapasy/">Celý rozpis<Icon name="arrow" size={18} /></a></div>
+      <div class="hl-section-head"><h2 class="hl-h2" id="match-center">{H.games}</h2><a class="hl-btn hl-btn--ghost" href="/zapasy/">{H.fullSchedule}<Icon name="arrow" size={18} /></a></div>
       <ol class="mc" data-mc style={`--after: ${after.length}`}>
-        {last && <li class="mc__item mc__item--past"><span class="mc__lbl">Naposledy</span><MatchCard match={last} variant="past" /></li>}
-        {featured && <li class="mc__item mc__item--next" data-mc-next><span class="mc__lbl mc__lbl--now">{live ? "Právě teď" : "Příště"}</span><MatchCard match={featured} variant="featured" eyebrow={live ? "Právě se hraje" : undefined} /></li>}
-        {after.map((m, i) => <li class="mc__item"><span class="mc__lbl" aria-hidden={i > 0 ? "true" : undefined}>{i === 0 ? "Dál" : "\u00a0"}</span><MatchCard match={m} /></li>)}
+        {last && <li class="mc__item mc__item--past"><span class="mc__lbl">{H.last}</span><MatchCard match={last} variant="past" /></li>}
+        {featured && <li class="mc__item mc__item--next" data-mc-next><span class="mc__lbl mc__lbl--now">{live ? H.now : H.next}</span><MatchCard match={featured} variant="featured" eyebrow={live ? H.playingNow : undefined} /></li>}
+        {after.map((m, i) => <li class="mc__item"><span class="mc__lbl" aria-hidden={i > 0 ? "true" : undefined}>{i === 0 ? H.later : "\u00a0"}</span><MatchCard match={m} /></li>)}
       </ol>
     </section>
 
     <div class="home__two hl-section">
       <section aria-labelledby="tabulka-title">
-        <div class="hl-section-head"><h2 class="hl-h2" id="tabulka-title">Tabulka</h2><a class="hl-btn hl-btn--ghost" href="/tabulka/">Celá tabulka<Icon name="arrow" size={18} /></a></div>
-        <StandingsTable rows={slice} caption={`${CURRENT_LEAGUE}, výřez tabulky okolo HC Lány`} compact sortable={false} />
+        <div class="hl-section-head"><h2 class="hl-h2" id="tabulka-title">{H.table}</h2><a class="hl-btn hl-btn--ghost" href="/tabulka/">{H.fullTable}<Icon name="arrow" size={18} /></a></div>
+        <StandingsTable rows={slice} caption={H.tableCaption(CURRENT_LEAGUE)} compact sortable={false} />
       </section>
       <section aria-labelledby="strelci-title">
-        <div class="hl-section-head"><h2 class="hl-h2" id="strelci-title">Nejproduktivnější</h2><a class="hl-btn hl-btn--ghost" href="/statistiky/">Statistiky<Icon name="arrow" size={18} /></a></div>
-        {currentScoring.length ? <ScorerList rows={currentScoring.slice(0, 3)} /> : <p class="hl-empty">Sezóna ještě nezačala.</p>}
+        <div class="hl-section-head"><h2 class="hl-h2" id="strelci-title">{H.topScorers}</h2><a class="hl-btn hl-btn--ghost" href="/statistiky/">{H.stats}<Icon name="arrow" size={18} /></a></div>
+        {currentScoring.length ? <ScorerList rows={currentScoring.slice(0, 3)} /> : <p class="hl-empty">{H.notStarted}</p>}
       </section>
     </div>
 
     {news.length > 0 && (
       <section class="hl-section" aria-labelledby="aktuality-title">
-        <div class="hl-section-head"><h2 class="hl-h2" id="aktuality-title">Aktuality</h2><a class="hl-btn hl-btn--ghost" href="/aktuality/">Všechny aktuality<Icon name="arrow" size={18} /></a></div>
+        <div class="hl-section-head"><h2 class="hl-h2" id="aktuality-title">{H.news}</h2><a class="hl-btn hl-btn--ghost" href="/aktuality/">{H.allNews}<Icon name="arrow" size={18} /></a></div>
         <div class="hl-grid home__news">
-          {news.map((n, i) => <Card href={`/aktuality/${n.id}/`} title={n.data.title} eyebrow={`${CATEGORY_LABEL[n.data.category]} · ${formatDate(n.data.date, { weekday: false })}`} text={cardText(n)} image={n.data.cover} imageAlt={n.data.coverAlt ?? ""} preview={newsPreview(n)} wide={i === 0} />)}
+          {news.map((n, i) => <Card href={`/aktuality/${n.id}/`} title={newsTitle(n)} eyebrow={`${CATEGORY_LABEL[n.data.category]} · ${formatDate(n.data.date, { weekday: false })}`} text={cardText(n)} image={n.data.cover} imageAlt={n.data.coverAlt ?? ""} preview={newsPreview(n)} wide={i === 0} />)}
         </div>
       </section>
     )}
@@ -90,24 +94,24 @@ const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
     {winterClassic && (
       <section class="hl-section wc" aria-labelledby="wc-title">
         <div class="wc__text">
-          <span class="hl-eyebrow">Mimosoutěžní zápas · {winterClassic.exhibition!.venue}</span>
+          <span class="hl-eyebrow">{H.friendlyAt(tx(winterClassic.exhibition!.venue))}</span>
           <h2 class="hl-h2" id="wc-title">Winter Classic{winterClassic.exhibition!.edition ? ` ${winterClassic.exhibition!.edition}` : ""}</h2>
-          <p>Zápas pod širým nebem proti Novému Strašecí. První ročník v lednu 2026 jsme vyhráli 10:4. {winterClassic.date && `Další se hraje ${formatDate(winterClassic.date)}${winterClassic.exhibition?.ice ? `, led ${winterClassic.exhibition.ice}` : ""}.`}</p>
+          <p>{H.wcText} {winterClassic.date && H.wcNext(formatDate(winterClassic.date), winterClassic.exhibition?.ice ?? null)}</p>
           <div class="home__cta">
-            {winterClassic.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${winterClassic.slug}/`}>O zápase</a>}
-            <a class="hl-btn hl-btn--on-band" href={wcAlbum}>Fotky z prvního ročníku</a>
+            {winterClassic.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${winterClassic.slug}/`}>{H.aboutGame}</a>}
+            <a class="hl-btn hl-btn--on-band" href={wcAlbum}>{H.wcPhotos}</a>
           </div>
         </div>
-        <div class="wc__img"><Card href={wcAlbum} title="Winter Classic 2026" eyebrow="Fotogalerie" image={wcImage} imageAlt="Týmové foto HC Lány a Nového Strašecí na Winter Classic 2026 v Dobříši" kind="album" /></div>
+        <div class="wc__img"><Card href={wcAlbum} title="Winter Classic 2026" eyebrow={H.photoGallery} image={wcImage} imageAlt={H.wcAlt} kind="album" /></div>
       </section>
     )}
 
     <section class="hl-section" aria-labelledby="media-title">
-      <div class="hl-section-head"><h2 class="hl-h2" id="media-title">Fotky a videa</h2><a class="hl-btn hl-btn--ghost" href="/galerie/">Galerie<Icon name="arrow" size={18} /></a></div>
+      <div class="hl-section-head"><h2 class="hl-h2" id="media-title">{H.media}</h2><a class="hl-btn hl-btn--ghost" href="/galerie/">{H.gallery}<Icon name="arrow" size={18} /></a></div>
       <div class="hl-grid">
-        <Card href={LINKS.rajce} title="Alba na Rajčeti" eyebrow="Fotogalerie" text="Fotky ze zápasů, turnajů a akcí klubu." image={rajceImage} imageAlt="Hráči HC Lány v souboji u mantinelu" kind="album" source="Rajče" />
-        <Card href={LINKS.youtube} title="Videa ze zápasů" eyebrow="YouTube" text="Sestřihy a celé zápasy HC Lány." image={ytImage} imageAlt="HC Lány v tmavých dresech v útoku" kind="video" source="YouTube" />
-        <Card href="/sezony/" title="Minulé sezóny od 2006/07" eyebrow="Historie výsledků" text="Rozpisy, tabulky a bodování všech ročníků." kind="link" />
+        <Card href={LINKS.rajce} title={H.rajceTitle} eyebrow={H.photoGallery} text={H.rajceText} image={rajceImage} imageAlt={H.rajceAlt} kind="album" source="Rajče" />
+        <Card href={LINKS.youtube} title={H.ytTitle} eyebrow="YouTube" text={H.ytText} image={ytImage} imageAlt={H.ytAlt} kind="video" source="YouTube" />
+        <Card href="/sezony/" title={H.pastTitle} eyebrow={H.pastEyebrow} text={H.pastText} kind="link" />
       </div>
     </section>
   </div>

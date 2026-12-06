@@ -2,15 +2,17 @@
 // Display mode: Systém (default) / Světlý / Tmavý, stored in localStorage ("hl-theme"). The inline
 // script in BaseLayout applies the choice before first paint, so nothing flashes on load.
 import Icon from "./Icon.astro";
+import { useI18n } from "../i18n";
+const { t } = useI18n();
 interface Props { variant?: "band" | "surface" }
 const { variant = "band" } = Astro.props;
 const options = [
-  { value: "system", label: "Systém", icon: "monitor" },
-  { value: "light", label: "Světlý", icon: "sun" },
-  { value: "dark", label: "Tmavý", icon: "moon" },
+  { value: "system", label: t.theme.system, icon: "monitor" },
+  { value: "light", label: t.theme.light, icon: "sun" },
+  { value: "dark", label: t.theme.dark, icon: "moon" },
 ] as const;
 ---
-<div class:list={["theme", `theme--${variant}`]} role="radiogroup" aria-label="Režim zobrazení" data-theme-switch>
+<div class:list={["theme", `theme--${variant}`]} role="radiogroup" aria-label={t.theme.label} data-theme-switch>
   {options.map((o) => (
     <button type="button" role="radio" aria-checked={o.value === "system" ? "true" : "false"} data-value={o.value} title={o.label}>
       <Icon name={o.icon} size={18} />

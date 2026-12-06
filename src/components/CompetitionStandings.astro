@@ -4,18 +4,20 @@
 import StandingsTable from "./StandingsTable.astro";
 import Icon from "./Icon.astro";
 import type { CompetitionView } from "../lib/archive";
+import { useI18n, tx } from "../i18n";
+const { t } = useI18n();
 interface Props { c: CompetitionView; season: string; showForm?: boolean }
 const { c, season, showForm = false } = Astro.props;
 const tables = c.stages?.length
-  ? c.stages.map((s) => ({ title: c.stages!.length > 1 ? s.stage : null, rows: s.standings, note: s.note, source: s.source }))
+  ? c.stages.map((s) => ({ title: c.stages!.length > 1 ? tx(s.stage) : null, rows: s.standings, note: s.note, source: s.source }))
   : [{ title: null, rows: c.standings, note: c.standingsNote ?? null, source: null }];
 ---
-{tables.map((t) => (
+{tables.map((x) => (
   <div class="cs">
-    {t.title && <h4 class="hl-eyebrow cs__stage">{t.title}</h4>}
-    <StandingsTable rows={t.rows} caption={`Tabulka ${c.label}${t.title ? `, ${t.title}` : ""}, sezóna ${season}`} showForm={showForm} />
-    {(t.note || t.source) && (
-      <p class="hl-table-note">{t.note}{t.note && t.source && " "}{t.source && <a href={t.source} target="_blank" rel="noopener">Zdroj: LeagueRepublic<Icon name="external" size={14} label="(otevře se v novém panelu)" /></a>}</p>
+    {x.title && <h4 class="hl-eyebrow cs__stage">{x.title}</h4>}
+    <StandingsTable rows={x.rows} caption={t.table.caption(c.label, season, x.title)} showForm={showForm} />
+    {(x.note || x.source) && (
+      <p class="hl-table-note">{tx(x.note)}{x.note && x.source && " "}{x.source && <a href={x.source} target="_blank" rel="noopener">{t.table.source}<Icon name="external" size={14} label={t.site.newTab} /></a>}</p>
     )}
   </div>
 ))}

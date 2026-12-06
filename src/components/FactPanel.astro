@@ -4,6 +4,8 @@ import PlayerFace from "./PlayerFace.astro";
 import { playerHref } from "../lib/players";
 import { currentPlayers } from "../lib/current";
 import type { MatchNote } from "../lib/model";
+import { useI18n, tx } from "../i18n";
+const { t } = useI18n();
 interface Props { note: MatchNote }
 const { note } = Astro.props;
 const player = note.player ? currentPlayers.find((p) => p.name === note.player) : null;
@@ -12,9 +14,9 @@ const href = playerHref(note.player);
 <aside class="hl-fact hl-duo-host">
   {note.player && <PlayerFace file={player?.photo} width={33} height={44} class="hl-fact__face" />}
   <div class="hl-fact__text">
-    <span class="hl-badge hl-badge--accent">★ Zajímavost</span>
+    <span class="hl-badge hl-badge--accent">{t.match.fact}</span>
     <p class="hl-fact__body">
-      {note.player && <b class="hl-fact__who">{href ? <a href={href}>{note.player}</a> : note.player}{note.number && <span class="hl-fact__num"> #{note.number}</span>}</b>}{" "}{note.text}
+      {note.player && <b class="hl-fact__who">{href ? <a href={href}>{note.player}</a> : note.player}{note.number && <span class="hl-fact__num"> #{note.number}</span>}</b>}{" "}{tx(note.text)}
     </p>
   </div>
 </aside>

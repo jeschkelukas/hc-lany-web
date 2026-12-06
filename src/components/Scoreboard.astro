@@ -6,17 +6,19 @@ import ResultBadge from "./ResultBadge.astro";
 import { countdown, formatDate } from "../lib/format";
 import { BUILD_TODAY } from "../lib/site";
 import type { MatchView } from "../lib/model";
+import { useI18n, tx } from "../i18n";
+const { t } = useI18n();
 interface Props { match: MatchView }
 const { match: m } = Astro.props;
 const played = m.score && (m.status === "played" || m.status === "live");
-const state = m.status === "live" ? m.liveNote ?? "Právě se hraje" : m.status === "played" ? "Konec" : m.status === "postponed" ? "Odloženo" : m.time ? `Začíná v ${m.time}` : "Čas upřesníme";
-const eyebrow = [m.exhibition ? m.exhibition.label : m.competition, m.round, state].filter(Boolean).join(" · ");
-const periodLabels = ["1.", "2.", "3.", "PP", "SN"];
+const state = m.status === "live" ? tx(m.liveNote) ?? t.match.playingNow : m.status === "played" ? t.match.end : m.status === "postponed" ? t.match.postponed : m.time ? t.match.startsAt(m.time) : t.match.timeTbd;
+const eyebrow = [m.exhibition ? tx(m.exhibition.label) : m.competition, tx(m.round), state].filter(Boolean).join(" · ");
+const periodLabels = t.match.periodShort;
 ---
-<section class="hl-scoreboard" aria-label="Výsledek zápasu" data-scoreboard data-slug={m.slug} data-status={m.status}>
+<section class="hl-scoreboard" aria-label={t.match.scoreLabel} data-scoreboard data-slug={m.slug} data-status={m.status}>
   <span class="hl-eyebrow" data-live-state>{eyebrow}</span>
   <div class="hl-scoreboard__badges">
-    <span class="hl-badge hl-badge--live" data-live-badge hidden={m.status !== "live"}>Live</span>
+    <span class="hl-badge hl-badge--live" data-live-badge hidden={m.status !== "live"}>{t.match.live}</span>
     {m.status === "played" && <ResultBadge result={m.result} note={m.scoreNote} />}
   </div>
   <div class="hl-scoreboard__row">
@@ -28,16 +30,16 @@ const periodLabels = ["1.", "2.", "3.", "PP", "SN"];
   </div>
   {(m.periods || m.penalties || m.scoreNote) && (
     <div class="hl-periods" data-live-periods>
-      {m.periods?.map((p, i) => <span title={m.periodsEstimated ? "Třetina (odhad podle časů gólů)" : `${i + 1}. třetina`}>{periodLabels[i] && i >= 3 ? `${periodLabels[i]} ` : ""}{p[0]}:{p[1]}</span>)}
-      {m.scoreNote && <span>{m.scoreNote}</span>}
-      {m.penalties && <span title="Počet vyloučení v pořadí týmů zápasu">Vyloučení {m.penalties[0]}:{m.penalties[1]}</span>}
+      {m.periods?.map((p, i) => <span title={m.periodsEstimated ? t.match.periodEstimated : t.match.period(i + 1)}>{periodLabels[i] && i >= 3 ? `${periodLabels[i]} ` : ""}{p[0]}:{p[1]}</span>)}
+      {m.scoreNote && <span>{tx(m.scoreNote)}</span>}
+      {m.penalties && <span title={t.match.penaltiesTitle}>{t.match.penalties} {m.penalties[0]}:{m.penalties[1]}</span>}
     </div>
   )}
   <div class="hl-tricolor" aria-hidden="true"></div>
   <p class="hl-scoreboard__meta">
     {m.date && <span>{formatDate(m.date)}{m.time && ` · ${m.time}`}</span>}
-    {m.venue && <span>{m.exhibition?.map ? <a href={m.exhibition.map} target="_blank" rel="noopener">{m.venue}</a> : m.venue}</span>}
-    {m.planned && <span>původně {formatDate(m.planned.date)}{m.planned.time && ` ${m.planned.time}`}</span>}
+    {m.venue && <span>{m.exhibition?.map ? <a href={m.exhibition.map} target="_blank" rel="noopener">{tx(m.venue)}</a> : tx(m.venue)}</span>}
+    {m.planned && <span>{t.match.originally} {formatDate(m.planned.date)}{m.planned.time && ` ${m.planned.time}`}</span>}
   </p>
 </section>
 <style>

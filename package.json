@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-links.mjs",
+    "build": "astro build && node scripts/sitemap.mjs && node scripts/check-links.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "data:update": "node scripts/update.mjs",
@@ -20,6 +20,7 @@
     "cf:dev": "wrangler pages dev dist",
     "preview:live": "npm run build && wrangler pages dev dist",
     "tokens": "node scripts/tokens.mjs",
+    "i18n:routes": "node scripts/i18n-routes.mjs",
     "links:fix": "node scripts/fix-links.mjs",
     "links:external": "node scripts/check-external.mjs",
     "gallery:check": "node scripts/migrate/verify-gallery.mjs",

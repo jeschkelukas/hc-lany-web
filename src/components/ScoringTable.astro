@@ -3,18 +3,20 @@
 // goals; players without a game are left out. A 21×28 duotone portrait (silhouette without a photo).
 import PlayerFace from "./PlayerFace.astro";
 import type { ScoringRow } from "../lib/stats";
+import { useI18n, tx } from "../i18n";
+const { t } = useI18n();
 interface Props { rows: ScoringRow[]; caption: string; showLeague?: boolean; showPim?: boolean }
 const { rows, caption, showLeague = rows.some((r) => r.leagueRank), showPim = rows.some((r) => r.pim) } = Astro.props;
 const n = (v: number | null) => (v == null ? "–" : v);
-const head: [string, string][] = [["Z", "Zápasy"], ["G", "Góly"], ["A", "Asistence"], ["B", "Body"], ...(showPim ? [["TM", "Trestné minuty"] as [string, string]] : [])];
+const head: [string, string][] = [t.table.cols.gp!, t.lineup.g, t.lineup.a, t.table.pts, ...(showPim ? [t.lineup.pim] : [])];
 ---
 <div class="hl-table-wrap">
   <table class="hl-table scoring" data-sortable>
     <caption class="visually-hidden">{caption}</caption>
     <thead><tr>
-      <th scope="col" class="hl-l"><button type="button"># Hráč</button></th>
-      {head.map(([c, t]) => <th scope="col" title={t} aria-sort={c === "B" ? "descending" : undefined}><button type="button">{c}</button></th>)}
-      {showLeague && <th scope="col" title="Pořadí v kanadském bodování celé ligy"><button type="button">Liga</button></th>}
+      <th scope="col" class="hl-l"><button type="button">{t.scoring.head}</button></th>
+      {head.map(([c, title]) => <th scope="col" title={title} aria-sort={c === t.table.pts[0] ? "descending" : undefined}><button type="button">{c}</button></th>)}
+      {showLeague && <th scope="col" title={t.scoring.league[1]}><button type="button">{t.scoring.league[0]}</button></th>}
     </tr></thead>
     <tbody>
       {rows.map((r, i) => (

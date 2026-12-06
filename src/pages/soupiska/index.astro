@@ -6,12 +6,14 @@ import { currentPlayers, CURRENT_SEASON_LABEL, GOALIE, LEAGUE_LABEL } from "../.
 import { people } from "../../lib/people";
 import { playerHref } from "../../lib/players";
 import { seasonLabel } from "../../lib/format";
+import { useI18n } from "../../i18n";
+const { t } = useI18n();
 
 const active = currentPlayers.filter((p) => (p.gp ?? 0) > 0 || p.number != null);
 const groups = [
-  { label: "Brankáři", players: active.filter((p) => p.position === GOALIE) },
-  { label: "Obránci", players: active.filter((p) => p.position === "Obránce") },
-  { label: "Útočníci", players: active.filter((p) => p.position === "Útočník" || (p.position !== GOALIE && p.position !== "Obránce")) },
+  { id: "brankari", label: t.roster.groups.goalies, players: active.filter((p) => p.position === GOALIE) },
+  { id: "obranci", label: t.roster.groups.defense, players: active.filter((p) => p.position === "Obránce") },
+  { id: "utocnici", label: t.roster.groups.forwards, players: active.filter((p) => p.position === "Útočník" || (p.position !== GOALIE && p.position !== "Obránce")) },
 ].map((g) => ({ ...g, players: [...g.players].sort((a, b) => (a.number ?? 99) - (b.number ?? 99)) })).filter((g) => g.players.length);
 
 const history = people.map((p) => {
@@ -20,12 +22,12 @@ const history = people.map((p) => {
 }).filter((p) => p.count > 0).sort((a, b) => a.name.split(" ").at(-1)!.localeCompare(b.name.split(" ").at(-1)!, "cs") || a.name.localeCompare(b.name, "cs"));
 const letters = [...new Set(history.map((p) => p.name.split(" ").at(-1)!.charAt(0).toUpperCase()))];
 ---
-<BaseLayout title="Soupiska" description={`Soupiska HC Lány, sezóna ${CURRENT_SEASON_LABEL}, a hráči v historii klubu.`}>
+<BaseLayout title={t.roster.title} description={t.roster.description(CURRENT_SEASON_LABEL)}>
   <div class="hl-container">
-    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">Sezóna {CURRENT_SEASON_LABEL} · {LEAGUE_LABEL}</span><h1 class="hl-h1">Soupiska</h1></div></div>
+    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">{t.matches.season(CURRENT_SEASON_LABEL)} · {LEAGUE_LABEL}</span><h1 class="hl-h1">{t.roster.title}</h1></div></div>
     {groups.map((g) => (
-      <section class="pos" aria-labelledby={`pos-${g.label}`}>
-        <h2 class="hl-h2" id={`pos-${g.label}`}>{g.label}</h2>
+      <section class="pos" aria-labelledby={`pos-${g.id}`}>
+        <h2 class="hl-h2" id={`pos-${g.id}`}>{g.label}</h2>
         <div class="roster">
           {g.players.map((p) => (
             <PlayerCard href={playerHref(p.name)} name={p.name} number={p.number} position={p.position} photo={p.photo} goalie={p.position === GOALIE}
@@ -36,9 +38,9 @@ const letters = [...new Set(history.map((p) => p.name.split(" ").at(-1)!.charAt(
     ))}
 
     <section class="history" aria-labelledby="history-title">
-      <h2 class="hl-h2" id="history-title">Hráči v historii klubu</h2>
-      <p class="hl-muted">Všichni hráči ze soupisek a bodování od sezóny 2006/07 ({history.length}). U každého je kariéra v HC Lány po sezónách.</p>
-      <nav class="history__letters" aria-label="Písmena">{letters.map((l) => <a href={`#pismeno-${l}`}>{l}</a>)}</nav>
+      <h2 class="hl-h2" id="history-title">{t.roster.history}</h2>
+      <p class="hl-muted">{t.roster.historyText(history.length)}</p>
+      <nav class="history__letters" aria-label={t.roster.letters}>{letters.map((l) => <a href={`#pismeno-${l}`}>{l}</a>)}</nav>
       {letters.map((l) => (
         <div class="history__group" id={`pismeno-${l}`}>
           <h3 class="hl-eyebrow">{l}</h3>

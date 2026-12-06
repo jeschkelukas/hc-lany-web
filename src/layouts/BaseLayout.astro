@@ -12,6 +12,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import PartnerWall from "../components/PartnerWall.astro";
 import { BUILD_TODAY } from "../lib/site";
+import { useI18n, pathIn, toCs, dict } from "../i18n";
 
 interface Props {
   title: string;
@@ -21,27 +22,36 @@ interface Props {
   image?: string;
   type?: "website" | "article";
 }
-const { title, description = "HC Lány – hokejový klub z Lán u Rakovníka. Hrajeme od sezóny 1934/35, dnes BNB Cup 2. ligu v Rakovníku.", ticker = false, partners = true, image, type = "website" } = Astro.props;
-const fullTitle = title === "HC Lány" ? "HC Lány – hokej v Lánech od roku 1934" : `${title} | HC Lány`;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const { t, locale } = useI18n();
+const { title, description = t.site.defaultDescription, ticker = false, partners = true, image, type = "website" } = Astro.props;
+const fullTitle = title === "HC Lány" ? t.site.homeTitle : `${title} | HC Lány`;
+const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
+const canonical = Astro.site ? abs(Astro.url.pathname) : undefined;
+// The same page in both languages (hreflang); 404 has no alternates.
+const csPath = toCs(Astro.url.pathname);
+const is404 = /\/404(\.html|\/)?$/.test(Astro.url.pathname);
+const alternates = is404 ? [] : (["cs", "en"] as const).map((l) => ({ l, href: abs(pathIn(l, csPath)) }));
 ---
 <!doctype html>
-<html lang="cs">
+<html lang={t.lang.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
+    {alternates.map((a) => <link data-keep-path rel="alternate" hreflang={a.l} href={a.href} />)}
+    {alternates.length > 0 && <link data-keep-path rel="alternate" hreflang="x-default" href={alternates[0]!.href} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:locale" content={t.lang.ogLocale} />
+    <meta property="og:locale:alternate" content={dict(locale === "en" ? "cs" : "en").lang.ogLocale} />
     <meta property="og:type" content={type} />
     {image && <meta property="og:image" content={image} />}
     <meta name="theme-color" content="#2e2d6e" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title="Aktuality HC Lány" href="/aktuality/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={t.site.rssTitle} href="/aktuality/rss.xml" />
     <!-- Theme before first paint: an explicit choice (light/dark) sets data-theme; "system" leaves it
          to prefers-color-scheme. Inline on purpose, so the page never flashes the wrong colours. -->
     <script is:inline>
@@ -49,6 +59,11 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
         try {
           var t = localStorage.getItem("hl-theme");
           if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+          // A visitor who chose English (language switch) and opens the Czech home page directly
+          // (not from a link on this site) goes to the English one, and vice versa.
+          var l = localStorage.getItem("hl-lang"), p = location.pathname, own = document.referrer.indexOf(location.origin) === 0;
+          if (!own && l === "en" && p === "/") location.replace("/en/");
+          else if (!own && l === "cs" && p === "/en/") location.replace("/");
         } catch (e) {}
         // Images fade in once loaded (on a neutral surface, no coloured skeletons). Without JS they
         // simply show; load/error events are caught from the start, finished images marked later.
@@ -63,8 +78,8 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
       })();
     </script>
   </head>
-  <body data-today={BUILD_TODAY}>
-    <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+  <body data-today={BUILD_TODAY} data-lang={locale}>
+    <a class="skip-link" href="#obsah">{t.site.skip}</a>
     <SiteHeader ticker={ticker} />
     <main id="obsah">
       <slot />
@@ -77,7 +92,9 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
       const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
       document.querySelectorAll<HTMLElement>("[data-countdown]").forEach((el) => {
         const days = Math.round((Date.parse(`${el.dataset.countdown}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000);
-        el.textContent = days < 0 ? "" : days === 0 ? "dnes" : days === 1 ? "zítra" : days < 5 ? `za ${days} dny` : `za ${days} dní`;
+        el.textContent = document.body.dataset.lang === "en"
+          ? days < 0 ? "" : days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`
+          : days < 0 ? "" : days === 0 ? "dnes" : days === 1 ? "zítra" : days < 5 ? `za ${days} dny` : `za ${days} dní`;
       });
     </script>
   </body>

@@ -8,11 +8,13 @@ import type { Lineup } from "../lib/model";
 import Crest from "./Crest.astro";
 import PlayerFace from "./PlayerFace.astro";
 import { goalieLine, photoFileOf, playerGamestatsUrl } from "../lib/current";
+import { useI18n, tx } from "../i18n";
+const { t } = useI18n();
 interface Props { lineup: Lineup }
 const { lineup } = Astro.props;
-const GROUPS = [["Brankář", "Brankáři"], ["Obránce", "Obránci"], ["Útočník", "Útočníci"]] as const;
+const GROUPS = (["Brankář", "Obránce", "Útočník"] as const).map((k) => [k, t.lineup.groups[k]!] as const);
 const known = new Set(GROUPS.map(([k]) => k));
-const groups = [...GROUPS.map(([key, label]) => ({ label, players: lineup.players.filter((p) => p.position === key) })), { label: "Ostatní", players: lineup.players.filter((p) => !known.has(p.position as never)) }]
+const groups = [...GROUPS.map(([key, label]) => ({ label, players: lineup.players.filter((p) => p.position === key) })), { label: t.lineup.other, players: lineup.players.filter((p) => !known.has(p.position as never)) }]
   .filter((g) => g.players.length)
   .map((g) => ({ ...g, players: [...g.players].sort((a, b) => (Number.parseInt(a.number, 10) || 99) - (Number.parseInt(b.number, 10) || 99)) }));
 const hrefOf = (p: Lineup["players"][number]) => (lineup.ours ? playerHref(p.name) ?? playerGamestatsUrl(p.id) : playerGamestatsUrl(p.id));
@@ -22,8 +24,8 @@ const hrefOf = (p: Lineup["players"][number]) => (lineup.ours ? playerHref(p.nam
   <div class="hl-table-wrap">
     <table class="hl-table lineup__table">
       <colgroup><col class="c-num" /><col /><col class="c-n" /><col class="c-n" /><col class="c-n" /></colgroup>
-      <caption class="visually-hidden">Sestava {lineup.team}</caption>
-      <thead><tr><th scope="col" class="hl-l">#</th><th scope="col" class="hl-l">Hráč</th><th scope="col" title="Góly">G</th><th scope="col" title="Asistence">A</th><th scope="col" title="Trestné minuty">TM</th></tr></thead>
+      <caption class="visually-hidden">{t.lineup.caption(lineup.team)}</caption>
+      <thead><tr><th scope="col" class="hl-l">#</th><th scope="col" class="hl-l">{t.lineup.player}</th><th scope="col" title={t.lineup.g[1]}>{t.lineup.g[0]}</th><th scope="col" title={t.lineup.a[1]}>{t.lineup.a[0]}</th><th scope="col" title={t.lineup.pim[1]}>{t.lineup.pim[0]}</th></tr></thead>
       <tbody>
         {groups.map((g) => (
           <Fragment>

@@ -6,42 +6,44 @@ import GoalieTable from "../GoalieTable.astro";
 import SeasonSwitcher from "../SeasonSwitcher.astro";
 import { playedSeasons, type SeasonView, seasonOptionLabel } from "../../lib/archive";
 import { sumBy } from "../../lib/format";
+import { useI18n, tx } from "../../i18n";
+const { t } = useI18n();
 interface Props { season: SeasonView }
 const { season } = Astro.props;
 const switcher = playedSeasons.filter((s) => s.competitions.some((c) => c.scoring.length)).map((s) => ({ id: s.id, label: seasonOptionLabel(s), href: s.status === "current" ? "/statistiky/" : `/statistiky/${s.id}/` }));
 const comps = season.competitions.filter((c) => c.scoring.length || c.goalies.length);
 ---
 <div class="hl-page-head">
-  <div class="hl-page-head__text"><span class="hl-eyebrow">Sezóna {season.label}</span><h1 class="hl-h1">Statistiky</h1></div>
+  <div class="hl-page-head__text"><span class="hl-eyebrow">{t.matches.season(season.label)}</span><h1 class="hl-h1">{t.stats.title}</h1></div>
   <SeasonSwitcher base="/statistiky/" current={season.id} seasons={switcher} />
 </div>
-{comps.length === 0 && <p class="hl-empty">Pro tuto sezónu nemáme statistiky hráčů.</p>}
+{comps.length === 0 && <p class="hl-empty">{t.stats.none}</p>}
 {comps.map((c) => (
   <section class="stats-block" aria-labelledby={`s-${c.id}`}>
-    {comps.length > 1 || season.status !== "current" ? <h2 class="hl-h2" id={`s-${c.id}`}>{c.label}</h2> : <h2 class="visually-hidden" id={`s-${c.id}`}>{c.label}</h2>}
+    {comps.length > 1 || season.status !== "current" ? <h2 class="hl-h2" id={`s-${c.id}`}>{tx(c.label)}</h2> : <h2 class="visually-hidden" id={`s-${c.id}`}>{tx(c.label)}</h2>}
     {c.scoring.length > 0 && (
       <div class="stats-block__grid">
         <div>
-          <h3 class="hl-eyebrow">Nejproduktivnější</h3>
+          <h3 class="hl-eyebrow">{t.stats.top}</h3>
           <ScorerList rows={c.scoring.slice(0, 5)} />
           <dl class="totals">
-            <div><dt>Hráčů s body</dt><dd>{c.scoring.filter((r) => (r.pts ?? 0) > 0).length}</dd></div>
-            <div><dt>Góly</dt><dd>{sumBy(c.scoring, (r) => r.g)}</dd></div>
-            <div><dt>Asistence</dt><dd>{sumBy(c.scoring, (r) => r.a)}</dd></div>
+            <div><dt>{t.stats.withPoints}</dt><dd>{c.scoring.filter((r) => (r.pts ?? 0) > 0).length}</dd></div>
+            <div><dt>{t.stats.goals}</dt><dd>{sumBy(c.scoring, (r) => r.g)}</dd></div>
+            <div><dt>{t.stats.assists}</dt><dd>{sumBy(c.scoring, (r) => r.a)}</dd></div>
           </dl>
         </div>
         <div>
-          <h3 class="hl-eyebrow">Kanadské bodování</h3>
-          <ScoringTable rows={c.scoring} caption={`Kanadské bodování ${c.label}, sezóna ${season.label}`} />
+          <h3 class="hl-eyebrow">{t.stats.scoring}</h3>
+          <ScoringTable rows={c.scoring} caption={t.stats.scoringCaption(tx(c.label), season.label)} />
         </div>
       </div>
     )}
     {c.goalies.length > 0 && (
-      <div><h3 class="hl-eyebrow goalies-title">Brankáři</h3><GoalieTable rows={c.goalies} caption={`Brankáři ${c.label}, sezóna ${season.label}`} /></div>
+      <div><h3 class="hl-eyebrow goalies-title">{t.stats.goalies}</h3><GoalieTable rows={c.goalies} caption={t.stats.goaliesCaption(tx(c.label), season.label)} /></div>
     )}
   </section>
 ))}
-<p class="hl-table-note">Z zápasy, G góly, A asistence, B body, TM trestné minuty, Liga pořadí v bodování celé ligy.</p>
+<p class="hl-table-note">{t.scoring.legend}</p>
 <style>
   .stats-block { display: flex; flex-direction: column; gap: var(--space-5); margin-bottom: var(--space-7); }
   .stats-block__grid { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }

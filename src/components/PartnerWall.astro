@@ -5,17 +5,19 @@ import { Image } from "astro:assets";
 import obecZnak from "../assets/brand/obec-lany-znak.jpeg";
 import { partners } from "../lib/club";
 import { assetOrNull } from "../lib/images";
+import { useI18n } from "../i18n";
+const { t } = useI18n();
 interface Props { title?: boolean }
 const { title = true } = Astro.props;
 ---
 <section class="partners" aria-labelledby={title ? "partners-title" : undefined}>
-  {title && <h2 id="partners-title" class="hl-eyebrow">Podporují nás</h2>}
+  {title && <h2 id="partners-title" class="hl-eyebrow">{t.partners.title}</h2>}
   <ul class="hl-partners">
     {partners.map((p) => {
       const logo = p.main ? obecZnak : assetOrNull(p.logo ? `club/partners/${p.logo}` : null);
       const inner = (
         <Fragment>
-          {logo && <Image src={logo} alt={p.main ? "Znak Obce Lány" : `Logo ${p.name}`} height={56} width={Math.round((56 * logo.width) / logo.height)} />}
+          {logo && <Image src={logo} alt={p.main ? t.partners.obecAlt : t.partners.logo(p.name)} height={56} width={Math.round((56 * logo.width) / logo.height)} />}
           <span>{p.name}</span>
         </Fragment>
       );

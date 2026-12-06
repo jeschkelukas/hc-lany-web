@@ -22,40 +22,46 @@ const switcher = playedSeasons.map((s) => ({ id: s.id, label: seasonOptionLabel(
 const idx = playedSeasons.findIndex((s) => s.id === season.id);
 const prev = playedSeasons[idx - 1];
 const next = playedSeasons[idx + 1];
+import { useI18n, tx, locale } from "../../i18n";
+import seasonsEn from "../../../data/seasons/en.json";
+const { t } = useI18n();
+const S = t.seasons;
+// English texts of the season page (data/seasons/en.json); tournament ids are turnaj-<n>.
+const EN = locale() === "en" ? (seasonsEn as Record<string, { intro?: string; tournaments?: Record<string, string> }>)[season.id] : undefined;
 ---
-<BaseLayout title={`Sezóna ${season.label}`} description={`HC Lány v sezóně ${season.label}: rozpis a výsledky, tabulka, kanadské bodování.`}>
+<BaseLayout title={S.seasonTitle(season.label)} description={S.seasonDescription(season.label)}>
   <div class="hl-container season">
-    <nav aria-label="Drobečková navigace"><ol class="hl-crumbs"><li><a href="/sezony/">Minulé sezóny</a></li><li aria-current="page">{season.label}</li></ol></nav>
+    <nav aria-label={t.article.crumbs}><ol class="hl-crumbs"><li><a href="/sezony/">{S.title}</a></li><li aria-current="page">{season.label}</li></ol></nav>
     <div class="hl-page-head">
-      <div class="hl-page-head__text"><span class="hl-eyebrow">HC Lány v uplynulých sezónách</span><h1 class="hl-h1">Sezóna {season.label}</h1></div>
+      <div class="hl-page-head__text"><span class="hl-eyebrow">{S.heading}</span><h1 class="hl-h1">{S.seasonTitle(season.label)}</h1></div>
       <SeasonSwitcher base="/sezony/" current={season.id} seasons={switcher} pastLink={false} />
     </div>
     {seasonSummaries(season).length > 0 && (
-      <ul class="summary hl-panel" aria-label="Umístění a bilance v sezóně">
+      <ul class="summary hl-panel" aria-label={S.summaryLabel}>
         {seasonSummaries(season).map((x) => <li><SeasonSummary summary={x} /></li>)}
       </ul>
     )}
-    {season.intro && <div class="hl-prose" set:html={marked(season.intro)} />}
+    {season.intro && <div class="hl-prose" lang={EN && !EN.intro ? "cs" : undefined} set:html={marked(EN?.intro ?? season.intro)} />}
     {season.competitions.length > 1 && (
-      <nav class="hl-chips" aria-label="Soutěže v sezóně">
-        {season.competitions.map((c) => <a class="hl-chip" href={`#${c.id}`}>{c.label}</a>)}
-        {season.tournaments.length > 0 && <a class="hl-chip" href="#turnaje">Turnaje</a>}
+      <nav class="hl-chips" aria-label={S.compsLabel}>
+        {season.competitions.map((c) => <a class="hl-chip" href={`#${c.id}`}>{tx(c.label)}</a>)}
+        {season.tournaments.length > 0 && <a class="hl-chip" href="#turnaje">{S.tournaments}</a>}
       </nav>
     )}
 
     {season.competitions.map((c) => (
       <section class="comp" id={c.id} aria-labelledby={`h-${c.id}`}>
-        <h2 class="hl-h2" id={`h-${c.id}`}>{c.label}</h2>
-        {c.fromReports && <p class="hl-muted">Rozpis ani tabulka této sezóny se na starém webu nedochovaly. Tyto zápasy známe z reportů v článcích.</p>}
-        {c.matches.length > 0 && <div class="block"><h3 class="hl-h3">Rozpis a výsledky</h3><MatchTable matches={c.matches} caption={`Rozpis a výsledky ${c.label}, ${season.label}`} /></div>}
-        {c.standings.length > 0 && <div class="block"><h3 class="hl-h3">Tabulka</h3><CompetitionStandings c={c} season={season.label} /></div>}
-        {c.scoring.length > 0 && <div class="block"><h3 class="hl-h3">Kanadské bodování</h3><ScoringTable rows={c.scoring} caption={`Kanadské bodování ${c.label}, ${season.label}`} showLeague={false} /></div>}
-        {c.goalies.length > 0 && <div class="block"><h3 class="hl-h3">Brankáři</h3><GoalieTable rows={c.goalies} caption={`Brankáři ${c.label}, ${season.label}`} /></div>}
+        <h2 class="hl-h2" id={`h-${c.id}`}>{tx(c.label)}</h2>
+        {c.fromReports && <p class="hl-muted">{S.fromReports}</p>}
+        {c.matches.length > 0 && <div class="block"><h3 class="hl-h3">{S.schedule}</h3><MatchTable matches={c.matches} caption={S.scheduleCaption(tx(c.label), season.label)} /></div>}
+        {c.standings.length > 0 && <div class="block"><h3 class="hl-h3">{t.table.title}</h3><CompetitionStandings c={c} season={season.label} /></div>}
+        {c.scoring.length > 0 && <div class="block"><h3 class="hl-h3">{t.stats.scoring}</h3><ScoringTable rows={c.scoring} caption={t.stats.scoringCaption(tx(c.label), season.label)} showLeague={false} /></div>}
+        {c.goalies.length > 0 && <div class="block"><h3 class="hl-h3">{t.stats.goalies}</h3><GoalieTable rows={c.goalies} caption={t.stats.goaliesCaption(tx(c.label), season.label)} /></div>}
         {c.trainings.length > 0 && (
-          <div class="block"><h3 class="hl-h3">Rozpis tréninků</h3>
-            <div class="hl-table-wrap"><table class="hl-table"><caption class="visually-hidden">Rozpis tréninků {season.label}</caption>
-              <thead><tr><th scope="col" class="hl-l">Datum</th><th scope="col" class="hl-l">Čas</th><th scope="col" class="hl-l">Místo</th><th scope="col" class="hl-l">Poznámka</th></tr></thead>
-              <tbody>{c.trainings.map((t) => <tr><td class="hl-l">{t.date ? formatDate(t.date) : "–"}</td><td class="hl-l">{t.time ?? ""}</td><td class="hl-l">{t.place ?? ""}</td><td class="hl-l">{t.note ?? ""}</td></tr>)}</tbody>
+          <div class="block"><h3 class="hl-h3">{S.trainings}</h3>
+            <div class="hl-table-wrap"><table class="hl-table"><caption class="visually-hidden">{S.trainings} {season.label}</caption>
+              <thead><tr><th scope="col" class="hl-l">{S.trainingsHead.date}</th><th scope="col" class="hl-l">{S.trainingsHead.time}</th><th scope="col" class="hl-l">{S.trainingsHead.place}</th><th scope="col" class="hl-l">{S.trainingsHead.note}</th></tr></thead>
+              <tbody>{c.trainings.map((t) => <tr><td class="hl-l">{t.date ? formatDate(t.date) : "–"}</td><td class="hl-l">{t.time ?? ""}</td><td class="hl-l">{tx(t.place) ?? ""}</td><td class="hl-l">{tx(t.note) ?? ""}</td></tr>)}</tbody>
             </table></div>
           </div>
         )}
@@ -65,24 +71,24 @@ const next = playedSeasons[idx + 1];
 
     {season.tournaments.length > 0 && (
       <section class="comp" id="turnaje" aria-labelledby="h-turnaje">
-        <h2 class="hl-h2" id="h-turnaje">Turnaje</h2>
-        {season.tournaments.map((t) => (
+        <h2 class="hl-h2" id="h-turnaje">{S.tournaments}</h2>
+        {season.tournaments.map((t) => { const enText = EN?.tournaments?.[t.id]; return (
           <div class="block" id={t.id}>
             <h3 class="hl-h3">{t.title}{t.date && <span class="hl-muted"> · {formatDate(t.date)}</span>}</h3>
-            {t.text && <div class="hl-prose" set:html={marked(t.text)} />}
+            {t.text && <div class="hl-prose" lang={EN && !enText ? "cs" : undefined} set:html={marked(enText ?? t.text)} />}
             {t.matches.length > 0 && <MatchTable matches={t.matches} caption={t.title} />}
             {t.standings.length > 0 && <StandingsTable rows={t.standings} caption={t.title} showForm={false} sortable={false} />}
             {t.extraTables.map((x) => <RawTableView table={x} />)}
           </div>
-        ))}
+        ); })}
       </section>
     )}
 
-    <nav class="pager" aria-label="Sousední sezóny">
+    <nav class="pager" aria-label={S.neighbours}>
       {prev ? <a class="hl-btn hl-btn--secondary" href={prev.status === "current" ? "/zapasy/" : `/sezony/${prev.id}/`}><Icon name="back" />{prev.label}</a> : <span></span>}
       {next && <a class="hl-btn hl-btn--secondary" href={next.status === "current" ? "/zapasy/" : `/sezony/${next.id}/`}>{next.label}<Icon name="arrow" /></a>}
     </nav>
-    {season.sourceUrl && <p class="hl-table-note">Zdroj: <a href={season.sourceUrl} target="_blank" rel="noopener">původní stránka sezóny na starém webu</a>.</p>}
+    {season.sourceUrl && <p class="hl-table-note">{S.source} <a href={season.sourceUrl} target="_blank" rel="noopener">{S.sourceLink}</a>.</p>}
   </div>
 </BaseLayout>
 <style>

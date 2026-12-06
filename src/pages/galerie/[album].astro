@@ -5,44 +5,48 @@ import { Image, getImage } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../../components/Icon.astro";
 import { albums, type AlbumView } from "../../lib/gallery";
-import { formatDateLong, plural } from "../../lib/format";
+import { formatDateLong, count } from "../../lib/format";
 
 export const getStaticPaths = () => albums.map((album) => ({ params: { album: album.slug }, props: { album } }));
 interface Props { album: AlbumView }
 const { album } = Astro.props;
-const alt = (i: number, caption?: string) => caption || `${album.title} – fotka ${i + 1} z ${album.images.length}`;
+const alt = (i: number, caption?: string) => (caption && tx(caption)) || t.album.photoAlt(title, i + 1, album.images.length);
 const large = await Promise.all(album.images.map((p) => getImage({ src: p.image, width: Math.min(1600, p.image.width), format: "webp" })));
+import { useI18n, tx } from "../../i18n";
+const { t } = useI18n();
+const title = tx(album.title);
+const A = t.album;
 ---
-<BaseLayout title={album.title} description={`Fotoalbum HC Lány: ${album.title}.`} image={large[0]?.src}>
+<BaseLayout title={title} description={A.description(title)} image={large[0]?.src}>
   <div class="hl-container album">
-    <nav aria-label="Drobečková navigace"><ol class="hl-crumbs"><li><a href="/galerie/">Galerie</a></li><li aria-current="page">{album.title}</li></ol></nav>
+    <nav aria-label={t.article.crumbs}><ol class="hl-crumbs"><li><a href="/galerie/">{t.gallery.title}</a></li><li aria-current="page">{title}</li></ol></nav>
     <div class="hl-page-head">
       <div class="hl-page-head__text">
-        <span class="hl-eyebrow">{[album.date && formatDateLong(album.date), plural(album.images.length, "fotka", "fotky", "fotek")].filter(Boolean).join(" · ")}</span>
-        <h1 class="hl-h1">{album.title}</h1>
+        <span class="hl-eyebrow">{[album.date && formatDateLong(album.date), count(album.images.length, ["fotka", "fotky", "fotek"], ["photo", "photos"])].filter(Boolean).join(" · ")}</span>
+        <h1 class="hl-h1">{title}</h1>
       </div>
     </div>
-    {album.description && <p class="hl-prose">{album.description}</p>}
+    {album.description && <p class="hl-prose">{tx(album.description)}</p>}
     <ul class="thumbs" data-gallery>
       {album.images.map((p, i) => (
         <li>
-          <a href={large[i]!.src} data-index={i} data-caption={p.caption ?? ""}>
+          <a href={large[i]!.src} data-index={i} data-caption={p.caption ? tx(p.caption) : ""}>
             <Image src={p.image} alt={alt(i, p.caption)} widths={[240, 360, 480]} sizes="(min-width: 1100px) 260px, (min-width: 600px) 33vw, 50vw" loading={i < 8 ? "eager" : "lazy"} />
           </a>
         </li>
       ))}
     </ul>
-    <p class="hl-table-note">Fotky převzaté z <a href={album.sourceUrl} target="_blank" rel="noopener">původního webu klubu</a>.</p>
+    <p class="hl-table-note">{A.source} <a href={album.sourceUrl} target="_blank" rel="noopener">{A.sourceLink}</a>.</p>
   </div>
 
-  <dialog class="viewer" aria-label={`Prohlížeč fotek: ${album.title}`} data-viewer>
+  <dialog class="viewer" aria-label={A.viewer(title)} data-viewer>
     <figure>
       <img alt="" data-viewer-img />
       <figcaption data-viewer-caption></figcaption>
     </figure>
-    <button type="button" class="vbtn vbtn--close" data-viewer-close aria-label="Zavřít"><span aria-hidden="true">✕</span></button>
-    <button type="button" class="vbtn vbtn--prev" data-viewer-prev aria-label="Předchozí fotka"><Icon name="back" /></button>
-    <button type="button" class="vbtn vbtn--next" data-viewer-next aria-label="Další fotka"><Icon name="arrow" /></button>
+    <button type="button" class="vbtn vbtn--close" data-viewer-close aria-label={A.close}><span aria-hidden="true">✕</span></button>
+    <button type="button" class="vbtn vbtn--prev" data-viewer-prev aria-label={A.prev}><Icon name="back" /></button>
+    <button type="button" class="vbtn vbtn--next" data-viewer-next aria-label={A.next}><Icon name="arrow" /></button>
   </dialog>
 </BaseLayout>
 <script>

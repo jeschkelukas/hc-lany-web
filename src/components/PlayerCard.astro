@@ -4,6 +4,8 @@
 // a soft jersey-blue gradient with the crest as a watermark (PlayerFace variant "card").
 import PlayerFace from "./PlayerFace.astro";
 import { decimal, splitName } from "../lib/format";
+import { useI18n, tx } from "../i18n";
+const { t, locale } = useI18n();
 interface Props {
   href: string | null; name: string; number: number | string | null; position: string | null; photo: string | null;
   stats: { gp: number | null; g?: number; a?: number; pts?: number; ga?: number; gaa?: number | null } | null; goalie?: boolean;
@@ -13,8 +15,8 @@ const { first, last } = splitName(name);
 const Tag = href ? "a" : "div";
 const v = (x: number | null | undefined) => (x == null ? "–" : x);
 const cells = goalie
-  ? [["Z", v(stats?.gp)], ["OG", v(stats?.ga)], ["Ø", stats?.gaa == null ? "–" : decimal(stats.gaa)]]
-  : [["Z", v(stats?.gp)], ["G", v(stats?.g)], ["A", v(stats?.a)], ["B", v(stats?.pts)]];
+  ? [[t.table.cols.gp![0], v(stats?.gp)], [t.goalie.ga[0], v(stats?.ga)], [t.goalie.gaa[0], stats?.gaa == null ? "–" : decimal(stats.gaa)]]
+  : [[t.table.cols.gp![0], v(stats?.gp)], ["G", v(stats?.g)], ["A", v(stats?.a)], [t.table.pts[0], v(stats?.pts)]];
 ---
 <Tag href={href ?? undefined} class="hl-player hl-duo-host">
   <div class="hl-player__media">
@@ -22,9 +24,9 @@ const cells = goalie
     {photo && number != null && <span class="hl-player__number" aria-hidden="true">{number}</span>}
   </div>
   <div class="hl-player__body">
-    <span class="hl-player__first">{first}{position && ` · ${position}`}</span>
+    <span class="hl-player__first">{first}{position && ` · ${tx(position)}`}</span>
     <span class="hl-player__last">{last}</span>
-    {number != null && <span class="visually-hidden">číslo {number}</span>}
+    {number != null && <span class="visually-hidden">{locale === "en" ? "number" : "číslo"} {number}</span>}
     <dl class="hl-player__stats" style={`grid-template-columns: repeat(${cells.length}, 1fr)`}>
       {cells.map(([k, val]) => <div><dt>{k}</dt><dd>{val}</dd></div>)}
     </dl>

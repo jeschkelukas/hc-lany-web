@@ -11,6 +11,7 @@ import { matchOfReport } from "./archive";
 import { allMatches } from "./matches";
 import { assetOrNull, assetsIn } from "./images";
 import { resultOf, type Result } from "./model";
+import { dict, locale, tx } from "../i18n";
 
 export type NewsPreview =
   | { kind: "photo"; image: ImageMetadata; alt: string }
@@ -29,8 +30,9 @@ const venueWords = (s: string) =>
   s.replace(/\bna\s+ZS\s+v\b/g, "na zimním stadionu v").replace(/\bZS\s+v\b/g, "zimní stadion v").replace(/\bZS\b/g, "Zimní stadion");
 
 /** Czech typography for dates and times in short texts (perex, card text). */
-export const formatPerex = (text: string): string =>
-  venueWords(text.replace(/<[^>]*(?:>|$)/g, " "))
+export const formatPerex = (text: string): string => locale() === "en"
+  ? text.replace(/<[^>]*(?:>|$)/g, " ").replace(/\s{2,}/g, " ").trim()
+  : venueWords(text.replace(/<[^>]*(?:>|$)/g, " "))
     // 2.9.2026 / 02.09.2026 / 2.9. → 2. 9. 2026 / 2. 9.
     .replace(/\b0?(\d{1,2})\.\s?0?(\d{1,2})\.(\s?(\d{4}))?/g, (_m, d, mo, _y, y) => `${d}. ${mo}.${y ? ` ${y}` : ""}`)
     // "od 20:15 hod." → "20:15", "16:45 hod." → "16:45"
@@ -89,7 +91,8 @@ const schedulePreview = (n: NewsEntry): Extract<NewsPreview, { kind: "schedule" 
   const town = zs?.[1]?.replace(/^Rakovníku$/, "Rakovník");
   const venue = town ? `Zimní stadion ${town}` : /v Lánech/i.test(body) ? "Lány a Vašírov".replace(/ a Vašírov/, /Vašírov/i.test(body) ? " a Vašírov" : "") : null;
   const label = LABELS.find(([rx]) => rx.test(n.data.title))?.[1] ?? "Klub";
-  return { kind: "schedule", label, day: `${wd.toUpperCase()} ${d}. ${mo}.`, time, venue, more: /Rozpis|Program/.test(label) ? Math.max(0, (upcoming.length || unique.length) - 1) : 0 };
+  const dayText = locale() === "en" ? `${["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"][new Date(Date.UTC(y, mo - 1, d)).getUTCDay()]} ${d} ${["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"][mo - 1]}` : `${wd.toUpperCase()} ${d}. ${mo}.`;
+  return { kind: "schedule", label, day: dayText, time, venue, more: /Rozpis|Program/.test(label) ? Math.max(0, (upcoming.length || unique.length) - 1) : 0 };
 };
 
 // ------------------------------------------------------------------ topical photos
@@ -106,7 +109,7 @@ const photoPreview = (n: NewsEntry): Extract<NewsPreview, { kind: "photo" }> | n
   if (own) return { kind: "photo", image: own, alt: "" };
   const topic = TOPICS.find((t) => t.rx.test(n.data.title));
   const image = topic ? assetOrNull(topic.photo) : null;
-  return image ? { kind: "photo", image, alt: topic!.alt } : null;
+  return image ? { kind: "photo", image, alt: tx(topic!.alt) } : null;
 };
 
 // ------------------------------------------------------------------ public API
@@ -118,12 +121,12 @@ export const cardText = (n: NewsEntry): string => {
   const ex = excerptOf(n);
   const r = n.data.report;
   // a perex that only repeats the scoreline ("HC Lány - HC Old Stars 6 : 7") says nothing new
-  const isTitle = !ex || plain(ex).replace(/\s/g, "") === plain(n.data.title).replace(/\s/g, "") || SCORE_TITLE.test(plain(ex));
+  const isTitle = !ex || plain(ex).replace(/\s/g, "") === plain(n.data.title).replace(/\s/g, "") || SCORE_TITLE.test(plain(ex)) || (locale() === "en" && /^.+ \d+\s*:\s*\d+/.test(plain(ex)) && ex.length < 70);
   if (r && isTitle) {
     const tally = new Map<string, number>();
     for (const g of r.goals) tally.set(g.scorer, (tally.get(g.scorer) ?? 0) + 1);
-    if (tally.size) return `Branky: ${[...tally].map(([name, k]) => (k > 1 ? `${name} ${k}×` : name)).join(", ")}`;
-    if (r.periods?.length) return `Třetiny ${r.periods.map((p) => `${p[0]}:${p[1]}`).join(", ")}`;
+    if (tally.size) return `${locale() === "en" ? "Goals" : "Branky"}: ${[...tally].map(([name, k]) => (k > 1 ? `${name} ${k}×` : name)).join(", ")}`;
+    if (r.periods?.length) return dict().news.periods(r.periods.map((p) => `${p[0]}:${p[1]}`).join(", "));
     return "";
   }
   if (isTitle) return "";
@@ -137,9 +140,9 @@ export const cardText = (n: NewsEntry): string => {
 /** Filter of the news list: reports from games, club notices (trainings, programmes, season reviews)
  *  and events (tournaments, Winter Classic, friendlies, scrap collection, trips). */
 export type NewsTopic = "reporty" | "klub" | "akce";
-export const NEWS_FILTERS: { id: NewsTopic | null; label: string }[] = [
-  { id: null, label: "Vše" }, { id: "reporty", label: "Reporty" }, { id: "klub", label: "Klub" }, { id: "akce", label: "Akce" },
-];
+const FILTER_IDS: (NewsTopic | null)[] = [null, "reporty", "klub", "akce"];
+/** Filters with labels in the current language. */
+export const newsFilters = () => FILTER_IDS.map((id) => ({ id, label: dict().news.filters[id ?? "all"]! }));
 const EVENT = /turnaj|cup\b|pohár|classic|přátelské|šrot|vyjížďk|bál|ples|\bpf\b/i;
 export const newsTopic = (n: NewsEntry): NewsTopic => n.data.topic ?? (matchPreview(n) ? "reporty" : EVENT.test(n.data.title) ? "akce" : "klub");
 

@@ -4,16 +4,18 @@
 import { recentResults } from "../lib/site";
 import ResultBadge from "./ResultBadge.astro";
 import { formatDate } from "../lib/format";
+import { useI18n } from "../i18n";
+const { t, locale } = useI18n();
 const items = recentResults(8);
 ---
 {items.length > 0 && (
-  <div class="hl-ticker" aria-label="Poslední výsledky, nejnovější první">
+  <div class="hl-ticker" aria-label={locale === "en" ? "Latest results, newest first" : "Poslední výsledky, nejnovější první"}>
     <ul class="hl-container">
       {items.map((m, i) => (
         <li class:list={{ first: i === 0 }}>
-          {i === 0 && <span class="hl-ticker__lead">Naposledy</span>}
+          {i === 0 && <span class="hl-ticker__lead">{locale === "en" ? "Latest" : "Naposledy"}</span>}
           <a href={m.slug ? `/zapas/${m.slug}/` : "/zapasy/"} title={m.date ? formatDate(m.date) : undefined}>
-            {m.status === "live" ? <span class="hl-badge hl-badge--live">Live</span> : <ResultBadge result={m.result} size="xs" />}
+            {m.status === "live" ? <span class="hl-badge hl-badge--live">{t.match.live}</span> : <ResultBadge result={m.result} size="xs" />}
             <span class="hl-ticker__teams">{m.home} – {m.away}</span>
             <b class="hl-ticker__score">{m.score![0]}:{m.score![1]}</b>
           </a>

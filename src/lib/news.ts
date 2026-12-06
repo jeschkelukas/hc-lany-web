@@ -1,5 +1,6 @@
 // News articles (content collection "news"), newest first, with excerpts for cards.
 import { getCollection, type CollectionEntry } from "astro:content";
+import { dict, locale } from "../i18n";
 
 export type NewsEntry = CollectionEntry<"news">;
 import hiddenMedia from "../../data/manual/media-hidden.json";
@@ -8,12 +9,25 @@ const hidden = new Set<string>(hiddenMedia.hide ?? []);
 export const isHiddenMedia = (url: string | undefined | null) => !!url && (hidden.has(url) || hidden.has(url.replace(/^.*[?&]v=/, "")));
 export const allNews: NewsEntry[] = (await getCollection("news")).filter((n) => !isHiddenMedia(n.data.auto?.url)).sort((a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id));
 
-export const CATEGORY_LABEL: Record<string, string> = { "hc-lany": "HC Lány", "bnb-cup": "BNB Cup", klub: "Klub", ostatni: "Ostatní" };
+/** Category label in the current language. */
+export const CATEGORY_LABEL = new Proxy({} as Record<string, string>, { get: (_, k) => dict().news.categories[k as string] ?? String(k) });
+
+// English versions (src/content/news-en/, same id). Without one, an English page shows the Czech
+// article with the note "Available in Czech only".
+export type NewsEnEntry = CollectionEntry<"newsEn">;
+const english = new Map((await getCollection("newsEn")).map((e) => [e.id, e]));
+export const englishOf = (id: string): NewsEnEntry | undefined => english.get(id);
+/** Title in the current language (Czech when there is no translation). */
+export const newsTitle = (n: NewsEntry): string => (locale() === "en" ? englishOf(n.id)?.data.title ?? n.data.title : n.data.title);
+/** True on an English page when the article has no English version. */
+export const czechOnly = (n: NewsEntry): boolean => locale() === "en" && !englishOf(n.id);
 
 /** Plain-text excerpt from the frontmatter or the first paragraph of the body. */
 export const excerptOf = (entry: NewsEntry, max = 180): string => {
-  if (entry.data.excerpt) return entry.data.excerpt;
-  const text = (entry.body ?? "")
+  const en = locale() === "en" ? englishOf(entry.id) : undefined;
+  const src = en ?? entry;
+  if (src.data.excerpt) return src.data.excerpt;
+  const text = (src.body ?? "")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/^\s*[#>|-].*$/gm, "")

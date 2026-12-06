@@ -10,12 +10,16 @@ import Crest from "./Crest.astro";
 import ResultBadge from "./ResultBadge.astro";
 import clubLogo from "../assets/brand/hc-lany-logo.jpg";
 import type { NewsPreview } from "../lib/news-preview";
+import { useI18n, tx } from "../i18n";
+const { t } = useI18n();
 interface Props {
   href: string; title: string; eyebrow?: string; text?: string; image?: ImageMetadata | null; imageAlt?: string;
   kind?: "news" | "album" | "video" | "link"; source?: string; external?: boolean; wide?: boolean; headingLevel?: 2 | 3;
   preview?: NewsPreview;
+  /** Language of the title when it differs from the page (external Czech titles on English pages). */
+  titleLang?: string;
 }
-const { href, title, eyebrow, text, image, imageAlt = "", kind = "news", source, external = /^https?:/.test(href), wide = false, headingLevel = 3, preview } = Astro.props;
+const { href, title, eyebrow, text, image, imageAlt = "", kind = "news", source, external = /^https?:/.test(href), wide = false, headingLevel = 3, preview, titleLang } = Astro.props;
 const pv: NewsPreview = image ? { kind: "photo", image, alt: imageAlt } : preview ?? (kind === "news" || kind === "link" ? { kind: "text" } : { kind: "text" });
 const img = pv.kind === "photo" ? pv.image : null;
 const alt = pv.kind === "photo" ? pv.alt : "";
@@ -28,7 +32,7 @@ const H: "h2" | "h3" = headingLevel === 2 ? "h2" : "h3";
       {pv.kind === "match" && (
         <div class="hl-card__img pv pv--match" aria-hidden="true">
           <img class="pv__mark" src={clubLogo.src} alt="" width="160" height="160" loading="lazy" decoding="async" />
-          <div class="pv__top"><span>{pv.label || "Zápas"}</span><ResultBadge result={pv.result} note={pv.note} /></div>
+          <div class="pv__top"><span>{tx(pv.label) || t.match.game}</span><ResultBadge result={pv.result} note={pv.note} /></div>
           <div class="pv__rows">
             {[[pv.home, pv.score[0], pv.score[0] < pv.score[1]], [pv.away, pv.score[1], pv.score[1] < pv.score[0]]].map(([team, goals, dim]) => (
               <div class:list={["pv__row", { "pv__row--dim": dim }]}><Crest team={String(team)} size={28} /><span class="pv__team">{team}</span><span class="pv__goals">{goals}</span></div>
@@ -40,10 +44,10 @@ const H: "h2" | "h3" = headingLevel === 2 ? "h2" : "h3";
       {pv.kind === "schedule" && (
         <div class="hl-card__img pv pv--schedule" aria-hidden="true">
           <img class="pv__mark" src={clubLogo.src} alt="" width="160" height="160" loading="lazy" decoding="async" />
-          <span class="pv__label">{pv.label}</span>
+          <span class="pv__label">{tx(pv.label)}</span>
           <span class="pv__day">{pv.day}{pv.time && <> · {pv.time}</>}</span>
-          {pv.venue && <span class="pv__venue">{pv.venue}</span>}
-          {pv.more > 0 && <span class="pv__more">+ {pv.more} {pv.more === 1 ? "další termín" : pv.more < 5 ? "další termíny" : "dalších termínů"}</span>}
+          {pv.venue && <span class="pv__venue">{tx(pv.venue)}</span>}
+          {pv.more > 0 && <span class="pv__more">{t.news.more(pv.more)}</span>}
           <span class="hl-tricolor pv__tri"></span>
         </div>
       )}
@@ -54,7 +58,7 @@ const H: "h2" | "h3" = headingLevel === 2 ? "h2" : "h3";
   <div class="hl-card__body">
     {pv.kind === "text" && <span class="hl-tricolor hl-card__tri" aria-hidden="true"></span>}
     {eyebrow && <span class="hl-eyebrow">{eyebrow}</span>}
-    <H class="hl-card__title">{title}{external && <Icon name="external" size={16} class="hl-card__ext" label="(otevře se v novém panelu)" />}</H>
+    <H class="hl-card__title" lang={titleLang}>{title}{external && <Icon name="external" size={16} class="hl-card__ext" label={t.site.newTab} />}</H>
     {text && <p class="hl-card__text">{text}</p>}
   </div>
 </a>

@@ -4,20 +4,22 @@
 // contact, gallery).
 import Icon from "./Icon.astro";
 import { LINKS } from "../lib/nav";
+import { useI18n } from "../i18n";
+const { t } = useI18n();
 interface Props { variant?: "icons" | "list"; class?: string }
 const { variant = "list", class: cls } = Astro.props;
 const items = [
   { href: LINKS.instagram, icon: "instagram", label: "Instagram", hint: "@hc.lany" },
-  { href: LINKS.youtube, icon: "youtube", label: "YouTube", hint: "videa ze zápasů" },
-  { href: LINKS.rajce, icon: "image", label: "Rajče", hint: "fotoalba" },
+  { href: LINKS.youtube, icon: "youtube", label: "YouTube", hint: t.social.videos },
+  { href: LINKS.rajce, icon: "image", label: "Rajče", hint: t.social.albums },
 ] as const;
 ---
 <ul class:list={["hl-social", `hl-social--${variant}`, cls]}>
   {items.map((i) => (
-    <li><a href={i.href} target="_blank" rel="noopener" aria-label={variant === "icons" ? `${i.label} (otevře se v novém panelu)` : undefined}>
+    <li><a href={i.href} target="_blank" rel="noopener" aria-label={variant === "icons" ? `${i.label} ${t.site.newTab}` : undefined}>
       <Icon name={i.icon} size={variant === "icons" ? 18 : 20} />
       {variant === "list" && <span>{i.label}<small>{i.hint}</small></span>}
-      {variant === "list" && <Icon name="external" size={14} label="(otevře se v novém panelu)" />}
+      {variant === "list" && <Icon name="external" size={14} label={t.site.newTab} />}
     </a></li>
   ))}
 </ul>

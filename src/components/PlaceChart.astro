@@ -3,6 +3,8 @@
 // table and 2020/21 (not played, covid-19) are gaps in the line. A plain list of the same data
 // follows for screen readers.
 import { seasons, mainPlace } from "../lib/archive";
+import { useI18n, tx } from "../i18n";
+const { t } = useI18n();
 const points = seasons.map((s) => ({ s, x: mainPlace(s) }));
 const maxTeams = Math.max(4, ...points.map((p) => p.x?.teams ?? p.x?.place ?? 0));
 const W = 44, H = 26, PAD_L = 34, PAD_T = 16, PAD_B = 46;
@@ -22,16 +24,16 @@ const ticks = [...new Set([1, Math.ceil(maxTeams / 2), maxTeams])];
 const short = (id: string) => `${id.slice(2, 4)}/${id.slice(5, 7)}`;
 ---
 <figure class="chart">
-  <figcaption><span class="hl-eyebrow">Umístění HC Lány (A tým) v tabulce</span></figcaption>
+  <figcaption><span class="hl-eyebrow">{t.chart.caption}</span></figcaption>
   <div class="chart__scroll">
     <svg viewBox={`0 0 ${width} ${height}`} style={`min-width:${width}px`} role="img" aria-labelledby="place-chart-desc">
-      <desc id="place-chart-desc">Graf konečného umístění HC Lány v jednotlivých sezónách, první místo nahoře.</desc>
+      <desc id="place-chart-desc">{t.chart.desc}</desc>
       {ticks.map((t) => <g><line x1={PAD_L - 6} x2={width - 4} y1={yOf(t)} y2={yOf(t)} class="grid" /><text x={PAD_L - 10} y={yOf(t) + 4} class="tick" text-anchor="end">{t}.</text></g>)}
       {lines.map((l) => <polyline points={l} class="line" />)}
       {points.map((p, i) => (
         <g>
           {p.x?.place
-            ? <g><circle cx={xOf(i)} cy={yOf(p.x.place)} r={p.x.place === 1 ? 7 : 5} class:list={["dot", { "dot--gold": p.x.place === 1, "dot--now": !p.x.final }]} /><text x={xOf(i)} y={yOf(p.x.place) - 10} class="val" text-anchor="middle">{p.x.place}.</text><title>{p.s.label}: {p.x.final ? "konečné" : "průběžně"} {p.x.place}. místo{p.x.teams ? ` z ${p.x.teams}` : ""}</title></g>
+            ? <g><circle cx={xOf(i)} cy={yOf(p.x.place)} r={p.x.place === 1 ? 7 : 5} class:list={["dot", { "dot--gold": p.x.place === 1, "dot--now": !p.x.final }]} /><text x={xOf(i)} y={yOf(p.x.place) - 10} class="val" text-anchor="middle">{p.x.place}.</text><title>{p.s.label}: {p.x.final ? t.summary.final : t.summary.running} {t.summary.place(p.x.place)}{p.x.teams ? t.summary.of(p.x.teams) : ""}</title></g>
             : <text x={xOf(i)} y={PAD_T + ((maxTeams - 1) * H) / 2} class="gap" text-anchor="middle">{p.s.status === "cancelled" ? "covid" : "–"}</text>}
           <text x={xOf(i)} y={height - 24} class="season" text-anchor="middle">{short(p.s.id)}</text>
         </g>
@@ -39,7 +41,7 @@ const short = (id: string) => `${id.slice(2, 4)}/${id.slice(5, 7)}`;
     </svg>
   </div>
   <ul class="visually-hidden">
-    {points.map((p) => <li>{p.s.label}: {p.x?.place ? `${p.x.place}. místo${p.x.teams ? ` z ${p.x.teams}` : ""}` : p.s.status === "cancelled" ? "neodehráno (covid-19)" : "tabulka nedostupná"}</li>)}
+    {points.map((p) => <li>{p.s.label}: {p.x?.place ? `${t.summary.place(p.x.place)}${p.x.teams ? t.summary.of(p.x.teams) : ""}` : p.s.status === "cancelled" ? t.summary.notPlayed : t.summary.noTable}</li>)}
   </ul>
 </figure>
 <style>

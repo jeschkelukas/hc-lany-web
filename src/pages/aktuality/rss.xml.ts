@@ -1,14 +1,17 @@
-// RSS 2.0 feed of the 30 newest articles (/aktuality/rss.xml). Absolute links need SITE_URL at build
-// time (Cloudflare Pages sets it, see README); without it the links are site-relative.
+// RSS 2.0 feed of the 30 newest articles: /aktuality/rss.xml in Czech, /en/news/rss.xml in English
+// (same GET, the language comes from the URL through src/middleware.ts). Absolute links use the site
+// URL (SITE_URL).
 import type { APIRoute } from "astro";
-import { allNews, excerptOf } from "../../lib/news";
+import { allNews, excerptOf, newsTitle } from "../../lib/news";
+import { locale, toEn } from "../../i18n";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export const GET: APIRoute = ({ site }) => {
-  const abs = (path: string) => (site ? new URL(path, site).href : path);
+  const en = locale() === "en";
+  const abs = (path: string) => { const p = en ? toEn(path) : path; return site ? new URL(p, site).href : p; };
   const items = allNews.slice(0, 30).map((n) => `    <item>
-      <title>${esc(n.data.title)}</title>
+      <title>${esc(newsTitle(n))}</title>
       <link>${esc(abs(`/aktuality/${n.id}/`))}</link>
       <guid isPermaLink="true">${esc(abs(`/aktuality/${n.id}/`))}</guid>
       <pubDate>${new Date(`${n.data.date}T12:00:00Z`).toUTCString()}</pubDate>
@@ -17,10 +20,10 @@ export const GET: APIRoute = ({ site }) => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>Aktuality HC Lány</title>
+    <title>${en ? "HC Lány news" : "Aktuality HC Lány"}</title>
     <link>${esc(abs("/aktuality/"))}</link>
-    <description>Reporty ze zápasů a zprávy z hokejového klubu HC Lány.</description>
-    <language>cs</language>
+    <description>${en ? "Game reports and news from the ice hockey club HC Lány." : "Reporty ze zápasů a zprávy z hokejového klubu HC Lány."}</description>
+    <language>${en ? "en" : "cs"}</language>
 ${items}
   </channel>
 </rss>

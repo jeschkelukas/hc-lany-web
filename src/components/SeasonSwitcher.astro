@@ -3,7 +3,9 @@
 // Without JavaScript the same choices are plain links in <noscript>. Next to it a link to the
 // overview of past seasons (/sezony/), unless the page is part of it.
 interface Props { base: string; current: string; seasons: { id: string; label: string; href?: string }[]; label?: string; pastLink?: boolean }
-const { base, current, seasons, label = "Sezóna", pastLink = true } = Astro.props;
+import { useI18n } from "../i18n";
+const { t } = useI18n();
+const { base, current, seasons, label = t.season.label, pastLink = true } = Astro.props;
 const id = `season-${base.replace(/\W/g, "")}`;
 const hrefOf = (s: { id: string; href?: string }) => s.href ?? `${base}${s.id}/`;
 ---
@@ -14,7 +16,7 @@ const hrefOf = (s: { id: string; href?: string }) => s.href ?? `${base}${s.id}/`
       {[...seasons].reverse().map((s) => <option value={hrefOf(s)} selected={s.id === current}>{s.label}</option>)}
     </select>
   </span>
-  {pastLink && <a class="hl-season__past" href="/sezony/">Minulé sezóny</a>}
+  {pastLink && <a class="hl-season__past" href="/sezony/">{t.season.past}</a>}
   <noscript><ul class="hl-season__links">{[...seasons].reverse().map((s) => <li><a href={hrefOf(s)}>{s.label}</a></li>)}</ul></noscript>
 </div>
 <style>

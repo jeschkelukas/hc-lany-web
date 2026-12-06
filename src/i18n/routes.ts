@@ -1,0 +1,58 @@
+// URL mapping between the Czech site (default, at /) and the English one (under /en/ with English
+// slugs). Every internal link is written with its Czech path; English pages get theirs through
+// toEn() (src/middleware.ts rewrites the links of every English page).
+export type Locale = "cs" | "en";
+export const LOCALES: Locale[] = ["cs", "en"];
+
+/** First path segment, Czech → English. */
+const SECTIONS: Record<string, string> = {
+  zapasy: "games",
+  zapas: "game",
+  tabulka: "standings",
+  statistiky: "stats",
+  soupiska: "roster",
+  hrac: "player",
+  aktuality: "news",
+  galerie: "gallery",
+  klub: "club",
+  sezony: "past-seasons",
+};
+/** Further segments inside a section (news filters and pagination). */
+const SEGMENTS: Record<string, string> = { reporty: "reports", klub: "club", akce: "events", strana: "page" };
+
+const invert = (o: Record<string, string>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [v, k]));
+const SECTIONS_CS = invert(SECTIONS);
+const SEGMENTS_CS = invert(SEGMENTS);
+
+/** Paths that are files or data, the same in both languages. */
+const SHARED = /^\/(_astro|dokumenty|api|data|favicon|apple-touch-icon|live\.js|build\.json|sitemap|robots)/;
+
+/** "/zapasy/2022-23/?x#y" → "/en/games/2022-23/?x#y". Non-page paths are returned unchanged. */
+export function toEn(path: string): string {
+  if (!path.startsWith("/") || path.startsWith("//") || path.startsWith("/en/") || path === "/en" || SHARED.test(path)) return path;
+  const m = /^([^?#]*)(.*)$/.exec(path)!;
+  const parts = m[1].split("/").filter(Boolean);
+  if (parts.length === 0) return `/en/${m[2]}`;
+  const [first, ...rest] = parts;
+  if (!(first in SECTIONS) && first !== "404") return path;
+  const sec = first === "404" ? "404" : SECTIONS[first];
+  const mapped = first === "aktuality" ? rest.map((s, i) => (i <= 1 && s in SEGMENTS ? SEGMENTS[s] : s)) : rest;
+  return `/en/${[sec, ...mapped].join("/")}${m[1].endsWith("/") ? "/" : ""}${m[2]}`;
+}
+
+/** "/en/games/2022-23/" → "/zapasy/2022-23/". */
+export function toCs(path: string): string {
+  if (!path.startsWith("/en/") && path !== "/en") return path;
+  const m = /^([^?#]*)(.*)$/.exec(path)!;
+  const parts = m[1].split("/").filter(Boolean).slice(1);
+  if (parts.length === 0) return `/${m[2]}`;
+  const [first, ...rest] = parts;
+  const sec = SECTIONS_CS[first] ?? first;
+  const mapped = sec === "aktuality" ? rest.map((s, i) => (i <= 1 && s in SEGMENTS_CS ? SEGMENTS_CS[s] : s)) : rest;
+  return `/${[sec, ...mapped].join("/")}${m[1].endsWith("/") ? "/" : ""}${m[2]}`;
+}
+
+export const localeOf = (pathname: string): Locale => (pathname === "/en" || pathname.startsWith("/en/") ? "en" : "cs");
+
+/** The path of the same page in the given language. */
+export const pathIn = (locale: Locale, path: string) => (locale === "en" ? toEn(toCs(path)) : toCs(path));

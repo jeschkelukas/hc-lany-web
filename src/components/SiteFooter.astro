@@ -3,45 +3,48 @@
 import { Image } from "astro:assets";
 import logo from "../assets/brand/hc-lany-logo.jpg";
 import { contact, VENUES } from "../lib/club";
-import { FOOTER_NAV, LINKS } from "../lib/nav";
+import { footerNav, LINKS } from "../lib/nav";
+import { useI18n, tx } from "../i18n";
 import { UPDATED_AT } from "../lib/current";
 import ThemeSwitch from "./ThemeSwitch.astro";
 import SocialLinks from "./SocialLinks.astro";
-const updated = UPDATED_AT ? new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Prague" }).format(new Date(UPDATED_AT)) : null;
+const { t, intl } = useI18n();
+const FOOTER_NAV = footerNav();
+const updated = UPDATED_AT ? new Intl.DateTimeFormat(intl, { day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Prague" }).format(new Date(UPDATED_AT)) : null;
 ---
 <footer class="hl-footer">
   <div class="hl-container hl-footer__grid">
     <div class="hl-footer__brand">
-      <span class="hl-footer__logo"><Image src={logo} alt="Logo HC Lány" width={128} height={124} /></span>
-      <p><strong>{contact.legalName}</strong><br />Hokej v Lánech od sezóny 1934/35.</p>
+      <span class="hl-footer__logo"><Image src={logo} alt={t.footer.logoAlt} width={128} height={124} /></span>
+      <p><strong>{contact.legalName}</strong><br />{t.footer.since}</p>
     </div>
     <div>
-      <h2>Kontakt</h2>
+      <h2>{t.footer.contact}</h2>
       <p>{contact.address}</p>
       <a href={`tel:+420${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a>
       <a href={`mailto:${contact.email}`}>{contact.email}</a>
-      {contact.ico && <p>IČO {contact.ico}</p>}
+      {contact.ico && <p>{t.footer.ico} {contact.ico}</p>}
     </div>
     <div>
-      <h2>Kde hrajeme</h2>
-      <a href={VENUES.rakovnik.map} target="_blank" rel="noopener">{VENUES.rakovnik.name}</a>
-      <p>Všechny zápasy BNB Cupu</p>
-      <a href={VENUES.dobris.map} target="_blank" rel="noopener">Winter Classic: {VENUES.dobris.name}</a>
+      <h2>{t.footer.where}</h2>
+      <a href={VENUES.rakovnik.map} target="_blank" rel="noopener">{tx(VENUES.rakovnik.name)}</a>
+      <p>{t.footer.allBnb}</p>
+      <a href={VENUES.dobris.map} target="_blank" rel="noopener">Winter Classic: {tx(VENUES.dobris.name)}</a>
     </div>
     <div>
-      <h2>Web</h2>
-      <nav aria-label="Odkazy v patičce" class="hl-footer__nav">
+      <h2>{t.footer.web}</h2>
+      <nav aria-label={t.footer.footerNav} class="hl-footer__nav">
         {FOOTER_NAV.map((n) => <a href={n.href}>{n.label}</a>)}
       </nav>
     </div>
     <div>
-      <h2>Sledujte nás</h2>
+      <h2>{t.site.followUs}</h2>
       <SocialLinks />
-      <a href={LINKS.gamestats} target="_blank" rel="noopener">Statistiky na GameStats</a>
+      <a href={LINKS.gamestats} target="_blank" rel="noopener">{t.footer.gamestats}</a>
     </div>
   </div>
   <div class="hl-container hl-footer__bottom">
-    <span>Data zápasů: GameStats{updated && ` · aktualizováno ${updated}`}</span>
+    <span>{t.footer.data}{updated && ` · ${t.footer.updated} ${updated}`}</span>
     <ThemeSwitch variant="band" />
   </div>
 </footer>

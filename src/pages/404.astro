@@ -2,17 +2,19 @@
 // Not found page (Cloudflare Pages serves dist/404.html for unknown paths).
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Icon from "../components/Icon.astro";
+import { useI18n } from "../i18n";
+const { t } = useI18n();
 ---
-<BaseLayout title="Stránka nenalezena" description="Tahle stránka na webu HC Lány není." partners={false}>
+<BaseLayout title={t.notFound.title} description={t.notFound.description} partners={false}>
   <div class="hl-container nf">
-    <span class="hl-eyebrow">Chyba 404</span>
-    <h1 class="hl-h1">Puk skončil mimo hřiště</h1>
-    <p class="hl-prose">Stránku, kterou hledáte, jsme nenašli. Možná se po převodu ze starého webu přesunula. Zkuste některou z těchto:</p>
+    <span class="hl-eyebrow">{t.notFound.eyebrow}</span>
+    <h1 class="hl-h1">{t.notFound.heading}</h1>
+    <p class="hl-prose">{t.notFound.text}</p>
     <ul class="links">
-      <li><a class="hl-btn hl-btn--primary" href="/">Úvod<Icon name="arrow" /></a></li>
-      <li><a class="hl-btn hl-btn--secondary" href="/zapasy/">Zápasy</a></li>
-      <li><a class="hl-btn hl-btn--secondary" href="/aktuality/">Aktuality</a></li>
-      <li><a class="hl-btn hl-btn--secondary" href="/sezony/">Minulé sezóny</a></li>
+      <li><a class="hl-btn hl-btn--primary" href="/">{t.nav.home}<Icon name="arrow" /></a></li>
+      <li><a class="hl-btn hl-btn--secondary" href="/zapasy/">{t.nav.zapasy}</a></li>
+      <li><a class="hl-btn hl-btn--secondary" href="/aktuality/">{t.nav.aktuality}</a></li>
+      <li><a class="hl-btn hl-btn--secondary" href="/sezony/">{t.nav.sezony}</a></li>
     </ul>
   </div>
 </BaseLayout>

@@ -9,6 +9,7 @@ import extrasJson from "../../data/manual/match-extras.json";
 import { timeInPeriod, periodOfClock } from "../../scripts/gamestats/clock.mjs";
 import { TEAM, flipName, slugify, decimal } from "./format";
 import { orient, parsePair, resultOf, type Goal, type Lineup, type MatchNote, type MatchView, type Score, type Side } from "./model";
+import { dict } from "../i18n";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const snapshot = snapshotJson as any;
@@ -194,7 +195,7 @@ export const currentMatches: MatchView[] = buildMatches();
 export const leagueMatchesOnly = currentMatches.filter((m) => !m.exhibition);
 
 export const goalieLine = (g: NonNullable<Lineup["players"][number]["goalie"]>): string =>
-  `${g.ga} OG${g.avg != null ? ` · Ø ${decimal(g.avg)} v sezóně` : ""}`;
+  dict().goalie.line(g.ga, g.avg != null ? decimal(g.avg) : null);
 
 // --------------------------------------------------------------------------- standings & form
 

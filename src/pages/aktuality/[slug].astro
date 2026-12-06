@@ -7,7 +7,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import MatchReport from "../../components/MatchReport.astro";
 import ResultBadge from "../../components/ResultBadge.astro";
 import Icon from "../../components/Icon.astro";
-import { allNews, CATEGORY_LABEL, excerptOf, type NewsEntry } from "../../lib/news";
+import { allNews, CATEGORY_LABEL, englishOf, excerptOf, newsTitle, type NewsEntry } from "../../lib/news";
+import { useI18n } from "../../i18n";
 import { matchOfReport } from "../../lib/archive";
 import { allMatches } from "../../lib/matches";
 import { formatDate, formatDateLong, seasonLabel } from "../../lib/format";
@@ -15,23 +16,32 @@ import { formatDate, formatDateLong, seasonLabel } from "../../lib/format";
 export const getStaticPaths = () => allNews.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, newer: allNews[i - 1] ?? null, older: allNews[i + 1] ?? null } }));
 interface Props { entry: NewsEntry; newer: NewsEntry | null; older: NewsEntry | null }
 const { entry, newer, older } = Astro.props;
-const { Content } = await render(entry);
+const { t, locale } = useI18n();
+// English page: the English version when there is one, otherwise the Czech text with a note.
+const en = locale === "en" ? englishOf(entry.id) : undefined;
+const czechOnly = locale === "en" && !en;
+const { Content } = await render(en ?? entry);
 const d = entry.data;
+const title = newsTitle(entry);
+const cover = en?.data.cover ?? d.cover;
+const coverAlt = en?.data.coverAlt ?? d.coverAlt;
+const L = t.article;
 const match = matchOfReport(entry.id) ?? (d.match ? allMatches.find((m) => m.slug === d.match) : undefined);
 // The body often repeats the title as its first line ("HC Lány - Team Kladno 4 : 5"); it stays,
 // the original text is kept verbatim.
 ---
-<BaseLayout title={d.title} description={excerptOf(entry, 160)} image={d.cover?.src} type="article">
+<BaseLayout title={title} description={excerptOf(entry, 160)} image={cover?.src} type="article">
   <article class="hl-container article">
-    <nav aria-label="Drobečková navigace"><ol class="hl-crumbs"><li><a href="/aktuality/">Aktuality</a></li><li aria-current="page">{d.title}</li></ol></nav>
+    <nav aria-label={L.crumbs}><ol class="hl-crumbs"><li><a href="/aktuality/">{t.news.title}</a></li><li aria-current="page">{title}</li></ol></nav>
     <header class="head">
       <span class="hl-eyebrow">{CATEGORY_LABEL[d.category]} · <time datetime={d.date}>{formatDateLong(d.date)}</time></span>
-      <h1 class="hl-h1">{d.title}</h1>
+      <h1 class="hl-h1" lang={czechOnly ? "cs" : undefined}>{title}</h1>
+      {czechOnly && <p class="czech-only"><span class="hl-badge hl-badge--outline">{t.news.czechOnly}</span> {t.news.czechOnlyNote}</p>}
     </header>
-    {d.cover && <Image src={d.cover} alt={d.coverAlt ?? ""} widths={[480, 800, 1200]} sizes="(min-width: 900px) 860px, 100vw" class="cover" loading="eager" />}
+    {cover && <Image src={cover} alt={coverAlt ?? ""} widths={[480, 800, 1200]} sizes="(min-width: 900px) 860px, 100vw" class="cover" loading="eager" />}
 
     {match && (
-      <aside class="match hl-panel" aria-label="Zápas, o kterém článek je">
+      <aside class="match hl-panel" aria-label={L.about}>
         <div class="match__row">
           <span class="hl-eyebrow">{match.competition} · {seasonLabel(match.seasonId)}{match.date && ` · ${formatDate(match.date)}`}</span>
           <div class="match__score">
@@ -42,27 +52,28 @@ const match = matchOfReport(entry.id) ?? (d.match ? allMatches.find((m) => m.slu
           </div>
         </div>
         <div class="match__links">
-          {match.slug && <a class="hl-btn hl-btn--primary" href={`/zapas/${match.slug}/`}>Detail zápasu<Icon name="arrow" /></a>}
-          {match.source === "archive" && <a class="hl-btn hl-btn--secondary" href={`/sezony/${match.seasonId}/`}>Sezóna {seasonLabel(match.seasonId)}</a>}
+          {match.slug && <a class="hl-btn hl-btn--primary" href={`/zapas/${match.slug}/`}>{t.match.detail}<Icon name="arrow" /></a>}
+          {match.source === "archive" && <a class="hl-btn hl-btn--secondary" href={`/sezony/${match.seasonId}/`}>{L.season} {seasonLabel(match.seasonId)}</a>}
         </div>
       </aside>
     )}
 
-    <div class="hl-prose body"><Content /></div>
+    <div class="hl-prose body" lang={czechOnly ? "cs" : undefined}><Content /></div>
 
     {match?.report && <MatchReport match={match} headingLevel={2} showLink={false} />}
 
-    {d.sourceUrl && <p class="hl-table-note">Článek převzatý z původního webu klubu: <a href={d.sourceUrl} target="_blank" rel="noopener">{d.sourceUrl.replace(/^https?:\/\//, "")}</a></p>}
+    {d.sourceUrl && <p class="hl-table-note">{L.source} <a href={d.sourceUrl} target="_blank" rel="noopener">{d.sourceUrl.replace(/^https?:\/\//, "")}</a></p>}
 
-    <nav class="pager" aria-label="Další články">
-      {newer ? <a class="pager__link" href={`/aktuality/${newer.id}/`} rel="prev"><span class="hl-eyebrow"><Icon name="back" size={14} /> Novější</span><span class="pager__title">{newer.data.title}</span></a> : <span></span>}
-      {older ? <a class="pager__link pager__link--older" href={`/aktuality/${older.id}/`} rel="next"><span class="hl-eyebrow">Starší <Icon name="arrow" size={14} /></span><span class="pager__title">{older.data.title}</span></a> : <span></span>}
+    <nav class="pager" aria-label={L.more}>
+      {newer ? <a class="pager__link" href={`/aktuality/${newer.id}/`} rel="prev"><span class="hl-eyebrow"><Icon name="back" size={14} /> {t.news.newer}</span><span class="pager__title">{newsTitle(newer)}</span></a> : <span></span>}
+      {older ? <a class="pager__link pager__link--older" href={`/aktuality/${older.id}/`} rel="next"><span class="hl-eyebrow">{t.news.older} <Icon name="arrow" size={14} /></span><span class="pager__title">{newsTitle(older)}</span></a> : <span></span>}
     </nav>
   </article>
 </BaseLayout>
 <style>
   .article { max-width: 860px; padding-top: var(--space-4); padding-bottom: var(--space-7); display: flex; flex-direction: column; gap: var(--space-5); }
   .head { display: flex; flex-direction: column; gap: var(--space-2); }
+  .czech-only { margin: 0; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
   .article :global(.cover) { width: 100%; height: auto; border-radius: var(--radius-lg); aspect-ratio: 16 / 9; object-fit: cover; }
   .body { max-width: none; overflow-wrap: anywhere; }
   .body :global(img) { max-width: 100%; height: auto; }

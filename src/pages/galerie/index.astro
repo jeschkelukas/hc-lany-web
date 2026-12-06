@@ -5,37 +5,42 @@ import Card from "../../components/Card.astro";
 import Icon from "../../components/Icon.astro";
 import { albums, albumSections, latestVideos, rajceAlbums, youtubeLists } from "../../lib/gallery";
 import { LINKS } from "../../lib/nav";
-import { formatDate, plural } from "../../lib/format";
+import { formatDate, count } from "../../lib/format";
 
-const photos = (n: number) => plural(n, "fotka", "fotky", "fotek");
-const videos = (n: number) => plural(n, "video", "videa", "videí");
+const photos = (n: number) => count(n, ["fotka", "fotky", "fotek"], ["photo", "photos"]);
+const videos = (n: number) => count(n, ["video", "videa", "videí"], ["video", "videos"]);
 const rajceAll = rajceAlbums.find((e) => !/\/album\//.test(e.url));
 const rajce = rajceAlbums.filter((e) => e !== rajceAll);
+import { useI18n, tx, locale } from "../../i18n";
+const { t } = useI18n();
+const G = t.gallery;
+// Rajče and YouTube titles are written in Czech on those services; marked as such on English pages.
+const ext = locale() === "en" ? "cs" : undefined;
 ---
-<BaseLayout title="Galerie" description="Fotky a videa HC Lány: alba ze zápasů, turnajů a klubových akcí, odkazy na Rajče a YouTube.">
+<BaseLayout title={G.title} description={G.description}>
   <div class="hl-container gallery">
     <div class="hl-page-head">
-      <div class="hl-page-head__text"><span class="hl-eyebrow">Fotky a videa</span><h1 class="hl-h1">Galerie</h1></div>
+      <div class="hl-page-head__text"><span class="hl-eyebrow">{G.eyebrow}</span><h1 class="hl-h1">{G.title}</h1></div>
     </div>
-    <nav class="hl-chips" aria-label="Části galerie">
-      {albums.length > 0 && <a class="hl-chip" href="#alba">Alba</a>}
+    <nav class="hl-chips" aria-label={G.parts}>
+      {albums.length > 0 && <a class="hl-chip" href="#alba">{G.albums}</a>}
       <a class="hl-chip" href="#rajce">Rajče</a>
-      <a class="hl-chip" href="#videa">Videa</a>
+      <a class="hl-chip" href="#videa">{G.videos}</a>
       <a class="hl-chip" href="#instagram">Instagram</a>
     </nav>
 
     {albums.length > 0 && (
       <section id="alba" class="part" aria-labelledby="h-alba">
-        <h2 class="hl-h2" id="h-alba">Alba z klubového webu</h2>
-        <p class="hl-muted">{albums.length} alb, {albums.reduce((s, a) => s + a.images.length, 0)} fotek ze starého webu klubu, rozdělených jako tam.</p>
-        <nav class="hl-chips sections" aria-label="Sekce alb">
-          {albumSections.map((s) => <a class="hl-chip" href={`#sekce-${s.slug}`}>{s.title}</a>)}
+        <h2 class="hl-h2" id="h-alba">{G.clubAlbums}</h2>
+        <p class="hl-muted">{G.albumsText(albums.length, albums.reduce((s, a) => s + a.images.length, 0))}</p>
+        <nav class="hl-chips sections" aria-label={G.sections}>
+          {albumSections.map((s) => <a class="hl-chip" href={`#sekce-${s.slug}`}>{tx(s.title)}</a>)}
         </nav>
         {albumSections.map((s) => (
           <section class="section" aria-labelledby={`sekce-${s.slug}`}>
-            <h3 class="hl-h3" id={`sekce-${s.slug}`}>{s.title} <span class="hl-muted count">{photos(s.albums.reduce((n, a) => n + a.images.length, 0))}</span></h3>
+            <h3 class="hl-h3" id={`sekce-${s.slug}`}>{tx(s.title)} <span class="hl-muted count">{photos(s.albums.reduce((n, a) => n + a.images.length, 0))}</span></h3>
             <div class="hl-grid" style="--min: 240px">
-              {s.albums.map((a) => <Card href={`/galerie/${a.slug}/`} title={a.slug === s.slug || a.title === s.title ? `${a.title} – úvod` : a.title} eyebrow={[a.date && formatDate(a.date, { weekday: false }), photos(a.images.length)].filter(Boolean).join(" · ")} text={a.description} image={a.cover} kind="album" />)}
+              {s.albums.map((a) => <Card href={`/galerie/${a.slug}/`} title={a.slug === s.slug || a.title === s.title ? G.intro(tx(a.title)) : tx(a.title)} eyebrow={[a.date && formatDate(a.date, { weekday: false }), photos(a.images.length)].filter(Boolean).join(" · ")} text={a.description && tx(a.description)} image={a.cover} kind="album" />)}
             </div>
           </section>
         ))}
@@ -44,43 +49,43 @@ const rajce = rajceAlbums.filter((e) => e !== rajceAll);
 
     <section id="rajce" class="part" aria-labelledby="h-rajce">
       <div class="hl-section-head">
-        <h2 class="hl-h2" id="h-rajce">Alba na Rajčeti</h2>
-        <a class="hl-btn hl-btn--ghost" href={rajceAll?.url ?? LINKS.rajce} target="_blank" rel="noopener">Všechna alba{rajceAll?.count ? ` (${rajceAll.count})` : ""}<Icon name="external" size={16} label="(otevře se v novém panelu)" /></a>
+        <h2 class="hl-h2" id="h-rajce">{G.rajce}</h2>
+        <a class="hl-btn hl-btn--ghost" href={rajceAll?.url ?? LINKS.rajce} target="_blank" rel="noopener">{G.allAlbums}{rajceAll?.count ? ` (${rajceAll.count})` : ""}<Icon name="external" size={16} label={t.site.newTab} /></a>
       </div>
       {rajce.length > 0 ? (
         <div class="hl-grid" style="--min: 240px">
-          {rajce.map((e) => <Card href={e.url} title={e.title} eyebrow={[e.date && formatDate(e.date, { weekday: false }), e.count && photos(e.count)].filter(Boolean).join(" · ") || "Rajče"} image={e.image} kind="album" source="Rajče" />)}
+          {rajce.map((e) => <Card href={e.url} titleLang={ext} title={e.title} eyebrow={[e.date && formatDate(e.date, { weekday: false }), e.count && photos(e.count)].filter(Boolean).join(" · ") || "Rajče"} image={e.image} kind="album" source="Rajče" />)}
         </div>
-      ) : <p class="hl-empty">Alba najdete na <a href={LINKS.rajce} target="_blank" rel="noopener">Rajčeti</a>.</p>}
+      ) : <p class="hl-empty">{G.rajceEmpty} <a href={LINKS.rajce} target="_blank" rel="noopener">{G.rajceName}</a>.</p>}
     </section>
 
     <section id="videa" class="part" aria-labelledby="h-videa">
       <div class="hl-section-head">
-        <h2 class="hl-h2" id="h-videa">Videa ze zápasů</h2>
-        <a class="hl-btn hl-btn--ghost" href={LINKS.youtube} target="_blank" rel="noopener">Kanál na YouTube<Icon name="external" size={16} label="(otevře se v novém panelu)" /></a>
+        <h2 class="hl-h2" id="h-videa">{G.games}</h2>
+        <a class="hl-btn hl-btn--ghost" href={LINKS.youtube} target="_blank" rel="noopener">{G.channel}<Icon name="external" size={16} label={t.site.newTab} /></a>
       </div>
       {latestVideos.length > 0 && (
         <Fragment>
-          <h3 class="hl-h3">Nejnovější videa</h3>
+          <h3 class="hl-h3">{G.latest}</h3>
           <div class="hl-grid" style="--min: 240px">
-            {latestVideos.map((v) => <Card href={v.url} title={v.title} eyebrow={v.date ? formatDate(v.date, { weekday: false }) : "Video"} image={v.image} kind="video" source="YouTube" />)}
+            {latestVideos.map((v) => <Card href={v.url} titleLang={ext} title={v.title} eyebrow={v.date ? formatDate(v.date, { weekday: false }) : G.video} image={v.image} kind="video" source="YouTube" />)}
           </div>
-          <h3 class="hl-h3">Playlisty</h3>
+          <h3 class="hl-h3">{G.playlists}</h3>
         </Fragment>
       )}
       {youtubeLists.length > 0 ? (
         <div class="hl-grid" style="--min: 240px">
-          {youtubeLists.map((e) => <Card href={e.url} title={e.title} eyebrow={e.count ? videos(e.count) : "Playlist"} image={e.image} kind="video" source="YouTube" />)}
+          {youtubeLists.map((e) => <Card href={e.url} titleLang={ext} title={e.title} eyebrow={e.count ? videos(e.count) : "Playlist"} image={e.image} kind="video" source="YouTube" />)}
         </div>
-      ) : <p class="hl-empty">Videa najdete na <a href={LINKS.youtube} target="_blank" rel="noopener">YouTube</a>.</p>}
+      ) : <p class="hl-empty">{G.ytEmpty} <a href={LINKS.youtube} target="_blank" rel="noopener">YouTube</a>.</p>}
     </section>
 
     <section id="instagram" class="part" aria-labelledby="h-instagram">
       <div class="hl-section-head">
         <h2 class="hl-h2" id="h-instagram">Instagram</h2>
-        <a class="hl-btn hl-btn--ghost" href={LINKS.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={16} />@hc.lany<Icon name="external" size={16} label="(otevře se v novém panelu)" /></a>
+        <a class="hl-btn hl-btn--ghost" href={LINKS.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={16} />@hc.lany<Icon name="external" size={16} label={t.site.newTab} /></a>
       </div>
-      <p class="hl-muted">Fotky a krátká videa ze zápasů a z kabiny průběžně na Instagramu klubu.</p>
+      <p class="hl-muted">{G.instagramText}</p>
     </section>
   </div>
 </BaseLayout>

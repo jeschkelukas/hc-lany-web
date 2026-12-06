@@ -7,13 +7,15 @@ import SeasonSwitcher from "../SeasonSwitcher.astro";
 import { monthLabel } from "../../lib/format";
 import { playedSeasons, type SeasonView, seasonOptionLabel } from "../../lib/archive";
 import type { MatchView } from "../../lib/model";
+import { useI18n, tx } from "../../i18n";
+const { t } = useI18n();
 interface Props { season: SeasonView }
 const { season } = Astro.props;
 const switcher = playedSeasons.filter((s) => s.competitions.some((c) => c.matches.length)).map((s) => ({ id: s.id, label: seasonOptionLabel(s), href: s.status === "current" ? "/zapasy/" : `/zapasy/${s.id}/` }));
 const groupByMonth = (matches: MatchView[]) => {
   const groups: { label: string; matches: MatchView[] }[] = [];
   for (const m of matches) {
-    const label = m.date ? monthLabel(m.date) : "Bez data";
+    const label = m.date ? monthLabel(m.date) : t.matches.noDate;
     const last = groups.at(-1);
     if (last?.label === label) last.matches.push(m);
     else groups.push({ label, matches: [m] });
@@ -23,25 +25,25 @@ const groupByMonth = (matches: MatchView[]) => {
 const comps = season.competitions.filter((c) => c.matches.length);
 const isFriendly = (m: MatchView) => Boolean(m.exhibition) || /p[řr][aá]tel|mimosout/i.test(`${m.competition} ${m.round ?? ""}`);
 const all = comps.flatMap((c) => c.matches);
-const filters = ([["all", "Vše"], ["played", "Odehrané"], ["upcoming", "Nadcházející"], ["friendly", "Mimosoutěžní"]] as const)
+const filters = (["all", "played", "upcoming", "friendly"] as const).map((k) => [k, t.matches.filters[k]!] as const)
   .filter(([k]) => (k !== "upcoming" || all.some((m) => m.status === "upcoming")) && (k !== "friendly" || all.some(isFriendly)));
 ---
 <div class="hl-page-head">
   <div class="hl-page-head__text">
-    <span class="hl-eyebrow">Sezóna {season.label}</span>
-    <h1 class="hl-h1">Rozpis a výsledky</h1>
+    <span class="hl-eyebrow">{t.matches.season(season.label)}</span>
+    <h1 class="hl-h1">{t.matches.title}</h1>
   </div>
   <SeasonSwitcher base="/zapasy/" current={season.id} seasons={switcher} />
 </div>
-<div class="hl-chips" role="group" aria-label="Filtr zápasů" data-filters>
+<div class="hl-chips" role="group" aria-label={t.matches.filterLabel} data-filters>
   {filters.map(([key, label]) => <button type="button" class="hl-chip" aria-pressed={key === "all" ? "true" : "false"} data-filter={key}>{label}</button>)}
 </div>
-{comps.length === 0 && <p class="hl-empty">Pro tuto sezónu nemáme rozpis zápasů.</p>}
+{comps.length === 0 && <p class="hl-empty">{t.matches.none}</p>}
 {comps.map((c) => (
   <section class="comp" aria-labelledby={`comp-${c.id}`}>
-    {comps.length > 1 && <h2 class="hl-h2 comp__title" id={`comp-${c.id}`}>{c.label}</h2>}
-    {comps.length === 1 && <h2 class="visually-hidden" id={`comp-${c.id}`}>{c.label}</h2>}
-    {c.fromReports && <p class="hl-muted">Rozpis této sezóny se na starém webu nedochoval; zápasy jsou z reportů v článcích.</p>}
+    {comps.length > 1 && <h2 class="hl-h2 comp__title" id={`comp-${c.id}`}>{tx(c.label)}</h2>}
+    {comps.length === 1 && <h2 class="visually-hidden" id={`comp-${c.id}`}>{tx(c.label)}</h2>}
+    {c.fromReports && <p class="hl-muted">{t.matches.fromReports}</p>}
     {groupByMonth(c.matches).map((g) => (
       <div class="month" data-month>
         <h3 class="hl-eyebrow month__label">{g.label}</h3>
@@ -49,7 +51,7 @@ const filters = ([["all", "Vše"], ["played", "Odehrané"], ["upcoming", "Nadch�
           {g.matches.map((m) => (
             <div class="match-item" data-friendly={isFriendly(m) ? "1" : undefined} data-state={m.status === "upcoming" ? "upcoming" : m.status === "played" || m.status === "live" ? "played" : "other"}>
               <MatchCard match={m} />
-              {m.note && <p class="match-item__note">{m.note}</p>}
+              {m.note && <p class="match-item__note">{tx(m.note)}</p>}
             </div>
           ))}
         </div>
@@ -57,7 +59,7 @@ const filters = ([["all", "Vše"], ["played", "Odehrané"], ["upcoming", "Nadch�
     ))}
   </section>
 ))}
-<p class="hl-empty" data-filter-empty hidden>Žádný zápas neodpovídá filtru.</p>
+<p class="hl-empty" data-filter-empty hidden>{t.matches.noMatch}</p>
 <style>
   .hl-chips { margin-bottom: var(--space-5); }
   .comp { display: flex; flex-direction: column; gap: var(--space-5); margin-bottom: var(--space-7); }

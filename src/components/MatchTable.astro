@@ -3,6 +3,8 @@
 import ResultBadge from "./ResultBadge.astro";
 import { formatDate } from "../lib/format";
 import type { MatchView } from "../lib/model";
+import { useI18n, tx } from "../i18n";
+const { t } = useI18n();
 interface Props { matches: MatchView[]; caption: string }
 const { matches, caption } = Astro.props;
 const showRound = matches.some((m) => m.round);
@@ -12,21 +14,21 @@ const showVenue = matches.some((m) => m.venue);
   <table class="hl-table mt">
     <caption class="visually-hidden">{caption}</caption>
     <thead><tr>
-      <th scope="col" class="hl-l">Datum</th>{showRound && <th scope="col" class="hl-l">Kolo</th>}
-      <th scope="col" class="hl-l">Zápas</th><th scope="col" class="hl-c">Výsledek</th>{showVenue && <th scope="col" class="hl-l">Místo</th>}
+      <th scope="col" class="hl-l">{t.matches.tableHead.date}</th>{showRound && <th scope="col" class="hl-l">{t.matches.tableHead.round}</th>}
+      <th scope="col" class="hl-l">{t.matches.tableHead.game}</th><th scope="col" class="hl-c">{t.matches.tableHead.result}</th>{showVenue && <th scope="col" class="hl-l">{t.matches.tableHead.venue}</th>}
     </tr></thead>
     <tbody>
       {matches.map((m) => (
         <tr class:list={{ "hl-row-link": m.slug }} data-href={m.slug ? `/zapas/${m.slug}/` : undefined}>
-          <td class="hl-l">{m.date ? formatDate(m.date) : <span class="hl-dim">{m.note ?? "–"}</span>}{m.time && <span class="hl-dim"> {m.time}</span>}</td>
-          {showRound && <td class="hl-l hl-dim">{m.round ?? ""}</td>}
+          <td class="hl-l">{m.date ? formatDate(m.date) : <span class="hl-dim">{tx(m.note) ?? "–"}</span>}{m.time && <span class="hl-dim"> {m.time}</span>}</td>
+          {showRound && <td class="hl-l hl-dim">{tx(m.round) ?? ""}</td>}
           <td class="hl-l mt__teams"><span class:list={{ ours: m.ours === "home" }}>{m.home}</span> – <span class:list={{ ours: m.ours === "away" }}>{m.away}</span></td>
           <td class="hl-c"><span class="mt__res">
-            {m.score ? (m.slug ? <a href={`/zapas/${m.slug}/`}>{m.score[0]}:{m.score[1]}</a> : `${m.score[0]}:${m.score[1]}`) : <span class="hl-dim">{m.status === "postponed" ? "odloženo" : "–"}</span>}
-            {m.scoreNote && !/odlo/i.test(m.scoreNote) && <span class="hl-dim">{m.scoreNote}</span>}
+            {m.score ? (m.slug ? <a href={`/zapas/${m.slug}/`}>{m.score[0]}:{m.score[1]}</a> : `${m.score[0]}:${m.score[1]}`) : <span class="hl-dim">{m.status === "postponed" ? t.match.postponedLower : "–"}</span>}
+            {m.scoreNote && !/odlo/i.test(m.scoreNote) && <span class="hl-dim">{tx(m.scoreNote)}</span>}
             <ResultBadge result={m.result} note={m.scoreNote} size="s" />
           </span></td>
-          {showVenue && <td class="hl-l hl-dim">{m.venue ?? ""}</td>}
+          {showVenue && <td class="hl-l hl-dim">{tx(m.venue) ?? ""}</td>}
         </tr>
       ))}
     </tbody>

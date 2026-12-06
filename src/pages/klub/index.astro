@@ -9,12 +9,22 @@ import Crest from "../../components/Crest.astro";
 import { marked } from "../../lib/markdown";
 import { committee, contact, documents, links, minutes, partners, VENUES } from "../../lib/club";
 import { assetOrNull } from "../../lib/images";
-import { formatDateLong, initials } from "../../lib/format";
+import { decimal, formatDateLong, initials } from "../../lib/format";
+import { useI18n, tx } from "../../i18n";
+import docsEn from "../../../data/club/documents.en.json";
+import clubEn from "../../../data/club/club.en.json";
 
-const historyRaw = Object.values(import.meta.glob<string>("../../../data/club/historie.md", { eager: true, query: "?raw", import: "default" }))[0] ?? "";
+const { t, locale } = useI18n();
+const C = t.club;
+// English page: data/club/historie.en.md, document titles and committee roles from the *.en.json maps.
+const historyFiles = import.meta.glob<string>("../../../data/club/historie*.md", { eager: true, query: "?raw", import: "default" });
+const historyRaw = (locale === "en" ? historyFiles["../../../data/club/historie.en.md"] : undefined) ?? historyFiles["../../../data/club/historie.md"] ?? "";
+const EN_DOCS: Record<string, string> = locale === "en" ? docsEn : {};
+const EN_CLUB: Record<string, string> = locale === "en" ? clubEn : {};
+const docT = (s: string | null | undefined) => (s ? EN_DOCS[s] ?? s : s);
 // "## Heading" splits the chronicle into decades; the text before the first heading is the founding.
 const [founding, ...rest] = historyRaw.split(/^## /m);
-const footnote = /\n\s*(Čerpáno z[^\n]*)\s*$/;
+const footnote = /\n\s*((?:Čerpáno z|Compiled from)[^\n]*)\s*$/;
 const decades = rest.map((chunk, i) => {
   const [title, ...body] = chunk.split("\n");
   let text = body.join("\n").trim();
@@ -24,32 +34,32 @@ const decades = rest.map((chunk, i) => {
 });
 const historyNote = decades.at(-1)?.note;
 
-const sizeOf = (bytes: number) => (bytes >= 1_048_576 ? `${(bytes / 1_048_576).toFixed(1).replace(".", ",")} MB` : `${Math.max(1, Math.round(bytes / 1024))} kB`);
+const sizeOf = (bytes: number) => (bytes >= 1_048_576 ? `${decimal(bytes / 1_048_576, 1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} kB`);
 const extOf = (file: string) => file.split(".").pop()?.toUpperCase() ?? "";
-const docGroups = [...new Set(documents.map((d) => d.group ?? "Dokumenty klubu"))].map((g) => ({ label: g, items: documents.filter((d) => (d.group ?? "Dokumenty klubu") === g) }));
-const minutesByYear = [...new Set(minutes.map((m) => m.date?.slice(0, 4) ?? "Bez data"))].sort().reverse()
-  .map((y) => ({ year: y, items: minutes.filter((m) => (m.date?.slice(0, 4) ?? "Bez data") === y).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")) }));
+const docGroups = [...new Set(documents.map((d) => d.group ?? C.clubDocs))].map((g) => ({ label: docT(g), items: documents.filter((d) => (d.group ?? C.clubDocs) === g) }));
+const minutesByYear = [...new Set(minutes.map((m) => m.date?.slice(0, 4) ?? C.noDate))].sort().reverse()
+  .map((y) => ({ year: y, items: minutes.filter((m) => (m.date?.slice(0, 4) ?? C.noDate) === y).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")) }));
 const toc = [
-  { id: "historie", label: "Historie" },
-  ...(committee.length ? [{ id: "vybor", label: "Výbor" }] : []),
-  ...(documents.length ? [{ id: "dokumenty", label: "Dokumenty" }] : []),
-  ...(minutes.length ? [{ id: "zapisy", label: "Zápisy ze schůzí" }] : []),
-  { id: "partneri", label: "Partneři" },
-  { id: "kontakt", label: "Kontakt" },
+  { id: "historie", label: C.history },
+  ...(committee.length ? [{ id: "vybor", label: C.committeeShort }] : []),
+  ...(documents.length ? [{ id: "dokumenty", label: C.documents }] : []),
+  ...(minutes.length ? [{ id: "zapisy", label: C.minutes }] : []),
+  { id: "partneri", label: C.partners },
+  { id: "kontakt", label: C.contact },
 ];
 ---
-<BaseLayout title="O klubu" description="Hokejový klub Lány: historie od roku 1934, výbor, dokumenty, zápisy ze schůzí, partneři a kontakt.">
+<BaseLayout title={C.title} description={C.description}>
   <div class="hl-container club">
     <div class="hl-page-head">
-      <div class="hl-page-head__text"><span class="hl-eyebrow">Hokejový klub Lány, z.s. · od roku 1934</span><h1 class="hl-h1">O klubu</h1></div>
+      <div class="hl-page-head__text"><span class="hl-eyebrow">{C.eyebrow}</span><h1 class="hl-h1">{C.title}</h1></div>
     </div>
-    <nav class="hl-chips" aria-label="Obsah stránky">{toc.map((t) => <a class="hl-chip" href={`#${t.id}`}>{t.label}</a>)}<a class="hl-chip" href="/sezony/">Minulé sezóny<Icon name="arrow" size={16} /></a></nav>
+    <nav class="hl-chips" aria-label={C.toc}>{toc.map((x) => <a class="hl-chip" href={`#${x.id}`}>{x.label}</a>)}<a class="hl-chip" href="/sezony/">{t.nav.sezony}<Icon name="arrow" size={16} /></a></nav>
 
     <section id="historie" class="part" aria-labelledby="h-historie">
-      <h2 class="hl-h2" id="h-historie">Historie</h2>
+      <h2 class="hl-h2" id="h-historie">{C.history}</h2>
       <div class="history">
-        <ol class="decades" aria-label="Desetiletí">
-          <li><a href="#historie-zalozeni"><span class="yr">1934</span> Založení</a></li>
+        <ol class="decades" aria-label={C.decades}>
+          <li><a href="#historie-zalozeni"><span class="yr">1934</span> {C.founding}</a></li>
           {decades.map((d) => <li><a href={`#${d.id}`}>{d.title}</a></li>)}
         </ol>
         <div class="hl-prose chronicle">
@@ -61,21 +71,21 @@ const toc = [
             </div>
           ))}
           {historyNote && <p class="hl-table-note">{historyNote}.</p>}
-          <a class="hl-btn hl-btn--secondary past" href="/sezony/">Minulé sezóny: výsledky, tabulky a bodování od 2006/07<Icon name="arrow" /></a>
+          <a class="hl-btn hl-btn--secondary past" href="/sezony/">{C.pastLink}<Icon name="arrow" /></a>
         </div>
       </div>
     </section>
 
     {committee.length > 0 && (
       <section id="vybor" class="part" aria-labelledby="h-vybor">
-        <h2 class="hl-h2" id="h-vybor">Výbor klubu</h2>
+        <h2 class="hl-h2" id="h-vybor">{C.committee}</h2>
         <ul class="hl-grid committee" style="--min: 220px">
           {committee.map((m) => {
             const photo = assetOrNull(m.photo ? `club/committee/${m.photo}` : null);
             return (
               <li class="member hl-panel hl-duo-host">
                 {photo ? <span class="hl-duo face"><Image src={photo} alt="" width={128} height={128} /></span> : <span class="face face--ph" aria-hidden="true">{initials(m.name)}</span>}
-                <div><strong class="name">{m.name}</strong><span class="hl-muted roles">{m.roles.join(", ")}</span></div>
+                <div><strong class="name">{m.name}</strong><span class="hl-muted roles">{m.roles.map((r) => EN_CLUB[r] ?? r).join(", ")}</span></div>
               </li>
             );
           })}
@@ -85,7 +95,7 @@ const toc = [
 
     {documents.length > 0 && (
       <section id="dokumenty" class="part" aria-labelledby="h-dokumenty">
-        <h2 class="hl-h2" id="h-dokumenty">Dokumenty</h2>
+        <h2 class="hl-h2" id="h-dokumenty">{C.documents}</h2>
         {docGroups.map((g) => (
           <div class="docs">
             {docGroups.length > 1 && <h3 class="hl-h3">{g.label}</h3>}
@@ -93,7 +103,7 @@ const toc = [
               {g.items.map((d) => (
                 <li><a class="doc" href={d.file} download>
                   <Icon name="file" size={22} />
-                  <span class="doc__title">{d.title}{d.note && <span class="hl-muted"> · {d.note}</span>}</span>
+                  <span class="doc__title">{docT(d.title)}{d.note && <span class="hl-muted"> · {docT(d.note)}</span>}{C.inCzech && <span class="hl-muted"> {C.inCzech}</span>}</span>
                   <span class="hl-muted doc__meta">{extOf(d.file)}, {sizeOf(d.bytes)}</span>
                 </a></li>
               ))}
@@ -105,7 +115,7 @@ const toc = [
 
     {minutes.length > 0 && (
       <section id="zapisy" class="part" aria-labelledby="h-zapisy">
-        <h2 class="hl-h2" id="h-zapisy">Zápisy ze schůzí</h2>
+        <h2 class="hl-h2" id="h-zapisy">{C.minutes}</h2>
         {minutesByYear.map((y) => (
           <div class="docs">
             <h3 class="hl-h3">{y.year}</h3>
@@ -113,12 +123,12 @@ const toc = [
               {y.items.map((m) => (
                 <li>
                   {m.withheld ? (
-                    <div class="doc doc--withheld"><Icon name="file" size={22} /><span class="doc__title">{m.title}</span><span class="hl-muted doc__meta">{m.date ? formatDateLong(m.date) : ""} · nezveřejněno (osobní údaje)</span></div>
+                    <div class="doc doc--withheld"><Icon name="file" size={22} /><span class="doc__title">{tx(m.title)}</span><span class="hl-muted doc__meta">{m.date ? formatDateLong(m.date) : ""} · {C.withheld}</span></div>
                   ) : m.file ? (
-                    <a class="doc" href={m.file} download><Icon name="file" size={22} /><span class="doc__title">{m.title}</span><span class="hl-muted doc__meta">{m.date ? formatDateLong(m.date) : ""}</span></a>
+                    <a class="doc" href={m.file} download><Icon name="file" size={22} /><span class="doc__title">{tx(m.title)}{C.inCzech && <span class="hl-muted"> {C.inCzech}</span>}</span><span class="hl-muted doc__meta">{m.date ? formatDateLong(m.date) : ""}</span></a>
                   ) : (
                     <details class="minutes">
-                      <summary><span class="doc__title">{m.title}</span>{m.date && <span class="hl-muted doc__meta">{formatDateLong(m.date)}</span>}</summary>
+                      <summary><span class="doc__title">{tx(m.title)}</span>{m.date && <span class="hl-muted doc__meta">{formatDateLong(m.date)}</span>}</summary>
                       <div class="hl-prose" set:html={marked(m.body ?? "")} />
                     </details>
                   )}
@@ -131,49 +141,49 @@ const toc = [
     )}
 
     <section id="partneri" class="part" aria-labelledby="h-partneri">
-      <h2 class="hl-h2" id="h-partneri">Partneři</h2>
-      <p class="hl-muted">Děkujeme všem, kdo lánský hokej podporují. Hlavním partnerem klubu je obec Lány.</p>
+      <h2 class="hl-h2" id="h-partneri">{C.partners}</h2>
+      <p class="hl-muted">{C.partnersText}</p>
       <ul class="partners">
         {partners.map((p) => (
           <li class:list={["partner hl-panel", { "partner--main": p.main }]}>
-            {p.main && <span class="hl-eyebrow">Hlavní partner</span>}
-            {p.url ? <a href={p.url} target="_blank" rel="noopener">{p.name}<Icon name="external" size={14} label="(otevře se v novém panelu)" /></a> : <span>{p.name}</span>}
+            {p.main && <span class="hl-eyebrow">{C.mainPartner}</span>}
+            {p.url ? <a href={p.url} target="_blank" rel="noopener">{p.name}<Icon name="external" size={14} label={t.site.newTab} /></a> : <span>{p.name}</span>}
           </li>
         ))}
       </ul>
     </section>
 
     <section id="kontakt" class="part" aria-labelledby="h-kontakt">
-      <h2 class="hl-h2" id="h-kontakt">Kontakt</h2>
+      <h2 class="hl-h2" id="h-kontakt">{C.contact}</h2>
       <div class="contact">
         <div class="hl-panel card">
           <Crest team="HC Lány" size={64} />
           <address>
             <strong>{contact.legalName}</strong><br />
             {contact.address}<br />
-            {contact.ico && <>IČO: {contact.ico}<br /></>}
-            {contact.bank && <>Bankovní účet: {contact.bank}<br /></>}
+            {contact.ico && <>{C.ico} {contact.ico}<br /></>}
+            {contact.bank && <>{C.bank} {contact.bank}<br /></>}
           </address>
           <ul class="ways">
             <li><Icon name="phone" size={18} /><a href={`tel:+420${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></li>
             <li><Icon name="mail" size={18} /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
             {(contact.other ?? []).map((o) => <li><Icon name="info" size={18} /><span>{o}</span></li>)}
           </ul>
-          <h3 class="hl-h3">Sledujte nás</h3>
+          <h3 class="hl-h3">{t.site.followUs}</h3>
           <SocialLinks />
         </div>
         <div class="hl-panel card">
-          <h3 class="hl-h3">Kde nás najdete</h3>
+          <h3 class="hl-h3">{C.findUs}</h3>
           <ul class="ways">
-            {Object.values(VENUES).map((v) => <li><Icon name="pin" size={18} /><a href={v.map} target="_blank" rel="noopener">{v.name}<Icon name="external" size={14} label="(mapa, otevře se v novém panelu)" /></a></li>)}
+            {Object.values(VENUES).map((v) => <li><Icon name="pin" size={18} /><a href={v.map} target="_blank" rel="noopener">{tx(v.name)}<Icon name="external" size={14} label={C.mapNewTab} /></a></li>)}
           </ul>
-          <p class="hl-muted">Všechny zápasy BNB Cupu se hrají na zimním stadionu v Rakovníku, Winter Classic v Dobříši.</p>
+          <p class="hl-muted">{C.venuesText}</p>
         </div>
       </div>
       {links.length > 0 && (
         <div class="docs">
-          <h3 class="hl-h3">Odkazy</h3>
-          <ul class="link-list">{links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.title}<Icon name="external" size={14} label="(otevře se v novém panelu)" /></a></li>)}</ul>
+          <h3 class="hl-h3">{C.links}</h3>
+          <ul class="link-list">{links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.title}<Icon name="external" size={14} label={t.site.newTab} /></a></li>)}</ul>
         </div>
       )}
     </section>

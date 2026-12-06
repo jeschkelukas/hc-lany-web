@@ -4,21 +4,23 @@ import StandingsTable from "../StandingsTable.astro";
 import CompetitionStandings from "../CompetitionStandings.astro";
 import SeasonSwitcher from "../SeasonSwitcher.astro";
 import { playedSeasons, type SeasonView, seasonOptionLabel } from "../../lib/archive";
+import { useI18n, tx } from "../../i18n";
+const { t } = useI18n();
 interface Props { season: SeasonView }
 const { season } = Astro.props;
 const switcher = playedSeasons.filter((s) => s.competitions.some((c) => c.standings.length)).map((s) => ({ id: s.id, label: seasonOptionLabel(s), href: s.status === "current" ? "/tabulka/" : `/tabulka/${s.id}/` }));
 const comps = season.competitions.filter((c) => c.standings.length);
 ---
 <div class="hl-page-head">
-  <div class="hl-page-head__text"><span class="hl-eyebrow">Sezóna {season.label}</span><h1 class="hl-h1">Tabulka</h1></div>
+  <div class="hl-page-head__text"><span class="hl-eyebrow">{t.matches.season(season.label)}</span><h1 class="hl-h1">{t.table.title}</h1></div>
   <SeasonSwitcher base="/tabulka/" current={season.id} seasons={switcher} />
 </div>
-{comps.length === 0 && <p class="hl-empty">Pro tuto sezónu nemáme tabulku.</p>}
+{comps.length === 0 && <p class="hl-empty">{t.table.noTable}</p>}
 {comps.map((c) => (
   <section class="table-block" aria-labelledby={`t-${c.id}`}>
-    <h2 class="hl-h3" id={`t-${c.id}`}>{c.label}</h2>
-    {season.status === "current" ? <StandingsTable rows={c.standings} caption={`Tabulka ${c.label}, sezóna ${season.label}`} /> : <CompetitionStandings c={c} season={season.label} />}
+    <h2 class="hl-h3" id={`t-${c.id}`}>{tx(c.label)}</h2>
+    {season.status === "current" ? <StandingsTable rows={c.standings} caption={t.table.caption(tx(c.label), season.label)} /> : <CompetitionStandings c={c} season={season.label} />}
   </section>
 ))}
-<p class="hl-table-note">Z zápasy, V výhry, VP výhry v prodloužení, R remízy, PP prohry v prodloužení, P prohry, B body. {season.status === "current" ? "Zdroj: GameStats." : comps.some((c) => c.stages) ? "Zdroj: LeagueRepublic (odkaz u každé tabulky)." : "Zdroj: archiv starého webu klubu."}</p>
+<p class="hl-table-note">{t.table.legend} {season.status === "current" ? t.table.srcGamestats : comps.some((c) => c.stages) ? t.table.srcLeague : t.table.srcArchive}</p>
 <style>.table-block { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-6); }</style>

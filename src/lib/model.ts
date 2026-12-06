@@ -1,5 +1,6 @@
 // View models shared by the current season (GameStats) and the archive (old website), so every page
 // and component renders both the same way.
+import { dict } from "../i18n";
 import type { Score } from "./schema";
 
 export type { Score };
@@ -97,8 +98,9 @@ export const resultOf = (score: Score | null, ours: Side | null): Result | null 
   return diff > 0 ? "w" : diff < 0 ? "l" : "d";
 };
 
-export const RESULT_LETTER: Record<Result, string> = { w: "V", d: "R", l: "P" };
-export const RESULT_WORD: Record<Result, string> = { w: "Výhra", d: "Remíza", l: "Prohra" };
+/** Result letters and words of the current language (V/R/P, W/T/L): src/i18n. */
+export const RESULT_LETTER = new Proxy({} as Record<Result, string>, { get: (_, k) => dict().result.letter[k as Result] });
+export const RESULT_WORD = new Proxy({} as Record<Result, string>, { get: (_, k) => dict().result.word[k as Result] });
 
 /** Lány-first pair -> home:away. */
 export const orient = (pair: Score, ours: Side | null): Score => (ours === "away" ? [pair[1], pair[0]] : pair);

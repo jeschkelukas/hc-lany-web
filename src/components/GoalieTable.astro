@@ -4,6 +4,8 @@
 import { decimal } from "../lib/format";
 import PlayerFace from "./PlayerFace.astro";
 import type { GoalieRow } from "../lib/stats";
+import { useI18n, tx } from "../i18n";
+const { t } = useI18n();
 interface Props { rows: GoalieRow[]; caption: string }
 const { rows, caption } = Astro.props;
 const n = (v: number | null) => (v == null ? "–" : v);
@@ -13,9 +15,9 @@ const hasWdl = rows.some((r) => r.w != null);
   <table class="hl-table" data-sortable>
     <caption class="visually-hidden">{caption}</caption>
     <thead><tr>
-      <th scope="col" class="hl-l">Brankář</th><th scope="col" title="Zápasy"><button type="button">Z</button></th>
-      {hasWdl && <Fragment><th scope="col" title="Výhry"><button type="button">V</button></th><th scope="col" title="Remízy"><button type="button">R</button></th><th scope="col" title="Prohry"><button type="button">P</button></th></Fragment>}
-      <th scope="col" title="Obdržené góly"><button type="button">OG</button></th><th scope="col" title="Průměr obdržených gólů na zápas"><button type="button">Ø</button></th><th scope="col" title="Čistá konta"><button type="button">ČK</button></th>
+      <th scope="col" class="hl-l">{t.goalie.head}</th><th scope="col" title={t.table.cols.gp![1]}><button type="button">{t.table.cols.gp![0]}</button></th>
+      {hasWdl && <Fragment><th scope="col" title={t.table.cols.w![1]}><button type="button">{t.table.cols.w![0]}</button></th><th scope="col" title={t.table.cols.d![1]}><button type="button">{t.table.cols.d![0]}</button></th><th scope="col" title={t.table.cols.l![1]}><button type="button">{t.table.cols.l![0]}</button></th></Fragment>}
+      <th scope="col" title={t.goalie.ga[1]}><button type="button">{t.goalie.ga[0]}</button></th><th scope="col" title={t.goalie.gaa[1]}><button type="button">{t.goalie.gaa[0]}</button></th><th scope="col" title={t.goalie.so[1]}><button type="button">{t.goalie.so[0]}</button></th>
     </tr></thead>
     <tbody>
       {rows.map((r) => (
@@ -29,5 +31,5 @@ const hasWdl = rows.some((r) => r.w != null);
     </tbody>
   </table>
 </div>
-<p class="hl-table-note">Ø = obdržené góly na zápas. GameStats nezapisuje střely, proto chybí úspěšnost zákroků.</p>
+<p class="hl-table-note">{t.goalie.note}</p>
 <script>import "../scripts/sortable";</script>

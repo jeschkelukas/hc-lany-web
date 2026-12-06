@@ -9,13 +9,16 @@ import { TEAM } from "../../lib/format";
 
 const rows = [...seasons].reverse().map((s) => ({ s, comps: seasonSummaries(s) }));
 const tournaments = seasons.flatMap((s) => s.tournaments.map((t) => ({ season: s, t })));
+import { useI18n, tx } from "../../i18n";
+const { t } = useI18n();
+const S = t.seasons;
 ---
-<BaseLayout title="Minulé sezóny" description="HC Lány v uplynulých sezónách: rozpisy, výsledky, tabulky a bodování od sezóny 2006/07.">
+<BaseLayout title={S.title} description={S.description}>
   <div class="hl-container">
-    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">Minulé sezóny · od 2006/07</span><h1 class="hl-h1">HC Lány v uplynulých sezónách</h1>
-      <p class="hl-lead">Rozpisy, výsledky, tabulky a kanadské bodování všech ročníků od sezóny 2006/07. Starší historie klubu od roku 1934 je v sekci <a href="/klub/#historie">O klubu</a>.</p></div></div>
+    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">{S.eyebrow}</span><h1 class="hl-h1">{S.heading}</h1>
+      <p class="hl-lead">{S.lead} <a href="/klub/#historie">{S.leadLink}</a>.</p></div></div>
     <PlaceChart />
-    <h2 class="hl-h2 list-title">Ročníky</h2>
+    <h2 class="hl-h2 list-title">{S.years}</h2>
     <ol class="seasons">
       {rows.map(({ s, comps }) => (
         <li class:list={["season", `season--${s.status}`]}>
@@ -23,9 +26,9 @@ const tournaments = seasons.flatMap((s) => s.tournaments.map((t) => ({ season: s
             ? <a class="season__label" href={s.status === "current" ? "/zapasy/" : `/sezony/${s.id}/`}>{s.label}</a>
             : <span class="season__label">{s.label}</span>}
           <div class="season__body">
-            {s.status === "current" && <span class="hl-badge hl-badge--accent">Aktuální sezóna</span>}
-            {s.status === "cancelled" && <p>{s.note ?? "Sezóna se kvůli covidu-19 neodehrála."}</p>}
-            {s.status === "missing" && <p class="hl-muted">{s.note ?? "Stará stránka sezóny se nedochovala."}</p>}
+            {s.status === "current" && <span class="hl-badge hl-badge--accent">{S.current}</span>}
+            {s.status === "cancelled" && <p>{s.note ? tx(s.note) : S.cancelled}</p>}
+            {s.status === "missing" && <p class="hl-muted">{s.note ? tx(s.note) : S.missing}</p>}
             {comps.length > 0 && (
               <ul class="season__comps">
                 {comps.map((c) => <li><SeasonSummary summary={c} /></li>)}
@@ -38,13 +41,13 @@ const tournaments = seasons.flatMap((s) => s.tournaments.map((t) => ({ season: s
 
     {tournaments.length > 0 && (
       <section class="hl-section" aria-labelledby="turnaje">
-        <h2 class="hl-h2" id="turnaje">Turnaje</h2>
+        <h2 class="hl-h2" id="turnaje">{S.tournaments}</h2>
         <ul class="tour">
           {tournaments.map(({ season, t }) => <li><a href={`/sezony/${season.id}/#turnaje`}>{t.title}</a> <span class="hl-muted">{season.label}</span></li>)}
         </ul>
       </section>
     )}
-    <p class="hl-table-note">Názvy týmů a soutěží jsou převzaté ze starého webu klubu. Výsledky jsou z pohledu {TEAM}: V výhry, R remízy, P prohry (u ročníků s prodloužením jsou výhry a prohry v prodloužení započtené). Umístění je převzaté z archivních tabulek.</p>
+    <p class="hl-table-note">{S.note(TEAM)}</p>
   </div>
 </BaseLayout>
 <style>

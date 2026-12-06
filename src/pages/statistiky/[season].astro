@@ -6,7 +6,9 @@ import { playedSeasons, type SeasonView } from "../../lib/archive";
 export const getStaticPaths = () => playedSeasons.filter((s) => s.status !== "current").map((season) => ({ params: { season: season.id }, props: { season } }));
 interface Props { season: SeasonView }
 const { season } = Astro.props;
+import { useI18n } from "../../i18n";
+const { t } = useI18n();
 ---
-<BaseLayout title={`Statistiky ${season.label}`} description={`Kanadské bodování a brankáři, sezóna ${season.label}.`}>
+<BaseLayout title={`${t.stats.title} ${season.label}`} description={t.stats.description(season.label)}>
   <div class="hl-container"><StatsView season={season} /></div>
 </BaseLayout>
