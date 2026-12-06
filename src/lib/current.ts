@@ -280,3 +280,11 @@ export const currentPlayers: CurrentPlayer[] = (snapshot.rosterIds ?? []).map(({
 });
 
 export const playerGamestatsUrl = (id: string | null) => (id ? `${GAMESTATS_URL}/players/${id}` : null);
+
+/** Tooltip of a form badge, Livesport style: "5:4 (HC Lány – Old Stars)" and the date on a second line;
+ *  the score and teams are in home–away order. */
+export const formTip = (f: FormItem, team: string, date: (d: string) => string): string => {
+  const [home, away] = f.home ? [team, f.opponent] : [f.opponent, team];
+  const [hs, as] = f.home ? f.score : [f.score[1], f.score[0]];
+  return `${hs}:${as} (${home} – ${away})${f.date ? `\n${date(f.date)}` : ""}`;
+};

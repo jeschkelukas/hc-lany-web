@@ -5,7 +5,7 @@
 import Crest from "./Crest.astro";
 import ResultBadge from "./ResultBadge.astro";
 import { countdown, formatDate } from "../lib/format";
-import { formOf } from "../lib/current";
+import { formOf, formTip } from "../lib/current";
 import { BUILD_TODAY } from "../lib/site";
 import type { MatchView } from "../lib/model";
 import { useI18n, tx } from "../i18n";
@@ -36,7 +36,7 @@ const label = `${HM.nextGame}: ${m.home} – ${m.away}${m.date ? `, ${formatDate
           <span class="nm__name">{team}</span>
           {form.length > 0 && (
             <span class="hl-form nm__form" role="img" aria-label={`${HM.form(team)}: ${form.map((f) => t.result.letter[f.result]).join(" ")}`}>
-              {form.map((f) => <ResultBadge result={f.result} size="xs" />)}
+              {form.map((f) => <span class="nm__fb" data-tip={formTip(f, team, (d) => formatDate(d, { weekday: false }))}><ResultBadge result={f.result} size="xs" noTitle /></span>)}
             </span>
           )}
         </div>
@@ -64,6 +64,7 @@ const label = `${HM.nextGame}: ${m.home} – ${m.away}${m.date ? `, ${formatDate
   .nm__name { font-family: var(--font-display); font-weight: 700; font-size: clamp(17px, 4.6vw, 22px); line-height: 1.1; text-transform: uppercase; overflow-wrap: anywhere; }
   .nm__team.ours .nm__name { color: var(--link); }
   .nm__form { gap: 2px; flex-wrap: wrap; justify-content: center; }
+  .nm__fb { display: inline-flex; cursor: help; }
   .nm__time { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 8.5vw, 40px); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .nm__date { font-size: 14px; color: var(--ink-muted); white-space: nowrap; }
   .nm__meta { margin: 0; text-align: center; font-size: 14px; color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: var(--space-3); }

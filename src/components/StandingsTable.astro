@@ -4,7 +4,7 @@
 import { formatDate } from "../lib/format";
 import Crest from "./Crest.astro";
 import { RESULT_LETTER, RESULT_WORD } from "../lib/model";
-import type { StandingRow } from "../lib/current";
+import { formTip, type StandingRow } from "../lib/current";
 import { useI18n, tx } from "../i18n";
 const { t } = useI18n();
 interface Props { rows: StandingRow[]; caption: string; compact?: boolean; sortable?: boolean; showForm?: boolean; showOt?: boolean; formLegend?: boolean }
@@ -39,9 +39,10 @@ const cols: [string, string][] = [C.gp!, C.w!, ...(ot ? [C.otw!] : []), C.d!, ..
               <span class="hl-form standings__formrow">{r.form.map((f, i) => {
                 const label = `${RESULT_WORD[f.result]} ${f.score[0]}:${f.score[1]}, ${t.table.opponent} ${f.opponent}${f.date ? `, ${formatDate(f.date, { weekday: false, year: false })}` : ""}${i === 0 ? t.table.newestTag : ""}`;
                 const cls = `hl-result hl-result--${f.result} fb fb--${i}`;
+                const tip = formTip(f, r.team, (d) => formatDate(d, { weekday: false }));
                 return f.href
-                  ? <a class={cls} href={f.href} title={label} aria-label={label}>{RESULT_LETTER[f.result]}</a>
-                  : <span class={cls} title={label} role="img" aria-label={label}>{RESULT_LETTER[f.result]}</span>;
+                  ? <a class={cls} href={f.href} data-tip={tip} aria-label={label}>{RESULT_LETTER[f.result]}</a>
+                  : <span class={cls} data-tip={tip} tabindex="0" role="img" aria-label={label}>{RESULT_LETTER[f.result]}</span>;
               })}</span>
             </td>
           )}

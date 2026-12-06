@@ -10,6 +10,7 @@ import "@fontsource/barlow/700.css";
 import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import Tooltip from "../components/Tooltip.astro";
 import PartnerWall from "../components/PartnerWall.astro";
 import { BUILD_TODAY } from "../lib/site";
 import { useI18n, pathIn, toCs, dict } from "../i18n";
@@ -87,6 +88,7 @@ const alternates = is404 ? [] : (["cs", "en"] as const).map((l) => ({ l, href: a
     </main>
     {partners && <div class="hl-container hl-section"><PartnerWall /></div>}
     <SiteFooter />
+    <Tooltip />
     <script>
       // Countdowns ("za 13 dní", "dnes") are recomputed in the browser, so a page built days ago
       // still counts from today.
