@@ -1987,7 +1987,7 @@
       ],
       "standings": [
         {
-          "rank": null,
+          "rank": 1,
           "team": "Spartak Žebrák",
           "gp": 12,
           "w": 10,
@@ -2008,7 +2008,7 @@
           }
         },
         {
-          "rank": null,
+          "rank": 2,
           "team": "HC Hořovice",
           "gp": 12,
           "w": 9,
@@ -2029,7 +2029,7 @@
           }
         },
         {
-          "rank": null,
+          "rank": 3,
           "team": "HC Lány",
           "gp": 12,
           "w": 4,
@@ -2050,7 +2050,7 @@
           }
         },
         {
-          "rank": 1,
+          "rank": 4,
           "team": "LHC Kralovice",
           "gp": 12,
           "w": 0,
@@ -2715,7 +2715,8 @@
           "file": "/dokumenty/archiv/2009-10/49-04-turnaj-horovice.pdf",
           "bytes": 72616
         }
-      ]
+      ],
+      "standingsNote": "Pořadí doplněno podle bodů (ve zdrojové tabulce chybělo)."
     }
   ]
 }
