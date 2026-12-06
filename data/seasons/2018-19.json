@@ -189,7 +189,155 @@
           "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---hc-ski-cnes--7-11.html"
         }
       ],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC SKI Čnes",
+          "gp": 12,
+          "w": 10,
+          "d": 1,
+          "l": 1,
+          "gf": 95,
+          "ga": 49,
+          "pts": 21,
+          "raw": {
+            "POŘ.": "1.",
+            "TEAM": "HC SKI ĆNES",
+            "UTKÁNÍ": "12",
+            "VÝHRY": "10",
+            "REMÍZY": "1",
+            "PROHRY": "1",
+            "BODY": "21",
+            "SKÓRE": "95:49"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "HC Ovce",
+          "gp": 12,
+          "w": 9,
+          "d": 1,
+          "l": 2,
+          "gf": 70,
+          "ga": 45,
+          "pts": 19,
+          "raw": {
+            "POŘ.": "2.",
+            "TEAM": "HC OVCE",
+            "UTKÁNÍ": "12",
+            "VÝHRY": "9",
+            "REMÍZY": "1",
+            "PROHRY": "2",
+            "BODY": "19",
+            "SKÓRE": "70:45"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "HC Blue Středokluky",
+          "gp": 12,
+          "w": 7,
+          "d": 0,
+          "l": 5,
+          "gf": 61,
+          "ga": 62,
+          "pts": 14,
+          "raw": {
+            "POŘ.": "3.",
+            "TEAM": "HC BLUE STŘEDOKLUKY",
+            "UTKÁNÍ": "12",
+            "VÝHRY": "7",
+            "REMÍZY": "0",
+            "PROHRY": "5",
+            "BODY": "14",
+            "SKÓRE": "61:62"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány A",
+          "gp": 12,
+          "w": 6,
+          "d": 0,
+          "l": 6,
+          "gf": 69,
+          "ga": 59,
+          "pts": 12,
+          "raw": {
+            "POŘ.": "4.",
+            "TEAM": "HC LÁNY \"A\"",
+            "UTKÁNÍ": "12",
+            "VÝHRY": "6",
+            "REMÍZY": "0",
+            "PROHRY": "6",
+            "BODY": "12",
+            "SKÓRE": "69:59"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "HC Eternal",
+          "gp": 12,
+          "w": 5,
+          "d": 0,
+          "l": 7,
+          "gf": 82,
+          "ga": 80,
+          "pts": 10,
+          "raw": {
+            "POŘ.": "5.",
+            "TEAM": "HC ETRNAL",
+            "UTKÁNÍ": "12",
+            "VÝHRY": "5",
+            "REMÍZY": "0",
+            "PROHRY": "7",
+            "BODY": "10",
+            "SKÓRE": "82:80"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "HC Rowing",
+          "gp": 12,
+          "w": 3,
+          "d": 0,
+          "l": 9,
+          "gf": 48,
+          "ga": 89,
+          "pts": 6,
+          "raw": {
+            "POŘ.": "6.",
+            "TEAM": "HC ROWING",
+            "UTKÁNÍ": "12",
+            "VÝHRY": "3",
+            "REMÍZY": "0",
+            "PROHRY": "9",
+            "BODY": "6",
+            "SKÓRE": "48:89"
+          }
+        },
+        {
+          "rank": 7,
+          "team": "HC Lány B",
+          "gp": 12,
+          "w": 2,
+          "d": 0,
+          "l": 10,
+          "gf": 43,
+          "ga": 84,
+          "pts": 4,
+          "raw": {
+            "POŘ.": "7.",
+            "TEAM": "HC LÁNY \"B\"",
+            "UTKÁNÍ": "12",
+            "VÝHRY": "2",
+            "REMÍZY": "0",
+            "PROHRY": "10",
+            "BODY": "4",
+            "SKÓRE": "43:84"
+          }
+        }
+      ],
       "scoring": [
         {
           "rank": null,
@@ -628,7 +776,8 @@
         }
       ],
       "trainings": null,
-      "extraTables": []
+      "extraTables": [],
+      "standingsNote": "Tabulka AMHL Slaný 2018/2019 z webu soutěže (https://amhl.estranky.cz/clanky/tabulka-2018-2019.html); obě lánská mužstva hrála ve stejné soutěži. Rozpis (https://amhl.estranky.cz/clanky/rozpis-zapasu-2018-2019.html) končí 23. 3. 2019, play-off se nehrálo."
     },
     {
       "id": "b",
@@ -816,7 +965,155 @@
           "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-ovce--1-4.html"
         }
       ],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC SKI Čnes",
+          "gp": 12,
+          "w": 10,
+          "d": 1,
+          "l": 1,
+          "gf": 95,
+          "ga": 49,
+          "pts": 21,
+          "raw": {
+            "POŘ.": "1.",
+            "TEAM": "HC SKI ĆNES",
+            "UTKÁNÍ": "12",
+            "VÝHRY": "10",
+            "REMÍZY": "1",
+            "PROHRY": "1",
+            "BODY": "21",
+            "SKÓRE": "95:49"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "HC Ovce",
+          "gp": 12,
+          "w": 9,
+          "d": 1,
+          "l": 2,
+          "gf": 70,
+          "ga": 45,
+          "pts": 19,
+          "raw": {
+            "POŘ.": "2.",
+            "TEAM": "HC OVCE",
+            "UTKÁNÍ": "12",
+            "VÝHRY": "9",
+            "REMÍZY": "1",
+            "PROHRY": "2",
+            "BODY": "19",
+            "SKÓRE": "70:45"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "HC Blue Středokluky",
+          "gp": 12,
+          "w": 7,
+          "d": 0,
+          "l": 5,
+          "gf": 61,
+          "ga": 62,
+          "pts": 14,
+          "raw": {
+            "POŘ.": "3.",
+            "TEAM": "HC BLUE STŘEDOKLUKY",
+            "UTKÁNÍ": "12",
+            "VÝHRY": "7",
+            "REMÍZY": "0",
+            "PROHRY": "5",
+            "BODY": "14",
+            "SKÓRE": "61:62"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány A",
+          "gp": 12,
+          "w": 6,
+          "d": 0,
+          "l": 6,
+          "gf": 69,
+          "ga": 59,
+          "pts": 12,
+          "raw": {
+            "POŘ.": "4.",
+            "TEAM": "HC LÁNY \"A\"",
+            "UTKÁNÍ": "12",
+            "VÝHRY": "6",
+            "REMÍZY": "0",
+            "PROHRY": "6",
+            "BODY": "12",
+            "SKÓRE": "69:59"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "HC Eternal",
+          "gp": 12,
+          "w": 5,
+          "d": 0,
+          "l": 7,
+          "gf": 82,
+          "ga": 80,
+          "pts": 10,
+          "raw": {
+            "POŘ.": "5.",
+            "TEAM": "HC ETRNAL",
+            "UTKÁNÍ": "12",
+            "VÝHRY": "5",
+            "REMÍZY": "0",
+            "PROHRY": "7",
+            "BODY": "10",
+            "SKÓRE": "82:80"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "HC Rowing",
+          "gp": 12,
+          "w": 3,
+          "d": 0,
+          "l": 9,
+          "gf": 48,
+          "ga": 89,
+          "pts": 6,
+          "raw": {
+            "POŘ.": "6.",
+            "TEAM": "HC ROWING",
+            "UTKÁNÍ": "12",
+            "VÝHRY": "3",
+            "REMÍZY": "0",
+            "PROHRY": "9",
+            "BODY": "6",
+            "SKÓRE": "48:89"
+          }
+        },
+        {
+          "rank": 7,
+          "team": "HC Lány B",
+          "gp": 12,
+          "w": 2,
+          "d": 0,
+          "l": 10,
+          "gf": 43,
+          "ga": 84,
+          "pts": 4,
+          "raw": {
+            "POŘ.": "7.",
+            "TEAM": "HC LÁNY \"B\"",
+            "UTKÁNÍ": "12",
+            "VÝHRY": "2",
+            "REMÍZY": "0",
+            "PROHRY": "10",
+            "BODY": "4",
+            "SKÓRE": "43:84"
+          }
+        }
+      ],
       "scoring": [
         {
           "rank": null,
@@ -1291,7 +1588,8 @@
         }
       ],
       "trainings": null,
-      "extraTables": []
+      "extraTables": [],
+      "standingsNote": "Tabulka AMHL Slaný 2018/2019 z webu soutěže (https://amhl.estranky.cz/clanky/tabulka-2018-2019.html); obě lánská mužstva hrála ve stejné soutěži. Rozpis (https://amhl.estranky.cz/clanky/rozpis-zapasu-2018-2019.html) končí 23. 3. 2019, play-off se nehrálo."
     }
   ]
 }

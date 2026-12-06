@@ -219,7 +219,184 @@
           "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---sk-cernosice-b--4-2.html"
         }
       ],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "TJ Slavoj Obecnice",
+          "gp": 14,
+          "w": 10,
+          "d": 2,
+          "l": 2,
+          "gf": 75,
+          "ga": 46,
+          "pts": 22,
+          "raw": {
+            "#": "1.",
+            "Tým": "TJ Slavoj Obecnice",
+            "Z": "14",
+            "V": "10",
+            "R": "2",
+            "P": "2",
+            "Skóre": "75:46",
+            "B": "22",
+            "+/-": "11"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "TJ Sokol Solopisky",
+          "gp": 14,
+          "w": 11,
+          "d": 0,
+          "l": 3,
+          "gf": 102,
+          "ga": 38,
+          "pts": 22,
+          "raw": {
+            "#": "2.",
+            "Tým": "TJ Sokol Solopisky",
+            "Z": "14",
+            "V": "11",
+            "R": "0",
+            "P": "3",
+            "Skóre": "102:38",
+            "B": "22",
+            "+/-": "12"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "HT Mníšek pod Brdy",
+          "gp": 14,
+          "w": 10,
+          "d": 1,
+          "l": 3,
+          "gf": 109,
+          "ga": 93,
+          "pts": 21,
+          "raw": {
+            "#": "3.",
+            "Tým": "HT Mníšek pod Brdy",
+            "Z": "14",
+            "V": "10",
+            "R": "1",
+            "P": "3",
+            "Skóre": "109:93",
+            "B": "21",
+            "+/-": "10"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HK Příbram 99",
+          "gp": 14,
+          "w": 8,
+          "d": 1,
+          "l": 5,
+          "gf": 75,
+          "ga": 55,
+          "pts": 17,
+          "raw": {
+            "#": "4.",
+            "Tým": "HK Příbram 99",
+            "Z": "14",
+            "V": "8",
+            "R": "1",
+            "P": "5",
+            "Skóre": "75:55",
+            "B": "17",
+            "+/-": "4"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "SK Černošice B",
+          "gp": 14,
+          "w": 5,
+          "d": 1,
+          "l": 8,
+          "gf": 49,
+          "ga": 67,
+          "pts": 11,
+          "raw": {
+            "#": "5.",
+            "Tým": "SK Černošice B",
+            "Z": "14",
+            "V": "5",
+            "R": "1",
+            "P": "8",
+            "Skóre": "49:67",
+            "B": "11",
+            "+/-": "-5"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "SK Viktorie 1935 N. Strašecí",
+          "gp": 14,
+          "w": 3,
+          "d": 1,
+          "l": 10,
+          "gf": 55,
+          "ga": 93,
+          "pts": 7,
+          "raw": {
+            "#": "6.",
+            "Tým": "SK Viktorie 1935 N. Strašecí",
+            "Z": "14",
+            "V": "3",
+            "R": "1",
+            "P": "10",
+            "Skóre": "55:93",
+            "B": "7",
+            "+/-": "-11"
+          }
+        },
+        {
+          "rank": 7,
+          "team": "TJ Sokol Cerhovice",
+          "gp": 14,
+          "w": 2,
+          "d": 2,
+          "l": 10,
+          "gf": 52,
+          "ga": 80,
+          "pts": 6,
+          "raw": {
+            "#": "7.",
+            "Tým": "TJ Sokol Cerhovice",
+            "Z": "14",
+            "V": "2",
+            "R": "2",
+            "P": "10",
+            "Skóre": "52:80",
+            "B": "6",
+            "+/-": "-13"
+          }
+        },
+        {
+          "rank": 8,
+          "team": "HC Lány",
+          "gp": 14,
+          "w": 2,
+          "d": 2,
+          "l": 10,
+          "gf": 48,
+          "ga": 93,
+          "pts": 6,
+          "raw": {
+            "#": "8.",
+            "Tým": "HC Lány",
+            "Z": "14",
+            "V": "2",
+            "R": "2",
+            "P": "10",
+            "Skóre": "48:93",
+            "B": "6",
+            "+/-": "-13"
+          }
+        }
+      ],
       "scoring": [
         {
           "rank": null,
@@ -796,7 +973,8 @@
         }
       ],
       "trainings": null,
-      "extraTables": []
+      "extraTables": [],
+      "standingsNote": "Meziokresní přebor mužů 2016/17, konečná tabulka podle vysledky.com (http://vysledky.com/soutez2.php?id_soutez=11189); shodně eliteprospects.com. Rozpis A-mužstva na starém webu má 4 výhry a skóre 56:85 – rozdíl zdroj nevysvětluje."
     },
     {
       "id": "b",
@@ -1029,7 +1207,134 @@
           "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-rowing--5-1.html"
         }
       ],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC SKI Čnes",
+          "gp": 15,
+          "w": 13,
+          "d": 0,
+          "l": 2,
+          "gf": 99,
+          "ga": 39,
+          "pts": 26,
+          "raw": {
+            "POŘADÍ": "1.",
+            "TÝM": "HC SKI Čnes",
+            "ZÁPASY": "15",
+            "VÝHRY": "13",
+            "REMÍZY": "0",
+            "PROHRY": "2",
+            "BODY": "26",
+            "SKÓRE": "99:39"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "SK Velc Žilina",
+          "gp": 15,
+          "w": 10,
+          "d": 1,
+          "l": 4,
+          "gf": 99,
+          "ga": 72,
+          "pts": 21,
+          "raw": {
+            "POŘADÍ": "2",
+            "TÝM": "SK Velc Žilina",
+            "ZÁPASY": "15",
+            "VÝHRY": "10",
+            "REMÍZY": "1",
+            "PROHRY": "4",
+            "BODY": "21",
+            "SKÓRE": "99:72"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "HC Blue Středokluky",
+          "gp": 15,
+          "w": 9,
+          "d": 0,
+          "l": 6,
+          "gf": 75,
+          "ga": 67,
+          "pts": 18,
+          "raw": {
+            "POŘADÍ": "3.",
+            "TÝM": "HC Blue Středokluky",
+            "ZÁPASY": "15",
+            "VÝHRY": "9",
+            "REMÍZY": "0",
+            "PROHRY": "6",
+            "BODY": "18",
+            "SKÓRE": "75:67"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HC Ovce",
+          "gp": 15,
+          "w": 8,
+          "d": 0,
+          "l": 7,
+          "gf": 84,
+          "ga": 50,
+          "pts": 16,
+          "raw": {
+            "POŘADÍ": "4.",
+            "TÝM": "HC Ovce",
+            "ZÁPASY": "15",
+            "VÝHRY": "8",
+            "REMÍZY": "0",
+            "PROHRY": "7",
+            "BODY": "16",
+            "SKÓRE": "84:50"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "HC Lány B",
+          "gp": 15,
+          "w": 4,
+          "d": 0,
+          "l": 11,
+          "gf": 55,
+          "ga": 86,
+          "pts": 8,
+          "raw": {
+            "POŘADÍ": "5.",
+            "TÝM": "HC Lány B",
+            "ZÁPASY": "15",
+            "VÝHRY": "4",
+            "REMÍZY": "0",
+            "PROHRY": "11",
+            "BODY": "8",
+            "SKÓRE": "55:86"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "HC Rowing",
+          "gp": 15,
+          "w": 0,
+          "d": 1,
+          "l": 14,
+          "gf": 33,
+          "ga": 131,
+          "pts": 1,
+          "raw": {
+            "POŘADÍ": "6.",
+            "TÝM": "HC Rowing",
+            "ZÁPASY": "15",
+            "VÝHRY": "0",
+            "REMÍZY": "1",
+            "PROHRY": "14",
+            "BODY": "1",
+            "SKÓRE": "33:131"
+          }
+        }
+      ],
       "scoring": [
         {
           "rank": null,
@@ -1456,6 +1761,7 @@
       "roster": null,
       "trainings": null,
       "extraTables": [],
+      "standingsNote": "Tabulka AMHL Slaný 2016/2017 („Aktuální tabulka“, odkazovaná ze stránky sezóny https://amhl.estranky.cz/clanky/sezona-2016-2017.html) z webu soutěže (https://amhl.estranky.cz/clanky/aktualni-tabulka.html).",
       "attachments": []
     }
   ]

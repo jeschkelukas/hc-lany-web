@@ -956,7 +956,176 @@
           "rawResult": ""
         }
       ],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC Strix Chomutov",
+          "gp": 23,
+          "w": 16,
+          "d": 3,
+          "l": 4,
+          "gf": 103,
+          "ga": 59,
+          "pts": 35,
+          "raw": {
+            "Pořadí": "1",
+            "Tým": "HC Strix Chomutov",
+            "Zápasy": "23",
+            "Výhry": "16",
+            "Remízy": "3",
+            "Prohry": "4",
+            "Body": "35",
+            "Skóre": "103 : 59"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "HC Středokluky",
+          "gp": 23,
+          "w": 14,
+          "d": 0,
+          "l": 9,
+          "gf": 108,
+          "ga": 66,
+          "pts": 28,
+          "raw": {
+            "Pořadí": "2",
+            "Tým": "HC Středokluky",
+            "Zápasy": "23",
+            "Výhry": "14",
+            "Remízy": "0",
+            "Prohry": "9",
+            "Body": "28",
+            "Skóre": "108 : 66"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "HC Super-Bazar",
+          "gp": 21,
+          "w": 10,
+          "d": 5,
+          "l": 7,
+          "gf": 73,
+          "ga": 63,
+          "pts": 25,
+          "raw": {
+            "Pořadí": "3",
+            "Tým": "HC SUPER-BAZAR",
+            "Zápasy": "21",
+            "Výhry": "10",
+            "Remízy": "5",
+            "Prohry": "7",
+            "Body": "25",
+            "Skóre": "73 : 63"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HC B.Angels/Č.Jestřábi",
+          "gp": 21,
+          "w": 10,
+          "d": 4,
+          "l": 8,
+          "gf": 86,
+          "ga": 72,
+          "pts": 24,
+          "raw": {
+            "Pořadí": "4",
+            "Tým": "HC B.Angels/Č.Jestřábi",
+            "Zápasy": "21",
+            "Výhry": "10",
+            "Remízy": "4",
+            "Prohry": "8",
+            "Body": "24",
+            "Skóre": "86 : 72"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "HC Lány B",
+          "gp": 21,
+          "w": 8,
+          "d": 4,
+          "l": 9,
+          "gf": 65,
+          "ga": 64,
+          "pts": 20,
+          "raw": {
+            "Pořadí": "5",
+            "Tým": "HC Lány B",
+            "Zápasy": "21",
+            "Výhry": "8",
+            "Remízy": "4",
+            "Prohry": "9",
+            "Body": "20",
+            "Skóre": "65 : 64"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "HC SKI Čnes",
+          "gp": 21,
+          "w": 8,
+          "d": 4,
+          "l": 9,
+          "gf": 63,
+          "ga": 96,
+          "pts": 20,
+          "raw": {
+            "Pořadí": "6",
+            "Tým": "HC SKI-ČNES",
+            "Zápasy": "21",
+            "Výhry": "8",
+            "Remízy": "4",
+            "Prohry": "9",
+            "Body": "20",
+            "Skóre": "63 : 96"
+          }
+        },
+        {
+          "rank": 7,
+          "team": "HC Nové Strašecí",
+          "gp": 21,
+          "w": 6,
+          "d": 2,
+          "l": 13,
+          "gf": 76,
+          "ga": 96,
+          "pts": 14,
+          "raw": {
+            "Pořadí": "7",
+            "Tým": "HC Nové Strašecí",
+            "Zápasy": "21",
+            "Výhry": "6",
+            "Remízy": "2",
+            "Prohry": "13",
+            "Body": "14",
+            "Skóre": "76 : 96"
+          }
+        },
+        {
+          "rank": 8,
+          "team": "HC Triss Kladno",
+          "gp": 21,
+          "w": 5,
+          "d": 0,
+          "l": 16,
+          "gf": 64,
+          "ga": 115,
+          "pts": 10,
+          "raw": {
+            "Pořadí": "8",
+            "Tým": "HC Triss Kladno",
+            "Zápasy": "21",
+            "Výhry": "5",
+            "Remízy": "0",
+            "Prohry": "16",
+            "Body": "10",
+            "Skóre": "64 : 115"
+          }
+        }
+      ],
       "scoring": [
         {
           "rank": null,
@@ -1454,6 +1623,7 @@
           ]
         }
       ],
+      "standingsNote": "Tabulka AMHL Slaný 2010 z webu soutěže amhl.info (archiv web.archive.org z 15. 6. 2011: https://web.archive.org/web/20110615093316/http://www.amhl.info:80/amhl.php?idsezony=10). U týmů z play-off (první čtyřka) jsou zřejmě započteny i zápasy play-off; řádky Super-Bazaru a B.Angels jsou ve zdroji nesoučtové.",
       "attachments": [
         {
           "title": "průběžné umístění",

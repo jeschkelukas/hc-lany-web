@@ -180,7 +180,162 @@
           "note": "1. - 3. 2. 2013"
         }
       ],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "SK Velc Žilina",
+          "gp": 12,
+          "w": 10,
+          "d": 0,
+          "l": 2,
+          "gf": 137,
+          "ga": 48,
+          "pts": 20,
+          "raw": {
+            "#": "1.",
+            "Tým": "SK Velc Žilina",
+            "Z": "12",
+            "V": "10",
+            "R": "0",
+            "P": "2",
+            "Skóre": "137:48",
+            "B": "20",
+            "+/-": "12"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "SK Černošice B",
+          "gp": 12,
+          "w": 10,
+          "d": 0,
+          "l": 2,
+          "gf": 117,
+          "ga": 56,
+          "pts": 20,
+          "raw": {
+            "#": "2.",
+            "Tým": "SK Černošice B",
+            "Z": "12",
+            "V": "10",
+            "R": "0",
+            "P": "2",
+            "Skóre": "117:56",
+            "B": "20",
+            "+/-": "12"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "TJ Sokol Solopisky",
+          "gp": 12,
+          "w": 8,
+          "d": 0,
+          "l": 4,
+          "gf": 113,
+          "ga": 47,
+          "pts": 16,
+          "raw": {
+            "#": "3.",
+            "Tým": "TJ Sokol Solopisky",
+            "Z": "12",
+            "V": "8",
+            "R": "0",
+            "P": "4",
+            "Skóre": "113:47",
+            "B": "16",
+            "+/-": "6"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány",
+          "gp": 12,
+          "w": 7,
+          "d": 0,
+          "l": 5,
+          "gf": 74,
+          "ga": 58,
+          "pts": 14,
+          "raw": {
+            "#": "4.",
+            "Tým": "HC Lány",
+            "Z": "12",
+            "V": "7",
+            "R": "0",
+            "P": "5",
+            "Skóre": "74:58",
+            "B": "14",
+            "+/-": "3"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "HC Důl Kladno",
+          "gp": 12,
+          "w": 5,
+          "d": 0,
+          "l": 7,
+          "gf": 66,
+          "ga": 78,
+          "pts": 10,
+          "raw": {
+            "#": "5.",
+            "Tým": "HC Důl Kladno",
+            "Z": "12",
+            "V": "5",
+            "R": "0",
+            "P": "7",
+            "Skóre": "66:78",
+            "B": "10",
+            "+/-": "-3"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "HT Mníšek pod Brdy",
+          "gp": 12,
+          "w": 2,
+          "d": 0,
+          "l": 10,
+          "gf": 62,
+          "ga": 143,
+          "pts": 4,
+          "raw": {
+            "#": "6.",
+            "Tým": "HT Mníšek pod Brdy",
+            "Z": "12",
+            "V": "2",
+            "R": "0",
+            "P": "10",
+            "Skóre": "62:143",
+            "B": "4",
+            "+/-": "-12"
+          }
+        },
+        {
+          "rank": 7,
+          "team": "HC Dobřichovice",
+          "gp": 12,
+          "w": 0,
+          "d": 0,
+          "l": 12,
+          "gf": 36,
+          "ga": 175,
+          "pts": 0,
+          "raw": {
+            "#": "7.",
+            "Tým": "HC Dobřichovice",
+            "Z": "12",
+            "V": "0",
+            "R": "0",
+            "P": "12",
+            "Skóre": "36:175",
+            "B": "0",
+            "+/-": "-18"
+          }
+        }
+      ],
       "scoring": [
         {
           "rank": null,
@@ -601,7 +756,8 @@
         }
       ],
       "trainings": null,
-      "extraTables": []
+      "extraTables": [],
+      "standingsNote": "Meziokresní přebor mužů – skupina A, konečná tabulka základní části podle vysledky.lidovky.cz (archiv web.archive.org: https://web.archive.org/web/20170201151114/http://vysledky.lidovky.cz/soutez.php?id_soutez=6639); shodně eliteprospects.com. Pak play-off (viz umístění)."
     },
     {
       "id": "b",

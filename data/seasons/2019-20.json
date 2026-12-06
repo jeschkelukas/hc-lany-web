@@ -181,7 +181,92 @@
           "rawResult": "ZRUŠENO"
         }
       ],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC SKI Čnes",
+          "gp": 10,
+          "w": 8,
+          "d": 0,
+          "l": 2,
+          "gf": 74,
+          "ga": 43,
+          "pts": 16,
+          "raw": {
+            "POŘ.": "1.",
+            "TEAM": "HC SKI ČNES",
+            "UTKÁNÍ": "10",
+            "VÝHRY": "8",
+            "REMÍZY": "0",
+            "PROHRY": "2",
+            "BODY": "16",
+            "SKÓRE": "74:43"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "HC Eternal",
+          "gp": 10,
+          "w": 7,
+          "d": 0,
+          "l": 3,
+          "gf": 75,
+          "ga": 57,
+          "pts": 14,
+          "raw": {
+            "POŘ.": "2.",
+            "TEAM": "HC ETRANAL",
+            "UTKÁNÍ": "10",
+            "VÝHRY": "7",
+            "REMÍZY": "0",
+            "PROHRY": "3",
+            "BODY": "14",
+            "SKÓRE": "75:57"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "HC Blue Středokluky",
+          "gp": 10,
+          "w": 5,
+          "d": 0,
+          "l": 5,
+          "gf": 63,
+          "ga": 67,
+          "pts": 10,
+          "raw": {
+            "POŘ.": "3.",
+            "TEAM": "HC BLUE STŘEDOKLUKY",
+            "UTKÁNÍ": "10",
+            "VÝHRY": "5",
+            "REMÍZY": "0",
+            "PROHRY": "5",
+            "BODY": "10",
+            "SKÓRE": "63:67"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány",
+          "gp": 10,
+          "w": 0,
+          "d": 0,
+          "l": 10,
+          "gf": 27,
+          "ga": 72,
+          "pts": 0,
+          "raw": {
+            "POŘ.": "4.",
+            "TEAM": "HC LÁNY",
+            "UTKÁNÍ": "10",
+            "VÝHRY": "0",
+            "REMÍZY": "0",
+            "PROHRY": "10",
+            "BODY": "0",
+            "SKÓRE": "27:72"
+          }
+        }
+      ],
       "scoring": [
         {
           "rank": null,
@@ -548,6 +633,7 @@
       "roster": null,
       "trainings": null,
       "extraTables": [],
+      "standingsNote": "Tabulka AMHL Slaný 2019/2020 z webu soutěže (https://amhl.estranky.cz/clanky/tabulka-2019-2020.html). Soutěž skončila předčasně kvůli covidu-19 – poslední dvě kola (15. a 22. 3. 2020) byla zrušena (https://amhl.estranky.cz/clanky/rozpis-zapasu-2019-2020.html).",
       "notes": "### Rozpis tréninků\n\n- 25.8.2019 od 19:00 hod. ZS Kladno 2. plocha\n- 1.9.2019 od 19:45 hod. ZS Kladno 1. plocha\n- 8.9.2019 od 17:15 hod. ZS Kladno 1. plocha\n- 15.9.2019 od 18:00 hod. ZS Kladno 2. plocha\n- 22.9.2019 od 17:45 hod. ZS Kladno 2. plocha ZRUŠENO\n- 29.9.2019 od 17:30 hod. ZS Kladno 2. plocha\n- 6.10.2019 od 17:00 hod. ZS Kladno 1. plocha\n- 12.10.2019 od 20:00 hod ZS Kladno 2. plocha"
     }
   ]

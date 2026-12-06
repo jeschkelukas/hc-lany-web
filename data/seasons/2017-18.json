@@ -309,12 +309,158 @@
           "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---ht-mnisek-pod-brdy--4-9.html"
         }
       ],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HT Mníšek pod Brdy",
+          "gp": 20,
+          "w": 15,
+          "d": 0,
+          "l": 3,
+          "otw": 2,
+          "otl": 0,
+          "gf": 149,
+          "ga": 100,
+          "pts": 49,
+          "raw": {
+            "#": "1.",
+            "Tým": "HT Mníšek pod Brdy",
+            "Z": "20",
+            "V": "15",
+            "R": "2",
+            "P": "3",
+            "Skóre": "149:100",
+            "B": "49",
+            "+/-": "19"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "TJ Sokol Solopisky",
+          "gp": 20,
+          "w": 14,
+          "d": 0,
+          "l": 5,
+          "otw": 0,
+          "otl": 1,
+          "gf": 169,
+          "ga": 74,
+          "pts": 43,
+          "raw": {
+            "#": "2.",
+            "Tým": "TJ Sokol Solopisky",
+            "Z": "20",
+            "V": "14",
+            "R": "1",
+            "P": "5",
+            "Skóre": "169:74",
+            "B": "43",
+            "+/-": "13"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "HK Příbram 99",
+          "gp": 20,
+          "w": 11,
+          "d": 0,
+          "l": 7,
+          "otw": 0,
+          "otl": 2,
+          "gf": 92,
+          "ga": 81,
+          "pts": 35,
+          "raw": {
+            "#": "3.",
+            "Tým": "HK Příbram 99",
+            "Z": "20",
+            "V": "11",
+            "R": "2",
+            "P": "7",
+            "Skóre": "92:81",
+            "B": "35",
+            "+/-": "5"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "SK Černošice B",
+          "gp": 20,
+          "w": 7,
+          "d": 0,
+          "l": 12,
+          "otw": 1,
+          "otl": 0,
+          "gf": 78,
+          "ga": 97,
+          "pts": 23,
+          "raw": {
+            "#": "4.",
+            "Tým": "SK Černošice B",
+            "Z": "20",
+            "V": "7",
+            "R": "1",
+            "P": "12",
+            "Skóre": "78:97",
+            "B": "23",
+            "+/-": "-7"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "TJ Slavoj Obecnice",
+          "gp": 20,
+          "w": 6,
+          "d": 0,
+          "l": 12,
+          "otw": 1,
+          "otl": 1,
+          "gf": 90,
+          "ga": 145,
+          "pts": 21,
+          "raw": {
+            "#": "5.",
+            "Tým": "TJ Slavoj Obecnice",
+            "Z": "20",
+            "V": "6",
+            "R": "2",
+            "P": "12",
+            "Skóre": "90:145",
+            "B": "21",
+            "+/-": "-9"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "HC Lány",
+          "gp": 20,
+          "w": 3,
+          "d": 0,
+          "l": 17,
+          "otw": 0,
+          "otl": 0,
+          "gf": 90,
+          "ga": 171,
+          "pts": 9,
+          "raw": {
+            "#": "6.",
+            "Tým": "HC Lány",
+            "Z": "20",
+            "V": "3",
+            "R": "0",
+            "P": "17",
+            "Skóre": "90:171",
+            "B": "9",
+            "+/-": "-21"
+          }
+        }
+      ],
       "scoring": null,
       "goalies": null,
       "roster": null,
       "trainings": null,
-      "extraTables": []
+      "extraTables": [],
+      "standingsNote": "Meziokresní přebor mužů 2017/18, konečná tabulka podle vysledky.com (http://vysledky.com/soutez2.php?id_soutez=12608); hrálo se na 3 body za výhru, výhry a prohry po prodloužení / nájezdech rozepsány podle eliteprospects.com (https://www.eliteprospects.com/league/czechia5/standings/2017-2018). Rozpis A-mužstva na starém webu má 4 výhry, 1 remízu a skóre 100:166 – rozdíl zdroj nevysvětluje."
     },
     {
       "id": "b",
@@ -532,7 +678,176 @@
           "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-eternal---7-19.html"
         }
       ],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC Ovce",
+          "gp": 14,
+          "w": 13,
+          "d": 0,
+          "l": 1,
+          "gf": 104,
+          "ga": 44,
+          "pts": 26,
+          "raw": {
+            "POŘADÍ": "1.",
+            "TÝM": "HC Ovce",
+            "ZÁPASY": "14",
+            "VÝHRY": "13",
+            "REMÍZY": "0",
+            "PROHRY": "1",
+            "BODY": "26",
+            "SKÓRE": "104:44"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "HC SKI Čnes",
+          "gp": 14,
+          "w": 10,
+          "d": 0,
+          "l": 4,
+          "gf": 126,
+          "ga": 57,
+          "pts": 20,
+          "raw": {
+            "POŘADÍ": "2.",
+            "TÝM": "HC SKI Čnes",
+            "ZÁPASY": "14",
+            "VÝHRY": "10",
+            "REMÍZY": "0",
+            "PROHRY": "4",
+            "BODY": "20",
+            "SKÓRE": "126:57"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "HC Eternal",
+          "gp": 14,
+          "w": 8,
+          "d": 0,
+          "l": 6,
+          "gf": 144,
+          "ga": 119,
+          "pts": 16,
+          "raw": {
+            "POŘADÍ": "3.",
+            "TÝM": "HC Eternal",
+            "ZÁPASY": "14",
+            "VÝHRY": "8",
+            "REMÍZY": "0",
+            "PROHRY": "6",
+            "BODY": "16",
+            "SKÓRE": "144:119"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "Blue Středokluky",
+          "gp": 14,
+          "w": 7,
+          "d": 1,
+          "l": 5,
+          "gf": 80,
+          "ga": 82,
+          "pts": 15,
+          "raw": {
+            "POŘADÍ": "4.",
+            "TÝM": "Blue Středokluky",
+            "ZÁPASY": "14",
+            "VÝHRY": "7",
+            "REMÍZY": "1",
+            "PROHRY": "5",
+            "BODY": "15",
+            "SKÓRE": "80:82"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "HC Lány B",
+          "gp": 14,
+          "w": 6,
+          "d": 0,
+          "l": 8,
+          "gf": 60,
+          "ga": 100,
+          "pts": 12,
+          "raw": {
+            "POŘADÍ": "5.",
+            "TÝM": "HC Lány B",
+            "ZÁPASY": "14",
+            "VÝHRY": "6",
+            "REMÍZY": "0",
+            "PROHRY": "8",
+            "BODY": "12",
+            "SKÓRE": "60:100"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "SK V.Nové Strašecí",
+          "gp": 14,
+          "w": 5,
+          "d": 0,
+          "l": 9,
+          "gf": 71,
+          "ga": 77,
+          "pts": 10,
+          "raw": {
+            "POŘADÍ": "6.",
+            "TÝM": "SK V.Nové Strašecí",
+            "ZÁPASY": "14",
+            "VÝHRY": "5",
+            "REMÍZY": "0",
+            "PROHRY": "9",
+            "BODY": "10",
+            "SKÓRE": "71:77"
+          }
+        },
+        {
+          "rank": 7,
+          "team": "HC Jeneč",
+          "gp": 14,
+          "w": 3,
+          "d": 1,
+          "l": 10,
+          "gf": 78,
+          "ga": 128,
+          "pts": 7,
+          "raw": {
+            "POŘADÍ": "7.",
+            "TÝM": "HC Jeneč",
+            "ZÁPASY": "14",
+            "VÝHRY": "3",
+            "REMÍZY": "1",
+            "PROHRY": "10",
+            "BODY": "7",
+            "SKÓRE": "78:128"
+          }
+        },
+        {
+          "rank": 8,
+          "team": "HC Rowing",
+          "gp": 14,
+          "w": 3,
+          "d": 0,
+          "l": 11,
+          "gf": 77,
+          "ga": 133,
+          "pts": 6,
+          "raw": {
+            "POŘADÍ": "8",
+            "TÝM": "HC Rowing",
+            "ZÁPASY": "14",
+            "VÝHRY": "3",
+            "REMÍZY": "0",
+            "PROHRY": "11",
+            "BODY": "6",
+            "SKÓRE": "77:133"
+          }
+        }
+      ],
       "scoring": [
         {
           "rank": null,
@@ -898,7 +1213,8 @@
       "goalies": null,
       "roster": null,
       "trainings": null,
-      "extraTables": []
+      "extraTables": [],
+      "standingsNote": "Tabulka AMHL Slaný 2017/2018 z webu soutěže (https://amhl.estranky.cz/clanky/aktualni-tabulka-2017-2018.html); ve zdroji jsou hodnoty sloupců BODY a SKÓRE prohozené."
     }
   ]
 }

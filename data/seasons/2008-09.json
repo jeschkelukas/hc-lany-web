@@ -880,7 +880,155 @@
           "rawResult": "6:9"
         }
       ],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC Středokluky",
+          "gp": 19,
+          "w": 13,
+          "d": 1,
+          "l": 5,
+          "gf": 119,
+          "ga": 81,
+          "pts": 27,
+          "raw": {
+            "Pořadí": "1",
+            "Tým": "HC Středokluky",
+            "Zápasy": "19",
+            "Výhry": "13",
+            "Remízy": "1",
+            "Prohry": "5",
+            "Body": "27",
+            "Skóre": "119 : 81"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "HC Super-Bazar",
+          "gp": 18,
+          "w": 11,
+          "d": 0,
+          "l": 7,
+          "gf": 109,
+          "ga": 69,
+          "pts": 22,
+          "raw": {
+            "Pořadí": "2",
+            "Tým": "HC SUPER-BAZAR",
+            "Zápasy": "18",
+            "Výhry": "11",
+            "Remízy": "0",
+            "Prohry": "7",
+            "Body": "22",
+            "Skóre": "109 : 69"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "HC SKI Čnes",
+          "gp": 18,
+          "w": 8,
+          "d": 2,
+          "l": 8,
+          "gf": 79,
+          "ga": 71,
+          "pts": 18,
+          "raw": {
+            "Pořadí": "3",
+            "Tým": "HC SKI-ČNES",
+            "Zápasy": "18",
+            "Výhry": "8",
+            "Remízy": "2",
+            "Prohry": "8",
+            "Body": "18",
+            "Skóre": "79 : 71"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HC B.Angels/Č.Jestřábi",
+          "gp": 19,
+          "w": 9,
+          "d": 0,
+          "l": 10,
+          "gf": 83,
+          "ga": 91,
+          "pts": 18,
+          "raw": {
+            "Pořadí": "4",
+            "Tým": "HC B.Angels/Č.Jestřábi",
+            "Zápasy": "19",
+            "Výhry": "9",
+            "Remízy": "0",
+            "Prohry": "10",
+            "Body": "18",
+            "Skóre": "83 : 91"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "HC Triss Kladno",
+          "gp": 18,
+          "w": 7,
+          "d": 3,
+          "l": 8,
+          "gf": 85,
+          "ga": 103,
+          "pts": 17,
+          "raw": {
+            "Pořadí": "5",
+            "Tým": "HC Triss Kladno",
+            "Zápasy": "18",
+            "Výhry": "7",
+            "Remízy": "3",
+            "Prohry": "8",
+            "Body": "17",
+            "Skóre": "85 : 103"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "HC Lány B",
+          "gp": 18,
+          "w": 6,
+          "d": 2,
+          "l": 10,
+          "gf": 75,
+          "ga": 86,
+          "pts": 14,
+          "raw": {
+            "Pořadí": "6",
+            "Tým": "HC Lány B",
+            "Zápasy": "18",
+            "Výhry": "6",
+            "Remízy": "2",
+            "Prohry": "10",
+            "Body": "14",
+            "Skóre": "75 : 86"
+          }
+        },
+        {
+          "rank": 7,
+          "team": "HC Nové Strašecí",
+          "gp": 18,
+          "w": 6,
+          "d": 0,
+          "l": 12,
+          "gf": 57,
+          "ga": 106,
+          "pts": 12,
+          "raw": {
+            "Pořadí": "7",
+            "Tým": "HC Nové Strašecí",
+            "Zápasy": "18",
+            "Výhry": "6",
+            "Remízy": "0",
+            "Prohry": "12",
+            "Body": "12",
+            "Skóre": "57 : 106"
+          }
+        }
+      ],
       "scoring": [
         {
           "rank": null,
@@ -1399,6 +1547,7 @@
       ],
       "trainings": null,
       "extraTables": [],
+      "standingsNote": "Tabulka AMHL Slaný 2009 z webu soutěže amhl.info (archiv web.archive.org z 15. 6. 2011: https://web.archive.org/web/20110615093255/http://www.amhl.info:80/amhl.php?idsezony=9). U týmů z play-off (první čtyřka) jsou zřejmě započteny i zápasy play-off.",
       "attachments": [
         {
           "title": "průběžné umístění",
@@ -1659,7 +1808,113 @@
           "note": "výsledek z PDF 4. turnaj"
         }
       ],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC Lány",
+          "gp": 12,
+          "w": 5,
+          "d": 1,
+          "l": 6,
+          "gf": 39,
+          "ga": 32,
+          "pts": 11,
+          "raw": {
+            "pořadí": "1.",
+            "mužstvo": "HC Lány",
+            "Z": "12",
+            "V": "5",
+            "R": "1",
+            "P": "6",
+            "skóre": "39:32",
+            "body": "11"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "Žebrák",
+          "gp": 9,
+          "w": 5,
+          "d": 1,
+          "l": 3,
+          "gf": 23,
+          "ga": 33,
+          "pts": 11,
+          "raw": {
+            "pořadí": "2.",
+            "mužstvo": "Žebrák",
+            "Z": "9",
+            "V": "5",
+            "R": "1",
+            "P": "3",
+            "skóre": "23:33",
+            "body": "11"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "Kralovice",
+          "gp": 9,
+          "w": 4,
+          "d": 2,
+          "l": 3,
+          "gf": 20,
+          "ga": 15,
+          "pts": 10,
+          "raw": {
+            "pořadí": "3.",
+            "mužstvo": "Kralovice",
+            "Z": "9",
+            "V": "4",
+            "R": "2",
+            "P": "3",
+            "skóre": "20:15",
+            "body": "10"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "Hořovice",
+          "gp": 9,
+          "w": 5,
+          "d": 0,
+          "l": 4,
+          "gf": 25,
+          "ga": 27,
+          "pts": 10,
+          "raw": {
+            "pořadí": "4.",
+            "mužstvo": "Hořovice",
+            "Z": "9",
+            "V": "5",
+            "R": "0",
+            "P": "4",
+            "skóre": "25:27",
+            "body": "10"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "Ber.Lvice",
+          "gp": 9,
+          "w": 3,
+          "d": 0,
+          "l": 6,
+          "gf": 26,
+          "ga": 26,
+          "pts": 6,
+          "raw": {
+            "pořadí": "5.",
+            "mužstvo": "Ber.Lvice",
+            "Z": "9",
+            "V": "3",
+            "R": "0",
+            "P": "6",
+            "skóre": "26:26",
+            "body": "6"
+          }
+        }
+      ],
       "scoring": null,
       "goalies": null,
       "roster": [
@@ -2015,6 +2270,7 @@
           ]
         }
       ],
+      "standingsNote": "„Tabulka po 4. turnaji“ z hlášení o 4. turnaji 24. 1. 2009 v Hořovicích (https://hclany.estranky.cz/file/40/4.turnaj-zaku.pdf); podle rozpisu (https://hclany.estranky.cz/clanky/rozpis-turnaje-zaku-08_09.html) byl 4. turnaj poslední. Týmy neodehrály stejný počet zápasů.",
       "notes": "### Rozpis tréninků\n\n**od 9:00 hod. do 10:00 hod.**\n\nSpartak Žebrák pořádá turnaj žáků.\n\n1.2.2009 - ZS Rakovník\n\nod 15:30 hod. do 19:30 hod\n\nODJEZD VE 14:30 hodin\n\n**od 9:15 hod. do 10:15 hod.**\n\n### Rozpis turnaje žáků\n\n**Odjezd na turnaje je vždy v 7:00 hodin z autobusové zastávky v Lánech na náměstí.**",
       "attachments": [
         {

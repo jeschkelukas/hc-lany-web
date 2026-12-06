@@ -319,7 +319,134 @@
       "team": "HC Lány B",
       "league": "AMHL Slaný",
       "matches": [],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC Středokluky",
+          "gp": 20,
+          "w": 18,
+          "d": 1,
+          "l": 1,
+          "gf": 113,
+          "ga": 61,
+          "pts": 37,
+          "raw": {
+            "Pořadí": "1",
+            "Tým": "HC Středokluky",
+            "Zápasy": "20",
+            "Výhry": "18",
+            "Remízy": "1",
+            "Prohry": "1",
+            "Body": "37",
+            "Skóre": "113 : 61"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "HC Plastin",
+          "gp": 20,
+          "w": 12,
+          "d": 1,
+          "l": 7,
+          "gf": 106,
+          "ga": 76,
+          "pts": 25,
+          "raw": {
+            "Pořadí": "2",
+            "Tým": "HC Plastin",
+            "Zápasy": "20",
+            "Výhry": "12",
+            "Remízy": "1",
+            "Prohry": "7",
+            "Body": "25",
+            "Skóre": "106 : 76"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "HC Super-Bazar",
+          "gp": 20,
+          "w": 9,
+          "d": 0,
+          "l": 11,
+          "gf": 87,
+          "ga": 82,
+          "pts": 18,
+          "raw": {
+            "Pořadí": "3",
+            "Tým": "HC SUPER-BAZAR",
+            "Zápasy": "20",
+            "Výhry": "9",
+            "Remízy": "0",
+            "Prohry": "11",
+            "Body": "18",
+            "Skóre": "87 : 82"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HC SKI Čnes",
+          "gp": 20,
+          "w": 9,
+          "d": 0,
+          "l": 11,
+          "gf": 80,
+          "ga": 105,
+          "pts": 18,
+          "raw": {
+            "Pořadí": "4",
+            "Tým": "HC SKI-ČNES",
+            "Zápasy": "20",
+            "Výhry": "9",
+            "Remízy": "0",
+            "Prohry": "11",
+            "Body": "18",
+            "Skóre": "80 : 105"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "HC B.Angels/Č.Jestřábi",
+          "gp": 20,
+          "w": 6,
+          "d": 1,
+          "l": 13,
+          "gf": 99,
+          "ga": 135,
+          "pts": 13,
+          "raw": {
+            "Pořadí": "5",
+            "Tým": "HC B.Angels/Č.Jestřábi",
+            "Zápasy": "20",
+            "Výhry": "6",
+            "Remízy": "1",
+            "Prohry": "13",
+            "Body": "13",
+            "Skóre": "99 : 135"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "HC Lány B",
+          "gp": 20,
+          "w": 4,
+          "d": 1,
+          "l": 15,
+          "gf": 85,
+          "ga": 111,
+          "pts": 9,
+          "raw": {
+            "Pořadí": "6",
+            "Tým": "HC Lány B",
+            "Zápasy": "20",
+            "Výhry": "4",
+            "Remízy": "1",
+            "Prohry": "15",
+            "Body": "9",
+            "Skóre": "85 : 111"
+          }
+        }
+      ],
       "scoring": [
         {
           "rank": null,
@@ -826,6 +953,7 @@
       ],
       "trainings": null,
       "extraTables": [],
+      "standingsNote": "Konečná tabulka základní části AMHL Slaný 2008 z webu soutěže amhl.info (archiv web.archive.org z 10. 4. a 2. 6. 2008: https://web.archive.org/web/20080602084003/http://www.amhl.info:80/amhl.php?). Do play-off postoupila první čtyřka.",
       "attachments": [
         {
           "title": "rozpis zápasů",

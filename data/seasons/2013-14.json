@@ -8,7 +8,162 @@
       "team": "HC Lány A",
       "league": null,
       "matches": [],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "SK Černošice B",
+          "gp": 12,
+          "w": 10,
+          "d": 0,
+          "l": 2,
+          "gf": 86,
+          "ga": 33,
+          "pts": 20,
+          "raw": {
+            "#": "1.",
+            "Tým": "SK Černošice B",
+            "Z": "12",
+            "V": "10",
+            "R": "0",
+            "P": "2",
+            "Skóre": "86:33",
+            "B": "20",
+            "+/-": "12"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "SK Velc Žilina",
+          "gp": 12,
+          "w": 10,
+          "d": 0,
+          "l": 2,
+          "gf": 94,
+          "ga": 39,
+          "pts": 20,
+          "raw": {
+            "#": "2.",
+            "Tým": "SK Velc Žilina",
+            "Z": "12",
+            "V": "10",
+            "R": "0",
+            "P": "2",
+            "Skóre": "94:39",
+            "B": "20",
+            "+/-": "12"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "HC Důl Kladno",
+          "gp": 12,
+          "w": 7,
+          "d": 1,
+          "l": 4,
+          "gf": 68,
+          "ga": 64,
+          "pts": 15,
+          "raw": {
+            "#": "3.",
+            "Tým": "HC Důl Kladno",
+            "Z": "12",
+            "V": "7",
+            "R": "1",
+            "P": "4",
+            "Skóre": "68:64",
+            "B": "15",
+            "+/-": "4"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HC Kladno 1988",
+          "gp": 12,
+          "w": 7,
+          "d": 1,
+          "l": 4,
+          "gf": 85,
+          "ga": 79,
+          "pts": 15,
+          "raw": {
+            "#": "4.",
+            "Tým": "HC Kladno 1988",
+            "Z": "12",
+            "V": "7",
+            "R": "1",
+            "P": "4",
+            "Skóre": "85:79",
+            "B": "15",
+            "+/-": "4"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "SK Viktorie 1935 Nové Strašecí",
+          "gp": 12,
+          "w": 3,
+          "d": 0,
+          "l": 9,
+          "gf": 52,
+          "ga": 90,
+          "pts": 6,
+          "raw": {
+            "#": "5.",
+            "Tým": "SK Viktorie 1935 Nové Strašecí",
+            "Z": "12",
+            "V": "3",
+            "R": "0",
+            "P": "9",
+            "Skóre": "52:90",
+            "B": "6",
+            "+/-": "-9"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "HT Mníšek pod Brdy",
+          "gp": 12,
+          "w": 3,
+          "d": 0,
+          "l": 9,
+          "gf": 52,
+          "ga": 103,
+          "pts": 6,
+          "raw": {
+            "#": "6.",
+            "Tým": "HT Mníšek pod Brdy",
+            "Z": "12",
+            "V": "3",
+            "R": "0",
+            "P": "9",
+            "Skóre": "52:103",
+            "B": "6",
+            "+/-": "-9"
+          }
+        },
+        {
+          "rank": 7,
+          "team": "HC Lány",
+          "gp": 12,
+          "w": 1,
+          "d": 0,
+          "l": 11,
+          "gf": 46,
+          "ga": 75,
+          "pts": 2,
+          "raw": {
+            "#": "7.",
+            "Tým": "HC Lány",
+            "Z": "12",
+            "V": "1",
+            "R": "0",
+            "P": "11",
+            "Skóre": "46:75",
+            "B": "2",
+            "+/-": "-15"
+          }
+        }
+      ],
       "scoring": [
         {
           "rank": null,
@@ -290,7 +445,8 @@
       "goalies": null,
       "roster": null,
       "trainings": null,
-      "extraTables": []
+      "extraTables": [],
+      "standingsNote": "Meziokresní přebor mužů – skupina A, konečná tabulka základní části podle vysledky.lidovky.cz (archiv web.archive.org: https://web.archive.org/web/20160820054720/http://vysledky.lidovky.cz/soutez.php?id_soutez=8240); shodně eliteprospects.com. Pak zápasy o umístění (viz umístění)."
     },
     {
       "id": "b",
@@ -670,7 +826,134 @@
           "rawResult": "0 : 5 kont."
         }
       ],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC Ovce",
+          "gp": 25,
+          "w": 17,
+          "d": 2,
+          "l": 6,
+          "gf": 153,
+          "ga": 88,
+          "pts": 36,
+          "raw": {
+            "Pořadí": "1",
+            "Tým": "HC Ovce",
+            "Zápasy": "25",
+            "Výhry": "17",
+            "Remízy": "2",
+            "Prohry": "6",
+            "Body": "36",
+            "Skóre": "153 : 88"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "HC SKI Čnes",
+          "gp": 25,
+          "w": 15,
+          "d": 1,
+          "l": 9,
+          "gf": 137,
+          "ga": 108,
+          "pts": 31,
+          "raw": {
+            "Pořadí": "2",
+            "Tým": "HC SKI-ČNES",
+            "Zápasy": "25",
+            "Výhry": "15",
+            "Remízy": "1",
+            "Prohry": "9",
+            "Body": "31",
+            "Skóre": "137 : 108"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "HC Blue-Středokluky",
+          "gp": 25,
+          "w": 13,
+          "d": 3,
+          "l": 9,
+          "gf": 150,
+          "ga": 95,
+          "pts": 29,
+          "raw": {
+            "Pořadí": "3",
+            "Tým": "HC Blue-Středokluky",
+            "Zápasy": "25",
+            "Výhry": "13",
+            "Remízy": "3",
+            "Prohry": "9",
+            "Body": "29",
+            "Skóre": "150 : 95"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HC Super-Bazar",
+          "gp": 25,
+          "w": 14,
+          "d": 1,
+          "l": 10,
+          "gf": 140,
+          "ga": 88,
+          "pts": 29,
+          "raw": {
+            "Pořadí": "4",
+            "Tým": "HC SUPER-BAZAR",
+            "Zápasy": "25",
+            "Výhry": "14",
+            "Remízy": "1",
+            "Prohry": "10",
+            "Body": "29",
+            "Skóre": "140 : 88"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "HC Lány B",
+          "gp": 25,
+          "w": 11,
+          "d": 1,
+          "l": 13,
+          "gf": 116,
+          "ga": 95,
+          "pts": 23,
+          "raw": {
+            "Pořadí": "5",
+            "Tým": "HC Lány B",
+            "Zápasy": "25",
+            "Výhry": "11",
+            "Remízy": "1",
+            "Prohry": "13",
+            "Body": "23",
+            "Skóre": "116 : 95"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "HC Rowing",
+          "gp": 25,
+          "w": 1,
+          "d": 0,
+          "l": 24,
+          "gf": 39,
+          "ga": 261,
+          "pts": 2,
+          "raw": {
+            "Pořadí": "6",
+            "Tým": "HC ROWING",
+            "Zápasy": "25",
+            "Výhry": "1",
+            "Remízy": "0",
+            "Prohry": "24",
+            "Body": "2",
+            "Skóre": "39 : 261"
+          }
+        }
+      ],
       "scoring": [
         {
           "rank": null,
@@ -1217,7 +1500,8 @@
         }
       ],
       "trainings": null,
-      "extraTables": []
+      "extraTables": [],
+      "standingsNote": "Konečná tabulka AMHL Slaný 2014 (sezóna 2013/14) z webu soutěže amhl.info (archiv web.archive.org z 21. 8. 2014, po posledním zápase 4. 5. 2014: https://web.archive.org/web/20140821132809/http://amhl.info/amhl.php?idsezony=14). Play-off se nehrálo."
     }
   ]
 }

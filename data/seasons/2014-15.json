@@ -266,12 +266,234 @@
           "rawResult": ""
         }
       ],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC Spartak Žebrák",
+          "gp": 18,
+          "w": 14,
+          "d": 1,
+          "l": 3,
+          "gf": 137,
+          "ga": 70,
+          "pts": 29,
+          "raw": {
+            "#": "1.",
+            "Tým": "HC Spartak Žebrák",
+            "Z": "18",
+            "V": "14",
+            "R": "1",
+            "P": "3",
+            "Skóre": "137:70",
+            "B": "29",
+            "+/-": "16"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "TJ Sokol Solopisky",
+          "gp": 18,
+          "w": 13,
+          "d": 1,
+          "l": 4,
+          "gf": 121,
+          "ga": 79,
+          "pts": 27,
+          "raw": {
+            "#": "2.",
+            "Tým": "TJ Sokol Solopisky",
+            "Z": "18",
+            "V": "13",
+            "R": "1",
+            "P": "4",
+            "Skóre": "121:79",
+            "B": "27",
+            "+/-": "13"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "TJ Slavoj Obecnice",
+          "gp": 18,
+          "w": 12,
+          "d": 2,
+          "l": 4,
+          "gf": 79,
+          "ga": 53,
+          "pts": 26,
+          "raw": {
+            "#": "3.",
+            "Tým": "TJ Slavoj Obecnice",
+            "Z": "18",
+            "V": "12",
+            "R": "2",
+            "P": "4",
+            "Skóre": "79:53",
+            "B": "26",
+            "+/-": "11"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HK Příbram 99",
+          "gp": 18,
+          "w": 12,
+          "d": 1,
+          "l": 5,
+          "gf": 104,
+          "ga": 79,
+          "pts": 25,
+          "raw": {
+            "#": "4.",
+            "Tým": "HK Příbram 99",
+            "Z": "18",
+            "V": "12",
+            "R": "1",
+            "P": "5",
+            "Skóre": "104:79",
+            "B": "25",
+            "+/-": "10"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "SK Černošice B",
+          "gp": 18,
+          "w": 12,
+          "d": 0,
+          "l": 6,
+          "gf": 128,
+          "ga": 80,
+          "pts": 24,
+          "raw": {
+            "#": "5.",
+            "Tým": "SK Černošice B",
+            "Z": "18",
+            "V": "12",
+            "R": "0",
+            "P": "6",
+            "Skóre": "128:80",
+            "B": "24",
+            "+/-": "9"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "HC Důl Kladno",
+          "gp": 18,
+          "w": 7,
+          "d": 0,
+          "l": 11,
+          "gf": 83,
+          "ga": 81,
+          "pts": 14,
+          "raw": {
+            "#": "6.",
+            "Tým": "HC Důl Kladno",
+            "Z": "18",
+            "V": "7",
+            "R": "0",
+            "P": "11",
+            "Skóre": "83:81",
+            "B": "14",
+            "+/-": "-6"
+          }
+        },
+        {
+          "rank": 7,
+          "team": "HT Mníšek pod Brdy",
+          "gp": 18,
+          "w": 5,
+          "d": 0,
+          "l": 13,
+          "gf": 101,
+          "ga": 151,
+          "pts": 10,
+          "raw": {
+            "#": "7.",
+            "Tým": "HT Mníšek pod Brdy",
+            "Z": "18",
+            "V": "5",
+            "R": "0",
+            "P": "13",
+            "Skóre": "101:151",
+            "B": "10",
+            "+/-": "-12"
+          }
+        },
+        {
+          "rank": 8,
+          "team": "HC Lány",
+          "gp": 18,
+          "w": 5,
+          "d": 0,
+          "l": 13,
+          "gf": 63,
+          "ga": 116,
+          "pts": 10,
+          "raw": {
+            "#": "8.",
+            "Tým": "HC Lány",
+            "Z": "18",
+            "V": "5",
+            "R": "0",
+            "P": "13",
+            "Skóre": "63:116",
+            "B": "10",
+            "+/-": "-12"
+          }
+        },
+        {
+          "rank": 9,
+          "team": "TJ Sokol Cerhovice",
+          "gp": 18,
+          "w": 4,
+          "d": 1,
+          "l": 13,
+          "gf": 85,
+          "ga": 109,
+          "pts": 9,
+          "raw": {
+            "#": "9.",
+            "Tým": "TJ Sokol Cerhovice",
+            "Z": "18",
+            "V": "4",
+            "R": "1",
+            "P": "13",
+            "Skóre": "85:109",
+            "B": "9",
+            "+/-": "-14"
+          }
+        },
+        {
+          "rank": 10,
+          "team": "SK Viktorie 1935 N. Strašecí",
+          "gp": 18,
+          "w": 3,
+          "d": 0,
+          "l": 15,
+          "gf": 67,
+          "ga": 150,
+          "pts": 6,
+          "raw": {
+            "#": "10.",
+            "Tým": "SK Viktorie 1935 N. Strašecí",
+            "Z": "18",
+            "V": "3",
+            "R": "0",
+            "P": "15",
+            "Skóre": "67:150",
+            "B": "6",
+            "+/-": "-18"
+          }
+        }
+      ],
       "scoring": null,
       "goalies": null,
       "roster": null,
       "trainings": null,
-      "extraTables": []
+      "extraTables": [],
+      "standingsNote": "Meziokresní přebor mužů 2014/15, konečná tabulka podle vysledky.lidovky.cz / vysledky.com (http://vysledky.com/soutez2.php?id_soutez=9429); shodně eliteprospects.com."
     },
     {
       "id": "b",
@@ -500,7 +722,134 @@
           "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-rowing-4-4.html"
         }
       ],
-      "standings": null,
+      "standings": [
+        {
+          "rank": 1,
+          "team": "HC Ovce",
+          "gp": 15,
+          "w": 12,
+          "d": 0,
+          "l": 3,
+          "gf": 86,
+          "ga": 34,
+          "pts": 24,
+          "raw": {
+            "POŘADÍ": "1.",
+            "TÝM": "HC Ovce",
+            "ZÁPASY": "15",
+            "VÝHRY": "12",
+            "REMÍZY": "0",
+            "PROHRY": "3",
+            "BODY": "24",
+            "SKÓRE": "86 : 34"
+          }
+        },
+        {
+          "rank": 2,
+          "team": "SKI Čnes",
+          "gp": 15,
+          "w": 11,
+          "d": 0,
+          "l": 4,
+          "gf": 81,
+          "ga": 55,
+          "pts": 22,
+          "raw": {
+            "POŘADÍ": "2.",
+            "TÝM": "SKI Čnes",
+            "ZÁPASY": "15",
+            "VÝHRY": "11",
+            "REMÍZY": "0",
+            "PROHRY": "4",
+            "BODY": "22",
+            "SKÓRE": "81 : 55"
+          }
+        },
+        {
+          "rank": 3,
+          "team": "SK Velc Žilina",
+          "gp": 15,
+          "w": 10,
+          "d": 0,
+          "l": 5,
+          "gf": 91,
+          "ga": 50,
+          "pts": 20,
+          "raw": {
+            "POŘADÍ": "3.",
+            "TÝM": "SK Velc Žilina",
+            "ZÁPASY": "15",
+            "VÝHRY": "10",
+            "REMÍZY": "0",
+            "PROHRY": "5",
+            "BODY": "20",
+            "SKÓRE": "91 : 50"
+          }
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány B",
+          "gp": 15,
+          "w": 6,
+          "d": 1,
+          "l": 8,
+          "gf": 72,
+          "ga": 76,
+          "pts": 13,
+          "raw": {
+            "POŘADÍ": "4.",
+            "TÝM": "HC Lány B",
+            "ZÁPASY": "15",
+            "VÝHRY": "6",
+            "REMÍZY": "1",
+            "PROHRY": "8",
+            "BODY": "13",
+            "SKÓRE": "72 : 76"
+          }
+        },
+        {
+          "rank": 5,
+          "team": "Blue Středokluky",
+          "gp": 15,
+          "w": 4,
+          "d": 0,
+          "l": 11,
+          "gf": 43,
+          "ga": 86,
+          "pts": 8,
+          "raw": {
+            "POŘADÍ": "5.",
+            "TÝM": "Blue Středokluky",
+            "ZÁPASY": "15",
+            "VÝHRY": "4",
+            "REMÍZY": "0",
+            "PROHRY": "11",
+            "BODY": "8",
+            "SKÓRE": "43 : 86"
+          }
+        },
+        {
+          "rank": 6,
+          "team": "HC Rowing",
+          "gp": 15,
+          "w": 1,
+          "d": 1,
+          "l": 13,
+          "gf": 34,
+          "ga": 102,
+          "pts": 3,
+          "raw": {
+            "POŘADÍ": "6.",
+            "TÝM": "HC Rowing",
+            "ZÁPASY": "15",
+            "VÝHRY": "1",
+            "REMÍZY": "1",
+            "PROHRY": "13",
+            "BODY": "3",
+            "SKÓRE": "34 : 102"
+          }
+        }
+      ],
       "scoring": [
         {
           "rank": 1,
@@ -830,7 +1179,8 @@
       "goalies": null,
       "roster": null,
       "trainings": null,
-      "extraTables": []
+      "extraTables": [],
+      "standingsNote": "Tabulka AMHL Slaný „TABULKA 2015“ (sezóna 2014/15) z webu soutěže (https://amhl.estranky.cz/clanky/tabulka-2015.html)."
     }
   ]
 }
