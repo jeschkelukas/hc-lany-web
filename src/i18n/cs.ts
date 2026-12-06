@@ -353,7 +353,7 @@ export const cs = {
     playlists: "Playlisty",
     video: "Video",
     ytEmpty: "Videa najdete na",
-    instagramText: "Fotky a krátká videa ze zápasů a z kabiny průběžně na Instagramu klubu.",
+    instagramText: "Fotky a infografiky k výsledkům odehraných zápasů a pozvánky na ty nadcházející průběžně na Instagramu klubu.",
     featured: "Nejnovější fotky",
     featuredText: (n: number) => `${n} vybraných fotek přímo tady na webu, celé album s dalšími fotkami a videi na Rajčeti.`,
     featuredPhotos: (n: number) => `Fotky na webu (${n})`,

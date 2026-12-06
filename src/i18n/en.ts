@@ -357,7 +357,7 @@ export const en: Dict = {
     playlists: "Playlists",
     video: "Video",
     ytEmpty: "The videos are on",
-    instagramText: "Photos and short videos from the games and the locker room on the club's Instagram.",
+    instagramText: "Photos and infographics with game results and previews of upcoming games on the club's Instagram.",
     featured: "Latest photos",
     featuredText: (n: number) => `${n} selected photos right here on the website, the full album with more photos and videos on Rajče.`,
     featuredPhotos: (n: number) => `Photos on this site (${n})`,
