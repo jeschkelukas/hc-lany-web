@@ -22,8 +22,8 @@ automation and keeps its rules:
 ## How it runs (GitHub Actions + Cloudflare Pages)
 
 ```
-cron-job.org (every 15 min) ──workflow_dispatch──▶ GitHub Actions "Update data" (.github/workflows/update.yml)
-   (+ backup schedule :40)                           1. gate: public GameStats schedule vs. committed snapshot
+GitHub schedule (every 15 min, :02 :17 :32 :47) ─▶ GitHub Actions "Update data" (.github/workflows/update.yml)
+   (+ optional cron-job.org)                        1. gate: public GameStats schedule vs. committed snapshot
                                                      2. only when needed: npm run data:update (guards)
                                                      3. only when the data really changed: commit to main
                                                         (github-actions[bot], git pull --rebase, push)

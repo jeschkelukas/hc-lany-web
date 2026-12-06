@@ -5,10 +5,10 @@ name: Update data
 # token here. Everything comes from public pages: no login, no secrets.
 on:
   schedule:
-    # Backup only: GitHub runs schedules best effort (often late). The regular runs every 15 minutes
-    # (:02, :17, :32, :47) are started by cron-job.org through workflow_dispatch (README "Automation");
-    # :40 keeps the backup clear of them.
-    - cron: "40 * * * *"
+    # Every 15 minutes. GitHub runs schedules best effort (sometimes 5–20 minutes late, rarely
+    # skipped); for exact timing cron-job.org can additionally start the same runs through
+    # workflow_dispatch (docs/architecture.md "Automation"). The gate makes extra runs cheap.
+    - cron: "2,17,32,47 * * * *"
   workflow_dispatch:
     inputs:
       refresh_games:
