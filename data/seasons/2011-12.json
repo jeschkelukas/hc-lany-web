@@ -864,13 +864,7 @@
       ],
       "trainings": null,
       "extraTables": [],
-      "attachments": [
-        {
-          "title": "Vyhodnocení sezóny - prezentace",
-          "file": "/dokumenty/archiv/2011-12/134-hc-lany-a-prezentace.pps",
-          "bytes": 2548224
-        }
-      ]
+      "attachments": []
     },
     {
       "id": "b",
@@ -1485,18 +1479,7 @@
       "roster": null,
       "trainings": null,
       "extraTables": [],
-      "attachments": [
-        {
-          "title": "Soupiska hráčů",
-          "file": "/dokumenty/archiv/2011-12/103-soupiska-hc-lany-b-2011-2012.pdf",
-          "bytes": 7290064
-        },
-        {
-          "title": "Vyhodnocení sezóny - prezentace",
-          "file": "/dokumenty/archiv/2011-12/136-hc-lany-b.pps",
-          "bytes": 2228224
-        }
-      ]
+      "attachments": []
     },
     {
       "id": "dorost",
@@ -1871,13 +1854,7 @@
       "trainings": null,
       "extraTables": [],
       "notes": "### Rozpis tréninků\n\n**AUTOBUS ODJÍŽDÍ VŽDY V 8:00 HODIN Z AUTOBUSOVÉ ZASTÁVKY V LÁNECH NA NÁMĚSTÍ.**\n\n15.1.2012 od 9:15 hod. - ZS RAKOVNÍK\n\n29.1.2012 od 9:15 hod. - ZS RAKOVNÍK\n\n4.12.2011 od 9:15 hod. - ZS RAKOVNÍK\n\n18.12.2011 od 9:15 hod. - ZS RAKOVNÍK\n\n6.11.2011 od 9:15 hod. - ZS RAKOVNÍK\n\n13.11.2011 od 9:15 hod. - ZS RAKOVNÍK\n\n20.11.2011 od 9:15 hod. - ZS RAKOVNÍK\n\n27.11.2011 od 9:15 hod. - ZS RAKOVNÍK\n\n30.10.2011 od 9:15 hod. - ZS RAKOVNÍK",
-      "attachments": [
-        {
-          "title": "Vyhodnocení sezóny - prezentace",
-          "file": "/dokumenty/archiv/2011-12/118-hc-lany-dorost.pps",
-          "bytes": 1682944
-        }
-      ]
+      "attachments": []
     }
   ],
   "tournaments": [

@@ -5,7 +5,7 @@ import { find, findAll, text } from "./lib/html.mjs";
 import { toMarkdown } from "./lib/markdown.mjs";
 import { parseReport } from "./lib/report.mjs";
 import { saveImage, saveFile, bestImageUrl } from "./lib/images.mjs";
-import { SITE, ROOT, writeText, report, slugFromUrl, slugify, parseCzDate, yq } from "./lib/util.mjs";
+import { SITE, ROOT, writeText, report, slugFromUrl, slugify, parseCzDate, yq, isPrivateFile } from "./lib/util.mjs";
 import { rm, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -151,6 +151,7 @@ export async function migrateNews(seasonLinks) {
     const fileMap = new Map();
     for (const l of linksIn(page.area, it.url)) {
       if (!isFile(l.href) || fileMap.has(l.href)) continue;
+      if (isPrivateFile(l.href)) { report.add("Novinky – přílohy", `${slug}: ${l.href} se nezveřejňuje (osobní údaje).`); continue; }
       const name = decodeURIComponent(l.href.split("/").pop());
       const ext = (/\.[a-z0-9]+$/i.exec(name)?.[0] || "").toLowerCase();
       const local = `/dokumenty/clanky/${slug}/${slugify(name.replace(/\.[^.]+$/, ""))}${ext}`;

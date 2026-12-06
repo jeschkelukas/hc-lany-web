@@ -6,7 +6,7 @@ import { readPage, linksIn, isFile, canon } from "./crawl.mjs";
 import { parse, find, findAll, text, absUrl } from "./lib/html.mjs";
 import { toMarkdown } from "./lib/markdown.mjs";
 import { saveImage, saveFile, bestImageUrl } from "./lib/images.mjs";
-import { SITE, ROOT, writeJson, writeText, report, slugify, parseCzDate } from "./lib/util.mjs";
+import { SITE, ROOT, writeJson, writeText, report, slugify, parseCzDate, isPrivateFile } from "./lib/util.mjs";
 
 // Local copies next to this repository (old widgets repo and the project brief); override with env.
 const VYBOR_EMBED = process.env.MIGRATE_VYBOR_EMBED ?? join(ROOT, "../hc-lany/embeds/vybor.html");
@@ -100,7 +100,7 @@ async function documents() {
     for (const l of ls) {
       if (!isFile(l.href) && !/\.(pdf|docx?|xlsx?|pps|ppt|zip|jpg)$/i.test(l.href)) continue;
       const item = await downloadDoc(l, "dokumenty", used, group);
-      if (item) items.push(item);
+      if (item && !item.withheld) items.push(item);
     }
   }
   // The rules are split into parts: group them ("PRAVIDLA LEDNÍHO HOKEJE 2010 - 2014 - ČÁST 1").
@@ -130,6 +130,10 @@ function blockList(area) {
 }
 
 async function downloadDoc(l, dir, used, group, note) {
+  if (isPrivateFile(l.href)) {
+    report.add(`Klub – ${dir.startsWith("dokumenty/zapisy") ? "zápisy" : "dokumenty"}`, `Soubor „${l.text}“ ${l.href} se nezveřejňuje (osobní údaje).`);
+    return { title: l.text.replace(/\s+/g, " ").trim(), withheld: true };
+  }
   const name = decodeURIComponent(l.href.split("/").pop().split("?")[0]);
   const ext = (/\.[a-z0-9]+$/i.exec(name)?.[0] || ".pdf").toLowerCase();
   let base = slugify(l.text || name.replace(/\.[^.]+$/, "")).slice(0, 60) || slugify(name.replace(/\.[^.]+$/, ""));
@@ -175,7 +179,7 @@ async function minutes() {
       const it = await downloadDoc(l, "dokumenty/zapisy", used, null);
       // Season from the meeting date (July–June); the page headings are not reliable.
       const ssn = seasonFromDate(date) || seasonOf.get(l.node);
-      if (it) items.push({ date, title: it.title, file: it.file, sourceUrl: canon(l.href), ...(ssn ? { season: ssn } : {}) });
+      if (it) items.push({ date, title: it.title, ...(it.withheld ? { withheld: true } : { file: it.file }), sourceUrl: canon(l.href), ...(ssn ? { season: ssn } : {}) });
     } else if (/\/clanky\//.test(l.href) && !/zapisy-ze-schuzi/.test(l.href) && l.href.startsWith(SITE)) {
       const sub = await readPage(l.href);
       if (!sub.ok || !sub.area) {
@@ -188,10 +192,11 @@ async function minutes() {
       const it = { date: date || dateFromText(sub.title) || dateFromText(text(sub.area).slice(0, 200)), title: sub.title || l.text, sourceUrl: canon(l.href) };
       if (files.length) {
         const f = await downloadDoc(files[0], "dokumenty/zapisy", used, null);
-        if (f) it.file = f.file;
+        if (f?.withheld) it.withheld = true;
+        else if (f) it.file = f.file;
         for (const extra of files.slice(1)) {
           const f2 = await downloadDoc(extra, "dokumenty/zapisy", used, null);
-          if (f2) items.push({ date: it.date, title: f2.title, file: f2.file, sourceUrl: canon(l.href) });
+          if (f2 && !f2.withheld) items.push({ date: it.date, title: f2.title, file: f2.file, sourceUrl: canon(l.href) });
         }
       }
       if (body && body.replace(/\[[^\]]*\]\([^)]*\)/g, "").trim().length > 40) it.body = body;

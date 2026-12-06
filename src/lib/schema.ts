@@ -190,6 +190,7 @@ export interface MinutesItem {
   date: string | null; // date of the meeting
   title: string;
   file?: string; // PDF under public/ if the minutes are a document
+  withheld?: boolean; // the document carries personal data and is not published
   body?: string; // markdown if the minutes are text
   sourceUrl: string;
 }

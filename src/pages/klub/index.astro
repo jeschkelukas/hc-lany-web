@@ -112,7 +112,9 @@ const toc = [
             <ul class="doc-list">
               {y.items.map((m) => (
                 <li>
-                  {m.file ? (
+                  {m.withheld ? (
+                    <div class="doc doc--withheld"><Icon name="file" size={22} /><span class="doc__title">{m.title}</span><span class="hl-muted doc__meta">{m.date ? formatDateLong(m.date) : ""} · nezveřejněno (osobní údaje)</span></div>
+                  ) : m.file ? (
                     <a class="doc" href={m.file} download><Icon name="file" size={22} /><span class="doc__title">{m.title}</span><span class="hl-muted doc__meta">{m.date ? formatDateLong(m.date) : ""}</span></a>
                   ) : (
                     <details class="minutes">
@@ -203,6 +205,8 @@ const toc = [
   .doc-list > li { border-bottom: 1px solid var(--line); }
   .doc, .minutes summary { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-2); min-height: 48px; color: var(--ink); text-decoration: none; cursor: pointer; flex-wrap: wrap; }
   .doc:hover .doc__title, .minutes summary:hover .doc__title { text-decoration: underline; }
+  .doc--withheld { cursor: default; color: var(--ink-muted, var(--ink)); }
+  .doc--withheld:hover .doc__title { text-decoration: none; }
   .doc :global(svg) { color: var(--primary); flex: none; }
   .doc__title { flex: 1 1 14rem; min-width: 0; font-weight: 600; }
   .doc__meta { font-size: 14px; }

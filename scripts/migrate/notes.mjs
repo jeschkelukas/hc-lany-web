@@ -3,7 +3,7 @@
 import { report } from "./lib/util.mjs";
 
 const SEC = "Umístění 2011/12–2019/20 – rešerše (zapsáno do data/manual/placements.json)";
-const PPS = "Prezentace .pps (nepřevedeno, LibreOffice není k dispozici)";
+const PPS = "Prezentace .pps (nezveřejněno: osobní údaje)";
 
 export function addResearchNotes() {
   const found = [
@@ -33,5 +33,5 @@ export function addResearchNotes() {
     "2011-12 dorost: https://hclany.estranky.cz/file/118/hc-lany---dorost.pps",
     "2012-13 dorost: https://hclany.estranky.cz/file/159/hc-lany---dorost-2012_2013.pps",
   ];
-  for (const l of pps) report.add(PPS, `${l} – vyhodnocení sezóny; soubor stažen do public/dokumenty/archiv/<sezóna>/, obsah (možná i umístění) nečten.`);
+  for (const l of pps) report.add(PPS, `${l} – vyhodnocení sezóny; tabulky z ní přepsané do data/manual/placements.json (2009/10 B, 2011/12 A a B) a do článku o dorostu 2012/13; soubor se kvůli datům narození nezveřejňuje.`);
 }

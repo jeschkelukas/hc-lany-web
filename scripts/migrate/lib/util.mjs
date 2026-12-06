@@ -6,6 +6,12 @@ import { fileURLToPath } from "node:url";
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 export const SITE = "https://hclany.estranky.cz";
 
+// Files of the old website that carry personal data: birth dates on the rosters and in the season
+// presentations (.pps), a birthday with its date in one set of minutes. They are never downloaded
+// or published; their hockey content (tables, placements) lives in the data instead.
+const PRIVATE_FILES = [/soupisk/i, /\.pps$/i, /\/file\/239\/zapis-c\.02_2020\.pdf$/i];
+export const isPrivateFile = (url) => PRIVATE_FILES.some((r) => r.test(decodeURIComponent(String(url).split("?")[0])));
+
 export const slugify = (s) =>
   (s || "")
     .normalize("NFD")

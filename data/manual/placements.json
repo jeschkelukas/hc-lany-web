@@ -98,6 +98,20 @@
       "competition": "Meziokresní přebor mužů",
       "stages": [
         {
+          "stage": "základní část",
+          "place": 4,
+          "teams": 7,
+          "gp": 12,
+          "w": 6,
+          "d": 1,
+          "l": 5,
+          "gf": 62,
+          "ga": 47,
+          "pts": 13,
+          "source": "https://hclany.estranky.cz/file/134/hc-lany-a-prezentace.pps",
+          "note": "Z prezentace „Vyhodnocení sezóny“ HC Lány A. Prezentace se kvůli osobním údajům nezveřejňuje."
+        },
+        {
           "stage": "konečné pořadí",
           "place": 5,
           "approx": true,
@@ -117,7 +131,14 @@
           "teams": 7,
           "approx": true,
           "source": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-blue-stredokluky--1-5.html",
-          "note": "Z textu po posledním utkání základní části (5. 2. 2012, prohra 1:5 se Středokluky): „Tato prohra nám přisoudila poslední příčku ve vyrovnané tabulce.“ Počet týmů (7) podle rozpisu B-mužstva; tabulka na webu není."
+          "note": "Z textu po posledním utkání základní části (5. 2. 2012, prohra 1:5 se Středokluky): „Tato prohra nám přisoudila poslední příčku ve vyrovnané tabulce.“ Počet týmů (7) podle rozpisu B-mužstva; tabulka na webu není. Bilance z prezentace „Vyhodnocení sezóny“ HC Lány B.",
+          "gp": 12,
+          "w": 3,
+          "d": 1,
+          "l": 8,
+          "gf": 41,
+          "ga": 74,
+          "pts": 7
         },
         {
           "stage": "play-off",
@@ -140,6 +161,27 @@
           "approx": true,
           "source": "https://hclany.estranky.cz/clanky/dorostenci/iv.-turnaj-mop-dorostu.html",
           "note": "Z textu článku o posledním (IV.) turnaji 18. 2. 2012: „…všem hráčům, kteří se podíleli na získání prvního místa v této dorostenecké soutěži“. Soupeři Spartak Žebrák a 1. LHC Kralovice; konečná tabulka na webu není. Zápis výborové schůze 20. 2. 2012 (https://hclany.estranky.cz/file/120/zapis-c.12_11.pdf): „Tímto vítězstvím jsme se stali meziokresním přeborníkem.“"
+        }
+      ]
+    },
+    {
+      "seasonId": "2009-10",
+      "competitionId": "b",
+      "competition": "AMHL Slaný",
+      "stages": [
+        {
+          "stage": "základní část",
+          "place": 5,
+          "teams": 8,
+          "gp": 21,
+          "w": 8,
+          "d": 4,
+          "l": 9,
+          "gf": 65,
+          "ga": 64,
+          "pts": 20,
+          "source": "https://hclany.estranky.cz/file/53/hc-lany----b---prezentace.pps",
+          "note": "Z prezentace „Vyhodnocení sezóny“ HC Lány B (snímek Konečné umístění v základní části AMHL). Prezentace se kvůli osobním údajům nezveřejňuje."
         }
       ]
     }

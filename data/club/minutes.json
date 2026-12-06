@@ -37,9 +37,9 @@
   {
     "date": "2019-11-06",
     "title": "ZÁPIS č. 2 ze dne 6.11.2019",
-    "file": "/dokumenty/zapisy/zapis-c-2-ze-dne-6-11-2019.pdf",
     "sourceUrl": "https://hclany.estranky.cz/file/239/zapis-c.02_2020.pdf",
-    "season": "2019-20"
+    "season": "2019-20",
+    "withheld": true
   },
   {
     "date": "2019-12-11",

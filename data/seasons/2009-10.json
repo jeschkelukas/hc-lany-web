@@ -637,18 +637,7 @@
       "roster": null,
       "trainings": null,
       "extraTables": [],
-      "attachments": [
-        {
-          "title": "Soupiska hráčů",
-          "file": "/dokumenty/archiv/2009-10/44-soupiska.pdf",
-          "bytes": 4267898
-        },
-        {
-          "title": "Shrnutí sezóny 2009/2010 - prezentace",
-          "file": "/dokumenty/archiv/2009-10/51-hc-lany-a.pps",
-          "bytes": 2053632
-        }
-      ]
+      "attachments": []
     },
     {
       "id": "b",
@@ -1466,16 +1455,6 @@
         }
       ],
       "attachments": [
-        {
-          "title": "Soupiska hráčů",
-          "file": "/dokumenty/archiv/2009-10/47-soupiskam.pdf",
-          "bytes": 3119209
-        },
-        {
-          "title": "Shrnutí sezóny 2009/2010 - prezentace",
-          "file": "/dokumenty/archiv/2009-10/53-hc-lany-b-prezentace.pps",
-          "bytes": 4115968
-        },
         {
           "title": "průběžné umístění",
           "url": "http://www.amhl.info/amhl.php?idsezony=10"
@@ -2470,11 +2449,6 @@
         }
       ],
       "attachments": [
-        {
-          "title": "Shrnutí sezóny 2009/2010 - prezentace",
-          "file": "/dokumenty/archiv/2009-10/52-prezentace1.pps",
-          "bytes": 4843520
-        },
         {
           "title": "Balog David",
           "url": "http://hclanyzaci.rajce.idnes.cz/portrety/#IMG_5346.jpg"

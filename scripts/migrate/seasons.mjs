@@ -4,7 +4,7 @@ import { readPage, linksIn, isInternal, isFile, canon } from "./crawl.mjs";
 import { findAll, find, text } from "./lib/html.mjs";
 import { toMarkdown } from "./lib/markdown.mjs";
 import { analyzeTable, norm } from "./lib/tables.mjs";
-import { SITE, ROOT, writeJson, report, slugify, parseCzDate } from "./lib/util.mjs";
+import { SITE, ROOT, writeJson, report, slugify, parseCzDate, isPrivateFile } from "./lib/util.mjs";
 import { saveFile, saveImage, bestImageUrl } from "./lib/images.mjs";
 import { parseSchedule, parseStandings, parseScoring, parseGoalies, parseRoster, parseTrainings, rawTable } from "./seasons-parse.mjs";
 import { isOurTeam } from "./lib/names.mjs";
@@ -188,7 +188,7 @@ async function buildSeason(id, lbl, url) {
     for (const n of [...hubNodes, ...g.nodes]) {
       if (!n.ok) continue;
       ctx.sourceUrl = n.url;
-      for (const f of n.files) attachments.push(await attachment(f, id));
+      for (const f of n.files) { const a = await attachment(f, id); if (a) attachments.push(a); }
       // Result tables published as pictures (e.g. 4th MOP youth tournament 2010/11).
       if (n.page?.area && n !== g.hub) {
         for (const img of findAll(n.page.area, "img")) {
@@ -311,6 +311,10 @@ function stripTables(children) {
 }
 
 async function attachment(f, seasonId) {
+  if (isPrivateFile(f.url)) {
+    report.add("Sezóny – přílohy", `${seasonId}: příloha „${f.title}“ ${f.url} se nezveřejňuje (osobní údaje, např. data narození).`);
+    return null;
+  }
   const name = decodeURIComponent(f.url.split("/").pop());
   const fileId = /\/file\/(\d+)\//.exec(f.url)?.[1];
   const local = `dokumenty/archiv/${seasonId}/${fileId ? fileId + "-" : ""}${slugify(name.replace(/\.[^.]+$/, ""))}${(/\.[a-z0-9]+$/i.exec(name)?.[0] || "").toLowerCase()}`;
@@ -413,7 +417,7 @@ async function buildTournament(link, seasonId) {
   const attachments = [];
   for (const n of flatten(root)) {
     if (!n.ok) continue;
-    for (const f of n.files) attachments.push(await attachment(f, seasonId));
+    for (const f of n.files) { const a = await attachment(f, seasonId); if (a) attachments.push(a); }
     for (const e of n.externals) attachments.push({ title: cap(e.title), url: e.url });
     const txt = pageText(n);
     if (txt && n !== root) texts.push(`### ${cap(n.label || n.title)}\n\n${txt}`);
