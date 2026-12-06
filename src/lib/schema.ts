@@ -114,6 +114,7 @@ export interface ArchiveRosterLine {
   nameRaw: string;
   number: string | null;
   position: string | null;
+  stick?: string | null; // "L" / "P" when the roster had it
 }
 
 export interface ArchiveTraining {

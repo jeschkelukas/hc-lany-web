@@ -268,6 +268,8 @@ export const cs = {
     portrait: (name: string) => `${name}, portrét`,
     season: (s: string) => `Sezóna ${s}`,
     lastSeason: (s: string) => `Naposledy ${s}`,
+    born: (y: number) => `ročník ${y}`,
+    hand: (h: "L" | "R", type: "shoots" | "catches") => `${type === "catches" ? "lapačka" : "hůl"} ${h === "L" ? "levá" : "pravá"}`,
     leagueRank: (n: string | number) => `${n}. v bodování ligy`,
     seasonsIn: (n: number) => `${n} ${n === 1 ? "sezóna" : n < 5 ? "sezóny" : "sezón"} v HC Lány`,
     seasonStats: (s: string) => `Statistiky sezóny ${s}`,

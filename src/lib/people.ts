@@ -15,7 +15,7 @@ const seasonsRaw = Object.entries(files)
   .map(([, m]) => m.default as ArchiveSeason)
   .sort((a, b) => a.id.localeCompare(b.id));
 const externalFiles = import.meta.glob<{ default: unknown }>("../../data/players/external.json", { eager: true });
-const external = (Object.values(externalFiles)[0]?.default ?? {}) as Record<string, { name: string; entries: ExternalRow[]; sources: string[] }>;
+const external = (Object.values(externalFiles)[0]?.default ?? {}) as Record<string, { name: string; born?: number; hand?: "L" | "R"; handType?: "shoots" | "catches"; entries: ExternalRow[]; sources: string[] }>;
 
 const snapshot = snapshotJson as any;
 const CURRENT = "2026-27";
@@ -37,6 +37,11 @@ export interface Person extends PersonRef {
   externalSources: string[];
   positions: string[];
   numbers: string[];
+  /** Birth year only (from public player pages; never the full date). */
+  born: number | null;
+  /** Stick hand (goalies: catching hand), from player pages or the old rosters. */
+  hand: "L" | "R" | null;
+  handType: "shoots" | "catches" | null;
 }
 
 const appearances: { name: string; seasonId: string; competitionId: string; source: string }[] = [];
@@ -58,10 +63,18 @@ const aliasIndex = new Map<string, string>();
 for (const p of identities) for (const a of p.aliases) aliasIndex.set(fold(a), p.slug);
 const slugOfName = (name: string) => aliasIndex.get(fold(name.replace(/\s+/g, " ").trim()));
 
+/** The most frequent stick in the old rosters ("L" / "P" = pravá → "R"). */
+const archiveHand = (sticks: string[]): "L" | "R" | null => {
+  const norm = sticks.map((s) => (/^p|^r/i.test(s) ? "R" : /^l/i.test(s) ? "L" : null)).filter((s): s is "L" | "R" => !!s);
+  if (!norm.length) return null;
+  return norm.filter((s) => s === "L").length >= norm.filter((s) => s === "R").length ? "L" : "R";
+};
+
 export const people: Person[] = identities.map((p) => {
   const career: CareerRow[] = [];
   const positions = new Set<string>();
   const numbers = new Set<string>();
+  const sticks: string[] = [];
   for (const s of seasonsRaw) {
     for (const c of s.competitions) {
       const line = (c.scoring ?? []).find((x) => slugOfName(x.name) === p.slug);
@@ -69,6 +82,7 @@ export const people: Person[] = identities.map((p) => {
       const ro = (c.roster ?? []).find((x) => slugOfName(x.name) === p.slug);
       if (!line && !gk && !ro) continue;
       for (const x of [line, ro]) { if (x?.position) positions.add(x.position); if (x?.number) numbers.add(x.number); }
+      if (ro?.stick) sticks.push(ro.stick);
       if (gk) positions.add("Brankář");
       career.push({
         seasonId: s.id, seasonLabel: seasonLabel(s.id), competitionId: c.id, competition: competitionName(c.league, c.team, s.id), team: c.team,
@@ -83,6 +97,9 @@ export const people: Person[] = identities.map((p) => {
   return {
     slug: p.slug, name: p.name, aliases: p.aliases, gsName: gs?.name ?? null, career,
     external: ext?.entries ?? [], externalSources: ext?.sources ?? [], positions: [...positions], numbers: [...numbers],
+    born: ext?.born ?? null,
+    hand: ext?.hand ?? archiveHand(sticks),
+    handType: ext?.handType ?? (ext?.hand || archiveHand(sticks) ? (positions.has("Brankář") || [...positions].some((x) => /gólman|golman/i.test(x)) ? "catches" : "shoots") : null),
   };
 });
 

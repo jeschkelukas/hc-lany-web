@@ -8,6 +8,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ResultBadge from "../../components/ResultBadge.astro";
 import Icon from "../../components/Icon.astro";
 import SourceLinks from "../../components/SourceLinks.astro";
+import { clubLogo, isNhl } from "../../lib/club-logos";
 import { people, type Person } from "../../lib/people";
 import { currentPlayers, CURRENT_SEASON_ID, CURRENT_SEASON_LABEL, GOALIE, LEAGUE_LABEL, playerGamestatsUrl } from "../../lib/current";
 import { playerPhoto, assetsIn } from "../../lib/images";
@@ -62,7 +63,7 @@ const gameLog = cur?.gameLog ?? [];
         <span class="hl-eyebrow">{[cur ? P.season(CURRENT_SEASON_LABEL) : latest ? P.lastSeason(latest.seasonLabel) : "HC Lány", number != null && `#${number}`].filter(Boolean).join(" · ")}</span>
         <h1 class="hl-profile__name"><span>{first}</span> {last}</h1>
         <p class="hl-profile__meta">
-          {[tx(position), cur?.leagueRank && P.leagueRank(cur.leagueRank), seasonsCount > 0 && P.seasonsIn(seasonsCount)].filter(Boolean).join(" · ")}
+          {[tx(position), person.born && P.born(person.born), person.hand && P.hand(person.hand, person.handType ?? "shoots"), cur?.leagueRank && P.leagueRank(cur.leagueRank), seasonsCount > 0 && P.seasonsIn(seasonsCount)].filter(Boolean).join(" · ")}
         </p>
         {latest && (
           <dl class="hl-profile__stats" aria-label={P.seasonStats(latest.seasonLabel)}>
@@ -113,7 +114,7 @@ const gameLog = cur?.gameLog ?? [];
             <thead><tr><th scope="col" class="hl-l">{P.seasonCol}</th><th scope="col" class="hl-l">{P.club}</th><th scope="col" class="hl-l">{P.competition}</th><th scope="col">{t.table.cols.gp![0]}</th><th scope="col">G</th><th scope="col">A</th><th scope="col">{t.table.pts[0]}</th><th scope="col" class="hl-l">{P.source}</th></tr></thead>
             <tbody>
               {[...person.external].sort((a, b) => b.season.localeCompare(a.season)).map((e) => (
-                <tr><td class="hl-l">{e.season}</td><td class="hl-l">{e.club}</td><td class="hl-l">{tx(e.league)}{e.honours?.map((h) => <span class="honour"><Icon name="trophy" size={14} />{locale === "en" ? h.en : h.cs}</span>)}</td><td>{n(e.gp)}</td><td>{n(e.g)}</td><td>{n(e.a)}</td><td class="hl-strong">{n(e.pts)}</td>
+                <tr class:list={[{ "is-nhl": isNhl(e.league), "has-honour": !!e.honours?.length }]}><td class="hl-l">{e.season}</td><td class="hl-l"><span class="club">{(() => { const logo = clubLogo(e.club); return logo ? <Image src={logo} alt="" width={22} height={22} class="club__logo" /> : <span class="club__logo club__logo--none" aria-hidden="true" />; })()}<span>{e.club}</span></span></td><td class="hl-l">{isNhl(e.league) ? <><span class="nhl-badge">NHL</span>{tx(e.league).replace(/^NHL\s*[–-]?\s*/, "")}</> : tx(e.league)}{e.honours?.map((h) => <span class="honour"><Icon name="trophy" size={14} />{locale === "en" ? h.en : h.cs}</span>)}</td><td>{n(e.gp)}</td><td>{n(e.g)}</td><td>{n(e.a)}</td><td class="hl-strong">{n(e.pts)}</td>
                   <td class="hl-l"><SourceLinks bare urls={[...(e.sources ?? [e.source]), ...(e.honours ?? []).flatMap((h) => h.sources ?? [])]} /></td></tr>
               ))}
             </tbody>
@@ -178,4 +179,12 @@ const gameLog = cur?.gameLog ?? [];
   .log-res { display: inline-flex; gap: var(--space-2); align-items: center; }
   .honour { display: flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--ink); }
   .honour :global(svg) { color: var(--accent); flex: none; }
+  .club { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .club__logo { width: 22px; height: 22px; object-fit: contain; flex: none; }
+  .club__logo--none { display: inline-block; width: 22px; height: 22px; }
+  /* NHL seasons stand out: accent bar, tint and a badge; seasons with a team honour get a softer tint. */
+  .hl-table tr.has-honour td { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+  .hl-table tr.is-nhl td { background: color-mix(in srgb, var(--accent) 18%, transparent); font-weight: 600; }
+  .hl-table tr.is-nhl td:first-child, .hl-table tr.has-honour td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  .nhl-badge { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: var(--radius-sm); background: var(--ink); color: var(--surface); font-family: var(--font-display); font-weight: 800; font-size: 12px; letter-spacing: .04em; vertical-align: 1px; }
 </style>

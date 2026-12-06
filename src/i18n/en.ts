@@ -272,6 +272,8 @@ export const en: Dict = {
     portrait: (name: string) => `${name}, portrait`,
     season: (s: string) => `Season ${s}`,
     lastSeason: (s: string) => `Last played ${s}`,
+    born: (y: number) => `born ${y}`,
+    hand: (h: "L" | "R", type: "shoots" | "catches") => `${type === "catches" ? "catches" : "shoots"} ${h === "L" ? "left" : "right"}`,
     leagueRank: (n: string | number) => `${ordinal(Number(n))} in the league scoring`,
     seasonsIn: (n: number) => `${n} ${n === 1 ? "season" : "seasons"} in HC Lány`,
     seasonStats: (s: string) => `Stats of the ${s} season`,
