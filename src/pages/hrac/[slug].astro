@@ -60,6 +60,13 @@ const seasonBlocks = <T,>(rows: T[], key: (r: T) => string) => {
   });
 };
 const careerRows = seasonBlocks(career, (c) => c.seasonId);
+// Outside-club rows of the same season (e.g. PHM Cup alongside the BNB Cup): shown under the HC Lány
+// season as "souběžně" and badged in the outside-career table.
+const lanySeasons = new Set(career.map((c) => c.seasonLabel));
+const concurrentBySeason = new Map<string, typeof person.external>();
+for (const e of person.external) if (lanySeasons.has(e.season)) concurrentBySeason.set(e.season, [...(concurrentBySeason.get(e.season) ?? []), e]);
+const lastOfSeason = (i: number) => i === careerRows.length - 1 || careerRows[i + 1]!.r.seasonId !== careerRows[i]!.r.seasonId;
+const shortLine = (e: (typeof person.external)[number]) => [e.gp != null ? `${e.gp} ${P.gpShort}` : null, e.g != null || e.a != null ? `${e.g ?? 0}+${e.a ?? 0}` : null].filter(Boolean).join(" · ");
 const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.localeCompare(a.season)), (e) => e.season);
 ---
 <BaseLayout title={person.name} description={P.description(person.name, tx(position), !!cur)}>
@@ -96,16 +103,28 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
                 : <Fragment><th scope="col" title={t.table.cols.gp![1]}>{t.table.cols.gp![0]}</th><th scope="col" title={t.lineup.g[1]}>G</th><th scope="col" title={t.lineup.a[1]}>A</th><th scope="col" title={t.table.pts[1]}>{t.table.pts[0]}</th><th scope="col" title={t.lineup.pim[1]}>{t.lineup.pim[0]}</th></Fragment>}
             </tr></thead>
             <tbody>
-              {careerRows.map(({ r: c, first, cls }) => {
+              {careerRows.map(({ r: c, first, cls }, i) => {
                 const href = archiveHref(c.seasonId);
-                return (
-                  <tr class:list={[{ "hl-ours": c.current }, cls]}>
+                const also = lastOfSeason(i) ? concurrentBySeason.get(c.seasonLabel) ?? [] : [];
+                return (<Fragment>
+                  <tr class:list={[{ "hl-ours": c.current, "has-also": also.length > 0 }, cls]}>
                     <td class="hl-l season-cell">{first ? (href ? <a href={href}>{c.seasonLabel}</a> : c.seasonLabel) : <span class="visually-hidden">{c.seasonLabel}</span>}</td>
                     <td class="hl-l">{tx(c.competition)}{c.team !== "HC Lány" && <span class="hl-dim"> · {c.team.replace("HC Lány ", "")}</span>}</td>
                     {isGoalie ? <Fragment><td>{n(c.goalie?.gp ?? c.gp)}</td><td>{n(c.goalie?.ga)}</td><td>{c.goalie?.gaa == null ? "–" : decimal(c.goalie.gaa)}</td><td>{n(c.pts)}</td></Fragment>
                       : <Fragment><td>{n(c.gp)}</td><td>{n(c.g)}</td><td>{n(c.a)}</td><td class="hl-strong">{n(c.pts)}</td><td>{n(c.pim)}</td></Fragment>}
                   </tr>
-                );
+                  {also.length > 0 && (
+                    <tr class:list={["also", { "season-alt": cls["season-alt"] }]}>
+                      <td class="hl-l"><span class="visually-hidden">{c.seasonLabel}</span></td>
+                      <td class="hl-l" colspan={isGoalie ? 5 : 6}>
+                        <span class="also__label">{P.concurrent}</span>
+                        {also.map((e) => { const logo = clubLogo(e.club); return (
+                          <a class="also__item" href="#jinde">{logo && <Image src={logo} alt="" width={18} height={18} densities={[2, 3]} class="also__logo" />}<b>{e.club}</b><span class="hl-dim"> · {tx(e.league)}{shortLine(e) && ` · ${shortLine(e)}`}</span></a>
+                        ); })}
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>);
               })}
             </tbody>
             {!isGoalie && career.length > 1 && (
@@ -126,7 +145,7 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
             <thead><tr><th scope="col" class="hl-l">{P.seasonCol}</th><th scope="col" class="hl-l">{P.club}</th><th scope="col" class="hl-l">{P.competition}</th><th scope="col">{t.table.cols.gp![0]}</th><th scope="col">G</th><th scope="col">A</th><th scope="col">{t.table.pts[0]}</th><th scope="col" class="hl-l">{P.source}</th></tr></thead>
             <tbody>
               {externalRows.map(({ r: e, first, cls }) => (
-                <tr class:list={[{ "is-nhl": isNhl(e.league), "has-honour": !!e.honours?.length }, cls]}><td class="hl-l season-cell">{first ? e.season : <span class="visually-hidden">{e.season}</span>}</td><td class="hl-l"><span class="club">{(() => { const logo = clubLogo(e.club); return logo ? <Image src={logo} alt="" width={26} height={26} densities={[1.5, 2, 3]} class="club__logo" /> : <span class="club__logo club__logo--none" aria-hidden="true" />; })()}<span>{e.club}</span></span></td><td class="hl-l">{isNhl(e.league) ? <><span class="nhl-badge">NHL</span>{tx(e.league).replace(/^NHL\s*[–-]?\s*/, "")}</> : tx(e.league)}{e.honours?.map((h) => <span class="honour"><Icon name="trophy" size={14} />{locale === "en" ? h.en : h.cs}</span>)}</td><td>{n(e.gp)}</td><td>{n(e.g)}</td><td>{n(e.a)}</td><td class="hl-strong">{n(e.pts)}</td>
+                <tr class:list={[{ "is-nhl": isNhl(e.league), "has-honour": !!e.honours?.length }, cls]}><td class="hl-l season-cell">{first ? e.season : <span class="visually-hidden">{e.season}</span>}</td><td class="hl-l"><span class="club">{(() => { const logo = clubLogo(e.club); return logo ? <Image src={logo} alt="" width={26} height={26} densities={[1.5, 2, 3]} class="club__logo" /> : <span class="club__logo club__logo--none" aria-hidden="true" />; })()}<span>{e.club}</span></span></td><td class="hl-l">{isNhl(e.league) ? <><span class="nhl-badge">NHL</span>{tx(e.league).replace(/^NHL\s*[–-]?\s*/, "")}</> : tx(e.league)}{lanySeasons.has(e.season) && <span class="also-badge">{P.concurrentBadge}</span>}{e.honours?.map((h) => <span class="honour"><Icon name="trophy" size={14} />{locale === "en" ? h.en : h.cs}</span>)}</td><td>{n(e.gp)}</td><td>{n(e.g)}</td><td>{n(e.a)}</td><td class="hl-strong">{n(e.pts)}</td>
                   <td class="hl-l"><SourceLinks bare urls={[...(e.sources ?? [e.source]), ...(e.honours ?? []).flatMap((h) => h.sources ?? [])]} /></td></tr>
               ))}
             </tbody>
@@ -202,4 +221,11 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
   .hl-table tr.is-nhl:not(.hl-ours) td { background: color-mix(in srgb, var(--accent) 18%, transparent); font-weight: 600; }
   .hl-table tr.is-nhl td:first-child, .hl-table tr.has-honour td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
   .nhl-badge { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: var(--radius-sm); background: var(--ink); color: var(--surface); font-family: var(--font-display); font-weight: 800; font-size: 12px; letter-spacing: .04em; vertical-align: 1px; }
+  .hl-table tr.has-also td { border-bottom: 0; }
+  .hl-table tr.also td { padding-top: 0; font-size: 14px; }
+  .also__label { margin-right: var(--space-2); color: var(--ink-muted); font-size: 13px; }
+  .also__item { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--space-3); color: var(--ink); text-decoration: none; }
+  .also__item:hover b { text-decoration: underline; }
+  .also__logo { width: 18px; height: 18px; object-fit: contain; }
+  .also-badge { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--line-strong, var(--line)); color: var(--ink-muted); font-size: 12px; font-weight: 600; white-space: nowrap; vertical-align: 1px; }
 </style>
