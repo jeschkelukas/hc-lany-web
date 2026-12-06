@@ -76,7 +76,7 @@ const context: Record<string, string> = {
   .hl-header :global(.hl-header__social) { display: none; }
   .hl-drawer__social { display: flex; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-4); color: var(--on-band-muted); font-size: 14px; }
   .hl-drawer .hl-drawer__social :global(a) { font-family: var(--font-text); font-size: 16px; font-weight: 600; text-transform: none; padding: 0; border: 0; color: var(--on-band); }
-  @media (min-width: 1200px) { .hl-header :global(.hl-header__social) { display: flex; } }
+  @media (min-width: 1320px) { .hl-header :global(.hl-header__social) { display: flex; } }
   .hl-header__theme :global(.theme__text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .hl-header__theme :global(.theme button) { min-height: 32px; min-width: 32px; padding: 0 6px; }
   .hl-menu-btn { display: inline-flex; margin-left: auto; min-height: 44px; padding: 0 var(--space-3); gap: var(--space-2); align-items: center; border: 1px solid var(--on-band-muted); border-radius: var(--radius-md); background: transparent; color: var(--on-band); font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
@@ -94,13 +94,13 @@ const context: Record<string, string> = {
   /* The tricolour is a small accent under the club name; the header itself ends with a hairline. */
   .hl-header { border-bottom: 1px solid rgb(255 255 255 / .08); }
   .hl-header__tri { display: block; width: 40px; height: 3px; margin-top: 4px; }
-  @media (min-width: 900px) {
+  @media (min-width: 1040px) {
     .hl-nav { display: flex; }
     .hl-menu-btn, .hl-drawer { display: none !important; }
     .hl-header__theme { display: block; }
     .hl-header :global(.hl-header__lang) { display: inline-flex; }
   }
-  @media (min-width: 900px) and (max-width: 1099px) {
+  @media (min-width: 1040px) and (max-width: 1199px) {
     .hl-header__name small { display: none; }
     .hl-nav a { padding: 6px 6px; font-size: 15px; letter-spacing: .03em; }
   }
@@ -124,5 +124,5 @@ const context: Record<string, string> = {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && btn?.getAttribute("aria-expanded") === "true") { set(false); btn.focus(); }
   });
-  matchMedia("(min-width: 900px)").addEventListener("change", (e) => { if (e.matches) set(false); });
+  matchMedia("(min-width: 1040px)").addEventListener("change", (e) => { if (e.matches) set(false); });
 </script>
