@@ -33,7 +33,7 @@ const link = (name: string, ours: boolean) => (ours ? playerHref(name) : playerG
             <div class:list={["hl-ev", { "hl-ev--ours": g.ours, "hl-duo-host": g.ours }]}>
               <span class="hl-ev__time">{g.time}</span>
               <div class="hl-ev__who">
-                {g.ours && <PlayerFace file={scorer?.photo} width={21} height={28} class="hl-ev__face" />}
+                {g.ours && <PlayerFace file={scorer?.photo} width={45} height={60} class="hl-ev__face" />}
                 <div>
                   <span class="hl-ev__name">{g.scorer ? (sHref ? <a href={sHref} target={g.ours ? undefined : "_blank"} rel={g.ours ? undefined : "noopener"}>{g.scorer}</a> : g.scorer) : t.match.unknownScorer}</span>
                   <span class="hl-ev__assist">{g.assists.length ? g.assists.map((a, i) => {
@@ -60,10 +60,10 @@ const link = (name: string, ours: boolean) => (ours ? playerHref(name) : playerG
   .hl-ev--none { display: block; color: var(--ink-muted); font-size: 14px; }
   .hl-ev__time { font-family: var(--font-display); font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; color: var(--ink-muted); }
   .hl-ev__who { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
-  /* Our scorer: a 21×28 portrait (as on the old site), colour on hover; opponents have no photo and
-     their names keep the same fixed indent, so the columns line up. */
-  .hl-ev__who :global(.hl-ev__face) { border-radius: 3px; flex: none; align-self: flex-start; margin-top: 2px; }
-  .hl-ev:not(.hl-ev--ours) .hl-ev__who { padding-left: calc(21px + var(--space-3)); }
+  /* Our scorer: a 45×60 portrait as tall as the three text lines (name, assists, team), colour on
+     hover; opponents have no photo and their names keep the same fixed indent, so the columns line up. */
+  .hl-ev__who :global(.hl-ev__face) { border-radius: var(--radius-sm, 4px); flex: none; }
+  .hl-ev:not(.hl-ev--ours) .hl-ev__who { padding-left: calc(45px + var(--space-3)); }
   .hl-ev__name { font-weight: 700; display: block; }
   .hl-ev a { color: inherit; text-decoration: none; }
   .hl-ev a:hover { color: var(--link); text-decoration: underline; }
