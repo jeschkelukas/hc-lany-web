@@ -49,6 +49,18 @@ const headline = isGoalie && latest?.goalie
   : [[t.table.cols.gp![0], latest?.gp ?? "–"], ["G", latest?.g ?? "–"], ["A", latest?.a ?? "–"], [t.table.pts[0], latest?.pts ?? "–"]];
 const n = (v: number | null | undefined) => (v == null ? "–" : v);
 const gameLog = cur?.gameLog ?? [];
+// Rows of one season (play-off, a second club or competition) form a block: the season shows on its
+// first row only, blocks are separated by a stronger line and alternate a soft background.
+const seasonBlocks = <T,>(rows: T[], key: (r: T) => string) => {
+  let group = -1;
+  return rows.map((r, i) => {
+    const first = i === 0 || key(rows[i - 1]!) !== key(r);
+    if (first) group += 1;
+    return { r, first, cls: { "season-start": first && i > 0, "season-alt": group % 2 === 1 } };
+  });
+};
+const careerRows = seasonBlocks(career, (c) => c.seasonId);
+const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.localeCompare(a.season)), (e) => e.season);
 ---
 <BaseLayout title={person.name} description={P.description(person.name, tx(position), !!cur)}>
   <div class="hl-container player">
@@ -84,11 +96,11 @@ const gameLog = cur?.gameLog ?? [];
                 : <Fragment><th scope="col" title={t.table.cols.gp![1]}>{t.table.cols.gp![0]}</th><th scope="col" title={t.lineup.g[1]}>G</th><th scope="col" title={t.lineup.a[1]}>A</th><th scope="col" title={t.table.pts[1]}>{t.table.pts[0]}</th><th scope="col" title={t.lineup.pim[1]}>{t.lineup.pim[0]}</th></Fragment>}
             </tr></thead>
             <tbody>
-              {career.map((c) => {
+              {careerRows.map(({ r: c, first, cls }) => {
                 const href = archiveHref(c.seasonId);
                 return (
-                  <tr class:list={{ "hl-ours": c.current }}>
-                    <td class="hl-l">{href ? <a href={href}>{c.seasonLabel}</a> : c.seasonLabel}</td>
+                  <tr class:list={[{ "hl-ours": c.current }, cls]}>
+                    <td class="hl-l season-cell">{first ? (href ? <a href={href}>{c.seasonLabel}</a> : c.seasonLabel) : <span class="visually-hidden">{c.seasonLabel}</span>}</td>
                     <td class="hl-l">{tx(c.competition)}{c.team !== "HC Lány" && <span class="hl-dim"> · {c.team.replace("HC Lány ", "")}</span>}</td>
                     {isGoalie ? <Fragment><td>{n(c.goalie?.gp ?? c.gp)}</td><td>{n(c.goalie?.ga)}</td><td>{c.goalie?.gaa == null ? "–" : decimal(c.goalie.gaa)}</td><td>{n(c.pts)}</td></Fragment>
                       : <Fragment><td>{n(c.gp)}</td><td>{n(c.g)}</td><td>{n(c.a)}</td><td class="hl-strong">{n(c.pts)}</td><td>{n(c.pim)}</td></Fragment>}
@@ -113,8 +125,8 @@ const gameLog = cur?.gameLog ?? [];
             <caption class="visually-hidden">{P.elsewhereCaption(person.name)}</caption>
             <thead><tr><th scope="col" class="hl-l">{P.seasonCol}</th><th scope="col" class="hl-l">{P.club}</th><th scope="col" class="hl-l">{P.competition}</th><th scope="col">{t.table.cols.gp![0]}</th><th scope="col">G</th><th scope="col">A</th><th scope="col">{t.table.pts[0]}</th><th scope="col" class="hl-l">{P.source}</th></tr></thead>
             <tbody>
-              {[...person.external].sort((a, b) => b.season.localeCompare(a.season)).map((e) => (
-                <tr class:list={[{ "is-nhl": isNhl(e.league), "has-honour": !!e.honours?.length }]}><td class="hl-l">{e.season}</td><td class="hl-l"><span class="club">{(() => { const logo = clubLogo(e.club); return logo ? <Image src={logo} alt="" width={22} height={22} class="club__logo" /> : <span class="club__logo club__logo--none" aria-hidden="true" />; })()}<span>{e.club}</span></span></td><td class="hl-l">{isNhl(e.league) ? <><span class="nhl-badge">NHL</span>{tx(e.league).replace(/^NHL\s*[–-]?\s*/, "")}</> : tx(e.league)}{e.honours?.map((h) => <span class="honour"><Icon name="trophy" size={14} />{locale === "en" ? h.en : h.cs}</span>)}</td><td>{n(e.gp)}</td><td>{n(e.g)}</td><td>{n(e.a)}</td><td class="hl-strong">{n(e.pts)}</td>
+              {externalRows.map(({ r: e, first, cls }) => (
+                <tr class:list={[{ "is-nhl": isNhl(e.league), "has-honour": !!e.honours?.length }, cls]}><td class="hl-l season-cell">{first ? e.season : <span class="visually-hidden">{e.season}</span>}</td><td class="hl-l"><span class="club">{(() => { const logo = clubLogo(e.club); return logo ? <Image src={logo} alt="" width={22} height={22} class="club__logo" /> : <span class="club__logo club__logo--none" aria-hidden="true" />; })()}<span>{e.club}</span></span></td><td class="hl-l">{isNhl(e.league) ? <><span class="nhl-badge">NHL</span>{tx(e.league).replace(/^NHL\s*[–-]?\s*/, "")}</> : tx(e.league)}{e.honours?.map((h) => <span class="honour"><Icon name="trophy" size={14} />{locale === "en" ? h.en : h.cs}</span>)}</td><td>{n(e.gp)}</td><td>{n(e.g)}</td><td>{n(e.a)}</td><td class="hl-strong">{n(e.pts)}</td>
                   <td class="hl-l"><SourceLinks bare urls={[...(e.sources ?? [e.source]), ...(e.honours ?? []).flatMap((h) => h.sources ?? [])]} /></td></tr>
               ))}
             </tbody>
@@ -182,9 +194,12 @@ const gameLog = cur?.gameLog ?? [];
   .club { display: inline-flex; align-items: center; gap: var(--space-2); }
   .club__logo { width: 22px; height: 22px; object-fit: contain; flex: none; }
   .club__logo--none { display: inline-block; width: 22px; height: 22px; }
+  .season-cell { font-family: var(--font-display); font-weight: 700; font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hl-table tr.season-alt:not(.hl-ours) td { background: color-mix(in srgb, var(--surface-sunken) 70%, transparent); }
+  .hl-table tr.season-start td { border-top: 2px solid var(--line-strong, var(--line)); }
   /* NHL seasons stand out: accent bar, tint and a badge; seasons with a team honour get a softer tint. */
-  .hl-table tr.has-honour td { background: color-mix(in srgb, var(--accent) 9%, transparent); }
-  .hl-table tr.is-nhl td { background: color-mix(in srgb, var(--accent) 18%, transparent); font-weight: 600; }
+  .hl-table tr.has-honour:not(.hl-ours) td { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+  .hl-table tr.is-nhl:not(.hl-ours) td { background: color-mix(in srgb, var(--accent) 18%, transparent); font-weight: 600; }
   .hl-table tr.is-nhl td:first-child, .hl-table tr.has-honour td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
   .nhl-badge { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: var(--radius-sm); background: var(--ink); color: var(--surface); font-family: var(--font-display); font-weight: 800; font-size: 12px; letter-spacing: .04em; vertical-align: 1px; }
 </style>
