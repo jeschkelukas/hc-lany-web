@@ -5,14 +5,14 @@
 //   and the browser is idle, so it never delays loading;
 // - skipped with prefers-reduced-motion, without WebGL, on Save-Data, or if the image fails;
 // - paused when the hero is off screen or the tab is hidden.
-// - `mask` limits the waves to the cloth: a box in photo coordinates (0–1) minus an ellipse around
+// - `mask` limits the waves to the cloth: a box in photo coordinates (0–1, y1 optional) minus an ellipse around
 //   the face, so the jersey waves and the face and the background stay still.
 // To remove it: set HERO_FLUTTER = false in src/lib/nav.ts (or delete this component).
-export interface FlutterMask { x0: number; x1: number; y0: number; face?: { x: number; y: number; rx: number; ry: number } }
+export interface FlutterMask { x0: number; x1: number; y0: number; y1?: number; face?: { x: number; y: number; rx: number; ry: number } }
 interface Props { mask?: FlutterMask }
 const { mask } = Astro.props;
-const m = { x0: 0, x1: 1, y0: 0, face: { x: -1, y: -1, rx: 0.01, ry: 0.01 }, ...mask };
-const maskAttr = [m.x0, m.x1, m.y0, m.face?.x ?? -1, m.face?.y ?? -1, m.face?.rx ?? 0.01, m.face?.ry ?? 0.01].join(",");
+const m = { x0: 0, x1: 1, y0: 0, y1: 1, face: { x: -1, y: -1, rx: 0.01, ry: 0.01 }, ...mask };
+const maskAttr = [m.x0, m.x1, m.y0, m.y1, m.face?.x ?? -1, m.face?.y ?? -1, m.face?.rx ?? 0.01, m.face?.ry ?? 0.01].join(",");
 ---
 <canvas class="hl-flutter" aria-hidden="true" data-flutter data-mask={maskAttr}></canvas>
 <style>
@@ -24,7 +24,7 @@ const maskAttr = [m.x0, m.x1, m.y0, m.face?.x ?? -1, m.face?.y ?? -1, m.face?.rx
   // Cover-fit the texture like object-fit: cover (with the same object-position), then displace.
   const FRAG = `precision mediump float;
     varying vec2 v; uniform sampler2D t; uniform float time; uniform vec2 res; uniform vec2 img; uniform vec2 pos;
-    uniform vec3 box; uniform vec4 face;
+    uniform vec4 box; uniform vec4 face;
     float wave(vec2 q, float tm){
       return sin(q.x * 5.0 + tm * 1.1 + sin(q.y * 2.6 + tm * 0.6) * 1.4) * 0.55
            + sin(q.y * 7.0 - tm * 1.5 + q.x * 3.2) * 0.3
@@ -40,8 +40,8 @@ const maskAttr = [m.x0, m.x1, m.y0, m.face?.x ?? -1, m.face?.y ?? -1, m.face?.rx
       float dx = (wave(uv + vec2(e, 0.0), tm) - w) / e;
       float dy = (wave(uv + vec2(0.0, e), tm) - w) / e;
       // Only on the cloth: inside the box, outside the face ellipse, with soft edges.
-      float inBox = smoothstep(box.x - 0.05, box.x + 0.05, uv.x) * (1.0 - smoothstep(box.y - 0.05, box.y + 0.05, uv.x))
-                  * smoothstep(box.z - 0.06, box.z + 0.06, uv.y);
+      float inBox = smoothstep(box.x - 0.03, box.x + 0.03, uv.x) * (1.0 - smoothstep(box.y - 0.03, box.y + 0.03, uv.x))
+                  * smoothstep(box.z - 0.03, box.z + 0.03, uv.y) * (1.0 - smoothstep(box.w - 0.03, box.w + 0.03, uv.y));
       float fd = length(vec2((uv.x - face.x) / face.z, (uv.y - face.y) / face.w));
       float mask = inBox * smoothstep(1.0, 1.35, fd);
       float amp = (0.0045 + 0.002 * uv.y) * mask;
@@ -84,8 +84,8 @@ const maskAttr = [m.x0, m.x1, m.y0, m.face?.x ?? -1, m.face?.y ?? -1, m.face?.rx
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const u = (n: string) => gl.getUniformLocation(prog, n);
     const uTime = u("time"), uRes = u("res"), uImg = u("img"), uPos = u("pos");
-    const [x0, x1, y0, fx, fy, frx, fry] = (canvas.dataset.mask ?? "0,1,0,-1,-1,0.01,0.01").split(",").map(Number);
-    gl.uniform3f(u("box"), x0!, x1!, y0!);
+    const [x0, x1, y0, y1, fx, fy, frx, fry] = (canvas.dataset.mask ?? "0,1,0,1,-1,-1,0.01,0.01").split(",").map(Number);
+    gl.uniform4f(u("box"), x0!, x1!, y0!, y1!);
     gl.uniform4f(u("face"), fx!, fy!, frx!, fry!);
 
     // The same (already cached) file the <picture> chose.
