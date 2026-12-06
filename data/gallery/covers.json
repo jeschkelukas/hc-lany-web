@@ -1,0 +1,4 @@
+{
+  "_comment": "Cover photo per album slug (file name inside src/assets/gallery/<slug>/); albums not listed use their first photo.",
+  "winter-classic-2026": "004.jpg"
+}

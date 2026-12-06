@@ -16,10 +16,12 @@ export interface AlbumView extends Album {
 
 // Albums from the old website plus photos from the club archive kept by the chairman
 // (data/gallery/club-archive.json; the migration rewrites albums.json, so they live apart).
+const covers = read<Record<string, string>>("covers", {});
 const allAlbums = [...read<Album[]>("albums", []), ...read<Album[]>("club-archive", [])];
 const toView = (a: Album): AlbumView => {
   const images = a.photos.map((p) => ({ ...p, image: assetOrNull(`gallery/${a.slug}/${p.file}`) })).filter((p): p is AlbumView["images"][number] => !!p.image);
-  return { ...a, images, cover: images[0]?.image ?? null };
+  const chosen = covers[a.slug] ? images.find((p) => p.file === covers[a.slug]) : undefined;
+  return { ...a, images, cover: (chosen ?? images[0])?.image ?? null };
 };
 
 /** The old "Trocha historie" album lives on the club page (/klub/#historie-fotky), not in the gallery;

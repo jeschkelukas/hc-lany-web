@@ -30,8 +30,8 @@ const featHref = feat ? `/galerie/${feat.album.slug}/` : "";
     <nav class="hl-chips" aria-label={G.parts}>
       {feat && <a class="hl-chip" href="#nejnovejsi">{featTitle}</a>}
       <a class="hl-chip" href="#instagram">Instagram</a>
-      <a class="hl-chip" href="#videa">{G.videos}</a>
       <a class="hl-chip" href="#rajce">Rajče</a>
+      <a class="hl-chip" href="#videa">{G.videos}</a>
       {listedAlbums.length > 0 && <a class="hl-chip" href="#alba">{G.albums}</a>}
     </nav>
 
@@ -46,7 +46,7 @@ const featHref = feat ? `/galerie/${feat.album.slug}/` : "";
             <h2 class="hl-h2" id="h-nejnovejsi">{featTitle}</h2>
             <p class="hl-muted">{G.featuredText(feat.album.images.length)}</p>
             <ul class="feature__thumbs">
-              {feat.album.images.slice(1, 4).map((p) => (
+              {feat.album.images.filter((p) => p.image !== feat.album.cover).slice(0, 3).map((p) => (
                 <li><a href={featHref} tabindex="-1" aria-hidden="true"><Image src={p.image} alt="" widths={[160, 240]} sizes="120px" /></a></li>
               ))}
             </ul>
@@ -66,6 +66,18 @@ const featHref = feat ? `/galerie/${feat.album.slug}/` : "";
       </div>
       <p class="hl-muted">{G.instagramText}</p>
     </section>
+    <section id="rajce" class="part" aria-labelledby="h-rajce">
+      <div class="hl-section-head">
+        <h2 class="hl-h2" id="h-rajce">{G.rajce}</h2>
+        <a class="hl-btn hl-btn--ghost" href={rajceProfile?.url ?? LINKS.rajce} target="_blank" rel="noopener">{G.allAlbums}{rajceProfile?.count ? ` (${rajceProfile.count})` : ""}<Icon name="external" size={16} label={t.site.newTab} /></a>
+      </div>
+      {rajce.length > 0 ? (
+        <div class="hl-grid" style="--min: 240px">
+          {rajce.map((e) => <Card href={e.url} titleLang={ext} title={e.title} eyebrow={[e.date && formatDate(e.date, { weekday: false }), e.count && photos(e.count)].filter(Boolean).join(" · ") || "Rajče"} image={e.image} kind="album" source="Rajče" />)}
+        </div>
+      ) : <p class="hl-empty">{G.rajceEmpty} <a href={LINKS.rajce} target="_blank" rel="noopener">{G.rajceName}</a>.</p>}
+    </section>
+
     <section id="videa" class="part" aria-labelledby="h-videa">
       <div class="hl-section-head">
         <h2 class="hl-h2" id="h-videa">{G.games}</h2>
@@ -85,18 +97,6 @@ const featHref = feat ? `/galerie/${feat.album.slug}/` : "";
           {youtubeLists.map((e) => <Card href={e.url} titleLang={ext} title={e.title} eyebrow={e.count ? videos(e.count) : "Playlist"} image={e.image} kind="video" source="YouTube" />)}
         </div>
       ) : <p class="hl-empty">{G.ytEmpty} <a href={LINKS.youtube} target="_blank" rel="noopener">YouTube</a>.</p>}
-    </section>
-
-    <section id="rajce" class="part" aria-labelledby="h-rajce">
-      <div class="hl-section-head">
-        <h2 class="hl-h2" id="h-rajce">{G.rajce}</h2>
-        <a class="hl-btn hl-btn--ghost" href={rajceProfile?.url ?? LINKS.rajce} target="_blank" rel="noopener">{G.allAlbums}{rajceProfile?.count ? ` (${rajceProfile.count})` : ""}<Icon name="external" size={16} label={t.site.newTab} /></a>
-      </div>
-      {rajce.length > 0 ? (
-        <div class="hl-grid" style="--min: 240px">
-          {rajce.map((e) => <Card href={e.url} titleLang={ext} title={e.title} eyebrow={[e.date && formatDate(e.date, { weekday: false }), e.count && photos(e.count)].filter(Boolean).join(" · ") || "Rajče"} image={e.image} kind="album" source="Rajče" />)}
-        </div>
-      ) : <p class="hl-empty">{G.rajceEmpty} <a href={LINKS.rajce} target="_blank" rel="noopener">{G.rajceName}</a>.</p>}
     </section>
 
     {listedAlbums.length > 0 && (
