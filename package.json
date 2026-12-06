@@ -12,7 +12,7 @@
     "check": "astro check",
     "data:update": "node scripts/update.mjs",
     "data:gate": "node scripts/gate.mjs",
-    "migrate": "node scripts/migrate/run.mjs && node scripts/fix-links.mjs && node scripts/archive-check.mjs && node scripts/report-archive.mjs",
+    "migrate": "node scripts/migrate/run.mjs && node scripts/old-site-map.mjs && node scripts/fix-links.mjs && node scripts/archive-check.mjs && node scripts/report-archive.mjs",
     "archive:check": "node scripts/archive-check.mjs",
     "bench:fixtures": "mkdir -p scripts/bench/fixtures && curl -s -A hc-lany-web-bench https://mini.gamestats.cz/i/bnb-cup/schedule -o scripts/bench/fixtures/schedule.html && curl -s -A hc-lany-web-bench https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeec5ccec8bb8f -o scripts/bench/fixtures/game.html",
     "bench:cpu": "node scripts/bench/cpu.mjs",
@@ -22,6 +22,7 @@
     "tokens": "node scripts/tokens.mjs",
     "i18n:routes": "node scripts/i18n-routes.mjs",
     "links:fix": "node scripts/fix-links.mjs",
+    "oldsite:map": "node scripts/old-site-map.mjs",
     "links:external": "node scripts/check-external.mjs",
     "gallery:check": "node scripts/migrate/verify-gallery.mjs",
     "media:update": "node scripts/media/update.mjs"

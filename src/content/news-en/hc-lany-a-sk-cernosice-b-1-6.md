@@ -1,7 +1,7 @@
 ---
 title: "HC Lány A - SK Černošice B 1:6"
 date: "2013-12-22"
-excerpt: "https://hclany.estranky.cz/fotoalbum/hc-lany-a/hc-lany-__a__-/hc-lany-a---sk-cernosice-b-1-6/"
+excerpt: "Photo gallery"
 ---
 HC Lány A - SK Černošice B 1:6
 
@@ -11,6 +11,6 @@ Goal: Suchánek (Slapnička)
 
 Penalties: 6:8
 
-[https://hclany.estranky.cz/fotoalbum/hc-lany-a/hc-lany-__a__-/hc-lany-a---sk-cernosice-b-1-6/](https://hclany.estranky.cz/fotoalbum/hc-lany-a/hc-lany-__a__-/hc-lany-a---sk-cernosice-b-1-6/)
+[Photo gallery](/galerie/hc-lany-a-sk-cernosice-b-1-6/)
 
-[PHOTO GALLERY](https://hclany.estranky.cz/fotoalbum/hc-lany-a/hc-lany-__a__-/hc-lany-a---sk-cernosice-b-1-6/)
+[PHOTO GALLERY](/galerie/hc-lany-a-sk-cernosice-b-1-6/)

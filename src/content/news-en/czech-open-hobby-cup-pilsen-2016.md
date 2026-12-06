@@ -35,4 +35,4 @@ Kellerstein A., Burian, Lomberský T. (Kellerstein A.), Jirkovský R. (Kellerste
 
 [COMPLETE GAME SCHEDULE](/dokumenty/clanky/czech-open-hobby-cup-pilsen-2016/czech-open-hobby-cup-pilsen-2016.pdf)
 
-[The third-place trophy and the award for Adam Kellerstein as the tournament's top scorer](https://hclany.estranky.cz/fotoalbum/hc-lany-b/czech-open-hobby-cup-pilsen-2016/img_20160501_144159.html)
+[The third-place trophy and the award for Adam Kellerstein as the tournament's top scorer](/galerie/czech-open-hobby-cup-pilsen-2016/)

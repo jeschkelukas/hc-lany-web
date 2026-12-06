@@ -21,7 +21,7 @@ Final tournament standings: 1. Stadi HC (FIN), 2. HC Sršni Praha (CZE), 3. HC O
 
 This tournament was a wonderful experience for all the players involved, and not only a hockey one. The comparison with teams from other countries was interesting. We showed that we can play good hockey even against strong opponents, and according to the opponents and the tournament organizer we left a very good impression, thereby planting the proverbial flag of our village on the European hockey map.
 
-- [OVERVIEW OF GAMES PLAYED](https://hclany.estranky.cz/clanky/prehled-odehranych-zapasu-turnaj.html)
-- [SCORING TABLE](https://hclany.estranky.cz/clanky/kanadske-turnaj.html)
+- OVERVIEW OF GAMES PLAYED
+- SCORING TABLE
 
 [Embedded content](https://www.rajce.idnes.cz/hclany/album/prague-hobby-cup-2011)

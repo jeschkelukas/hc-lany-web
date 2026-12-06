@@ -62,7 +62,6 @@ const match = matchOfReport(entry.id) ?? (d.match ? allMatches.find((m) => m.slu
 
     {match?.report && <MatchReport match={match} headingLevel={2} showLink={false} />}
 
-    {d.sourceUrl && <p class="hl-table-note">{L.source} <a href={d.sourceUrl} target="_blank" rel="noopener">{d.sourceUrl.replace(/^https?:\/\//, "")}</a></p>}
 
     <nav class="pager" aria-label={L.more}>
       {newer ? <a class="pager__link" href={`/aktuality/${newer.id}/`} rel="prev"><span class="hl-eyebrow"><Icon name="back" size={14} /> {t.news.newer}</span><span class="pager__title">{newsTitle(newer)}</span></a> : <span></span>}

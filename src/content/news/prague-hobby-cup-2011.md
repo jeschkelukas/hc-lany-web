@@ -25,7 +25,7 @@ Konečné pořadí turnaje: 1. Stadi HC (FIN), 2. HC Sršní Praha (ČR), 3. HC 
 
 Tento turnaj byl pro všechny zúčastněné hráče krásný nejen hokejový zážitek. Srovnání s mužstvy z jiných států bylo zajímavé. Předvedli jsme, že dokážeme hrát dobrý hokej i se silnými soupeři a podle slov soupeřů i organizátora turnaje jsme zanechali velmi dobrý dojem, čímž jsme vztyčili pomyslnou vlajku naší obce na evropské hokejové mapě.
 
-- [PŘEHLED ODEHRANÝCH ZÁPASŮ](https://hclany.estranky.cz/clanky/prehled-odehranych-zapasu-turnaj.html)
-- [KANADSKÉ BODOVÁNÍ](https://hclany.estranky.cz/clanky/kanadske-turnaj.html)
+- PŘEHLED ODEHRANÝCH ZÁPASŮ
+- KANADSKÉ BODOVÁNÍ
 
 [Vložený obsah](https://www.rajce.idnes.cz/hclany/album/prague-hobby-cup-2011)

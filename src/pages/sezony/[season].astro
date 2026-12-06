@@ -88,7 +88,6 @@ const EN = locale() === "en" ? (seasonsEn as Record<string, { intro?: string; to
       {prev ? <a class="hl-btn hl-btn--secondary" href={prev.status === "current" ? "/zapasy/" : `/sezony/${prev.id}/`}><Icon name="back" />{prev.label}</a> : <span></span>}
       {next && <a class="hl-btn hl-btn--secondary" href={next.status === "current" ? "/zapasy/" : `/sezony/${next.id}/`}>{next.label}<Icon name="arrow" /></a>}
     </nav>
-    {season.sourceUrl && <p class="hl-table-note">{S.source} <a href={season.sourceUrl} target="_blank" rel="noopener">{S.sourceLink}</a>.</p>}
   </div>
 </BaseLayout>
 <style>

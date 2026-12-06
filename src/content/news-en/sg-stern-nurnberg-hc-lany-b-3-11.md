@@ -11,4 +11,4 @@ Periods: 0:4, 3:2, 0:5
 
 Line-up: Linc, Lomberský A., Suk, Taraba, Čerman, Bratrů, Prokop M., Jirkovský R., Šťastný, Jirkovský D., Slánička, Hořejší, Lomberský T., Prokop S., Náprstek
 
-[PHOTOS](https://hclany.estranky.cz/fotoalbum/hc-lany-b/sg-stern-nurnberg---hc-lany-b---3-11/)
+[PHOTOS](/galerie/sg-stern-nurnberg-hc-lany-b-3-11/)

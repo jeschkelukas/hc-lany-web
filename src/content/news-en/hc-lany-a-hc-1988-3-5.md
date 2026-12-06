@@ -10,4 +10,4 @@ Goals: Michl (Karas, Kuna), Karas (Michl), Kožíšek
 
 Penalties: 8:4
 
-[PHOTO GALLERY](https://hclany.estranky.cz/fotoalbum/hc-lany-a/hc-lany-__a__-/hc-lany-a---hc-1988/)
+[PHOTO GALLERY](/galerie/hc-lany-a-hc-1988/)

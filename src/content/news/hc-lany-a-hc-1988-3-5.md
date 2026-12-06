@@ -14,4 +14,4 @@ Branky: Michl (Karas, Kuna), Karas (Michl), Kožíšek
 
 Vyloučení: 8:4
 
-[FOTOGALERIE](https://hclany.estranky.cz/fotoalbum/hc-lany-a/hc-lany-__a__-/hc-lany-a---hc-1988/)
+[FOTOGALERIE](/galerie/hc-lany-a-hc-1988/)

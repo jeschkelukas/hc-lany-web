@@ -4,6 +4,7 @@
 import type { CompetitionSummary } from "../lib/archive";
 import { count } from "../lib/format";
 import { useI18n, tx, dict } from "../i18n";
+import { isExternal, localHref, noteParts } from "../lib/old-site";
 const { t } = useI18n();
 interface Props { summary: CompetitionSummary; showLabel?: boolean }
 const { summary: x, showLabel = true } = Astro.props;
@@ -12,6 +13,8 @@ const facts = [
   x.gf != null && x.ga != null ? t.summary.score(x.gf, x.ga) : null,
   x.pts != null ? count(x.pts, dict("cs").units.points, [t.units.points[0], t.units.points[1]]) : null,
 ].filter(Boolean);
+const source = localHref(x.source);
+const note = x.note ? noteParts(tx(x.note) ?? "") : [];
 ---
 <span class="sum">
   {showLabel && <span class="sum__comp">{x.label}</span>}
@@ -20,7 +23,7 @@ const facts = [
     : <span class="sum__none">{t.summary.noTable}</span>}
   {x.earlier.map((e) => e.place && <span class="sum__earlier">{tx(e.stage) ?? t.summary.earlier}: {t.summary.place(e.place)}{e.teams && t.summary.of(e.teams)}</span>)}
   {facts.length > 0 && <span class="sum__facts hl-num">{facts.join(" · ")}</span>}
-  {(x.note || x.source) && <span class="sum__note">{tx(x.note)}{x.note && x.source && " · "}{x.source && <a href={x.source} target="_blank" rel="noopener">{t.summary.tableSource}</a>}</span>}
+  {(x.note || source) && <span class="sum__note">{note.map((p) => (typeof p === "string" ? p : <a href={p.href}>PDF</a>))}{x.note && source && " · "}{source && (isExternal(source) ? <a href={source} target="_blank" rel="noopener">{t.summary.tableSource}</a> : <a href={source}>{t.summary.tableSource}</a>)}</span>}
 </span>
 <style>
   .sum { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-3); }

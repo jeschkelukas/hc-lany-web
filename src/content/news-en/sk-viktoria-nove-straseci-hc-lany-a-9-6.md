@@ -11,4 +11,4 @@ Goals: Slapnička, Šafránek, Michl, Šafránek, Šafránek (Michl), MIchl (Ša
 
 Penalties:
 
-[PHOTO GALLERY](https://hclany.estranky.cz/fotoalbum/hc-lany-a/hc-lany-__a__-/sk-viktoria-nove-straseci---hc-lany-a/)
+[PHOTO GALLERY](/galerie/sk-viktoria-nove-straseci-hc-lany-a/)

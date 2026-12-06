@@ -17,17 +17,27 @@ for (const f of newsFiles) {
 }
 
 let changed = 0;
-const fix = (url) => (/hclany\.estranky\.cz\/clanky\//i.test(url) && oldSite.get(oldKey(url))) || fixUrl(url);
+// The old website will be switched off: its links point at the page that replaced it
+// (data/old-site-map.json, npm run oldsite:map), or become plain text when there is none.
+const oldMap = JSON.parse(await readFile(new URL("data/old-site-map.json", root), "utf8"));
+const isOld = (url) => /^https?:\/\/(www\.)?hclany\.estranky\.cz/i.test(url);
+const fix = (url) => {
+  if (!isOld(url)) return fixUrl(url);
+  const key = oldKey(url);
+  return oldSite.get(key) ?? oldMap[key] ?? oldMap[key.replace(/\/[^/]+\.html$/, "")] ?? null;
+};
 
 // Markdown bodies: [text](url) and <a href="url">; the frontmatter (sourceUrl) is left alone.
-for (const f of newsFiles) {
-  const file = new URL(f, NEWS);
+const NEWS_EN = new URL("src/content/news-en/", root);
+const enFiles = (await readdir(NEWS_EN).catch(() => [])).filter((f) => f.endsWith(".md")).map((f) => new URL(f, NEWS_EN));
+for (const file of [...newsFiles.map((f) => new URL(f, NEWS)), ...enFiles]) {
   const text = await readFile(file, "utf8");
   const end = text.indexOf("\n---", 3) + 4;
   const head = text.slice(0, end);
   const body = text.slice(end)
-    .replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, (m, label, url) => (isUnlinked(url) ? label : `[${label}](${fix(url)})`))
-    .replace(/href="([^"]+)"/g, (m, url) => `href="${fix(url)}"`);
+    .replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, (m, label, url) => { const to = isUnlinked(url) ? null : fix(url); return to ? `[${label}](${to})` : label; })
+    .replace(/<a\b[^>]*?href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (m, url, inner) => { const to = fix(url); return to ? m.replace(`href="${url}"`, `href="${to}"`) : inner; })
+    .replace(/(^|[\s(])(https?:\/\/(?:www\.)?hclany\.estranky\.cz\/[^\s)<"]*)/g, (m, pre, url) => { const to = fix(url); return to ? `${pre}[${to}](${to})` : pre; });
   if (head + body !== text) { await writeFile(file, head + body); changed += 1; }
 }
 

@@ -17,7 +17,7 @@ Martin Procházka is supposed to drop the ceremonial puck this year. For now, th
 | When | Saturday, 9 January 2027, ice from 2:00 p.m. to 4:00 p.m. |
 | Where | Zimní stadion Dobříš, Školní, 263 01 Dobříš (map) |
 
-You can also find the event in the [game schedule](https://hclany.estranky.cz/clanky/rozpis-utkani-2026-2027.html).
+You can also find the event in the [game schedule](/zapasy/).
 
 ### Map
 

@@ -6,4 +6,4 @@ sourceUrl: "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---vyhodnoceni-
 excerpt: "HC LÁNY A - VYHODNOCENÍ SEZÓNY 201/2012 - PREZENTACE"
 team: "HC Lány A"
 ---
-[HC LÁNY A - VYHODNOCENÍ SEZÓNY 201/2012 - PREZENTACE](https://hclany.estranky.cz/clanky/hc-lany-a---sezona-2011-2012.html)
+[HC LÁNY A - VYHODNOCENÍ SEZÓNY 201/2012 - PREZENTACE](/sezony/2011-12/)

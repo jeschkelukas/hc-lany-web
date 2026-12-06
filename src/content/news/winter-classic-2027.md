@@ -19,7 +19,7 @@ Zajímavost: s Novým Strašecím se potkáme už v pátek 18. 12. 2026 ve 20:15
 | Kdy | sobota 9. 1. 2027, led od 14:00 do 16:00 |
 | Kde | Zimní stadion Dobříš, Školní, 263 01 Dobříš (mapa) |
 
-Akci najdete i v [rozpisu utkání](https://hclany.estranky.cz/clanky/rozpis-utkani-2026-2027.html).
+Akci najdete i v [rozpisu utkání](/zapasy/).
 
 ### Mapa
 

@@ -1,0 +1,8 @@
+{
+  "_comment": "Old club website pages without their own migrated page, mapped to the page that now holds their content (read by scripts/old-site-map.mjs).",
+  "https://hclany.estranky.cz/": "/",
+  "https://hclany.estranky.cz/clanky/rozpis-utkani-2026-2027.html": "/zapasy/",
+  "https://hclany.estranky.cz/clanky/historie-hc-lany.html": "/klub/#historie",
+  "https://hclany.estranky.cz/clanky/hc-lany-a---sezona-2011-2012.html": "/sezony/2011-12/",
+  "https://hclany.estranky.cz/file/134/hc-lany-a-prezentace.pps": "/aktuality/hc-lany-a-vyhodnoceni-sezony-2011-2012-prezentace/"
+}

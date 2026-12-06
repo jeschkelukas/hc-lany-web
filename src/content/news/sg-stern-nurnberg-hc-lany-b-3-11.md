@@ -15,4 +15,4 @@ Třetiny: 0:4, 3:2, 0:5
 
 Sestava: Linc, Lomberský A., Suk, Taraba, Čerman, Bratrů, Prokop M., Jirkovský R., Šťastný, Jirkovský D., Slánička, Hořejší, Lomberský T., Prokop S., Náprstek
 
-[FOTOGRAFIE](https://hclany.estranky.cz/fotoalbum/hc-lany-b/sg-stern-nurnberg---hc-lany-b---3-11/)
+[FOTOGRAFIE](/galerie/sg-stern-nurnberg-hc-lany-b-3-11/)

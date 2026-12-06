@@ -38,4 +38,4 @@ Kellerstein A., Burian, Lomberský T. (Kellerstein A.), Jirkovský R. (Kellerste
 
 [KOMPLETNÍ HRACÍ PLÁN](/dokumenty/clanky/czech-open-hobby-cup-pilsen-2016/czech-open-hobby-cup-pilsen-2016.pdf)
 
-[Pohár za třetí místo a cena pro Adama Kellersteina za nejlepšího střelce turnaje](https://hclany.estranky.cz/fotoalbum/hc-lany-b/czech-open-hobby-cup-pilsen-2016/img_20160501_144159.html)
+[Pohár za třetí místo a cena pro Adama Kellersteina za nejlepšího střelce turnaje](/galerie/czech-open-hobby-cup-pilsen-2016/)

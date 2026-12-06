@@ -25,8 +25,8 @@ HC Lány A: Kolísek (Cepák), Kožíšek, Štross M., Štross P., Lomberský A.
 
 AL
 
-[Photo gallery](https://hclany.estranky.cz/fotoalbum/hc-lany-a/hc-lany-__a__-/hc-lany-a---tj-slavoj-obecnice-17.2.2013/) - author Jan Kestner
+[Photo gallery](/galerie/hc-lany-a-tj-slavoj-obecnice-17-2-2013/) - author Jan Kestner
 
 [Photo gallery](http://www.lk-studio.cz/cz/reference/hokej-obecnice-vs-lany) - source LK Studio
 
-[PHOTO GALLERY](https://hclany.estranky.cz/fotoalbum/hc-lany-a/hc-lany-__a__-/hc-lany-a---tj-slavoj-obecnice-17.2.2013/)
+[PHOTO GALLERY](/galerie/hc-lany-a-tj-slavoj-obecnice-17-2-2013/)
