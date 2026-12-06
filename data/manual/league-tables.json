@@ -1,5 +1,5 @@
 {
-  "_comment": "Final tables from LeagueRepublic (https://bnbcup.leaguerepublic.com, read in the browser, December 2026). Its only season '2024/2025' (seasonID 987213408) holds two seasons: groups 'I. Liga' belong to 2024/25, groups '… 25/26' to 2025/26. adjusted = the site marks the row '* Úprava provedena' (points adjusted by the league). Used by src/lib/archive.ts when the old website has no table.",
+  "_comment": "Final tables and earlier stages (base season, play-off, nadstavba) by competition, read by src/lib/archive.ts. One entry per stage in order, the last is the final one; shown only when the competition in data/seasons/<id>.json has no `standings` of its own, but kept here for every table found so that re-running the migration (scripts/migrate/seasons.mjs rewrites data/seasons) does not lose them. Sources: LeagueRepublic (https://bnbcup.leaguerepublic.com, December 2026; its only season '2024/2025' (seasonID 987213408) holds two seasons: groups 'I. Liga' belong to 2024/25, groups '… 25/26' to 2025/26; adjusted = the site marks the row '* Úprava provedena'), amhl.estranky.cz, amhl.info via web.archive.org, vysledky.lidovky.cz / vysledky.com and eliteprospects.com (see `source`, `sources`, `note` of each table and notes/migration-report.md).",
   "tables": [
     {
       "seasonId": "2024-25",
@@ -286,6 +286,1991 @@
           "ga": 72,
           "pts": 23,
           "adjusted": true
+        }
+      ]
+    },
+    {
+      "seasonId": "2006-07",
+      "competitionId": "b",
+      "stage": null,
+      "title": "AMHL Slaný 2006/07",
+      "source": "https://web.archive.org/web/20110615093216/http://www.amhl.info:80/amhl.php?idsezony=7",
+      "sources": [
+        "https://web.archive.org/web/20110615093216/http://www.amhl.info:80/amhl.php?idsezony=7",
+        "https://web.archive.org/web/20080418030357/http://www.amhl.info:80/amhl.php?idsezony=7"
+      ],
+      "note": "Konečná tabulka AMHL Slaný 2007 (sezóna 2006/07) z webu soutěže amhl.info (archiv web.archive.org z 18. 4. 2008 a 15. 6. 2011, poslední zápas 21. 4. 2007). Strom play-off na stránce sezóny není. Proti tabulce ze starého webu klubu má o zápas Středokluky – B.Angels/Č.Jestřábi 11:4 (21. 4. 2007) víc.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Plastin",
+          "gp": 20,
+          "w": 17,
+          "d": 2,
+          "l": 1,
+          "gf": 124,
+          "ga": 43,
+          "pts": 36
+        },
+        {
+          "rank": 2,
+          "team": "HC Středokluky",
+          "gp": 20,
+          "w": 13,
+          "d": 0,
+          "l": 7,
+          "gf": 113,
+          "ga": 63,
+          "pts": 26
+        },
+        {
+          "rank": 3,
+          "team": "HC Lány B",
+          "gp": 20,
+          "w": 10,
+          "d": 1,
+          "l": 9,
+          "gf": 114,
+          "ga": 94,
+          "pts": 21
+        },
+        {
+          "rank": 4,
+          "team": "HC Avicenna",
+          "gp": 20,
+          "w": 9,
+          "d": 1,
+          "l": 10,
+          "gf": 87,
+          "ga": 106,
+          "pts": 19
+        },
+        {
+          "rank": 5,
+          "team": "HC Ski Team",
+          "gp": 20,
+          "w": 5,
+          "d": 2,
+          "l": 13,
+          "gf": 65,
+          "ga": 101,
+          "pts": 12
+        },
+        {
+          "rank": 6,
+          "team": "HC B.Angels/Č.Jestřábi",
+          "gp": 20,
+          "w": 2,
+          "d": 2,
+          "l": 16,
+          "gf": 62,
+          "ga": 158,
+          "pts": 6
+        }
+      ]
+    },
+    {
+      "seasonId": "2007-08",
+      "competitionId": "b",
+      "stage": "základní část",
+      "title": "AMHL Slaný 2007/08 – základní část",
+      "source": "https://web.archive.org/web/20080602084003/http://www.amhl.info:80/amhl.php?",
+      "sources": [
+        "https://web.archive.org/web/20080602084003/http://www.amhl.info:80/amhl.php?",
+        "https://web.archive.org/web/20080410141936/http://www.amhl.info:80/amhl.php?idsezony=8",
+        "https://web.archive.org/web/20080418030403/http://www.amhl.info:80/amhl.php?idsezony=8&view=all",
+        "https://web.archive.org/web/20110615093222/http://www.amhl.info:80/amhl.php?idsezony=8"
+      ],
+      "note": "Konečná tabulka základní části AMHL Slaný 2008 z webu soutěže amhl.info (archiv web.archive.org z 10. 4. a 2. 6. 2008: https://web.archive.org/web/20080602084003/http://www.amhl.info:80/amhl.php?). Do play-off postoupila první čtyřka. Play-off (strom na amhl.info, archiv z 15. 6. 2011): semifinále Středokluky – SKI Čnes a Plastin – Super-Bazar, finále Středokluky – Plastin vyhrál Plastin. Lány B se play-off neúčastnily.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Středokluky",
+          "gp": 20,
+          "w": 18,
+          "d": 1,
+          "l": 1,
+          "gf": 113,
+          "ga": 61,
+          "pts": 37
+        },
+        {
+          "rank": 2,
+          "team": "HC Plastin",
+          "gp": 20,
+          "w": 12,
+          "d": 1,
+          "l": 7,
+          "gf": 106,
+          "ga": 76,
+          "pts": 25
+        },
+        {
+          "rank": 3,
+          "team": "HC Super-Bazar",
+          "gp": 20,
+          "w": 9,
+          "d": 0,
+          "l": 11,
+          "gf": 87,
+          "ga": 82,
+          "pts": 18
+        },
+        {
+          "rank": 4,
+          "team": "HC SKI Čnes",
+          "gp": 20,
+          "w": 9,
+          "d": 0,
+          "l": 11,
+          "gf": 80,
+          "ga": 105,
+          "pts": 18
+        },
+        {
+          "rank": 5,
+          "team": "HC B.Angels/Č.Jestřábi",
+          "gp": 20,
+          "w": 6,
+          "d": 1,
+          "l": 13,
+          "gf": 99,
+          "ga": 135,
+          "pts": 13
+        },
+        {
+          "rank": 6,
+          "team": "HC Lány B",
+          "gp": 20,
+          "w": 4,
+          "d": 1,
+          "l": 15,
+          "gf": 85,
+          "ga": 111,
+          "pts": 9
+        }
+      ]
+    },
+    {
+      "seasonId": "2008-09",
+      "competitionId": "b",
+      "stage": null,
+      "title": "AMHL Slaný 2008/09",
+      "source": "https://web.archive.org/web/20110615093255/http://www.amhl.info:80/amhl.php?idsezony=9",
+      "note": "Tabulka AMHL Slaný 2009 z webu soutěže amhl.info (archiv web.archive.org z 15. 6. 2011: https://web.archive.org/web/20110615093255/http://www.amhl.info:80/amhl.php?idsezony=9). U týmů z play-off (první čtyřka) jsou zřejmě započteny i zápasy play-off.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Středokluky",
+          "gp": 19,
+          "w": 13,
+          "d": 1,
+          "l": 5,
+          "gf": 119,
+          "ga": 81,
+          "pts": 27
+        },
+        {
+          "rank": 2,
+          "team": "HC Super-Bazar",
+          "gp": 18,
+          "w": 11,
+          "d": 0,
+          "l": 7,
+          "gf": 109,
+          "ga": 69,
+          "pts": 22
+        },
+        {
+          "rank": 3,
+          "team": "HC SKI Čnes",
+          "gp": 18,
+          "w": 8,
+          "d": 2,
+          "l": 8,
+          "gf": 79,
+          "ga": 71,
+          "pts": 18
+        },
+        {
+          "rank": 4,
+          "team": "HC B.Angels/Č.Jestřábi",
+          "gp": 19,
+          "w": 9,
+          "d": 0,
+          "l": 10,
+          "gf": 83,
+          "ga": 91,
+          "pts": 18
+        },
+        {
+          "rank": 5,
+          "team": "HC Triss Kladno",
+          "gp": 18,
+          "w": 7,
+          "d": 3,
+          "l": 8,
+          "gf": 85,
+          "ga": 103,
+          "pts": 17
+        },
+        {
+          "rank": 6,
+          "team": "HC Lány B",
+          "gp": 18,
+          "w": 6,
+          "d": 2,
+          "l": 10,
+          "gf": 75,
+          "ga": 86,
+          "pts": 14
+        },
+        {
+          "rank": 7,
+          "team": "HC Nové Strašecí",
+          "gp": 18,
+          "w": 6,
+          "d": 0,
+          "l": 12,
+          "gf": 57,
+          "ga": 106,
+          "pts": 12
+        }
+      ]
+    },
+    {
+      "seasonId": "2008-09",
+      "competitionId": "zaci",
+      "stage": null,
+      "title": "Meziokresní přebor žáků 2008/09",
+      "source": "https://hclany.estranky.cz/file/40/4.turnaj-zaku.pdf",
+      "sources": [
+        "https://hclany.estranky.cz/file/40/4.turnaj-zaku.pdf",
+        "https://hclany.estranky.cz/clanky/rozpis-turnaje-zaku-08_09.html"
+      ],
+      "note": "„Tabulka po 4. turnaji“ z hlášení o 4. turnaji 24. 1. 2009 v Hořovicích (https://hclany.estranky.cz/file/40/4.turnaj-zaku.pdf); podle rozpisu (https://hclany.estranky.cz/clanky/rozpis-turnaje-zaku-08_09.html) byl 4. turnaj poslední. Týmy neodehrály stejný počet zápasů.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Lány",
+          "gp": 12,
+          "w": 5,
+          "d": 1,
+          "l": 6,
+          "gf": 39,
+          "ga": 32,
+          "pts": 11
+        },
+        {
+          "rank": 2,
+          "team": "Žebrák",
+          "gp": 9,
+          "w": 5,
+          "d": 1,
+          "l": 3,
+          "gf": 23,
+          "ga": 33,
+          "pts": 11
+        },
+        {
+          "rank": 3,
+          "team": "Kralovice",
+          "gp": 9,
+          "w": 4,
+          "d": 2,
+          "l": 3,
+          "gf": 20,
+          "ga": 15,
+          "pts": 10
+        },
+        {
+          "rank": 4,
+          "team": "Hořovice",
+          "gp": 9,
+          "w": 5,
+          "d": 0,
+          "l": 4,
+          "gf": 25,
+          "ga": 27,
+          "pts": 10
+        },
+        {
+          "rank": 5,
+          "team": "Ber.Lvice",
+          "gp": 9,
+          "w": 3,
+          "d": 0,
+          "l": 6,
+          "gf": 26,
+          "ga": 26,
+          "pts": 6
+        }
+      ]
+    },
+    {
+      "seasonId": "2009-10",
+      "competitionId": "b",
+      "stage": null,
+      "title": "AMHL Slaný 2009/10",
+      "source": "https://web.archive.org/web/20110615093316/http://www.amhl.info:80/amhl.php?idsezony=10",
+      "note": "Tabulka AMHL Slaný 2010 z webu soutěže amhl.info (archiv web.archive.org z 15. 6. 2011: https://web.archive.org/web/20110615093316/http://www.amhl.info:80/amhl.php?idsezony=10). U týmů z play-off (první čtyřka) jsou zřejmě započteny i zápasy play-off; řádky Super-Bazaru a B.Angels jsou ve zdroji nesoučtové.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Strix Chomutov",
+          "gp": 23,
+          "w": 16,
+          "d": 3,
+          "l": 4,
+          "gf": 103,
+          "ga": 59,
+          "pts": 35
+        },
+        {
+          "rank": 2,
+          "team": "HC Středokluky",
+          "gp": 23,
+          "w": 14,
+          "d": 0,
+          "l": 9,
+          "gf": 108,
+          "ga": 66,
+          "pts": 28
+        },
+        {
+          "rank": 3,
+          "team": "HC Super-Bazar",
+          "gp": 21,
+          "w": 10,
+          "d": 5,
+          "l": 7,
+          "gf": 73,
+          "ga": 63,
+          "pts": 25
+        },
+        {
+          "rank": 4,
+          "team": "HC B.Angels/Č.Jestřábi",
+          "gp": 21,
+          "w": 10,
+          "d": 4,
+          "l": 8,
+          "gf": 86,
+          "ga": 72,
+          "pts": 24
+        },
+        {
+          "rank": 5,
+          "team": "HC Lány B",
+          "gp": 21,
+          "w": 8,
+          "d": 4,
+          "l": 9,
+          "gf": 65,
+          "ga": 64,
+          "pts": 20
+        },
+        {
+          "rank": 6,
+          "team": "HC SKI Čnes",
+          "gp": 21,
+          "w": 8,
+          "d": 4,
+          "l": 9,
+          "gf": 63,
+          "ga": 96,
+          "pts": 20
+        },
+        {
+          "rank": 7,
+          "team": "HC Nové Strašecí",
+          "gp": 21,
+          "w": 6,
+          "d": 2,
+          "l": 13,
+          "gf": 76,
+          "ga": 96,
+          "pts": 14
+        },
+        {
+          "rank": 8,
+          "team": "HC Triss Kladno",
+          "gp": 21,
+          "w": 5,
+          "d": 0,
+          "l": 16,
+          "gf": 64,
+          "ga": 115,
+          "pts": 10
+        }
+      ]
+    },
+    {
+      "seasonId": "2010-11",
+      "competitionId": "b",
+      "stage": null,
+      "title": "AMHL Slaný 2010/11",
+      "source": "https://web.archive.org/web/20110615061636/http://www.amhl.info:80/amhl.php?idsezony=11",
+      "note": "Tabulka AMHL Slaný 2011 z webu soutěže amhl.info (archiv web.archive.org z 15. 6. 2011: https://web.archive.org/web/20110615061636/http://www.amhl.info:80/amhl.php?idsezony=11). U týmů z play-off (první čtyřka) jsou zřejmě započteny i zápasy play-off.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Strix Chomutov",
+          "gp": 22,
+          "w": 15,
+          "d": 1,
+          "l": 6,
+          "gf": 117,
+          "ga": 66,
+          "pts": 31
+        },
+        {
+          "rank": 2,
+          "team": "HC SKI Čnes",
+          "gp": 23,
+          "w": 14,
+          "d": 2,
+          "l": 7,
+          "gf": 110,
+          "ga": 63,
+          "pts": 30
+        },
+        {
+          "rank": 3,
+          "team": "HC Triss Kladno",
+          "gp": 23,
+          "w": 12,
+          "d": 3,
+          "l": 8,
+          "gf": 96,
+          "ga": 77,
+          "pts": 27
+        },
+        {
+          "rank": 4,
+          "team": "HC Nové Strašecí",
+          "gp": 22,
+          "w": 11,
+          "d": 4,
+          "l": 7,
+          "gf": 92,
+          "ga": 108,
+          "pts": 26
+        },
+        {
+          "rank": 5,
+          "team": "HC Lány B",
+          "gp": 21,
+          "w": 6,
+          "d": 4,
+          "l": 11,
+          "gf": 90,
+          "ga": 93,
+          "pts": 16
+        },
+        {
+          "rank": 6,
+          "team": "HC Super-Bazar",
+          "gp": 21,
+          "w": 8,
+          "d": 0,
+          "l": 13,
+          "gf": 66,
+          "ga": 91,
+          "pts": 16
+        },
+        {
+          "rank": 7,
+          "team": "HC Středokluky",
+          "gp": 21,
+          "w": 6,
+          "d": 2,
+          "l": 13,
+          "gf": 65,
+          "ga": 90,
+          "pts": 14
+        },
+        {
+          "rank": 8,
+          "team": "HC B.Angels/Č.Jestřábi",
+          "gp": 21,
+          "w": 6,
+          "d": 2,
+          "l": 13,
+          "gf": 49,
+          "ga": 97,
+          "pts": 14
+        }
+      ]
+    },
+    {
+      "seasonId": "2012-13",
+      "competitionId": "a",
+      "stage": "základní část, skupina A",
+      "title": "Meziokresní přebor mužů 2012/13 – základní část, skupina A",
+      "source": "https://web.archive.org/web/20170201151114/http://vysledky.lidovky.cz/soutez.php?id_soutez=6639",
+      "note": "Meziokresní přebor mužů – skupina A, konečná tabulka základní části podle vysledky.lidovky.cz (archiv web.archive.org: https://web.archive.org/web/20170201151114/http://vysledky.lidovky.cz/soutez.php?id_soutez=6639); shodně eliteprospects.com. Pak play-off (viz umístění).",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "SK Velc Žilina",
+          "gp": 12,
+          "w": 10,
+          "d": 0,
+          "l": 2,
+          "gf": 137,
+          "ga": 48,
+          "pts": 20
+        },
+        {
+          "rank": 2,
+          "team": "SK Černošice B",
+          "gp": 12,
+          "w": 10,
+          "d": 0,
+          "l": 2,
+          "gf": 117,
+          "ga": 56,
+          "pts": 20
+        },
+        {
+          "rank": 3,
+          "team": "TJ Sokol Solopisky",
+          "gp": 12,
+          "w": 8,
+          "d": 0,
+          "l": 4,
+          "gf": 113,
+          "ga": 47,
+          "pts": 16
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány",
+          "gp": 12,
+          "w": 7,
+          "d": 0,
+          "l": 5,
+          "gf": 74,
+          "ga": 58,
+          "pts": 14
+        },
+        {
+          "rank": 5,
+          "team": "HC Důl Kladno",
+          "gp": 12,
+          "w": 5,
+          "d": 0,
+          "l": 7,
+          "gf": 66,
+          "ga": 78,
+          "pts": 10
+        },
+        {
+          "rank": 6,
+          "team": "HT Mníšek pod Brdy",
+          "gp": 12,
+          "w": 2,
+          "d": 0,
+          "l": 10,
+          "gf": 62,
+          "ga": 143,
+          "pts": 4
+        },
+        {
+          "rank": 7,
+          "team": "HC Dobřichovice",
+          "gp": 12,
+          "w": 0,
+          "d": 0,
+          "l": 12,
+          "gf": 36,
+          "ga": 175,
+          "pts": 0
+        }
+      ]
+    },
+    {
+      "seasonId": "2012-13",
+      "competitionId": "b",
+      "stage": "základní část (průběžně 13. 3. 2013)",
+      "title": "AMHL Slaný 2012/13 – základní část, průběžná tabulka",
+      "source": "https://web.archive.org/web/20130313093327/http://amhl.info:80/amhl.php?idsezony=13",
+      "note": "Průběžná tabulka AMHL Slaný 2013 z webu soutěže amhl.info (archiv web.archive.org z 13. 3. 2013), před posledními zápasy základní části (16.–24. 3. 2013). Lány B pak 17. 3. prohrály se Super-Bazarem 1:3 a základní část dohrály s bilancí 18 z., 12-1-5, 106:60, 25 b. na 2. místě (přímý postup do semifinále). Konečná tabulka základní části v archivu není.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Lány B",
+          "gp": 17,
+          "w": 12,
+          "d": 1,
+          "l": 4,
+          "gf": 105,
+          "ga": 57,
+          "pts": 25
+        },
+        {
+          "rank": 2,
+          "team": "HC Blue-Středokluky",
+          "gp": 16,
+          "w": 11,
+          "d": 2,
+          "l": 3,
+          "gf": 104,
+          "ga": 59,
+          "pts": 24
+        },
+        {
+          "rank": 3,
+          "team": "HC Super-Bazar",
+          "gp": 16,
+          "w": 10,
+          "d": 1,
+          "l": 5,
+          "gf": 84,
+          "ga": 61,
+          "pts": 21
+        },
+        {
+          "rank": 4,
+          "team": "HC Nové Strašecí",
+          "gp": 16,
+          "w": 9,
+          "d": 0,
+          "l": 7,
+          "gf": 80,
+          "ga": 47,
+          "pts": 18
+        },
+        {
+          "rank": 5,
+          "team": "HC SKI Čnes",
+          "gp": 15,
+          "w": 8,
+          "d": 2,
+          "l": 5,
+          "gf": 70,
+          "ga": 54,
+          "pts": 18
+        },
+        {
+          "rank": 6,
+          "team": "HC Atraps Kladno",
+          "gp": 18,
+          "w": 2,
+          "d": 0,
+          "l": 16,
+          "gf": 23,
+          "ga": 93,
+          "pts": 4
+        },
+        {
+          "rank": 7,
+          "team": "HC Rowing",
+          "gp": 16,
+          "w": 2,
+          "d": 0,
+          "l": 14,
+          "gf": 46,
+          "ga": 141,
+          "pts": 4
+        }
+      ]
+    },
+    {
+      "seasonId": "2012-13",
+      "competitionId": "b",
+      "stage": "konečná tabulka vč. play-off",
+      "title": "AMHL Slaný 2012/13 – konečná tabulka (včetně play-off)",
+      "source": "https://web.archive.org/web/20130728052405/http://amhl.info/amhl.php?idsezony=13",
+      "note": "Konečná tabulka AMHL Slaný 2013 z webu soutěže amhl.info (archiv web.archive.org z 28. 7. 2013); zahrnuje i zápasy play-off (Lány B: 18 zápasů základní části + semifinále se Super-Bazarem 4:6). Strom play-off: Blue-Středokluky a Lány B z prvních dvou míst přímo do semifinále, Super-Bazar (přes Rowing) porazil v semifinále Lány B, SKI Čnes (přes Nové Strašecí) prohrálo se Středokluky; finále Blue-Středokluky – Super-Bazar vyhrály Blue-Středokluky. Pořadí v tabulce proto neodpovídá konečnému umístění (Lány B dělené 3. místo).",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Blue-Středokluky",
+          "gp": 19,
+          "w": 14,
+          "d": 2,
+          "l": 3,
+          "gf": 115,
+          "ga": 66,
+          "pts": 30
+        },
+        {
+          "rank": 2,
+          "team": "HC Super-Bazar",
+          "gp": 21,
+          "w": 14,
+          "d": 1,
+          "l": 6,
+          "gf": 118,
+          "ga": 69,
+          "pts": 29
+        },
+        {
+          "rank": 3,
+          "team": "HC Lány B",
+          "gp": 19,
+          "w": 12,
+          "d": 1,
+          "l": 6,
+          "gf": 110,
+          "ga": 66,
+          "pts": 25
+        },
+        {
+          "rank": 4,
+          "team": "HC SKI Čnes",
+          "gp": 18,
+          "w": 10,
+          "d": 2,
+          "l": 6,
+          "gf": 83,
+          "ga": 61,
+          "pts": 22
+        },
+        {
+          "rank": 5,
+          "team": "HC Nové Strašecí",
+          "gp": 19,
+          "w": 9,
+          "d": 0,
+          "l": 10,
+          "gf": 87,
+          "ga": 63,
+          "pts": 18
+        },
+        {
+          "rank": 6,
+          "team": "HC Atraps Kladno",
+          "gp": 18,
+          "w": 2,
+          "d": 0,
+          "l": 16,
+          "gf": 23,
+          "ga": 93,
+          "pts": 4
+        },
+        {
+          "rank": 7,
+          "team": "HC Rowing",
+          "gp": 18,
+          "w": 2,
+          "d": 0,
+          "l": 16,
+          "gf": 46,
+          "ga": 164,
+          "pts": 4
+        }
+      ]
+    },
+    {
+      "seasonId": "2013-14",
+      "competitionId": "a",
+      "stage": "základní část, skupina A",
+      "title": "Meziokresní přebor mužů 2013/14 – základní část, skupina A",
+      "source": "https://web.archive.org/web/20160820054720/http://vysledky.lidovky.cz/soutez.php?id_soutez=8240",
+      "note": "Meziokresní přebor mužů – skupina A, konečná tabulka základní části podle vysledky.lidovky.cz (archiv web.archive.org: https://web.archive.org/web/20160820054720/http://vysledky.lidovky.cz/soutez.php?id_soutez=8240); shodně eliteprospects.com. Pak zápasy o umístění (viz umístění).",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "SK Černošice B",
+          "gp": 12,
+          "w": 10,
+          "d": 0,
+          "l": 2,
+          "gf": 86,
+          "ga": 33,
+          "pts": 20
+        },
+        {
+          "rank": 2,
+          "team": "SK Velc Žilina",
+          "gp": 12,
+          "w": 10,
+          "d": 0,
+          "l": 2,
+          "gf": 94,
+          "ga": 39,
+          "pts": 20
+        },
+        {
+          "rank": 3,
+          "team": "HC Důl Kladno",
+          "gp": 12,
+          "w": 7,
+          "d": 1,
+          "l": 4,
+          "gf": 68,
+          "ga": 64,
+          "pts": 15
+        },
+        {
+          "rank": 4,
+          "team": "HC Kladno 1988",
+          "gp": 12,
+          "w": 7,
+          "d": 1,
+          "l": 4,
+          "gf": 85,
+          "ga": 79,
+          "pts": 15
+        },
+        {
+          "rank": 5,
+          "team": "SK Viktorie 1935 Nové Strašecí",
+          "gp": 12,
+          "w": 3,
+          "d": 0,
+          "l": 9,
+          "gf": 52,
+          "ga": 90,
+          "pts": 6
+        },
+        {
+          "rank": 6,
+          "team": "HT Mníšek pod Brdy",
+          "gp": 12,
+          "w": 3,
+          "d": 0,
+          "l": 9,
+          "gf": 52,
+          "ga": 103,
+          "pts": 6
+        },
+        {
+          "rank": 7,
+          "team": "HC Lány",
+          "gp": 12,
+          "w": 1,
+          "d": 0,
+          "l": 11,
+          "gf": 46,
+          "ga": 75,
+          "pts": 2
+        }
+      ]
+    },
+    {
+      "seasonId": "2013-14",
+      "competitionId": "b",
+      "stage": null,
+      "title": "AMHL Slaný 2013/14",
+      "source": "https://web.archive.org/web/20140821132809/http://amhl.info/amhl.php?idsezony=14",
+      "note": "Konečná tabulka AMHL Slaný 2014 (sezóna 2013/14) z webu soutěže amhl.info (archiv web.archive.org z 21. 8. 2014, po posledním zápase 4. 5. 2014: https://web.archive.org/web/20140821132809/http://amhl.info/amhl.php?idsezony=14). Play-off se nehrálo.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Ovce",
+          "gp": 25,
+          "w": 17,
+          "d": 2,
+          "l": 6,
+          "gf": 153,
+          "ga": 88,
+          "pts": 36
+        },
+        {
+          "rank": 2,
+          "team": "HC SKI Čnes",
+          "gp": 25,
+          "w": 15,
+          "d": 1,
+          "l": 9,
+          "gf": 137,
+          "ga": 108,
+          "pts": 31
+        },
+        {
+          "rank": 3,
+          "team": "HC Blue-Středokluky",
+          "gp": 25,
+          "w": 13,
+          "d": 3,
+          "l": 9,
+          "gf": 150,
+          "ga": 95,
+          "pts": 29
+        },
+        {
+          "rank": 4,
+          "team": "HC Super-Bazar",
+          "gp": 25,
+          "w": 14,
+          "d": 1,
+          "l": 10,
+          "gf": 140,
+          "ga": 88,
+          "pts": 29
+        },
+        {
+          "rank": 5,
+          "team": "HC Lány B",
+          "gp": 25,
+          "w": 11,
+          "d": 1,
+          "l": 13,
+          "gf": 116,
+          "ga": 95,
+          "pts": 23
+        },
+        {
+          "rank": 6,
+          "team": "HC Rowing",
+          "gp": 25,
+          "w": 1,
+          "d": 0,
+          "l": 24,
+          "gf": 39,
+          "ga": 261,
+          "pts": 2
+        }
+      ]
+    },
+    {
+      "seasonId": "2014-15",
+      "competitionId": "a",
+      "stage": null,
+      "title": "Meziokresní přebor mužů 2014/15",
+      "source": "http://vysledky.com/soutez2.php?id_soutez=9429",
+      "note": "Meziokresní přebor mužů 2014/15, konečná tabulka podle vysledky.lidovky.cz / vysledky.com (http://vysledky.com/soutez2.php?id_soutez=9429); shodně eliteprospects.com.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Spartak Žebrák",
+          "gp": 18,
+          "w": 14,
+          "d": 1,
+          "l": 3,
+          "gf": 137,
+          "ga": 70,
+          "pts": 29
+        },
+        {
+          "rank": 2,
+          "team": "TJ Sokol Solopisky",
+          "gp": 18,
+          "w": 13,
+          "d": 1,
+          "l": 4,
+          "gf": 121,
+          "ga": 79,
+          "pts": 27
+        },
+        {
+          "rank": 3,
+          "team": "TJ Slavoj Obecnice",
+          "gp": 18,
+          "w": 12,
+          "d": 2,
+          "l": 4,
+          "gf": 79,
+          "ga": 53,
+          "pts": 26
+        },
+        {
+          "rank": 4,
+          "team": "HK Příbram 99",
+          "gp": 18,
+          "w": 12,
+          "d": 1,
+          "l": 5,
+          "gf": 104,
+          "ga": 79,
+          "pts": 25
+        },
+        {
+          "rank": 5,
+          "team": "SK Černošice B",
+          "gp": 18,
+          "w": 12,
+          "d": 0,
+          "l": 6,
+          "gf": 128,
+          "ga": 80,
+          "pts": 24
+        },
+        {
+          "rank": 6,
+          "team": "HC Důl Kladno",
+          "gp": 18,
+          "w": 7,
+          "d": 0,
+          "l": 11,
+          "gf": 83,
+          "ga": 81,
+          "pts": 14
+        },
+        {
+          "rank": 7,
+          "team": "HT Mníšek pod Brdy",
+          "gp": 18,
+          "w": 5,
+          "d": 0,
+          "l": 13,
+          "gf": 101,
+          "ga": 151,
+          "pts": 10
+        },
+        {
+          "rank": 8,
+          "team": "HC Lány",
+          "gp": 18,
+          "w": 5,
+          "d": 0,
+          "l": 13,
+          "gf": 63,
+          "ga": 116,
+          "pts": 10
+        },
+        {
+          "rank": 9,
+          "team": "TJ Sokol Cerhovice",
+          "gp": 18,
+          "w": 4,
+          "d": 1,
+          "l": 13,
+          "gf": 85,
+          "ga": 109,
+          "pts": 9
+        },
+        {
+          "rank": 10,
+          "team": "SK Viktorie 1935 N. Strašecí",
+          "gp": 18,
+          "w": 3,
+          "d": 0,
+          "l": 15,
+          "gf": 67,
+          "ga": 150,
+          "pts": 6
+        }
+      ]
+    },
+    {
+      "seasonId": "2014-15",
+      "competitionId": "b",
+      "stage": null,
+      "title": "AMHL Slaný 2014/15",
+      "source": "https://amhl.estranky.cz/clanky/tabulka-2015.html",
+      "note": "Tabulka AMHL Slaný „TABULKA 2015“ (sezóna 2014/15) z webu soutěže (https://amhl.estranky.cz/clanky/tabulka-2015.html).",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Ovce",
+          "gp": 15,
+          "w": 12,
+          "d": 0,
+          "l": 3,
+          "gf": 86,
+          "ga": 34,
+          "pts": 24
+        },
+        {
+          "rank": 2,
+          "team": "SKI Čnes",
+          "gp": 15,
+          "w": 11,
+          "d": 0,
+          "l": 4,
+          "gf": 81,
+          "ga": 55,
+          "pts": 22
+        },
+        {
+          "rank": 3,
+          "team": "SK Velc Žilina",
+          "gp": 15,
+          "w": 10,
+          "d": 0,
+          "l": 5,
+          "gf": 91,
+          "ga": 50,
+          "pts": 20
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány B",
+          "gp": 15,
+          "w": 6,
+          "d": 1,
+          "l": 8,
+          "gf": 72,
+          "ga": 76,
+          "pts": 13
+        },
+        {
+          "rank": 5,
+          "team": "Blue Středokluky",
+          "gp": 15,
+          "w": 4,
+          "d": 0,
+          "l": 11,
+          "gf": 43,
+          "ga": 86,
+          "pts": 8
+        },
+        {
+          "rank": 6,
+          "team": "HC Rowing",
+          "gp": 15,
+          "w": 1,
+          "d": 1,
+          "l": 13,
+          "gf": 34,
+          "ga": 102,
+          "pts": 3
+        }
+      ]
+    },
+    {
+      "seasonId": "2015-16",
+      "competitionId": "a",
+      "stage": null,
+      "title": "Meziokresní přebor mužů 2015/16",
+      "source": "http://vysledky.com/soutez2.php?id_soutez=10639",
+      "note": "Meziokresní přebor mužů 2015/16, konečná tabulka podle vysledky.lidovky.cz / vysledky.com (http://vysledky.com/soutez2.php?id_soutez=10639); shodně eliteprospects.com. HC Důl Kladno ze soutěže odstoupil (ve zdroji 10. bez zápasů, zde vynechán).",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Spartak Žebrák",
+          "gp": 16,
+          "w": 15,
+          "d": 1,
+          "l": 0,
+          "gf": 162,
+          "ga": 49,
+          "pts": 31
+        },
+        {
+          "rank": 2,
+          "team": "TJ Slavoj Obecnice",
+          "gp": 16,
+          "w": 12,
+          "d": 0,
+          "l": 4,
+          "gf": 99,
+          "ga": 69,
+          "pts": 24
+        },
+        {
+          "rank": 3,
+          "team": "TJ Sokol Solopisky",
+          "gp": 16,
+          "w": 10,
+          "d": 2,
+          "l": 4,
+          "gf": 94,
+          "ga": 61,
+          "pts": 22
+        },
+        {
+          "rank": 4,
+          "team": "SK Černošice B",
+          "gp": 16,
+          "w": 10,
+          "d": 1,
+          "l": 5,
+          "gf": 98,
+          "ga": 84,
+          "pts": 21
+        },
+        {
+          "rank": 5,
+          "team": "HK Příbram 99",
+          "gp": 16,
+          "w": 9,
+          "d": 1,
+          "l": 6,
+          "gf": 88,
+          "ga": 84,
+          "pts": 19
+        },
+        {
+          "rank": 6,
+          "team": "HT Mníšek pod Brdy",
+          "gp": 16,
+          "w": 6,
+          "d": 1,
+          "l": 9,
+          "gf": 106,
+          "ga": 107,
+          "pts": 13
+        },
+        {
+          "rank": 7,
+          "team": "HC Lány",
+          "gp": 16,
+          "w": 2,
+          "d": 3,
+          "l": 11,
+          "gf": 82,
+          "ga": 124,
+          "pts": 7
+        },
+        {
+          "rank": 8,
+          "team": "TJ Sokol Cerhovice",
+          "gp": 16,
+          "w": 2,
+          "d": 1,
+          "l": 13,
+          "gf": 64,
+          "ga": 133,
+          "pts": 5
+        },
+        {
+          "rank": 9,
+          "team": "SK Viktorie 1935 Nové Strašecí",
+          "gp": 16,
+          "w": 1,
+          "d": 0,
+          "l": 15,
+          "gf": 59,
+          "ga": 141,
+          "pts": 2
+        }
+      ]
+    },
+    {
+      "seasonId": "2015-16",
+      "competitionId": "b",
+      "stage": null,
+      "title": "AMHL Slaný 2015/16",
+      "source": "https://amhl.estranky.cz/clanky/tabulka-2015-2016.html",
+      "note": "Tabulka AMHL Slaný 2015/2016 z webu soutěže (https://amhl.estranky.cz/clanky/tabulka-2015-2016.html).",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Ovce",
+          "gp": 15,
+          "w": 10,
+          "d": 3,
+          "l": 1,
+          "gf": 123,
+          "ga": 31,
+          "pts": 25
+        },
+        {
+          "rank": 2,
+          "team": "HC SKI Čnes",
+          "gp": 15,
+          "w": 9,
+          "d": 4,
+          "l": 2,
+          "gf": 91,
+          "ga": 56,
+          "pts": 22
+        },
+        {
+          "rank": 3,
+          "team": "HC Blue Středokluky",
+          "gp": 15,
+          "w": 6,
+          "d": 3,
+          "l": 6,
+          "gf": 54,
+          "ga": 60,
+          "pts": 15
+        },
+        {
+          "rank": 4,
+          "team": "SK Velc Žilina",
+          "gp": 15,
+          "w": 7,
+          "d": 0,
+          "l": 8,
+          "gf": 59,
+          "ga": 80,
+          "pts": 14
+        },
+        {
+          "rank": 5,
+          "team": "HC Lány B",
+          "gp": 15,
+          "w": 4,
+          "d": 0,
+          "l": 11,
+          "gf": 46,
+          "ga": 90,
+          "pts": 8
+        },
+        {
+          "rank": 6,
+          "team": "HC Rowing",
+          "gp": 15,
+          "w": 3,
+          "d": 0,
+          "l": 11,
+          "gf": 46,
+          "ga": 103,
+          "pts": 6
+        }
+      ]
+    },
+    {
+      "seasonId": "2016-17",
+      "competitionId": "a",
+      "stage": null,
+      "title": "Meziokresní přebor mužů 2016/17",
+      "source": "http://vysledky.com/soutez2.php?id_soutez=11189",
+      "note": "Meziokresní přebor mužů 2016/17, konečná tabulka podle vysledky.com (http://vysledky.com/soutez2.php?id_soutez=11189); shodně eliteprospects.com. Rozpis A-mužstva na starém webu má 4 výhry a skóre 56:85 – rozdíl zdroj nevysvětluje.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "TJ Slavoj Obecnice",
+          "gp": 14,
+          "w": 10,
+          "d": 2,
+          "l": 2,
+          "gf": 75,
+          "ga": 46,
+          "pts": 22
+        },
+        {
+          "rank": 2,
+          "team": "TJ Sokol Solopisky",
+          "gp": 14,
+          "w": 11,
+          "d": 0,
+          "l": 3,
+          "gf": 102,
+          "ga": 38,
+          "pts": 22
+        },
+        {
+          "rank": 3,
+          "team": "HT Mníšek pod Brdy",
+          "gp": 14,
+          "w": 10,
+          "d": 1,
+          "l": 3,
+          "gf": 109,
+          "ga": 93,
+          "pts": 21
+        },
+        {
+          "rank": 4,
+          "team": "HK Příbram 99",
+          "gp": 14,
+          "w": 8,
+          "d": 1,
+          "l": 5,
+          "gf": 75,
+          "ga": 55,
+          "pts": 17
+        },
+        {
+          "rank": 5,
+          "team": "SK Černošice B",
+          "gp": 14,
+          "w": 5,
+          "d": 1,
+          "l": 8,
+          "gf": 49,
+          "ga": 67,
+          "pts": 11
+        },
+        {
+          "rank": 6,
+          "team": "SK Viktorie 1935 N. Strašecí",
+          "gp": 14,
+          "w": 3,
+          "d": 1,
+          "l": 10,
+          "gf": 55,
+          "ga": 93,
+          "pts": 7
+        },
+        {
+          "rank": 7,
+          "team": "TJ Sokol Cerhovice",
+          "gp": 14,
+          "w": 2,
+          "d": 2,
+          "l": 10,
+          "gf": 52,
+          "ga": 80,
+          "pts": 6
+        },
+        {
+          "rank": 8,
+          "team": "HC Lány",
+          "gp": 14,
+          "w": 2,
+          "d": 2,
+          "l": 10,
+          "gf": 48,
+          "ga": 93,
+          "pts": 6
+        }
+      ]
+    },
+    {
+      "seasonId": "2016-17",
+      "competitionId": "b",
+      "stage": null,
+      "title": "AMHL Slaný 2016/17",
+      "source": "https://amhl.estranky.cz/clanky/aktualni-tabulka.html",
+      "sources": [
+        "https://amhl.estranky.cz/clanky/aktualni-tabulka.html",
+        "https://amhl.estranky.cz/clanky/sezona-2016-2017.html"
+      ],
+      "note": "Tabulka AMHL Slaný 2016/2017 („Aktuální tabulka“, odkazovaná ze stránky sezóny https://amhl.estranky.cz/clanky/sezona-2016-2017.html) z webu soutěže (https://amhl.estranky.cz/clanky/aktualni-tabulka.html).",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC SKI Čnes",
+          "gp": 15,
+          "w": 13,
+          "d": 0,
+          "l": 2,
+          "gf": 99,
+          "ga": 39,
+          "pts": 26
+        },
+        {
+          "rank": 2,
+          "team": "SK Velc Žilina",
+          "gp": 15,
+          "w": 10,
+          "d": 1,
+          "l": 4,
+          "gf": 99,
+          "ga": 72,
+          "pts": 21
+        },
+        {
+          "rank": 3,
+          "team": "HC Blue Středokluky",
+          "gp": 15,
+          "w": 9,
+          "d": 0,
+          "l": 6,
+          "gf": 75,
+          "ga": 67,
+          "pts": 18
+        },
+        {
+          "rank": 4,
+          "team": "HC Ovce",
+          "gp": 15,
+          "w": 8,
+          "d": 0,
+          "l": 7,
+          "gf": 84,
+          "ga": 50,
+          "pts": 16
+        },
+        {
+          "rank": 5,
+          "team": "HC Lány B",
+          "gp": 15,
+          "w": 4,
+          "d": 0,
+          "l": 11,
+          "gf": 55,
+          "ga": 86,
+          "pts": 8
+        },
+        {
+          "rank": 6,
+          "team": "HC Rowing",
+          "gp": 15,
+          "w": 0,
+          "d": 1,
+          "l": 14,
+          "gf": 33,
+          "ga": 131,
+          "pts": 1
+        }
+      ]
+    },
+    {
+      "seasonId": "2017-18",
+      "competitionId": "a",
+      "stage": null,
+      "title": "Meziokresní přebor mužů 2017/18",
+      "source": "http://vysledky.com/soutez2.php?id_soutez=12608",
+      "sources": [
+        "http://vysledky.com/soutez2.php?id_soutez=12608",
+        "https://www.eliteprospects.com/league/czechia5/standings/2017-2018"
+      ],
+      "note": "Meziokresní přebor mužů 2017/18, konečná tabulka podle vysledky.com (http://vysledky.com/soutez2.php?id_soutez=12608); hrálo se na 3 body za výhru, výhry a prohry po prodloužení / nájezdech rozepsány podle eliteprospects.com (https://www.eliteprospects.com/league/czechia5/standings/2017-2018). Rozpis A-mužstva na starém webu má 4 výhry, 1 remízu a skóre 100:166 – rozdíl zdroj nevysvětluje.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HT Mníšek pod Brdy",
+          "gp": 20,
+          "w": 15,
+          "d": 0,
+          "l": 3,
+          "otw": 2,
+          "otl": 0,
+          "gf": 149,
+          "ga": 100,
+          "pts": 49
+        },
+        {
+          "rank": 2,
+          "team": "TJ Sokol Solopisky",
+          "gp": 20,
+          "w": 14,
+          "d": 0,
+          "l": 5,
+          "otw": 0,
+          "otl": 1,
+          "gf": 169,
+          "ga": 74,
+          "pts": 43
+        },
+        {
+          "rank": 3,
+          "team": "HK Příbram 99",
+          "gp": 20,
+          "w": 11,
+          "d": 0,
+          "l": 7,
+          "otw": 0,
+          "otl": 2,
+          "gf": 92,
+          "ga": 81,
+          "pts": 35
+        },
+        {
+          "rank": 4,
+          "team": "SK Černošice B",
+          "gp": 20,
+          "w": 7,
+          "d": 0,
+          "l": 12,
+          "otw": 1,
+          "otl": 0,
+          "gf": 78,
+          "ga": 97,
+          "pts": 23
+        },
+        {
+          "rank": 5,
+          "team": "TJ Slavoj Obecnice",
+          "gp": 20,
+          "w": 6,
+          "d": 0,
+          "l": 12,
+          "otw": 1,
+          "otl": 1,
+          "gf": 90,
+          "ga": 145,
+          "pts": 21
+        },
+        {
+          "rank": 6,
+          "team": "HC Lány",
+          "gp": 20,
+          "w": 3,
+          "d": 0,
+          "l": 17,
+          "otw": 0,
+          "otl": 0,
+          "gf": 90,
+          "ga": 171,
+          "pts": 9
+        }
+      ]
+    },
+    {
+      "seasonId": "2017-18",
+      "competitionId": "b",
+      "stage": null,
+      "title": "AMHL Slaný 2017/18",
+      "source": "https://amhl.estranky.cz/clanky/aktualni-tabulka-2017-2018.html",
+      "note": "Tabulka AMHL Slaný 2017/2018 z webu soutěže (https://amhl.estranky.cz/clanky/aktualni-tabulka-2017-2018.html); ve zdroji jsou hodnoty sloupců BODY a SKÓRE prohozené.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Ovce",
+          "gp": 14,
+          "w": 13,
+          "d": 0,
+          "l": 1,
+          "gf": 104,
+          "ga": 44,
+          "pts": 26
+        },
+        {
+          "rank": 2,
+          "team": "HC SKI Čnes",
+          "gp": 14,
+          "w": 10,
+          "d": 0,
+          "l": 4,
+          "gf": 126,
+          "ga": 57,
+          "pts": 20
+        },
+        {
+          "rank": 3,
+          "team": "HC Eternal",
+          "gp": 14,
+          "w": 8,
+          "d": 0,
+          "l": 6,
+          "gf": 144,
+          "ga": 119,
+          "pts": 16
+        },
+        {
+          "rank": 4,
+          "team": "Blue Středokluky",
+          "gp": 14,
+          "w": 7,
+          "d": 1,
+          "l": 5,
+          "gf": 80,
+          "ga": 82,
+          "pts": 15
+        },
+        {
+          "rank": 5,
+          "team": "HC Lány B",
+          "gp": 14,
+          "w": 6,
+          "d": 0,
+          "l": 8,
+          "gf": 60,
+          "ga": 100,
+          "pts": 12
+        },
+        {
+          "rank": 6,
+          "team": "SK V.Nové Strašecí",
+          "gp": 14,
+          "w": 5,
+          "d": 0,
+          "l": 9,
+          "gf": 71,
+          "ga": 77,
+          "pts": 10
+        },
+        {
+          "rank": 7,
+          "team": "HC Jeneč",
+          "gp": 14,
+          "w": 3,
+          "d": 1,
+          "l": 10,
+          "gf": 78,
+          "ga": 128,
+          "pts": 7
+        },
+        {
+          "rank": 8,
+          "team": "HC Rowing",
+          "gp": 14,
+          "w": 3,
+          "d": 0,
+          "l": 11,
+          "gf": 77,
+          "ga": 133,
+          "pts": 6
+        }
+      ]
+    },
+    {
+      "seasonId": "2018-19",
+      "competitionId": "a",
+      "stage": null,
+      "title": "AMHL Slaný 2018/19",
+      "source": "https://amhl.estranky.cz/clanky/tabulka-2018-2019.html",
+      "sources": [
+        "https://amhl.estranky.cz/clanky/tabulka-2018-2019.html",
+        "https://amhl.estranky.cz/clanky/rozpis-zapasu-2018-2019.html"
+      ],
+      "note": "Tabulka AMHL Slaný 2018/2019 z webu soutěže (https://amhl.estranky.cz/clanky/tabulka-2018-2019.html); obě lánská mužstva hrála ve stejné soutěži. Rozpis (https://amhl.estranky.cz/clanky/rozpis-zapasu-2018-2019.html) končí 23. 3. 2019, play-off se nehrálo.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC SKI Čnes",
+          "gp": 12,
+          "w": 10,
+          "d": 1,
+          "l": 1,
+          "gf": 95,
+          "ga": 49,
+          "pts": 21
+        },
+        {
+          "rank": 2,
+          "team": "HC Ovce",
+          "gp": 12,
+          "w": 9,
+          "d": 1,
+          "l": 2,
+          "gf": 70,
+          "ga": 45,
+          "pts": 19
+        },
+        {
+          "rank": 3,
+          "team": "HC Blue Středokluky",
+          "gp": 12,
+          "w": 7,
+          "d": 0,
+          "l": 5,
+          "gf": 61,
+          "ga": 62,
+          "pts": 14
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány A",
+          "gp": 12,
+          "w": 6,
+          "d": 0,
+          "l": 6,
+          "gf": 69,
+          "ga": 59,
+          "pts": 12
+        },
+        {
+          "rank": 5,
+          "team": "HC Eternal",
+          "gp": 12,
+          "w": 5,
+          "d": 0,
+          "l": 7,
+          "gf": 82,
+          "ga": 80,
+          "pts": 10
+        },
+        {
+          "rank": 6,
+          "team": "HC Rowing",
+          "gp": 12,
+          "w": 3,
+          "d": 0,
+          "l": 9,
+          "gf": 48,
+          "ga": 89,
+          "pts": 6
+        },
+        {
+          "rank": 7,
+          "team": "HC Lány B",
+          "gp": 12,
+          "w": 2,
+          "d": 0,
+          "l": 10,
+          "gf": 43,
+          "ga": 84,
+          "pts": 4
+        }
+      ]
+    },
+    {
+      "seasonId": "2018-19",
+      "competitionId": "b",
+      "stage": null,
+      "title": "AMHL Slaný 2018/19",
+      "source": "https://amhl.estranky.cz/clanky/tabulka-2018-2019.html",
+      "sources": [
+        "https://amhl.estranky.cz/clanky/tabulka-2018-2019.html",
+        "https://amhl.estranky.cz/clanky/rozpis-zapasu-2018-2019.html"
+      ],
+      "note": "Tabulka AMHL Slaný 2018/2019 z webu soutěže (https://amhl.estranky.cz/clanky/tabulka-2018-2019.html); obě lánská mužstva hrála ve stejné soutěži. Rozpis (https://amhl.estranky.cz/clanky/rozpis-zapasu-2018-2019.html) končí 23. 3. 2019, play-off se nehrálo.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC SKI Čnes",
+          "gp": 12,
+          "w": 10,
+          "d": 1,
+          "l": 1,
+          "gf": 95,
+          "ga": 49,
+          "pts": 21
+        },
+        {
+          "rank": 2,
+          "team": "HC Ovce",
+          "gp": 12,
+          "w": 9,
+          "d": 1,
+          "l": 2,
+          "gf": 70,
+          "ga": 45,
+          "pts": 19
+        },
+        {
+          "rank": 3,
+          "team": "HC Blue Středokluky",
+          "gp": 12,
+          "w": 7,
+          "d": 0,
+          "l": 5,
+          "gf": 61,
+          "ga": 62,
+          "pts": 14
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány A",
+          "gp": 12,
+          "w": 6,
+          "d": 0,
+          "l": 6,
+          "gf": 69,
+          "ga": 59,
+          "pts": 12
+        },
+        {
+          "rank": 5,
+          "team": "HC Eternal",
+          "gp": 12,
+          "w": 5,
+          "d": 0,
+          "l": 7,
+          "gf": 82,
+          "ga": 80,
+          "pts": 10
+        },
+        {
+          "rank": 6,
+          "team": "HC Rowing",
+          "gp": 12,
+          "w": 3,
+          "d": 0,
+          "l": 9,
+          "gf": 48,
+          "ga": 89,
+          "pts": 6
+        },
+        {
+          "rank": 7,
+          "team": "HC Lány B",
+          "gp": 12,
+          "w": 2,
+          "d": 0,
+          "l": 10,
+          "gf": 43,
+          "ga": 84,
+          "pts": 4
+        }
+      ]
+    },
+    {
+      "seasonId": "2019-20",
+      "competitionId": "muzi",
+      "stage": null,
+      "title": "AMHL Slaný 2019/20",
+      "source": "https://amhl.estranky.cz/clanky/tabulka-2019-2020.html",
+      "sources": [
+        "https://amhl.estranky.cz/clanky/tabulka-2019-2020.html",
+        "https://amhl.estranky.cz/clanky/rozpis-zapasu-2019-2020.html"
+      ],
+      "note": "Tabulka AMHL Slaný 2019/2020 z webu soutěže (https://amhl.estranky.cz/clanky/tabulka-2019-2020.html). Soutěž skončila předčasně kvůli covidu-19 – poslední dvě kola (15. a 22. 3. 2020) byla zrušena (https://amhl.estranky.cz/clanky/rozpis-zapasu-2019-2020.html).",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC SKI Čnes",
+          "gp": 10,
+          "w": 8,
+          "d": 0,
+          "l": 2,
+          "gf": 74,
+          "ga": 43,
+          "pts": 16
+        },
+        {
+          "rank": 2,
+          "team": "HC Eternal",
+          "gp": 10,
+          "w": 7,
+          "d": 0,
+          "l": 3,
+          "gf": 75,
+          "ga": 57,
+          "pts": 14
+        },
+        {
+          "rank": 3,
+          "team": "HC Blue Středokluky",
+          "gp": 10,
+          "w": 5,
+          "d": 0,
+          "l": 5,
+          "gf": 63,
+          "ga": 67,
+          "pts": 10
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány",
+          "gp": 10,
+          "w": 0,
+          "d": 0,
+          "l": 10,
+          "gf": 27,
+          "ga": 72,
+          "pts": 0
+        }
+      ]
+    },
+    {
+      "seasonId": "2021-22",
+      "competitionId": "amhl-slany",
+      "stage": "nedohraná soutěž",
+      "title": "AMHL Slaný 2021/22 – nedohraná soutěž",
+      "source": "https://amhl.estranky.cz/clanky/tabulka-2021-2022.html",
+      "sources": [
+        "https://amhl.estranky.cz/clanky/tabulka-2021-2022.html",
+        "https://amhl.estranky.cz/clanky/rozpis-zapasu-2021-2022.html"
+      ],
+      "note": "Soutěž se nedohrála (poslední odehraný zápas 26. 2. 2022). Pořadí, skóre a body podle tabulky na webu AMHL; ta má nesoučtové sloupce výher/proher (Lány 0-4-0 při 6 odehraných zápasech), proto počty zápasů, výher a proher sestaveny z rozpisu AMHL, se kterým skóre i body souhlasí.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC SKI Čnes",
+          "gp": 7,
+          "w": 5,
+          "d": 0,
+          "l": 2,
+          "gf": 49,
+          "ga": 41,
+          "pts": 10
+        },
+        {
+          "rank": 2,
+          "team": "HC Eternal",
+          "gp": 6,
+          "w": 4,
+          "d": 0,
+          "l": 2,
+          "gf": 67,
+          "ga": 37,
+          "pts": 8
+        },
+        {
+          "rank": 3,
+          "team": "HC Důl Kladno",
+          "gp": 5,
+          "w": 3,
+          "d": 0,
+          "l": 2,
+          "gf": 32,
+          "ga": 34,
+          "pts": 6
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány",
+          "gp": 6,
+          "w": 0,
+          "d": 0,
+          "l": 6,
+          "gf": 22,
+          "ga": 58,
+          "pts": 0
         }
       ]
     }

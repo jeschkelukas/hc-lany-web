@@ -454,11 +454,19 @@
           "place": 2,
           "teams": 7,
           "approx": true,
+          "gp": 18,
+          "w": 12,
+          "d": 1,
+          "l": 5,
+          "gf": 106,
+          "ga": 60,
+          "pts": 25,
           "source": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-super-bazar--1-3.html",
           "sources": [
-            "https://web.archive.org/web/20130728052405/http://amhl.info/amhl.php?idsezony=13"
+            "https://web.archive.org/web/20130728052405/http://amhl.info/amhl.php?idsezony=13",
+            "https://web.archive.org/web/20130313093327/http://amhl.info:80/amhl.php?idsezony=13"
           ],
-          "note": "Z textu po posledním utkání základní části (17. 3. 2013, prohra 1:3 se Super-Bazarem): „Nevydařené utkání znamená druhou příčku.“ Počet týmů (7) podle rozpisu; tabulka na webu není. Potvrzuje to strom play-off na webu soutěže amhl.info (archiv web.archive.org z 28. 7. 2013): Blue-Středokluky a Lány B postoupili z prvních dvou míst přímo do semifinále."
+          "note": "Z textu po posledním utkání základní části (17. 3. 2013, prohra 1:3 se Super-Bazarem): „Nevydařené utkání znamená druhou příčku.“ Počet týmů (7) podle rozpisu; tabulka na webu není. Potvrzuje to strom play-off na webu soutěže amhl.info (archiv web.archive.org z 28. 7. 2013): Blue-Středokluky a Lány B postoupili z prvních dvou míst přímo do semifinále. Bilance základní části: průběžná tabulka na amhl.info z 13. 3. 2013 (Lány B 1. místo, 17 z., 12-1-4, 105:57, 25 b.) plus poslední zápas 17. 3. 2013 (1:3 se Super-Bazarem); shodně konečná tabulka amhl.info po odečtení semifinále (4:6)."
         },
         {
           "stage": "play-off",
@@ -724,9 +732,35 @@
           "pts": 9,
           "sources": [
             "https://web.archive.org/web/20080602084003/http://www.amhl.info:80/amhl.php?",
-            "https://web.archive.org/web/20080410141936/http://www.amhl.info:80/amhl.php?idsezony=8"
+            "https://web.archive.org/web/20080410141936/http://www.amhl.info:80/amhl.php?idsezony=8",
+            "https://web.archive.org/web/20080418030403/http://www.amhl.info:80/amhl.php?idsezony=8&view=all",
+            "https://web.archive.org/web/20110615093222/http://www.amhl.info:80/amhl.php?idsezony=8"
           ],
-          "note": "Konečná tabulka základní části AMHL 2008 na webu soutěže amhl.info (archiv web.archive.org). Do play-off postoupila první čtyřka (Středokluky, Plastin, Super-Bazar, SKI Čnes), Lány B skončilo poslední. Rozpis B-mužstva na starém webu není."
+          "note": "Konečná tabulka základní části AMHL 2008 na webu soutěže amhl.info (archiv web.archive.org). Do play-off postoupila první čtyřka (Středokluky, Plastin, Super-Bazar, SKI Čnes), Lány B skončilo poslední. Play-off vyhrál Plastin (finále se Středokluky). Rozpis B-mužstva na starém webu není; všech 20 zápasů Lán B doplněno z výpisu všech zápasů sezóny na amhl.info (archiv z 18. 4. 2008), jejich součet dává přesně 4-1-15 a 85:111."
+        }
+      ]
+    },
+    {
+      "seasonId": "2006-07",
+      "competitionId": "b",
+      "competition": "AMHL Slaný",
+      "stages": [
+        {
+          "stage": null,
+          "place": 3,
+          "teams": 6,
+          "gp": 20,
+          "w": 10,
+          "d": 1,
+          "l": 9,
+          "gf": 114,
+          "ga": 94,
+          "pts": 21,
+          "sources": [
+            "https://web.archive.org/web/20110615093216/http://www.amhl.info:80/amhl.php?idsezony=7",
+            "https://web.archive.org/web/20080418030357/http://www.amhl.info:80/amhl.php?idsezony=7"
+          ],
+          "note": "Konečná tabulka AMHL 2007 (sezóna 2006/07) na webu soutěže amhl.info (archiv web.archive.org): Lány B 3. ze 6 (první sezóna Lán v AMHL – v archivovaných tabulkách AMHL 2001/02–2005/06 Lány nejsou). Strom play-off stránka sezóny nemá. Bilance Lán souhlasí s rozpisem na starém webu i s jeho tabulkou."
         }
       ]
     }
