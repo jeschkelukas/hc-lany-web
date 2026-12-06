@@ -24,7 +24,7 @@ The website of **HC Lány**, an amateur ice hockey club from Lány near Rakovní
 
 ## Features
 
-- **Home page match hub**: the last game (or the game being played) as the main block on the team photo – score, periods, HC Lány scorers, links to the detail and the club's report; then the next game with the recent form of both teams and a countdown, the games after it, the table around HC Lány, top scorers, news, Winter Classic, photos and videos.
+- **Home page match hub**: the last game (or the game being played) as the main block on the team photo – score, periods, HC Lány scorers, links to the detail and the club's report; then the next game with the recent form of both teams and a countdown, the games after it, the table around HC Lány, top scorers, the Winter Classic block, the latest news, photos and videos.
 - **Live scores** on match day – the score, periods and goals update in the page while the game is on.
 - **Current season** from GameStats: schedule and results, league table with recent form, scoring and goalie statistics, match details with goal timeline, line-ups and match facts.
 - **Past seasons since 2004/05**: schedules, tables, scoring and placements of every season (A/B teams and juniors separately), a chart of the club's league placements, tournaments. Seasons 2004/05 and 2005/06, goalie stats, rosters and result fixes come from the **club archive kept by the chairman**.
