@@ -25,7 +25,8 @@
     "oldsite:map": "node scripts/old-site-map.mjs",
     "links:external": "node scripts/check-external.mjs",
     "gallery:check": "node scripts/migrate/verify-gallery.mjs",
-    "media:update": "node scripts/media/update.mjs"
+    "media:update": "node scripts/media/update.mjs",
+    "phm:update": "node scripts/phm/update.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",

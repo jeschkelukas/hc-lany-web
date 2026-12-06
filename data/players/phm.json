@@ -1,0 +1,737 @@
+{
+  "_comment": "PHM Cup (Prague amateur league) — data for scripts/phm/update.mjs (npm run phm:update). Stats come from the public HMS/Wootera API that powers the embeds on phmcup.cz (/hracske-statistiky/, /tabulky/). Only confirmed HC Lány players are listed under players (see notes/external-research.md, PHM Cup section). The updater rewrites only the current-season rows built from the stats tables; rows counted from game reports (sources /embed/games or /embed/game) and older seasons are never touched.",
+  "apiBase": "https://api.prod.hms.wootera.net/public",
+  "embedBase": "https://prod.hms.wootera.net/embed",
+  "competitionName": "PHM Cup",
+  "competitionIds": [
+    "C7C0BB15-5D29-415D-851E-5D777C6CC621"
+  ],
+  "currentSeasonId": null,
+  "currentSeasonDiscovery": "GET {apiBase}/competitionInfo?competitionIds=… lists every season with startDate/endDate and its divisions (Groups) and phases; the updater takes the season whose startDate ≤ today ≤ endDate (Europe/Prague), otherwise the latest season that has started. Set currentSeasonId to pin a season. Stats per phase: {apiBase}/playersStats?phaseId=… and {apiBase}/goaliesStats?phaseId=… (also ?groupId= / ?seasonId=). Games: {apiBase}/games?seasonId=…[&teamId=…], game report with lineups and events: {apiBase}/game?gameId=…",
+  "stages": "phase name containing \"Základní\" → regular season row (league \"PHM Cup – <division> divize\"); \"Playoff\"/\"Play Off\"/\"Předkolo\" → one \"… – play-off\" row (pre-round + play-off summed); any other phase (e.g. \"Pohár naděje\") → \"… – <phase>\" row.",
+  "timeoutMs": 15000,
+  "minIntervalHours": 20,
+  "seasons": [
+    {
+      "season": "2018/19",
+      "seasonId": "B86F4A30-8293-11F0-9634-298957A90794",
+      "startDate": "2018-09-01",
+      "endDate": "2019-08-31",
+      "hasPlayerStats": false,
+      "divisions": [
+        {
+          "division": "A",
+          "groupName": "A",
+          "groupId": "D32A1800-8293-11F0-9634-298957A90794",
+          "phases": [
+            {
+              "name": "Kvalifikace",
+              "phaseId": "DF007D40-8293-11F0-9634-298957A90794",
+              "stage": "Kvalifikace"
+            }
+          ]
+        },
+        {
+          "division": "B",
+          "groupName": "B",
+          "groupId": "E67F9650-8293-11F0-9634-298957A90794",
+          "phases": [
+            {
+              "name": "Kvalifikace",
+              "phaseId": "EDCCA2E0-8293-11F0-9634-298957A90794",
+              "stage": "Kvalifikace"
+            }
+          ]
+        },
+        {
+          "division": "White",
+          "groupName": "White",
+          "groupId": "01C05D00-8294-11F0-9634-298957A90794",
+          "phases": [
+            {
+              "name": "Skupinová fáze",
+              "phaseId": "0BEAE700-8294-11F0-9634-298957A90794",
+              "stage": "Skupinová fáze"
+            }
+          ]
+        },
+        {
+          "division": "Red",
+          "groupName": "Red",
+          "groupId": "5099C1F0-8294-11F0-9634-298957A90794",
+          "phases": [
+            {
+              "name": "Skupinová fáze",
+              "phaseId": "57C42B50-8294-11F0-9634-298957A90794",
+              "stage": "Skupinová fáze"
+            }
+          ]
+        },
+        {
+          "division": "Green",
+          "groupName": "Green",
+          "groupId": "14722140-8294-11F0-9634-298957A90794",
+          "phases": [
+            {
+              "name": "Skupinová fáze",
+              "phaseId": "208DA5D0-8294-11F0-9634-298957A90794",
+              "stage": "Skupinová fáze"
+            }
+          ]
+        },
+        {
+          "division": "Blue",
+          "groupName": "Blue",
+          "groupId": "290799A0-8294-11F0-9634-298957A90794",
+          "phases": [
+            {
+              "name": "Skupinová fáze",
+              "phaseId": "2FD4C7D0-8294-11F0-9634-298957A90794",
+              "stage": "Skupinová fáze"
+            }
+          ]
+        },
+        {
+          "division": "Phm Cup",
+          "groupName": "PHM Cup",
+          "groupId": "A947B650-8CD4-11F0-A7CD-3383AEE3FB43",
+          "phases": [
+            {
+              "name": "Playoffs",
+              "phaseId": "CD5DFE50-8CD4-11F0-A7CD-3383AEE3FB43",
+              "stage": "playoff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "season": "2021/22",
+      "seasonId": "93F2D543-6369-4318-A5B6-26AA33687A59",
+      "startDate": "2021-09-01",
+      "endDate": "2022-08-31",
+      "hasPlayerStats": true,
+      "divisions": [
+        {
+          "division": "Top",
+          "groupName": "Top divize 21-22",
+          "groupId": "992E7616-544A-4E1D-80D6-094F79C09595",
+          "phases": [
+            {
+              "name": "Základní část 21-22",
+              "phaseId": "53FDC915-FA72-42EB-B813-62BE87B3F7FE",
+              "stage": "regular"
+            },
+            {
+              "name": "Play Off 21-22",
+              "phaseId": "E257948D-93C1-4151-9823-E66B8104DB4D",
+              "stage": "playoff"
+            }
+          ]
+        },
+        {
+          "division": "Hobby",
+          "groupName": "Hobby divize 21-22",
+          "groupId": "0D54C15B-971B-45D4-82BB-7B412F6AA4BA",
+          "phases": [
+            {
+              "name": "Play Off 21-22",
+              "phaseId": "C64B3650-3554-4081-9296-8268708D2BBF",
+              "stage": "playoff"
+            },
+            {
+              "name": "Základní část 21-22",
+              "phaseId": "D75210BE-7E32-47F8-A904-DB2A9FAA1AEC",
+              "stage": "regular"
+            }
+          ]
+        },
+        {
+          "division": "Klasik",
+          "groupName": "Klasik divize 21-22",
+          "groupId": "632E570F-4A3E-48EE-B092-74982AA1A2FB",
+          "phases": [
+            {
+              "name": "Play Off 21-22",
+              "phaseId": "C220E659-C582-4C97-93C6-8376EA763E0E",
+              "stage": "playoff"
+            },
+            {
+              "name": "Základní část 21-22",
+              "phaseId": "50139B51-629A-4918-8CCA-B5E6770CFC95",
+              "stage": "regular"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "season": "2022/23",
+      "seasonId": "175A755E-312D-4B69-89F7-5AA34AAE5D72",
+      "startDate": "2022-09-01",
+      "endDate": "2023-08-31",
+      "hasPlayerStats": true,
+      "divisions": [
+        {
+          "division": "Super",
+          "groupName": "SUPER divize 22-23",
+          "groupId": "8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06",
+          "phases": [
+            {
+              "name": "Play Off 22-23",
+              "phaseId": "8B3A05BF-AC2D-4D59-BC77-1C68FED0F0F2",
+              "stage": "playoff"
+            },
+            {
+              "name": "Základní část 22-23",
+              "phaseId": "8E5B0D36-C185-4794-8F5A-3869527BD95D",
+              "stage": "regular"
+            }
+          ]
+        },
+        {
+          "division": "Hobby",
+          "groupName": "HOBBY divize 22-23",
+          "groupId": "10C542BC-6BFC-43CA-9A42-D8C0D81C8CA7",
+          "phases": [
+            {
+              "name": "Základní část 22-23",
+              "phaseId": "95C61606-133A-43BB-937C-2AE00881F1C4",
+              "stage": "regular"
+            },
+            {
+              "name": "Play Off 22-23",
+              "phaseId": "EA864E72-CB87-4B00-8753-AA61D07B77D1",
+              "stage": "playoff"
+            }
+          ]
+        },
+        {
+          "division": "Klasik",
+          "groupName": "KLASIK divize 22-23",
+          "groupId": "1BE6C8F1-4C5E-48B2-9CDE-DC50A87119A9",
+          "phases": [
+            {
+              "name": "Základní část 22-23",
+              "phaseId": "45D8B61B-C7A4-4033-B096-339B89FB1AF0",
+              "stage": "regular"
+            },
+            {
+              "name": "Play Off 22-23",
+              "phaseId": "8BA115A5-E4A2-43E7-8323-607D3E868B97",
+              "stage": "playoff"
+            }
+          ]
+        },
+        {
+          "division": "Top",
+          "groupName": "TOP divize 22-23",
+          "groupId": "A4B0C84C-C7C8-4D9E-AF4A-94A12ABAE0A6",
+          "phases": [
+            {
+              "name": "Základní část 22-23",
+              "phaseId": "80EF6344-4BA5-4CEA-A89C-5FC3432B9622",
+              "stage": "regular"
+            },
+            {
+              "name": "Play Off 22-23",
+              "phaseId": "D60C84EA-5619-424B-AAD7-931E4F0F8FCB",
+              "stage": "playoff"
+            }
+          ]
+        },
+        {
+          "division": "Ostatní",
+          "groupName": "Ostatní",
+          "groupId": "240A5E97-1198-4DB6-A1A1-F9C803730396",
+          "phases": [
+            {
+              "name": "Ostatní",
+              "phaseId": "0AB53978-6406-4FAD-A0C9-A13733EE3A75",
+              "stage": "Ostatní"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "season": "2023/24",
+      "seasonId": "99F690D0-3AA2-11EE-9067-516582FB8D54",
+      "startDate": "2023-09-01",
+      "endDate": "2024-08-31",
+      "hasPlayerStats": true,
+      "divisions": [
+        {
+          "division": "Hobby",
+          "groupName": "HOBBY divize",
+          "groupId": "A4947610-3AA2-11EE-9067-516582FB8D54",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "B027B7D0-3AA2-11EE-9067-516582FB8D54",
+              "stage": "regular"
+            },
+            {
+              "name": "Pohár Naděje 2024",
+              "phaseId": "DED62460-F29C-11EE-8209-9110943E0394",
+              "stage": "Pohár naděje"
+            },
+            {
+              "name": "Playoffs 2024",
+              "phaseId": "1BABDE80-C04C-11EE-8B5B-ADB5380C0E49",
+              "stage": "playoff"
+            }
+          ]
+        },
+        {
+          "division": "Klasik",
+          "groupName": "KLASIK divize",
+          "groupId": "AA08F210-3AA2-11EE-9067-516582FB8D54",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "B36381E0-3AA2-11EE-9067-516582FB8D54",
+              "stage": "regular"
+            },
+            {
+              "name": "Playoffs 2024",
+              "phaseId": "509036A0-C04C-11EE-8B5B-ADB5380C0E49",
+              "stage": "playoff"
+            }
+          ]
+        },
+        {
+          "division": "Megamix",
+          "groupName": "MEGAMIX divize",
+          "groupId": "ACBD3CA0-3AA2-11EE-9067-516582FB8D54",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "B675CAF0-3AA2-11EE-9067-516582FB8D54",
+              "stage": "regular"
+            },
+            {
+              "name": "Playoffs 2024",
+              "phaseId": "BA68C560-C04C-11EE-8B5B-ADB5380C0E49",
+              "stage": "playoff"
+            }
+          ]
+        },
+        {
+          "division": "Super",
+          "groupName": "SUPER divize",
+          "groupId": "6FDE1700-CC06-11EE-B835-EDCD02023C90",
+          "phases": [
+            {
+              "name": "Playoffs 2024",
+              "phaseId": "C0916C10-CC06-11EE-B835-EDCD02023C90",
+              "stage": "playoff"
+            }
+          ]
+        },
+        {
+          "division": "Top",
+          "groupName": "TOP divize",
+          "groupId": "9CEEB0F0-CC07-11EE-B835-EDCD02023C90",
+          "phases": [
+            {
+              "name": "Playoffs 2024",
+              "phaseId": "777803B0-CC09-11EE-B835-EDCD02023C90",
+              "stage": "playoff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "season": "2024/25",
+      "seasonId": "2CA38BA0-2331-11EF-8F5E-CBDA648901A6",
+      "startDate": "2024-08-24",
+      "endDate": "2025-05-31",
+      "hasPlayerStats": true,
+      "divisions": [
+        {
+          "division": "Hobby",
+          "groupName": "HOBBY",
+          "groupId": "DA613CB0-2331-11EF-8F5E-CBDA648901A6",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "F0090F70-2331-11EF-8F5E-CBDA648901A6",
+              "stage": "regular"
+            },
+            {
+              "name": "Playoffs",
+              "phaseId": "A1AEF090-F830-11EF-89DD-F36742965964",
+              "stage": "playoff"
+            },
+            {
+              "name": "Předkolo Playoffs",
+              "phaseId": "F9E19050-F831-11EF-89DD-F36742965964",
+              "stage": "playoff"
+            },
+            {
+              "name": "Pohár naděje",
+              "phaseId": "83D251E0-F847-11EF-89DD-F36742965964",
+              "stage": "Pohár naděje"
+            }
+          ]
+        },
+        {
+          "division": "Sport",
+          "groupName": "SPORT",
+          "groupId": "15E179D0-2332-11EF-8F5E-CBDA648901A6",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "23DBA970-2332-11EF-8F5E-CBDA648901A6",
+              "stage": "regular"
+            },
+            {
+              "name": "Playoffs",
+              "phaseId": "AC296F50-F830-11EF-89DD-F36742965964",
+              "stage": "playoff"
+            },
+            {
+              "name": "Předkolo Playoffs",
+              "phaseId": "14BB30C0-F832-11EF-89DD-F36742965964",
+              "stage": "playoff"
+            }
+          ]
+        },
+        {
+          "division": "Super",
+          "groupName": "SUPER",
+          "groupId": "2C43C2F0-2332-11EF-8F5E-CBDA648901A6",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "3A8F1FD0-2332-11EF-8F5E-CBDA648901A6",
+              "stage": "regular"
+            },
+            {
+              "name": "Playoffs",
+              "phaseId": "B7A95020-F830-11EF-89DD-F36742965964",
+              "stage": "playoff"
+            },
+            {
+              "name": "Předkolo Playoffs",
+              "phaseId": "2121A100-F832-11EF-89DD-F36742965964",
+              "stage": "playoff"
+            }
+          ]
+        },
+        {
+          "division": "Klasik",
+          "groupName": "KLASIK",
+          "groupId": "FBDC1950-2331-11EF-8F5E-CBDA648901A6",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "0B297CE0-2332-11EF-8F5E-CBDA648901A6",
+              "stage": "regular"
+            },
+            {
+              "name": "Playoffs",
+              "phaseId": "93B695B0-F830-11EF-89DD-F36742965964",
+              "stage": "playoff"
+            },
+            {
+              "name": "Předkolo Playoffs",
+              "phaseId": "057E9610-F832-11EF-89DD-F36742965964",
+              "stage": "playoff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "season": "2025/26",
+      "seasonId": "A85DB200-066D-11F0-B72E-0B0A1745243B",
+      "startDate": "2025-08-12",
+      "endDate": "2026-08-31",
+      "hasPlayerStats": true,
+      "divisions": [
+        {
+          "division": "Super",
+          "groupName": "SUPER",
+          "groupId": "28B1DE40-066E-11F0-B72E-0B0A1745243B",
+          "phases": [
+            {
+              "name": "Předkolo Playoffs",
+              "phaseId": "AB341580-282E-11F1-8EF9-11035D642AAB",
+              "stage": "playoff"
+            },
+            {
+              "name": "Základní část",
+              "phaseId": "81EE66B0-4235-11F0-AC6B-B1F8CB1DBB0B",
+              "stage": "regular"
+            },
+            {
+              "name": "Playoffs",
+              "phaseId": "33582FA0-8DC0-11F0-992B-FB661FBB463B",
+              "stage": "playoff"
+            }
+          ]
+        },
+        {
+          "division": "Hobby",
+          "groupName": "HOBBY",
+          "groupId": "D411E5B0-066D-11F0-B72E-0B0A1745243B",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "B749B5D0-4230-11F0-AC6B-B1F8CB1DBB0B",
+              "stage": "regular"
+            },
+            {
+              "name": "Předkolo Playoffs",
+              "phaseId": "39C80D80-8DBE-11F0-992B-FB661FBB463B",
+              "stage": "playoff"
+            },
+            {
+              "name": "Playoffs",
+              "phaseId": "768ADCC0-8DBE-11F0-992B-FB661FBB463B",
+              "stage": "playoff"
+            },
+            {
+              "name": "Pohár naděje",
+              "phaseId": "4A79C690-8DBF-11F0-992B-FB661FBB463B",
+              "stage": "Pohár naděje"
+            }
+          ]
+        },
+        {
+          "division": "Klasik",
+          "groupName": "KLASIK",
+          "groupId": "FE166D90-066D-11F0-B72E-0B0A1745243B",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "1F4F8060-4231-11F0-AC6B-B1F8CB1DBB0B",
+              "stage": "regular"
+            },
+            {
+              "name": "Playoffs",
+              "phaseId": "DFF216A0-8DBF-11F0-992B-FB661FBB463B",
+              "stage": "playoff"
+            },
+            {
+              "name": "Předkolo Playoffs",
+              "phaseId": "A352D4F0-8DBF-11F0-992B-FB661FBB463B",
+              "stage": "playoff"
+            }
+          ]
+        },
+        {
+          "division": "Sport",
+          "groupName": "SPORT",
+          "groupId": "125B06D0-066E-11F0-B72E-0B0A1745243B",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "4A98E780-4235-11F0-AC6B-B1F8CB1DBB0B",
+              "stage": "regular"
+            },
+            {
+              "name": "Předkolo Playoffs",
+              "phaseId": "035A9270-8DC0-11F0-992B-FB661FBB463B",
+              "stage": "playoff"
+            },
+            {
+              "name": "Playoffs",
+              "phaseId": "1554ED90-8DC0-11F0-992B-FB661FBB463B",
+              "stage": "playoff"
+            }
+          ]
+        },
+        {
+          "division": "Top",
+          "groupName": "TOP",
+          "groupId": "42C4B3F0-8DC0-11F0-992B-FB661FBB463B",
+          "phases": [
+            {
+              "name": "Playoffs",
+              "phaseId": "56DFF340-8DC0-11F0-992B-FB661FBB463B",
+              "stage": "playoff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "season": "2026/27",
+      "seasonId": "E6134160-47CF-11F1-A223-BFDFBDD3A64B",
+      "startDate": "2026-09-01",
+      "endDate": "2027-05-31",
+      "hasPlayerStats": true,
+      "divisions": [
+        {
+          "division": "Hobby Ice",
+          "groupName": "HOBBY ICE",
+          "groupId": "FDFCEDD0-47CF-11F1-A223-BFDFBDD3A64B",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "487AB550-8690-11F1-BDD5-8958B510B6A2",
+              "stage": "regular"
+            }
+          ]
+        },
+        {
+          "division": "Hobby Fire",
+          "groupName": "HOBBY FIRE",
+          "groupId": "81E70590-869B-11F1-BDD5-8958B510B6A2",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "BE6BEC00-869C-11F1-BDD5-8958B510B6A2",
+              "stage": "regular"
+            }
+          ]
+        },
+        {
+          "division": "Klasik",
+          "groupName": "KLASIK",
+          "groupId": "1D7AC1F0-47D0-11F1-A223-BFDFBDD3A64B",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "FE03DED0-869D-11F1-BDD5-8958B510B6A2",
+              "stage": "regular"
+            }
+          ]
+        },
+        {
+          "division": "Super",
+          "groupName": "SUPER",
+          "groupId": "4A4E9670-47D0-11F1-A223-BFDFBDD3A64B",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "C800E560-869F-11F1-BDD5-8958B510B6A2",
+              "stage": "regular"
+            }
+          ]
+        },
+        {
+          "division": "Sport",
+          "groupName": "SPORT",
+          "groupId": "32039020-47D0-11F1-A223-BFDFBDD3A64B",
+          "phases": [
+            {
+              "name": "Základní část",
+              "phaseId": "6FDC59F0-869F-11F1-BDD5-8958B510B6A2",
+              "stage": "regular"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "players": [
+    {
+      "slug": "lukas-jeschke",
+      "name": "Lukáš Jeschke",
+      "phmNames": [],
+      "phmPlayerIds": [
+        "1764FEDE-E942-4F1D-8298-044E1E83E1C5"
+      ],
+      "teams": [
+        "Roosters"
+      ],
+      "watch": true,
+      "note": "Confirmed by the user: plays for Roosters (#77 / earlier #15)."
+    },
+    {
+      "slug": "radek-pokorny",
+      "name": "Radek Pokorný",
+      "phmNames": [],
+      "phmPlayerIds": [
+        "93A56E30-D06F-47FE-8FFE-F79E36A9F814"
+      ],
+      "teams": [
+        "HC Sršni Praha",
+        "HC Ducks Praha",
+        "Biturbostav"
+      ],
+      "watch": true,
+      "note": "Confirmed by the user (HC Sršni Praha #43). Same PHM record later at HC Ducks Praha (2024/25, game reports only) and Biturbostav (2026/27)."
+    },
+    {
+      "slug": "bretislav-mairych",
+      "name": "Břetislav Mairych",
+      "phmNames": [
+        "Břetislav Mayrich",
+        "Sláva Mairych"
+      ],
+      "phmPlayerIds": [
+        "1F797456-B4D4-4447-A49A-2693401FD6C4",
+        "3F8DA61B-27C6-4192-A1FE-8BB4613CC237"
+      ],
+      "teams": [
+        "HC Sršni Praha",
+        "HC Domynos Praha",
+        "HC Ducks Praha"
+      ],
+      "watch": true,
+      "note": "Confirmed by the user. Two PHM records: \"Břetislav Mayrich\" #69 (stats tables) and \"Sláva Mairych\" #69 (game lineups + one game in goal, 2021/22; one guest game for HC Domynos Praha 2022/23). The two records never appear in the same game → one person (Sláva is a diminutive of Břetislav). The site has two archive profiles (bretislav-mairych, bretislav-mayrich); PHM rows are under bretislav-mairych."
+    },
+    {
+      "slug": "petr-ungrman",
+      "name": "Petr Ungrman",
+      "phmNames": [],
+      "phmPlayerIds": [
+        "86331B76-0AF8-4AC5-80EE-B3FE888BA733"
+      ],
+      "teams": [
+        "HC Sršni Praha"
+      ],
+      "watch": true,
+      "note": "Confirmed (HC Sršni Praha #6/#86)."
+    },
+    {
+      "slug": "vaclav-chysky",
+      "name": "Václav Chýský",
+      "phmNames": [
+        "Václav Chyský"
+      ],
+      "phmPlayerIds": [
+        "15ED2B0B-26CB-4DD7-AD13-73DB50EBD2B6"
+      ],
+      "teams": [
+        "HC Sršni Praha"
+      ],
+      "watch": true,
+      "note": "Lány roster name on HC Sršni Praha (written Chyský) → ours per the user. Not in the PHM stats tables; rows 2021–2023 counted from game reports."
+    },
+    {
+      "slug": "marek-hoffmann",
+      "name": "Marek Hoffmann",
+      "phmNames": [
+        "Marek Hoffman"
+      ],
+      "phmPlayerIds": [
+        "A58A17F0-3B11-46E9-B078-AF495459B2F8"
+      ],
+      "teams": [
+        "HC Sršni Praha"
+      ],
+      "watch": true,
+      "note": "Lány roster name on HC Sršni Praha (written Hoffman) → ours per the user. Not in the stats tables; rows counted from game reports."
+    },
+    {
+      "slug": "jan-skripko",
+      "name": "Jan Škripko",
+      "phmNames": [],
+      "phmPlayerIds": [
+        "492E10F6-E4C6-484A-87D7-1A8BC6C7DD32"
+      ],
+      "teams": [
+        "HC Sršni Praha"
+      ],
+      "watch": true,
+      "note": "Lány roster name on HC Sršni Praha (one game in goal, 2021/22) → ours per the user."
+    }
+  ]
+}

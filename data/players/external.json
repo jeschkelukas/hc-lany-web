@@ -431,6 +431,36 @@
         ]
       },
       {
+        "season": "2021/22",
+        "club": "Roosters",
+        "league": "PHM Cup – Top divize",
+        "gp": 8,
+        "g": 6,
+        "a": 6,
+        "pts": 12,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=992E7616-544A-4E1D-80D6-094F79C09595&phaseId=53FDC915-FA72-42EB-B813-62BE87B3F7FE"
+        ]
+      },
+      {
+        "season": "2021/22",
+        "club": "Roosters",
+        "league": "PHM Cup – Top divize – play-off",
+        "gp": 2,
+        "g": 2,
+        "a": 3,
+        "pts": 5,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=992E7616-544A-4E1D-80D6-094F79C09595&phaseId=E257948D-93C1-4151-9823-E66B8104DB4D"
+        ]
+      },
+      {
         "season": "2022/23",
         "club": "SK Žižkov Praha",
         "league": "nižší soutěž (EP: Czechia5)",
@@ -443,6 +473,21 @@
         "svp": null,
         "sources": [
           "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "club": "Roosters",
+        "league": "PHM Cup – Top divize",
+        "gp": 6,
+        "g": 4,
+        "a": 8,
+        "pts": 12,
+        "pim": 1.75,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=A4B0C84C-C7C8-4D9E-AF4A-94A12ABAE0A6&phaseId=80EF6344-4BA5-4CEA-A89C-5FC3432B9622"
         ]
       },
       {
@@ -459,12 +504,116 @@
         "sources": [
           "https://www.eliteprospects.com/player/174064/lukas-jeschke"
         ]
+      },
+      {
+        "season": "2023/24",
+        "club": "Roosters",
+        "league": "PHM Cup – Megamix divize",
+        "gp": 5,
+        "g": 6,
+        "a": 8,
+        "pts": 14,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54&groupId=ACBD3CA0-3AA2-11EE-9067-516582FB8D54&phaseId=B675CAF0-3AA2-11EE-9067-516582FB8D54"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "club": "Roosters",
+        "league": "PHM Cup – Super divize",
+        "gp": 9,
+        "g": 3,
+        "a": 5,
+        "pts": 8,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&groupId=2C43C2F0-2332-11EF-8F5E-CBDA648901A6&phaseId=3A8F1FD0-2332-11EF-8F5E-CBDA648901A6"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "club": "Roosters",
+        "league": "PHM Cup – Super divize – play-off",
+        "gp": 3,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 5.25,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&groupId=2C43C2F0-2332-11EF-8F5E-CBDA648901A6&phaseId=B7A95020-F830-11EF-89DD-F36742965964"
+        ]
+      },
+      {
+        "season": "2025/26",
+        "club": "Roosters",
+        "league": "PHM Cup – Super divize",
+        "gp": 9,
+        "g": 5,
+        "a": 8,
+        "pts": 13,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=A85DB200-066D-11F0-B72E-0B0A1745243B&groupId=28B1DE40-066E-11F0-B72E-0B0A1745243B&phaseId=81EE66B0-4235-11F0-AC6B-B1F8CB1DBB0B"
+        ]
+      },
+      {
+        "season": "2025/26",
+        "club": "Roosters",
+        "league": "PHM Cup – Super divize – play-off",
+        "gp": 5,
+        "g": 3,
+        "a": 1,
+        "pts": 4,
+        "pim": 3.5,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=A85DB200-066D-11F0-B72E-0B0A1745243B&groupId=28B1DE40-066E-11F0-B72E-0B0A1745243B&phaseId=33582FA0-8DC0-11F0-992B-FB661FBB463B"
+        ]
+      },
+      {
+        "season": "2026/27",
+        "club": "Roosters",
+        "league": "PHM Cup – Sport divize",
+        "gp": 6,
+        "g": 6,
+        "a": 7,
+        "pts": 13,
+        "pim": 1.75,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&groupId=32039020-47D0-11F1-A223-BFDFBDD3A64B&phaseId=6FDC59F0-869F-11F1-BDD5-8958B510B6A2"
+        ]
       }
     ],
     "sources": [
       "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
       "https://www.eliteprospects.com/player/174064/lukas-jeschke",
-      "https://www.eurohockey.com/player/103226-lukas-jeschke.html"
+      "https://www.eurohockey.com/player/103226-lukas-jeschke.html",
+      "https://www.eurohockey.com/game/detail/35653-hc-banik-sokolov--uhk-lev-slany.html",
+      "https://www.eurohockey.com/game/detail/35654-uhk-lev-slany--hc-banik-sokolov.html",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=992E7616-544A-4E1D-80D6-094F79C09595&phaseId=53FDC915-FA72-42EB-B813-62BE87B3F7FE",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=992E7616-544A-4E1D-80D6-094F79C09595&phaseId=E257948D-93C1-4151-9823-E66B8104DB4D",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=A4B0C84C-C7C8-4D9E-AF4A-94A12ABAE0A6&phaseId=80EF6344-4BA5-4CEA-A89C-5FC3432B9622",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54&groupId=ACBD3CA0-3AA2-11EE-9067-516582FB8D54&phaseId=B675CAF0-3AA2-11EE-9067-516582FB8D54",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&groupId=2C43C2F0-2332-11EF-8F5E-CBDA648901A6&phaseId=3A8F1FD0-2332-11EF-8F5E-CBDA648901A6",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&groupId=2C43C2F0-2332-11EF-8F5E-CBDA648901A6&phaseId=B7A95020-F830-11EF-89DD-F36742965964",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=A85DB200-066D-11F0-B72E-0B0A1745243B&groupId=28B1DE40-066E-11F0-B72E-0B0A1745243B&phaseId=81EE66B0-4235-11F0-AC6B-B1F8CB1DBB0B",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=A85DB200-066D-11F0-B72E-0B0A1745243B&groupId=28B1DE40-066E-11F0-B72E-0B0A1745243B&phaseId=33582FA0-8DC0-11F0-992B-FB661FBB463B",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&groupId=32039020-47D0-11F1-A223-BFDFBDD3A64B&phaseId=6FDC59F0-869F-11F1-BDD5-8958B510B6A2",
+      "https://cs.wikipedia.org/wiki/HK_Lev_Slan%C3%BD",
+      "https://cs.wikipedia.org/wiki/2._%C4%8Desk%C3%A1_hokejov%C3%A1_liga_2011/2012",
+      "https://www.eliteprospects.com/league/czechia4/standings/2011-2012"
     ],
     "checkedAt": "2026-12-06"
   },
@@ -521,10 +670,77 @@
         "sources": [
           "https://www.eliteprospects.com/player/333531/marek-hoffmann"
         ]
+      },
+      {
+        "season": "2021/22",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize",
+        "gp": 10,
+        "g": 3,
+        "a": 6,
+        "pts": 9,
+        "pim": 1.75,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C"
+        ],
+        "honours": [
+          {
+            "cs": "1.–2. místo v základní části (43 b., stejně jako HC Tornádo Praha)",
+            "en": "joint 1st–2nd in the regular season (43 pts, level with HC Tornádo Praha)",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2021/22",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize – play-off",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Super divize",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C"
+        ],
+        "honours": [
+          {
+            "cs": "2. místo v základní části",
+            "en": "2nd place in the regular season",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
+            ]
+          }
+        ]
       }
     ],
     "sources": [
-      "https://www.eliteprospects.com/player/333531/marek-hoffmann"
+      "https://www.eliteprospects.com/player/333531/marek-hoffmann",
+      "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C",
+      "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C",
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
     ],
     "checkedAt": "2026-12-06"
   },
@@ -570,22 +786,46 @@
       {
         "season": "2021/22",
         "club": "HC Sršni Praha",
-        "league": "PHM Cup (Prague Hockey Masters)",
-        "gp": 23,
+        "league": "PHM Cup – Klasik divize",
+        "gp": 22,
         "g": 10,
-        "a": 12,
-        "pts": 22,
-        "pim": 5.25,
+        "a": 11,
+        "pts": 21,
+        "pim": 3.5,
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59"
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
+        ],
+        "honours": [
+          {
+            "cs": "1.–2. místo v základní části (43 b., stejně jako HC Tornádo Praha)",
+            "en": "joint 1st–2nd in the regular season (43 pts, level with HC Tornádo Praha)",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2021/22",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize – play-off",
+        "gp": 1,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 1.75,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=C220E659-C582-4C97-93C6-8376EA763E0E"
         ]
       },
       {
         "season": "2022/23",
         "club": "HC Sršni Praha",
-        "league": "PHM Cup (Prague Hockey Masters)",
+        "league": "PHM Cup – Super divize",
         "gp": 2,
         "g": 4,
         "a": 0,
@@ -594,13 +834,22 @@
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72"
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
+        ],
+        "honours": [
+          {
+            "cs": "2. místo v základní části",
+            "en": "2nd place in the regular season",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
+            ]
+          }
         ]
       },
       {
         "season": "2023/24",
         "club": "HC Sršni Praha",
-        "league": "PHM Cup (Prague Hockey Masters)",
+        "league": "PHM Cup – Megamix divize",
         "gp": 10,
         "g": 4,
         "a": 3,
@@ -609,7 +858,7 @@
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54"
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54&groupId=ACBD3CA0-3AA2-11EE-9067-516582FB8D54&phaseId=B675CAF0-3AA2-11EE-9067-516582FB8D54"
         ]
       }
     ],
@@ -618,7 +867,13 @@
       "https://www.phmcup.cz/hracske-statistiky/",
       "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59",
       "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72",
-      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54"
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=C220E659-C582-4C97-93C6-8376EA763E0E",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54&groupId=ACBD3CA0-3AA2-11EE-9067-516582FB8D54&phaseId=B675CAF0-3AA2-11EE-9067-516582FB8D54",
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
     ],
     "checkedAt": "2026-12-06"
   },
@@ -675,10 +930,154 @@
         "sources": [
           "https://www.eliteprospects.com/player/27610/radek-pokorny"
         ]
+      },
+      {
+        "season": "2021/22",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize",
+        "gp": 24,
+        "g": 15,
+        "a": 7,
+        "pts": 22,
+        "pim": 22.75,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
+        ],
+        "honours": [
+          {
+            "cs": "1.–2. místo v základní části (43 b., stejně jako HC Tornádo Praha)",
+            "en": "joint 1st–2nd in the regular season (43 pts, level with HC Tornádo Praha)",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2021/22",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize – play-off",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 1.75,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=C220E659-C582-4C97-93C6-8376EA763E0E"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Super divize",
+        "gp": 18,
+        "g": 18,
+        "a": 7,
+        "pts": 25,
+        "pim": 7,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
+        ],
+        "honours": [
+          {
+            "cs": "2. místo v základní části",
+            "en": "2nd place in the regular season",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2022/23",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Super divize – play-off",
+        "gp": 5,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "pim": 1.75,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8B3A05BF-AC2D-4D59-BC77-1C68FED0F0F2"
+        ],
+        "honours": [
+          {
+            "cs": "vítěz play-off Super divize (finále 5:2 s HC Tornádo Praha)",
+            "en": "Super division play-off winner (final 5–2 vs HC Tornádo Praha)",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/game?lang=cs&gameId=C3997076-2289-4AF0-9EB1-83204BDDBC47",
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8B3A05BF-AC2D-4D59-BC77-1C68FED0F0F2"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2023/24",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Megamix divize",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 3.5,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54&groupId=ACBD3CA0-3AA2-11EE-9067-516582FB8D54&phaseId=B675CAF0-3AA2-11EE-9067-516582FB8D54"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "club": "HC Ducks Praha",
+        "league": "PHM Cup – Super divize",
+        "gp": 3,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&teamId=19449BC0-2413-11EF-A273-133473940692"
+        ]
+      },
+      {
+        "season": "2026/27",
+        "club": "Biturbostav",
+        "league": "PHM Cup – Hobby Fire divize",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&groupId=81E70590-869B-11F1-BDD5-8958B510B6A2&phaseId=BE6BEC00-869C-11F1-BDD5-8958B510B6A2"
+        ]
       }
     ],
     "sources": [
-      "https://www.eliteprospects.com/player/27610/radek-pokorny"
+      "https://www.eliteprospects.com/player/27610/radek-pokorny",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=C220E659-C582-4C97-93C6-8376EA763E0E",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8B3A05BF-AC2D-4D59-BC77-1C68FED0F0F2",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54&groupId=ACBD3CA0-3AA2-11EE-9067-516582FB8D54&phaseId=B675CAF0-3AA2-11EE-9067-516582FB8D54",
+      "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&teamId=19449BC0-2413-11EF-A273-133473940692",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&groupId=81E70590-869B-11F1-BDD5-8958B510B6A2&phaseId=BE6BEC00-869C-11F1-BDD5-8958B510B6A2",
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D",
+      "https://prod.hms.wootera.net/embed/game?lang=cs&gameId=C3997076-2289-4AF0-9EB1-83204BDDBC47",
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8B3A05BF-AC2D-4D59-BC77-1C68FED0F0F2"
     ],
     "checkedAt": "2026-12-06"
   },
@@ -795,10 +1194,77 @@
         "sources": [
           "https://www.eliteprospects.com/player/333532/vaclav-chysky"
         ]
+      },
+      {
+        "season": "2021/22",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize",
+        "gp": 25,
+        "g": 15,
+        "a": 16,
+        "pts": 31,
+        "pim": 12.25,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C"
+        ],
+        "honours": [
+          {
+            "cs": "1.–2. místo v základní části (43 b., stejně jako HC Tornádo Praha)",
+            "en": "joint 1st–2nd in the regular season (43 pts, level with HC Tornádo Praha)",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2021/22",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize – play-off",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Super divize",
+        "gp": 16,
+        "g": 13,
+        "a": 6,
+        "pts": 19,
+        "pim": 8.75,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C"
+        ],
+        "honours": [
+          {
+            "cs": "2. místo v základní části",
+            "en": "2nd place in the regular season",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
+            ]
+          }
+        ]
       }
     ],
     "sources": [
-      "https://www.eliteprospects.com/player/333532/vaclav-chysky"
+      "https://www.eliteprospects.com/player/333532/vaclav-chysky",
+      "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C",
+      "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C",
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
     ],
     "checkedAt": "2026-12-06"
   },
@@ -883,7 +1349,7 @@
         "a": null,
         "pts": null,
         "pim": null,
-        "gaa": 7.0,
+        "gaa": 7,
         "svp": null,
         "sources": [
           "https://www.eliteprospects.com/player/228614/michal-schroder"
@@ -912,7 +1378,7 @@
         "a": null,
         "pts": null,
         "pim": null,
-        "gaa": 9.0,
+        "gaa": 9,
         "svp": null,
         "sources": [
           "https://www.eliteprospects.com/player/739466/ota-machacek"
@@ -1774,8 +2240,8 @@
         "a": null,
         "pts": null,
         "pim": 0,
-        "gaa": 0.0,
-        "svp": 100.0,
+        "gaa": 0,
+        "svp": 100,
         "sources": [
           "https://www.hokej.cz/hrac/michal-kolisek/5514/career"
         ]
@@ -3504,6 +3970,198 @@
       "https://www.hokej.cz/hrac/zdenek-nedved/8952/career",
       "https://www.eliteprospects.com/player/20854/zdenek-nedved",
       "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "bretislav-mairych": {
+    "name": "Břetislav Mairych",
+    "entries": [
+      {
+        "season": "2021/22",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize",
+        "gp": 11,
+        "g": 1,
+        "a": 4,
+        "pts": 5,
+        "pim": 3.5,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
+          "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C"
+        ],
+        "honours": [
+          {
+            "cs": "1.–2. místo v základní části (43 b., stejně jako HC Tornádo Praha)",
+            "en": "joint 1st–2nd in the regular season (43 pts, level with HC Tornádo Praha)",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2021/22",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize",
+        "gp": 1,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 0,
+        "gaa": 4,
+        "svp": 84,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/goalies_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
+          "https://prod.hms.wootera.net/embed/game?lang=cs&gameId=AC419578-23DD-475D-AB08-828AB5A61F34"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Super divize",
+        "gp": 11,
+        "g": 6,
+        "a": 6,
+        "pts": 12,
+        "pim": 8.75,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D",
+          "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C"
+        ],
+        "honours": [
+          {
+            "cs": "2. místo v základní části",
+            "en": "2nd place in the regular season",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2022/23",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Super divize – play-off",
+        "gp": 4,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 1.75,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8B3A05BF-AC2D-4D59-BC77-1C68FED0F0F2"
+        ],
+        "honours": [
+          {
+            "cs": "vítěz play-off Super divize (finále 5:2 s HC Tornádo Praha)",
+            "en": "Super division play-off winner (final 5–2 vs HC Tornádo Praha)",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/game?lang=cs&gameId=C3997076-2289-4AF0-9EB1-83204BDDBC47",
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8B3A05BF-AC2D-4D59-BC77-1C68FED0F0F2"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2022/23",
+        "club": "HC Domynos Praha",
+        "league": "PHM Cup – Top divize",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&teamId=8C035C24-5703-4628-9F71-E0B6280196DB"
+        ],
+        "honours": [
+          {
+            "cs": "3. místo v základní části",
+            "en": "3rd place in the regular season",
+            "sources": [
+              "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=A4B0C84C-C7C8-4D9E-AF4A-94A12ABAE0A6&phaseId=80EF6344-4BA5-4CEA-A89C-5FC3432B9622"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2023/24",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Megamix divize",
+        "gp": 16,
+        "g": 5,
+        "a": 1,
+        "pts": 6,
+        "pim": 14,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54&groupId=ACBD3CA0-3AA2-11EE-9067-516582FB8D54&phaseId=B675CAF0-3AA2-11EE-9067-516582FB8D54"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "club": "HC Ducks Praha",
+        "league": "PHM Cup – Super divize",
+        "gp": 8,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 7,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&teamId=19449BC0-2413-11EF-A273-133473940692"
+        ]
+      }
+    ],
+    "sources": [
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
+      "https://prod.hms.wootera.net/embed/goalies_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D",
+      "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&teamId=8C035C24-5703-4628-9F71-E0B6280196DB",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8B3A05BF-AC2D-4D59-BC77-1C68FED0F0F2",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54&groupId=ACBD3CA0-3AA2-11EE-9067-516582FB8D54&phaseId=B675CAF0-3AA2-11EE-9067-516582FB8D54",
+      "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&teamId=19449BC0-2413-11EF-A273-133473940692",
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D",
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=A4B0C84C-C7C8-4D9E-AF4A-94A12ABAE0A6&phaseId=80EF6344-4BA5-4CEA-A89C-5FC3432B9622",
+      "https://prod.hms.wootera.net/embed/game?lang=cs&gameId=C3997076-2289-4AF0-9EB1-83204BDDBC47",
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8B3A05BF-AC2D-4D59-BC77-1C68FED0F0F2",
+      "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C",
+      "https://prod.hms.wootera.net/embed/game?lang=cs&gameId=AC419578-23DD-475D-AB08-828AB5A61F34",
+      "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "jan-skripko": {
+    "name": "Jan Škripko",
+    "entries": [
+      {
+        "season": "2021/22",
+        "club": "HC Sršni Praha",
+        "league": "PHM Cup – Klasik divize",
+        "gp": 1,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": 1.75,
+        "gaa": 5,
+        "svp": 88.1,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/goalies_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
+        ]
+      }
+    ],
+    "sources": [
+      "https://prod.hms.wootera.net/embed/goalies_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
     ],
     "checkedAt": "2026-12-06"
   }
