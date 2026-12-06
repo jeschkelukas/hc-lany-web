@@ -3,10 +3,14 @@
 # the functions on http://localhost:8788. To deploy, connect the Git repository to Cloudflare Pages
 # (README "Going live"): build command `npm run build`, output directory `dist`. Data come from git
 # (committed by the GitHub Actions workflow "Update data"); there is no cron worker and no KV.
-name = "hc-lany-web"
+name = "hc-lany"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-11-01"
 
 [vars]
 # The public GameStats league the live endpoint reads.
 GAMESTATS_URL = "https://mini.gamestats.cz/i/bnb-cup"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
