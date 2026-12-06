@@ -40,6 +40,7 @@ export const en: Dict = {
     web: "Website",
     footerNav: "Footer links",
     gamestats: "Stats on GameStats",
+    privacy: "Privacy",
     data: "Game data: GameStats",
     updated: "updated",
     logoAlt: "HC Lány logo",

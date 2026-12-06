@@ -36,6 +36,7 @@ export const cs = {
     web: "Web",
     footerNav: "Odkazy v patičce",
     gamestats: "Statistiky na GameStats",
+    privacy: "Ochrana soukromí",
     data: "Data zápasů: GameStats",
     updated: "aktualizováno",
     logoAlt: "Logo HC Lány",
