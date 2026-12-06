@@ -4212,5 +4212,73 @@
       "https://prod.hms.wootera.net/embed/goalies_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95"
     ],
     "checkedAt": "2026-12-06"
+  },
+  "petr-brejnik": {
+    "name": "Petr Brejník",
+    "born": 2008,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.eliteprospects.com/player/978295/petr-brejnik",
+      "https://rytirikladno.cz/player/116"
+    ],
+    "entries": [
+      {
+        "season": "2020/21",
+        "club": "Rytíři Kladno – žáci",
+        "league": "žáci – 7. třída (U13)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rytirikladno.cz/rosters/6?season=2021"
+        ]
+      },
+      {
+        "season": "2021/22",
+        "club": "Rytíři Kladno – žáci",
+        "league": "žáci – 8. třída (U14)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rytirikladno.cz/rosters/5?season=2022"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "club": "Rytíři Kladno – žáci",
+        "league": "žáci – 9. třída (EP: Czechia U15)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/978295/petr-brejnik",
+          "https://www.eliteprospects.com/team/36686/rytiri-kladno-u15/2022-2023",
+          "https://rytirikladno.cz/rosters/4?season=2023"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.eliteprospects.com/player/978295/petr-brejnik",
+      "https://rytirikladno.cz/player/116",
+      "https://www.hokej.cz/hrac/petr-brejnik/10103267",
+      "https://rytirikladno.cz/rosters/6?season=2021",
+      "https://rytirikladno.cz/rosters/5?season=2022",
+      "https://rytirikladno.cz/rosters/4?season=2023"
+    ],
+    "checkedAt": "2026-12-06"
   }
 }
