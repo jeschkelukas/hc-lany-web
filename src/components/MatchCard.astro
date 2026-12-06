@@ -67,7 +67,11 @@ const label = `${m.home} – ${m.away}${played ? ` ${m.score![0]}:${m.score![1]}
   .hl-kickoff { font-family: var(--font-display); font-weight: 800; font-size: 26px; text-align: right; grid-row: span 2; font-variant-numeric: tabular-nums; }
   .hl-match__meta { margin-top: auto; font-size: 14px; line-height: 20px; color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: var(--space-3); display: flex; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; font-variant-numeric: tabular-nums; }
   .hl-match--live { outline: 2px solid var(--live); outline-offset: -2px; }
-  .hl-match--exhibition { background: var(--surface-band); color: var(--on-band); }
+  /* Exhibition (Winter Classic): on the band with an accent frame; in dark mode the band is close to
+     the page background, so it also gets an accent tint to stand out. */
+  .hl-match--exhibition { background: var(--surface-band); color: var(--on-band); box-shadow: inset 0 0 0 2px var(--accent), var(--shadow-card); }
+  :global([data-theme="dark"]) .hl-match--exhibition { background: color-mix(in srgb, var(--accent) 14%, var(--surface-band)); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .hl-match--exhibition { background: color-mix(in srgb, var(--accent) 14%, var(--surface-band)); } }
   .hl-match--exhibition .hl-eyebrow, .hl-match--exhibition .hl-match__meta { color: var(--on-band-muted); border-color: color-mix(in srgb, var(--on-band) 20%, transparent); }
   .hl-match--exhibition .hl-goals--dim { color: var(--on-band-muted); }
   .hl-match--exhibition :global(.hl-crest) { --crest-fill: color-mix(in srgb, var(--on-band) 18%, var(--surface-band)); --crest-ink: var(--on-band); --crest-ring: var(--on-band-muted); }
