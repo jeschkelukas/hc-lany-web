@@ -107,7 +107,7 @@ to Workers Paid (USD 5 a month, 30 s CPU).
 
 | Name | Where | Secret | Purpose |
 | --- | --- | --- | --- |
-| `SITE_URL` | Pages env, local shell | no | Public URL: canonical links and RSS. |
+| `SITE_URL` | Pages env, local shell | no | Public URL: canonical links, RSS, hreflang, sitemap and robots.txt. |
 | `GAMESTATS_URL` | `wrangler.toml` vars | no | GameStats league URL read by `/api/live`. |
 | `REFRESH_GAMES` | workflow input, local shell | no | `1` = re-download all match pages, not only those of the last two weeks. |
 | `DAILY` | set by the gate | no | `1` = daily refresh: read player pages even if nothing changed. |
@@ -143,6 +143,40 @@ frontmatter (scorers, periods, penalties – the site attaches them to the games
 `scripts/archive-check.mjs` then repairs typos in old tables, applies `data/manual/table-fixes.json`
 and computes HC Lány's row where an old table lacked it. Private phone numbers and birth dates are
 dropped. The working report of the migration is written to the git-ignored `notes/` folder.
+
+## Languages (Czech and English)
+
+Czech is the main language at `/`; English lives under `/en/` with English section slugs
+(`/en/games/`, `/en/standings/`, `/en/stats/`, `/en/roster/`, `/en/news/`, `/en/gallery/`,
+`/en/club/`, `/en/past-seasons/`, `/en/game/…`, `/en/player/…`). Item slugs (games, players,
+articles, seasons) are the same in both languages.
+
+- **Texts**: every UI string is in `src/i18n/cs.ts` and `src/i18n/en.ts` (same shape; the English
+  file is type-checked against the Czech one). Strings that come from data (venues, stages,
+  positions, notes in past seasons, album titles…) are translated by `tx()` through
+  `src/i18n/data-en.ts` (exact strings plus a few regex rules). Names of teams, players and
+  competitions are never translated – „BNB Cup 2. liga“ stays as it is.
+- **Locale without props**: `src/middleware.ts` runs every page inside `runInLocale()`
+  (AsyncLocalStorage), so components call `useI18n()` / `dict()` / `locale()` directly. On English
+  pages the middleware also rewrites internal links (`href`, `action`) to their `/en/` form with
+  `toEn()` from `src/i18n/routes.ts`; an element with `data-keep-path` (written before `href`) is
+  left alone – the language switch and the hreflang links use it.
+- **English routes** are thin twins in `src/pages/en/` that render the Czech page component.
+  They are generated – after adding or renaming a page run `npm run i18n:routes`.
+- **Content**: English versions of articles are in `src/content/news-en/` with the same file name
+  (collection `newsEn`). An article without one is shown on the English site in Czech, with an
+  „Available in Czech only“ note and `lang="cs"`. Club history, documents and season texts:
+  `data/club/historie.en.md`, `data/club/club.en.json`, `data/club/documents.en.json`,
+  `data/seasons/en.json`. Documents and meeting minutes themselves stay Czech („in Czech“).
+  The media update writes new album and video news items in both languages.
+- **Switch**: the CS/EN control in the header (in the menu below 900 px) links to the same page in
+  the other language and remembers the choice in `localStorage` (`hl-lang`); only the home page
+  follows the remembered choice when the visitor comes from outside the site.
+- **SEO**: `<html lang>`, canonical, `hreflang` cs/en/x-default on every page, `og:locale`;
+  `scripts/sitemap.mjs` writes `dist/sitemap.xml` (with the language alternates) and
+  `dist/robots.txt` after the build. Both use `SITE_URL`.
+- **Finding untranslated strings**: `I18N_MISSES=1 npm run build` writes the data strings that had
+  no English version to `notes/i18n-misses.txt` (git-ignored).
 
 ## Home page animation
 

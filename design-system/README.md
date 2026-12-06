@@ -67,5 +67,6 @@ Decisions made while building the site, already written into the brand book and 
 - **Navigation**: Zápasy · Tabulka · Statistiky · Soupiska · Aktuality · Galerie · O klubu; no „Úvod“ item (the logo leads home); „Minulé sezóny“ linked from the footer, the season switchers and O klubu. No bottom tab bar – a „Menu“ button below 900 px.
 - **Competition names** from one place: „BNB Cup 1. liga“ (2021/22–2024/25), „BNB Cup 2. liga“ (2025/26 on).
 - **No home/away**: every BNB Cup game is played at the Rakovník rink, so there are no „Doma/Venku“ filters or texts; game logs say „proti <soupeř>“; only games elsewhere (Winter Classic in Dobříš) show their venue.
+- **Two languages**: the site is Czech and English. A component never hard-codes text – it takes it from `src/i18n/cs.ts` / `en.ts` (`useI18n()`); dates and numbers are formatted by locale (`cs-CZ`, `en-GB`). The language switch (`LangSwitch`) sits next to the theme switch in the header and in the mobile menu: flag + code, `aria-label` „Čeština“ / „English“. Abbreviations in English tables: GP, W, OTW, T, OTL, L, PTS.
 - **Hero**: the front of the jersey with the crest, text and gradient on the right; the optional cloth wave moves only the jersey, never the face.
 - **Tricolour**: static, three equal thirds or a small accent, never like a progress bar.
