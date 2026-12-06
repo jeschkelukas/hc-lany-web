@@ -53,6 +53,8 @@ const ours = currentStandings.findIndex((t) => t.ours);
 const slice = ours >= 0 ? currentStandings.slice(Math.max(0, Math.min(ours - 2, currentStandings.length - 5)), Math.max(0, Math.min(ours - 2, currentStandings.length - 5)) + 5) : currentStandings.slice(0, 5);
 const news = allNews.slice(0, 3);
 const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
+// Newest Winter Classic article (the invitation to the coming edition), e.g. /aktuality/winter-classic-2027/.
+const wcArticle = allNews.find((n) => n.id.startsWith("winter-classic"));
 ---
 <BaseLayout title="HC Lány" ticker>
   <div class="hl-container home">
@@ -92,6 +94,22 @@ const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
       </section>
     </div>
 
+    {winterClassic && (
+      <section class="hl-section wc" aria-labelledby="wc-title">
+        <div class="wc__text">
+          <span class="hl-eyebrow">{H.friendlyAt(tx(winterClassic.exhibition!.venue))}</span>
+          <h2 class="hl-h2" id="wc-title">Winter Classic{winterClassic.exhibition!.edition ? ` ${winterClassic.exhibition!.edition}` : ""}</h2>
+          <p>{H.wcText} {winterClassic.date && H.wcNext(formatDate(winterClassic.date), winterClassic.exhibition?.ice ?? null)}</p>
+          <div class="home__cta">
+            {winterClassic.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${winterClassic.slug}/`}>{H.aboutGame}</a>}
+            {wcArticle && <a class="hl-btn hl-btn--on-band" href={`/aktuality/${wcArticle.id}/`}>{H.wcInvite}</a>}
+            <a class="hl-btn hl-btn--on-band" href={wcAlbum}>{H.wcPhotos}</a>
+          </div>
+        </div>
+        <div class="wc__img"><Card href={wcAlbum} title="Winter Classic 2026" eyebrow={H.photoGallery} image={wcImage} imageAlt={H.wcAlt} kind="album" /></div>
+      </section>
+    )}
+
     {news.length > 0 && (
       <section class="hl-section" aria-labelledby="aktuality-title">
         <div class="hl-section-head"><h2 class="hl-h2" id="aktuality-title">{H.news}</h2><a class="hl-btn hl-btn--ghost" href="/aktuality/">{H.allNews}<Icon name="arrow" size={18} /></a></div>
@@ -101,20 +119,6 @@ const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
       </section>
     )}
 
-    {winterClassic && (
-      <section class="hl-section wc" aria-labelledby="wc-title">
-        <div class="wc__text">
-          <span class="hl-eyebrow">{H.friendlyAt(tx(winterClassic.exhibition!.venue))}</span>
-          <h2 class="hl-h2" id="wc-title">Winter Classic{winterClassic.exhibition!.edition ? ` ${winterClassic.exhibition!.edition}` : ""}</h2>
-          <p>{H.wcText} {winterClassic.date && H.wcNext(formatDate(winterClassic.date), winterClassic.exhibition?.ice ?? null)}</p>
-          <div class="home__cta">
-            {winterClassic.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${winterClassic.slug}/`}>{H.aboutGame}</a>}
-            <a class="hl-btn hl-btn--on-band" href={wcAlbum}>{H.wcPhotos}</a>
-          </div>
-        </div>
-        <div class="wc__img"><Card href={wcAlbum} title="Winter Classic 2026" eyebrow={H.photoGallery} image={wcImage} imageAlt={H.wcAlt} kind="album" /></div>
-      </section>
-    )}
 
     <section class="hl-section" aria-labelledby="media-title">
       <div class="hl-section-head"><h2 class="hl-h2" id="media-title">{H.media}</h2><a class="hl-btn hl-btn--ghost" href="/galerie/">{H.gallery}<Icon name="arrow" size={18} /></a></div>

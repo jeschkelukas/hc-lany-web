@@ -228,6 +228,7 @@ export const en: Dict = {
     wcNext: (date: string, ice: string | null) => `The next one is on ${date}${ice ? `, ice ${ice}` : ""}.`,
     aboutGame: "About the game",
     wcPhotos: "Photos from the first edition",
+    wcInvite: "Invitation",
     photoGallery: "Photo gallery",
     wcAlt: "Team photo of HC Lány and Nové Strašecí at the Winter Classic 2026 in Dobříš",
     media: "Photos and videos",

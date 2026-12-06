@@ -224,6 +224,7 @@ export const cs = {
     wcNext: (date: string, ice: string | null) => `Další se hraje ${date}${ice ? `, led ${ice}` : ""}.`,
     aboutGame: "O zápase",
     wcPhotos: "Fotky z prvního ročníku",
+    wcInvite: "Pozvánka",
     photoGallery: "Fotogalerie",
     wcAlt: "Týmové foto HC Lány a Nového Strašecí na Winter Classic 2026 v Dobříši",
     media: "Fotky a videa",
