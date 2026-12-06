@@ -1,6 +1,13 @@
 {
   "ivan-hauf": {
     "name": "Ivan Hauf",
+    "born": 1981,
+    "hand": "R",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/ivan-hauf/8472/career",
+      "https://www.eliteprospects.com/player/330732/ivan-hauf"
+    ],
     "entries": [
       {
         "season": "1999/00",
@@ -71,6 +78,12 @@
   },
   "jaroslav-stechmiler": {
     "name": "Jaroslav Štechmiler",
+    "born": 1978,
+    "hand": "R",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.eliteprospects.com/player/296873/jaroslav-stechmiler"
+    ],
     "entries": [
       {
         "season": "2012/13",
@@ -125,6 +138,14 @@
   },
   "lukas-jeschke": {
     "name": "Lukáš Jeschke",
+    "born": 1989,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
+      "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+      "https://www.eurohockey.com/player/103226-lukas-jeschke.html"
+    ],
     "entries": [
       {
         "season": "2005/06",
@@ -449,6 +470,12 @@
   },
   "marek-hoffmann": {
     "name": "Marek Hoffmann",
+    "born": 1976,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.eliteprospects.com/player/333531/marek-hoffmann"
+    ],
     "entries": [
       {
         "season": "2012/13",
@@ -503,6 +530,12 @@
   },
   "petr-ungrman": {
     "name": "Petr Ungrman",
+    "born": 1986,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.eliteprospects.com/player/333534/petr-ungrman"
+    ],
     "entries": [
       {
         "season": "2013/14",
@@ -591,6 +624,12 @@
   },
   "radek-pokorny": {
     "name": "Radek Pokorný",
+    "born": 1975,
+    "hand": "R",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.eliteprospects.com/player/27610/radek-pokorny"
+    ],
     "entries": [
       {
         "season": "2012/13",
@@ -645,6 +684,12 @@
   },
   "radek-soukup": {
     "name": "Radek Soukup",
+    "born": 1991,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.eliteprospects.com/player/333539/radek-soukup"
+    ],
     "entries": [
       {
         "season": "2012/13",
@@ -699,6 +744,12 @@
   },
   "vaclav-chysky": {
     "name": "Václav Chýský",
+    "born": 1976,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.eliteprospects.com/player/333532/vaclav-chysky"
+    ],
     "entries": [
       {
         "season": "2012/13",
@@ -753,6 +804,12 @@
   },
   "jan-braun": {
     "name": "Jan Braun",
+    "born": 1978,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.eliteprospects.com/player/333543/jan-braun"
+    ],
     "entries": [
       {
         "season": "2012/13",
@@ -777,6 +834,13 @@
   },
   "michal-schroder": {
     "name": "Michal Schröder",
+    "born": 1996,
+    "hand": "L",
+    "handType": "catches",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/michal-schroder/14942/career",
+      "https://www.eliteprospects.com/player/228614/michal-schroder"
+    ],
     "entries": [
       {
         "season": "2009/10",
@@ -834,6 +898,10 @@
   },
   "ota-machacek": {
     "name": "Ota Macháček",
+    "born": 1990,
+    "bioSources": [
+      "https://www.eliteprospects.com/player/739466/ota-machacek"
+    ],
     "entries": [
       {
         "season": "2019/20",
@@ -873,6 +941,10 @@
   },
   "jiri-pavlat": {
     "name": "Jiří Pavlát",
+    "born": 1989,
+    "bioSources": [
+      "https://www.eliteprospects.com/player/314488/jiri-pavlat"
+    ],
     "entries": [
       {
         "season": "2006/07",
@@ -987,6 +1059,10 @@
   },
   "radim-volf": {
     "name": "Radim Volf",
+    "born": 1986,
+    "bioSources": [
+      "https://www.eliteprospects.com/player/739471/radim-volf"
+    ],
     "entries": [
       {
         "season": "2019/20",
@@ -1056,6 +1132,12 @@
   },
   "martin-karas": {
     "name": "Martin Karas",
+    "born": 1987,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.eliteprospects.com/player/314486/martin-karas"
+    ],
     "entries": [
       {
         "season": "2006/07",
@@ -1140,6 +1222,10 @@
   },
   "michal-karas": {
     "name": "Michal Karas",
+    "born": 1988,
+    "bioSources": [
+      "https://www.eliteprospects.com/player/739499/michal-karas"
+    ],
     "entries": [
       {
         "season": "2019/20",
@@ -1209,6 +1295,14 @@
   },
   "roman-omrai": {
     "name": "Roman Omrai",
+    "born": 1985,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/roman-omrai/7760/career",
+      "https://www.eliteprospects.com/player/233983/roman-omrai",
+      "https://www.eurohockey.com/player/87006-roman-omrai.html"
+    ],
     "entries": [
       {
         "season": "2000/01",
@@ -1332,6 +1426,13 @@
   },
   "ondrej-michl": {
     "name": "Ondřej Michl",
+    "born": 1983,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+      "https://www.eliteprospects.com/player/247847/ondrej-michl"
+    ],
     "entries": [
       {
         "season": "1999/00",
@@ -1452,6 +1553,13 @@
   },
   "frantisek-kuna": {
     "name": "František Kuna",
+    "born": 1985,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/frantisek-kuna/5584/career",
+      "https://www.eurohockey.com/player/86936-frantisek-kuna.html"
+    ],
     "entries": [
       {
         "season": "2000/01",
@@ -1555,6 +1663,13 @@
   },
   "ivan-bergmann": {
     "name": "Ivan Bergmann",
+    "born": 1978,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/ivan-bergmann/3217/career",
+      "https://www.eurohockey.com/player/93595-ivan-bergmann.html"
+    ],
     "entries": [
       {
         "season": "1999/00",
@@ -1613,6 +1728,12 @@
   },
   "petr-safranek": {
     "name": "Petr Šafránek",
+    "born": 1982,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/petr-safranek/4697/career"
+    ],
     "entries": [
       {
         "season": "2000/01",
@@ -1637,6 +1758,12 @@
   },
   "michal-kolisek": {
     "name": "Michal Kolísek",
+    "born": 1985,
+    "hand": "L",
+    "handType": "catches",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/michal-kolisek/5514/career"
+    ],
     "entries": [
       {
         "season": "2000/01",
@@ -1661,6 +1788,12 @@
   },
   "milan-kolisek": {
     "name": "Milan Kolísek",
+    "born": 1979,
+    "hand": "L",
+    "handType": "catches",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/milan-kolisek/7525/career"
+    ],
     "entries": [
       {
         "season": "1999/00",
@@ -1700,6 +1833,12 @@
   },
   "jiri-dolhy": {
     "name": "Jiří Dolhý",
+    "born": 1986,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/jiri-dolhy/6611/career"
+    ],
     "entries": [
       {
         "season": "2000/01",
@@ -1724,6 +1863,13 @@
   },
   "lukas-lev": {
     "name": "Lukáš Lev",
+    "born": 1985,
+    "hand": "R",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/lukas-lev/7558/career",
+      "https://www.eurohockey.com/player/76014-lukas-lev.html"
+    ],
     "entries": [
       {
         "season": "2000/01",
@@ -1797,6 +1943,13 @@
   },
   "miroslav-sucha": {
     "name": "Miroslav Šucha",
+    "born": 1991,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/miroslav-sucha/11174/career",
+      "https://www.eurohockey.com/player/112058-miroslav-sucha.html"
+    ],
     "entries": [
       {
         "season": "2006/07",
@@ -1839,6 +1992,13 @@
   },
   "jakub-evan": {
     "name": "Jakub Evan",
+    "born": 1984,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+      "https://www.eurohockey.com/player/47027-jakub-evan.html"
+    ],
     "entries": [
       {
         "season": "1999/00",
@@ -2524,6 +2684,14 @@
   },
   "zdenek-nedved": {
     "name": "Zdeněk Nedvěd",
+    "born": 1975,
+    "hand": "L",
+    "handType": "shoots",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/zdenek-nedved/8952/career",
+      "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+      "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+    ],
     "entries": [
       {
         "season": "1991/92",
