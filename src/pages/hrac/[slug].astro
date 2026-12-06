@@ -246,6 +246,12 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
     .hl-table.ext-table td.league-cell + td.num { margin-left: 34px; }
     .hl-table.ext-table td.num::before { content: attr(data-label) " "; color: var(--ink-muted); font-size: 12px; font-weight: 600; }
     .hl-table.ext-table td.src-cell { justify-self: end; text-align: right; font-size: 13px; }
+    .hl-table.ext-table td.src-cell :global(li) { white-space: normal; }
+  }
+  @media (max-width: 479px) {
+    .hl-table.ext-table td.src-cell { grid-column: 1 / -1; justify-self: start; text-align: left; margin: 4px 0 0 34px; }
+    .hl-table.ext-table td.src-cell :global(li) { display: inline; }
+    .hl-table.ext-table td.src-cell :global(li + li)::before { content: " · "; color: var(--ink-muted); }
     .hl-table.ext-table tr.season-start { border-top: 2px solid var(--line-strong, var(--line)); }
     .hl-table.ext-table tr.season-alt { background: color-mix(in srgb, var(--surface-sunken) 70%, transparent); }
     .hl-table.ext-table tr.has-honour { background: color-mix(in srgb, var(--accent) 9%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
