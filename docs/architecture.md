@@ -22,7 +22,7 @@ automation and keeps its rules:
 ## How it runs (GitHub Actions + Cloudflare Pages)
 
 ```
-GitHub schedule (every 15 min, :02 :17 :32 :47) ─▶ GitHub Actions "Update data" (.github/workflows/update.yml)
+cron-job.org (every 15 min) ───workflow_dispatch──▶ GitHub Actions "Update data" (.github/workflows/update.yml)
    (or a manual run: workflow_dispatch)              1. gate: public GameStats schedule vs. committed snapshot
                                                      2. only when needed: npm run data:update (guards)
                                                      3. first run of each hour: npm run media:update (Rajče, YouTube)
@@ -37,12 +37,11 @@ every push to main (code or data) ──Git integration──▶ Cloudflare Page
 Browser on match day ──polls──▶ /api/live (Pages Function, cached 30 s) ──▶ GameStats
 ```
 
-- **Trigger**: the GitHub schedule (no external scheduler is set up today). GitHub runs schedules
-  best effort (sometimes 5–20 minutes late, rarely skipped); the gate makes every run cheap, so a late
-  or extra run does no harm. If the delays matter, cron-job.org can additionally call
+- **Trigger**: the cron-job.org job "HC Lány web – update data" calls
   `POST /repos/jeschkelukas/hc-lany-web/actions/workflows/update.yml/dispatches` (`{"ref":"main"}`)
-  every 15 minutes with a fine-grained token (this repository only, Actions: write); the token is
-  stored only in cron-job.org. Concurrent runs queue (`concurrency: data`). A run can
+  every 15 minutes (:00 :15 :30 :45) with a fine-grained token (this repository only, Actions: write,
+  stored only in cron-job.org, expires yearly). The hourly GitHub schedule at :40 is the backup, as
+  GitHub runs schedules best effort. Concurrent runs queue (`concurrency: data`). A run can
   also be started by hand (Actions → "Update data" → Run workflow, inputs `force`, `refresh_games`). A
   `keepalive` job re-enables the workflow, because GitHub disables schedules after 60 days without
   repository activity.

@@ -5,10 +5,10 @@ name: Update data
 # token here. Everything comes from public pages: no login, no secrets.
 on:
   schedule:
-    # Every 15 minutes, straight from the GitHub schedule (no external trigger). GitHub runs schedules
-    # best effort (sometimes 5–20 minutes late, rarely skipped); the gate makes every run cheap
-    # (docs/architecture.md "How it runs").
-    - cron: "2,17,32,47 * * * *"
+    # Backup only: the regular runs every 15 minutes (:00, :15, :30, :45) are started by the
+    # cron-job.org job "HC Lány web – update data" through workflow_dispatch (docs/architecture.md
+    # "How it runs"); GitHub runs schedules best effort, so this hourly run at :40 only fills gaps.
+    - cron: "40 * * * *"
   workflow_dispatch:
     inputs:
       refresh_games:
