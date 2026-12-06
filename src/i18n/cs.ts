@@ -354,6 +354,7 @@ export const cs = {
     video: "Video",
     ytEmpty: "Videa najdete na",
     instagramText: "Fotky a infografiky k výsledkům odehraných zápasů a pozvánky na ty nadcházející průběžně na Instagramu klubu.",
+    instagramThanks: "Velké díky správkyni klubového Instagramu, dceři Aleše Lomberského!",
     featured: "Nejnovější fotky",
     featuredText: (n: number) => `${n} vybraných fotek přímo tady na webu, celé album s dalšími fotkami a videi na Rajčeti.`,
     featuredPhotos: (n: number) => `Fotky na webu (${n})`,

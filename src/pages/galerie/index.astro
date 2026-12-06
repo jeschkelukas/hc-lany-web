@@ -64,7 +64,7 @@ const featHref = feat ? `/galerie/${feat.album.slug}/` : "";
         <h2 class="hl-h2" id="h-instagram">Instagram</h2>
         <a class="hl-btn hl-btn--ghost" href={LINKS.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={16} />@hc.lany<Icon name="external" size={16} label={t.site.newTab} /></a>
       </div>
-      <p class="hl-muted">{G.instagramText}</p>
+      <p class="hl-muted">{G.instagramText} <span class="thanks">{G.instagramThanks}</span></p>
     </section>
     <section id="rajce" class="part" aria-labelledby="h-rajce">
       <div class="hl-section-head">
@@ -120,6 +120,7 @@ const featHref = feat ? `/galerie/${feat.album.slug}/` : "";
   </div>
 </BaseLayout>
 <style>
+  .thanks { display: block; margin-top: var(--space-1); color: var(--ink); font-weight: 600; }
   .gallery { padding-bottom: var(--space-7); }
   .part { margin-top: var(--space-7); scroll-margin-top: 90px; display: flex; flex-direction: column; gap: var(--space-4); }
   .part .hl-section-head { margin-bottom: 0; }

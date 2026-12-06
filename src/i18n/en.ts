@@ -358,6 +358,7 @@ export const en: Dict = {
     video: "Video",
     ytEmpty: "The videos are on",
     instagramText: "Photos and infographics with game results and previews of upcoming games on the club's Instagram.",
+    instagramThanks: "Big thanks to the club's Instagram admin, Aleš Lomberský's daughter!",
     featured: "Latest photos",
     featuredText: (n: number) => `${n} selected photos right here on the website, the full album with more photos and videos on Rajče.`,
     featuredPhotos: (n: number) => `Photos on this site (${n})`,
