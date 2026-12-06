@@ -92,6 +92,7 @@ export const en: Dict = {
     newestSr: ", latest game on the left",
     opponent: "opponent",
     newestTag: " (latest)",
+    formShort: "Form: last 5 games, latest on the left; hover or tap for the opponent, score and date.",
     formLegend: "Form: last 5 games, latest on the left. W win, T tie, L loss; hover or tap for the opponent, score and date.",
     caption: (label: string, season: string, stage?: string | null) => `Standings${label ? ` ${label}` : ""}${stage ? `, ${stage}` : ""}, season ${season}`,
     source: "Source: LeagueRepublic",

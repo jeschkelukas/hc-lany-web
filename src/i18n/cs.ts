@@ -88,6 +88,7 @@ export const cs = {
     newestSr: ", nejnovější zápas vlevo",
     opponent: "soupeř",
     newestTag: " (nejnovější)",
+    formShort: "Forma: posledních 5 zápasů, nejnovější vlevo; po najetí nebo kliknutí soupeř, skóre a datum.",
     formLegend: "Forma: posledních 5 zápasů, nejnovější vlevo. V výhra, R remíza, P prohra; po najetí nebo kliknutí soupeř, skóre a datum.",
     caption: (label: string, season: string, stage?: string | null) => `Tabulka${label ? ` ${label}` : ""}${stage ? `, ${stage}` : ""}, sezóna ${season}`,
     source: "Zdroj: LeagueRepublic",
