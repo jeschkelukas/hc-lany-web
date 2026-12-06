@@ -51,7 +51,7 @@ const heroText = next
 
 const ours = currentStandings.findIndex((t) => t.ours);
 const slice = ours >= 0 ? currentStandings.slice(Math.max(0, Math.min(ours - 2, currentStandings.length - 5)), Math.max(0, Math.min(ours - 2, currentStandings.length - 5)) + 5) : currentStandings.slice(0, 5);
-const news = allNews.slice(0, 4);
+const news = allNews.slice(0, 3);
 const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
 ---
 <BaseLayout title="HC Lány" ticker>
