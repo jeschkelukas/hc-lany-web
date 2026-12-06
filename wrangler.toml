@@ -1,7 +1,7 @@
 # Cloudflare Pages project for the website (static Astro build + Pages Functions in functions/).
 # Nothing here needs an account to run locally: `npm run build && npm run cf:dev` serves dist/ with
-# the functions on http://localhost:8788. To deploy, connect the Git repository to Cloudflare Pages
-# (README "Going live"): build command `npm run build`, output directory `dist`. Data come from git
+# the functions on http://localhost:8788. Deployed through the Cloudflare Pages Git integration
+# (docs/architecture.md "Hosting"): build command `npm run build`, output directory `dist`. Data come from git
 # (committed by the GitHub Actions workflow "Update data"); there is no cron worker and no KV.
 name = "hc-lany"
 pages_build_output_dir = "dist"

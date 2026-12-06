@@ -1,5 +1,5 @@
-// When the data update runs. GitHub Actions starts the "Update data" workflow every 15 minutes
-// (cron-job.org → workflow_dispatch, plus a backup schedule). Each run first does a quick check
+// When the data update runs. The GitHub Actions schedule starts the "Update data" workflow every 15
+// minutes (:02, :17, :32, :47; workflow_dispatch for manual runs). Each run first does a quick check
 // (scripts/gate.mjs: only the public GameStats schedule against the snapshot committed in git) and
 // runs the full update (npm run data:update) only when
 //   - a result is new or changed (also a game that was live in the snapshot and is final now),

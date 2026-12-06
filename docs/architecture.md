@@ -23,21 +23,31 @@ automation and keeps its rules:
 
 ```
 GitHub schedule (every 15 min, :02 :17 :32 :47) ─▶ GitHub Actions "Update data" (.github/workflows/update.yml)
-   (+ optional cron-job.org)                        1. gate: public GameStats schedule vs. committed snapshot
+   (or a manual run: workflow_dispatch)              1. gate: public GameStats schedule vs. committed snapshot
                                                      2. only when needed: npm run data:update (guards)
-                                                     3. only when the data really changed: commit to main
-                                                        (github-actions[bot], git pull --rebase, push)
+                                                     3. first run of each hour: npm run media:update (Rajče, YouTube)
+                                                     4. 03 UTC hour: npm run phm:update (PHM Cup)
+                                                     5. only when the data really changed: commit to main
+                                                        "chore(data): update …" (github-actions[bot],
+                                                        git pull --rebase, push)
                                                                │
-every push to main (code or data) ──Git integration──▶ Cloudflare Pages build: npm run build → dist/ deployed
+every push to main (code or data) ──Git integration──▶ Cloudflare Pages project "hc-lany":
+                                                        npm run build → dist/ deployed
 
 Browser on match day ──polls──▶ /api/live (Pages Function, cached 30 s) ──▶ GameStats
 ```
 
+- **Trigger**: the GitHub schedule alone, no external scheduler (such as cron-job.org). GitHub runs
+  schedules best effort (sometimes a few minutes late, rarely skipped); the gate makes every run cheap, so a late or extra run does no harm. A run can
+  also be started by hand (Actions → "Update data" → Run workflow, inputs `force`, `refresh_games`). A
+  `keepalive` job re-enables the workflow, because GitHub disables schedules after 60 days without
+  repository activity.
 - **Data are versioned in git.** `data/gamestats/snapshot.json` and the photos/logos in
   `src/assets/gamestats/` are committed by the workflow; git history is the backup of every state, and
   the committed snapshot is the baseline of the guards. No secrets anywhere: GameStats pages are public,
   the workflow pushes with its own `GITHUB_TOKEN`, Cloudflare builds through its GitHub app. No deploy
-  hook, no Cloudflare token on GitHub, no cron worker, no KV.
+  hook, no Cloudflare token on GitHub, no cron worker, no KV. The data commits are named
+  `chore(data): update <UTC time>` – pull (`git pull --rebase`) before pushing to `main`.
 - **Gate** (`scripts/gate.mjs`, rules in `scripts/gamestats/plan.mjs`): the full update runs when a
   result is new or changed, a game of ours was added / moved / removed, a new season started, at the
   daily refresh (first run after 04:00 Prague time: late corrections, rosters, player pages) or when
@@ -49,6 +59,23 @@ Browser on match day ──polls──▶ /api/live (Pages Function, cached 30 s
   (`public/live.js`: every 30 s while live, every 2 min otherwise, only on match day) and reload once
   the game is final; the final result then comes with the next data commit (within 15 minutes).
 - If GameStats is down, `data:update` fails, nothing is committed and the site keeps the last data.
+
+## Hosting (Cloudflare Pages)
+
+- **Project** `hc-lany` (`wrangler.toml`), connected to the GitHub repository through the Cloudflare
+  Pages Git integration: build command `npm run build`, output directory `dist`, Pages Functions from
+  `functions/`. Production is `https://hc-lany.pages.dev`; the site's own domain is `https://hclany.cz`
+  (`site` in `astro.config.mjs`, overridable with `SITE_URL`).
+- **Headers** (`public/_headers`): basic security headers on every page, a one-year cache for the
+  hashed files in `/_astro/`, and `X-Robots-Tag: noindex` on the `pages.dev` addresses (production and
+  previews) so only `hclany.cz` is indexed. URLs of renamed or moved sections redirect through
+  `public/_redirects`.
+- **Visitor statistics**: Cloudflare Web Analytics, which sets no cookies and does not follow
+  individual visitors – so there is no consent banner. What the site processes is described on the
+  privacy page (`/soukromi/`, `/en/privacy/`; text in `data/club/soukromi.md` and `soukromi.en.md`).
+- **Function logs and metrics** of `/api/live` are in the Cloudflare dashboard (Workers & Pages → the
+  project → Functions). `wrangler.toml` holds no `observability` block: the Pages configuration does
+  not support it.
 
 **Expected usage** (free plans): GitHub Actions is free for public repositories; a quiet run (gate
 only) takes about 20 s, a full update 1–2 min. Data commits, and therefore Cloudflare Pages builds:
@@ -73,6 +100,16 @@ form one item, as the club uploads matches in parts). Topic "Akce".
   gallery and its news item from the site (the file stays in git).
 - **Once an hour**: the workflow runs every 15 minutes, `scripts/media/due.mjs` lets the media check
   run only on the first run of each hour (or when forced). A feed error only warns; the next hour tries again.
+
+## PHM Cup careers
+
+Some HC Lány players also play the PHM Cup (a Prague amateur league). `scripts/phm/update.mjs`
+(`npm run phm:update`) reads their current-season stats from the public HMS/Wootera API behind the
+phmcup.cz embeds – no login, no key – and rewrites only the current PHM season rows of the mapped
+players in `data/players/external.json` (mapping and API settings: `data/players/phm.json`). Older
+rows are never touched. The workflow runs it once a day in the 03 UTC hour (or on a forced run); a
+network problem only warns. On the profile, a PHM season played at the same time as an HC Lány season
+is listed under that HC Lány season and marked as concurrent in the outside career table.
 
 ## CPU budget (`/api/live`)
 
@@ -113,9 +150,9 @@ to Workers Paid (USD 5 a month, 30 s CPU).
 | `DAILY` | set by the gate | no | `1` = daily refresh: read player pages even if nothing changed. |
 | `FORCE` | workflow input | no | Run the full update even if the gate sees nothing new. |
 
-There are no secrets in this project. The only token – the one cron-job.org uses to start the
-workflow – lives in cron-job.org and is entered there by the club. Local values for `wrangler pages
-dev` would go to `.dev.vars` (in `.gitignore`). No token or other secret belongs in the repository or
+There are no secrets in this project: the data sources are public, the workflow uses the
+`GITHUB_TOKEN` GitHub gives every run, and Cloudflare builds through its GitHub app. Local values for
+`wrangler pages dev` would go to `.dev.vars` (in `.gitignore`). No token or other secret belongs in the repository or
 in log output.
 
 ## Player identities
@@ -130,7 +167,10 @@ ignored; "ml." and "st." are different people; swapped first/last names and prob
 ```
 
 Careers in other clubs (`data/players/external.json`) hold only hockey data from public sources,
-confirmed by name and club/region; never birth dates or other personal data.
+confirmed by name and club/region, each row with its sources: seasons, clubs, leagues, stats, team
+honours, and per player at most the birth year, stick hand and height – never full birth dates or other
+personal data. Club logos for these rows are mapped in `data/players/club-logos.json` (files in
+`src/assets/clubs/`, period logos where a good one exists); NHL seasons are highlighted.
 
 ## Migration from the old website
 
@@ -143,6 +183,12 @@ frontmatter (scorers, periods, penalties – the site attaches them to the games
 `scripts/archive-check.mjs` then repairs typos in old tables, applies `data/manual/table-fixes.json`
 and computes HC Lány's row where an old table lacked it. Private phone numbers and birth dates are
 dropped. The working report of the migration is written to the git-ignored `notes/` folder.
+
+**Club archive (chairman).** Seasons the old website never had (2004/05, 2005/06) and corrections of
+migrated seasons (games, rosters, goalie stats, team staff) are in `data/manual/club-archive.json`;
+`src/lib/season-files.ts` applies them on top of `data/seasons/`, so a new migration keeps them. Its
+photos are in `data/gallery/club-archive.json`. The archive is not public and is cited as text, never
+as a link.
 
 ## Languages (Czech and English)
 
@@ -180,8 +226,10 @@ articles, seasons) are the same in both languages.
 
 ## Home page animation
 
-The hero photo (an HC Lány jersey with the crest) gently waves – only the jersey, never the face – via a small WebGL shader
-(`src/components/HeroFlutter.astro`). It starts only after the page has loaded and the browser is
+The home page headline (`src/components/LastMatchHero.astro`, or `Hero.astro` before the first game
+of a season) shows the Winter Classic 2026 team photo on the ice. Only the Lány flag in it gently
+waves – the players and the background stay still – via a small WebGL shader
+(`src/components/HeroFlutter.astro`, limited to the flag by `flutterMask` in `src/pages/index.astro`). It starts only after the page has loaded and the browser is
 idle, never delays the content, pauses when off screen or in a background tab, and is skipped with
 `prefers-reduced-motion`, Save-Data or without WebGL – the static photo is always there underneath.
 

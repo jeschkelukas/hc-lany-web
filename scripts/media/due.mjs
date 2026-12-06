@@ -1,4 +1,4 @@
-// Is the hourly media check due? GitHub Actions runs every 15 minutes (cron-job.org at :02, :17,
+// Is the hourly media check due? GitHub Actions runs every 15 minutes (schedule at :02, :17,
 // :32, :47); the media feeds are read only on the first run of each hour (UTC minute < 15) or when
 // forced. Writes due=true|false to the step outputs.
 import { appendFileSync } from "node:fs";

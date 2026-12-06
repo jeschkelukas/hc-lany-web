@@ -5,9 +5,9 @@ name: Update data
 # token here. Everything comes from public pages: no login, no secrets.
 on:
   schedule:
-    # Every 15 minutes. GitHub runs schedules best effort (sometimes 5–20 minutes late, rarely
-    # skipped); for exact timing cron-job.org can additionally start the same runs through
-    # workflow_dispatch (docs/architecture.md "Automation"). The gate makes extra runs cheap.
+    # Every 15 minutes, straight from the GitHub schedule (no external trigger). GitHub runs schedules
+    # best effort (sometimes 5–20 minutes late, rarely skipped); the gate makes every run cheap
+    # (docs/architecture.md "How it runs").
     - cron: "2,17,32,47 * * * *"
   workflow_dispatch:
     inputs:
