@@ -147,7 +147,11 @@ a { color: var(--link); }
 /* Player photo treatment: GameStats headshots have mixed backgrounds, so lists and cards show them
    as a blue duotone (colour on hover); the profile header shows full colour. While loading, the
    frame is a neutral surface-sunken area; the photo fades in (see the script in BaseLayout). */
-.hl-duo { position: relative; display: block; flex: none; background: var(--jersey-blue); overflow: hidden; isolation: isolate; transition: background-color .35s ease; }
+.hl-duo { position: relative; display: block; flex: none; background: var(--duo-bg, var(--jersey-blue)); overflow: hidden; isolation: isolate; transition: background-color .35s ease; }
+/* Duotone tint: jersey blue on the light theme; on the dark theme the blue sinks into the dark
+   surfaces, so the photos take the jersey yellow instead. */
+[data-theme="dark"] .hl-duo { --duo-bg: var(--jersey-yellow); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hl-duo { --duo-bg: var(--jersey-yellow); } }
 .hl-duo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.08) brightness(1.06); mix-blend-mode: luminosity; opacity: .92; display: block; transition: filter .25s, opacity .35s ease; }
 .js .hl-duo:not(:has(img.is-loaded)) { background: var(--surface-sunken); }
 .js .hl-duo img:not(.is-loaded) { opacity: 0; }

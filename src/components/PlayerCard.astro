@@ -38,6 +38,9 @@ const cells = goalie
   .hl-player__media { position: relative; aspect-ratio: 11 / 12; background: var(--surface-sunken); overflow: hidden; }
   .hl-player__media :global(.hl-player__photo) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; font-size: 96px !important; }
   .hl-player__number { position: absolute; right: var(--space-3); top: var(--space-2); font-family: var(--font-display); font-weight: 800; font-size: 64px; line-height: .85; color: var(--accent); text-shadow: 0 2px 12px rgba(0, 0, 0, .35); font-variant-numeric: tabular-nums; }
+  /* Dark theme: the photo is tinted jersey yellow, so the number turns jersey blue, as on the jersey. */
+  :global([data-theme="dark"]) .hl-player__number { color: var(--jersey-blue); text-shadow: 0 1px 8px rgba(255, 255, 255, .35); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .hl-player__number { color: var(--jersey-blue); text-shadow: 0 1px 8px rgba(255, 255, 255, .35); } }
   .hl-player__body { padding: var(--space-3) var(--space-4) var(--space-4); display: flex; flex-direction: column; }
   .hl-player__first { font-size: 14px; line-height: 18px; color: var(--ink-muted); }
   .hl-player__last { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1; text-transform: uppercase; overflow-wrap: anywhere; }
