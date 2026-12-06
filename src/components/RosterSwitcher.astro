@@ -1,0 +1,12 @@
+---
+// Season select of the roster pages: the current roster (/soupiska/) and every archived season that
+// has a roster or scoring table (/soupiska/<season>/).
+import SeasonSwitcher from "./SeasonSwitcher.astro";
+import { playedSeasons } from "../lib/archive";
+interface Props { current: string }
+const { current } = Astro.props;
+const seasons = playedSeasons
+  .filter((s) => s.status === "current" || s.competitions.some((c) => c.roster?.length))
+  .map((s) => ({ id: s.id, label: s.label, href: s.status === "current" ? "/soupiska/" : `/soupiska/${s.id}/` }));
+---
+<SeasonSwitcher base="/soupiska/" current={current} seasons={seasons} />

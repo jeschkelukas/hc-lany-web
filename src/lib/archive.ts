@@ -29,11 +29,18 @@ export interface CompetitionView {
   goalies: GoalieRow[];
   trainings: ArchiveTraining[];
   extraTables: RawTable[];
+  /** Players of the season's roster and scoring (archive only; the current roster is GameStats). */
+  roster?: RosterRow[];
   fromReports?: boolean;
   standingsNote?: string;
   /** Tables by stage (base season, play-off group) from data/manual/league-tables.json; the last is
    *  the final one and is also `standings`. */
   stages?: { title: string; stage: string | null; standings: StandingRow[]; source: string | null; note: string | null }[];
+}
+
+export interface RosterRow {
+  name: string; href: string | null; number: string | null; group: "goalies" | "defense" | "forwards" | "other"; photo: string | null;
+  gp: number | null; g: number | null; a: number | null; pts: number | null; gaa: number | null;
 }
 
 export interface SeasonView {
@@ -165,6 +172,30 @@ const toGoalies = (c: ArchiveCompetition): GoalieRow[] => (c.goalies ?? []).map(
   gaa: g.gaa ?? (g.ga != null && g.gp ? g.ga / g.gp : null), so: g.so, photo: photoOfName(g.name),
 }));
 
+const groupOf = (pos: string | null | undefined): RosterRow["group"] => {
+  const p = (pos ?? "").toLowerCase();
+  return /gólman|golman|brank/.test(p) ? "goalies" : /obr/.test(p) ? "defense" : /útoč|utoc/.test(p) ? "forwards" : "other";
+};
+/** Everyone on the season's roster table or in its scoring / goalie stats, merged by name. */
+const toRoster = (c: ArchiveCompetition): RosterRow[] => {
+  const byName = new Map<string, RosterRow>();
+  const get = (name: string) => {
+    const key = name.trim().toLowerCase();
+    if (!byName.has(key)) byName.set(key, { name, href: playerHref(name), number: null, group: "other", photo: photoOfName(name), gp: null, g: null, a: null, pts: null, gaa: null });
+    return byName.get(key)!;
+  };
+  for (const r of c.roster ?? []) { const x = get(r.name); x.number ??= r.number; if (r.position) x.group = groupOf(r.position); }
+  for (const s of c.scoring ?? []) {
+    if (s.gp === 0 && !s.pts && !byName.has(s.name.trim().toLowerCase())) continue;
+    const x = get(s.name);
+    Object.assign(x, { gp: s.gp, g: s.g, a: s.a, pts: s.pts ?? ((s.g ?? 0) + (s.a ?? 0)) });
+    x.number ??= s.number;
+    if (x.group === "other" && s.position) x.group = groupOf(s.position);
+  }
+  for (const g of c.goalies ?? []) { const x = get(g.name); x.group = "goalies"; x.gp ??= g.gp; x.gaa = g.gaa ?? (g.ga != null && g.gp ? g.ga / g.gp : null); }
+  return [...byName.values()];
+};
+
 // Final tables from LeagueRepublic for seasons where the old website has none.
 interface LeagueTable { seasonId: string; competitionId: string; stage: string | null; title: string; source?: string; note?: string; rows: ArchiveStanding[] }
 const leagueTablesFile = import.meta.glob<{ default: { tables: LeagueTable[] } }>("../../data/manual/league-tables.json", { eager: true });
@@ -204,7 +235,7 @@ const seasonViews: SeasonView[] = index.map((entry) => {
     const view: CompetitionView = {
       id: c.id, seasonId: entry.id, team: c.team, league: c.league, label: competitionLabel(c, entry.id),
       matches: c.matches.map((m, i) => toMatch(file!, c, m, i)),
-      standings: stages.length ? stages.at(-1)!.standings : toStandings(c), scoring: toScoring(c), goalies: toGoalies(c),
+      standings: stages.length ? stages.at(-1)!.standings : toStandings(c), scoring: toScoring(c), goalies: toGoalies(c), roster: toRoster(c),
       trainings: c.trainings ?? [], extraTables: c.extraTables ?? [], standingsNote: c.standingsNote,
       stages: stages.length ? stages : undefined,
     };
@@ -317,7 +348,7 @@ export const matchOfReport = (newsId: string): MatchView | undefined =>
 
 // ------------------------------------------------------------------ season summaries
 
-interface PlacementStage { stage: string | null; place: number | null; teams: number | null; approx?: boolean; gp?: number; w?: number; d?: number; l?: number; gf?: number; ga?: number; pts?: number; source?: string; note?: string }
+interface PlacementStage { stage: string | null; place: number | null; teams: number | null; approx?: boolean; gp?: number; w?: number; d?: number; l?: number; gf?: number; ga?: number; pts?: number; source?: string; sources?: string[]; note?: string }
 interface Placement { seasonId: string; competitionId: string; competition?: string; stages: PlacementStage[] }
 const placementsFile = import.meta.glob<{ default: { placements: Placement[] } }>("../../data/manual/placements.json", { eager: true });
 const placements: Placement[] = Object.values(placementsFile)[0]?.default.placements ?? [];
@@ -336,7 +367,7 @@ export interface CompetitionSummary {
   stage: string | null; // stage of the final place ("nadstavba, skupina A")
   earlier: { stage: string | null; place: number | null; teams: number | null }[]; // earlier stages
   note: string | null;
-  source: string | null;
+  sources: string[];
 }
 
 /** Our place and record in one competition: from the table when there is one, else from the games. */
@@ -359,7 +390,7 @@ export const summaryOf = (c: CompetitionView, final = c.seasonId !== CURRENT_SEA
     ga: useRow ? row!.ga : played.length ? fromGames.ga : null,
     pts: row?.pts ?? null,
     hasTable: !!row,
-    approx: false, stage: null, earlier: [], note: null, source: null,
+    approx: false, stage: null, earlier: [], note: null, sources: [],
   };
 };
 
@@ -376,7 +407,7 @@ const withPlacement = (x: CompetitionSummary, seasonId: string): CompetitionSumm
     gf: last.gf ?? x.gf, ga: last.ga ?? x.ga, pts: last.pts ?? x.pts,
     hasTable: true, approx: !!last.approx, stage: last.stage,
     earlier: p.stages.slice(0, -1).map((q) => ({ stage: q.stage, place: q.place, teams: q.teams })),
-    note: last.note ?? null, source: last.source ?? null,
+    note: last.note ?? null, sources: [...new Set([...(last.source ? [last.source] : []), ...(last.sources ?? [])])],
   };
 };
 

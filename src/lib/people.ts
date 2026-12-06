@@ -20,7 +20,7 @@ const external = (Object.values(externalFiles)[0]?.default ?? {}) as Record<stri
 const snapshot = snapshotJson as any;
 const CURRENT = "2026-27";
 
-export interface ExternalRow { season: string; club: string; league: string; gp: number | null; g: number | null; a: number | null; pts: number | null; pim: number | null; gaa?: number | null; svp?: number | null; source: string }
+export interface ExternalRow { season: string; club: string; league: string; gp: number | null; g: number | null; a: number | null; pts: number | null; pim: number | null; gaa?: number | null; svp?: number | null; source?: string; sources?: string[]; honours?: { cs: string; en: string; sources?: string[] }[] }
 
 export interface CareerRow {
   seasonId: string; seasonLabel: string; competitionId: string; competition: string; team: string;

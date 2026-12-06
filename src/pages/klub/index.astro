@@ -1,6 +1,6 @@
 ---
-// Club page: history (full text of the club's own chronicle), committee, documents, minutes of
-// meetings, partners and contact. Data comes from data/club/ (migrated from the old website).
+// Club page: contact first, then committee, partners, documents and minutes of meetings (the
+// chronicle has its own page, /historie/). Data comes from data/club/ (migrated from the old website).
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SocialLinks from "../../components/SocialLinks.astro";
@@ -16,23 +16,10 @@ import clubEn from "../../../data/club/club.en.json";
 
 const { t, locale } = useI18n();
 const C = t.club;
-// English page: data/club/historie.en.md, document titles and committee roles from the *.en.json maps.
-const historyFiles = import.meta.glob<string>("../../../data/club/historie*.md", { eager: true, query: "?raw", import: "default" });
-const historyRaw = (locale === "en" ? historyFiles["../../../data/club/historie.en.md"] : undefined) ?? historyFiles["../../../data/club/historie.md"] ?? "";
+// English page: document titles and committee roles from the *.en.json maps.
 const EN_DOCS: Record<string, string> = locale === "en" ? docsEn : {};
 const EN_CLUB: Record<string, string> = locale === "en" ? clubEn : {};
 const docT = (s: string | null | undefined) => (s ? EN_DOCS[s] ?? s : s);
-// "## Heading" splits the chronicle into decades; the text before the first heading is the founding.
-const [founding, ...rest] = historyRaw.split(/^## /m);
-const footnote = /\n\s*((?:Čerpáno z|Compiled from)[^\n]*)\s*$/;
-const decades = rest.map((chunk, i) => {
-  const [title, ...body] = chunk.split("\n");
-  let text = body.join("\n").trim();
-  const note = i === rest.length - 1 ? footnote.exec(text)?.[1] : undefined;
-  if (note) text = text.replace(footnote, "").trim();
-  return { id: `historie-${i + 1}`, title: title.trim(), text, note };
-});
-const historyNote = decades.at(-1)?.note;
 
 const sizeOf = (bytes: number) => (bytes >= 1_048_576 ? `${decimal(bytes / 1_048_576, 1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} kB`);
 const extOf = (file: string) => file.split(".").pop()?.toUpperCase() ?? "";
@@ -40,12 +27,11 @@ const docGroups = [...new Set(documents.map((d) => d.group ?? C.clubDocs))].map(
 const minutesByYear = [...new Set(minutes.map((m) => m.date?.slice(0, 4) ?? C.noDate))].sort().reverse()
   .map((y) => ({ year: y, items: minutes.filter((m) => (m.date?.slice(0, 4) ?? C.noDate) === y).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")) }));
 const toc = [
-  { id: "historie", label: C.history },
+  { id: "kontakt", label: C.contact },
   ...(committee.length ? [{ id: "vybor", label: C.committeeShort }] : []),
   ...(documents.length ? [{ id: "dokumenty", label: C.documents }] : []),
   ...(minutes.length ? [{ id: "zapisy", label: C.minutes }] : []),
   { id: "partneri", label: C.partners },
-  { id: "kontakt", label: C.contact },
 ];
 ---
 <BaseLayout title={C.title} description={C.description}>
@@ -53,28 +39,43 @@ const toc = [
     <div class="hl-page-head">
       <div class="hl-page-head__text"><span class="hl-eyebrow">{C.eyebrow}</span><h1 class="hl-h1">{C.title}</h1></div>
     </div>
-    <nav class="hl-chips" aria-label={C.toc}>{toc.map((x) => <a class="hl-chip" href={`#${x.id}`}>{x.label}</a>)}<a class="hl-chip" href="/sezony/">{t.nav.sezony}<Icon name="arrow" size={16} /></a></nav>
+    <nav class="hl-chips" aria-label={C.toc}>{toc.map((x) => <a class="hl-chip" href={`#${x.id}`}>{x.label}</a>)}<a class="hl-chip" href="/historie/">{t.nav.historie}<Icon name="arrow" size={16} /></a><a class="hl-chip" href="/sezony/">{t.nav.sezony}<Icon name="arrow" size={16} /></a></nav>
 
-    <section id="historie" class="part" aria-labelledby="h-historie">
-      <h2 class="hl-h2" id="h-historie">{C.history}</h2>
-      <div class="history">
-        <ol class="decades" aria-label={C.decades}>
-          <li><a href="#historie-zalozeni"><span class="yr">1934</span> {C.founding}</a></li>
-          {decades.map((d) => <li><a href={`#${d.id}`}>{d.title}</a></li>)}
-        </ol>
-        <div class="hl-prose chronicle">
-          <div id="historie-zalozeni" class="decade" set:html={marked(founding)} />
-          {decades.map((d) => (
-            <div class="decade" id={d.id}>
-              <h3>{d.title}</h3>
-              <Fragment set:html={marked(d.text)} />
-            </div>
-          ))}
-          {historyNote && <p class="hl-table-note">{historyNote}.</p>}
-          <a class="hl-btn hl-btn--secondary past" href="/sezony/">{C.pastLink}<Icon name="arrow" /></a>
+    <section id="kontakt" class="part" aria-labelledby="h-kontakt">
+      <h2 class="hl-h2" id="h-kontakt">{C.contact}</h2>
+      <div class="contact">
+        <div class="hl-panel card">
+          <Crest team="HC Lány" size={64} />
+          <address>
+            <strong>{contact.legalName}</strong><br />
+            {contact.address}<br />
+            {contact.ico && <>{C.ico} {contact.ico}<br /></>}
+            {contact.bank && <>{C.bank} {contact.bank}<br /></>}
+          </address>
+          <ul class="ways">
+            <li><Icon name="phone" size={18} /><a href={`tel:+420${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></li>
+            <li><Icon name="mail" size={18} /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+            {(contact.other ?? []).map((o) => <li><Icon name="info" size={18} /><span>{o}</span></li>)}
+          </ul>
+          <h3 class="hl-h3">{t.site.followUs}</h3>
+          <SocialLinks />
+        </div>
+        <div class="hl-panel card">
+          <h3 class="hl-h3">{C.findUs}</h3>
+          <ul class="ways">
+            {Object.values(VENUES).map((v) => <li><Icon name="pin" size={18} /><a href={v.map} target="_blank" rel="noopener">{tx(v.name)}<Icon name="external" size={14} label={C.mapNewTab} /></a></li>)}
+          </ul>
+          <p class="hl-muted">{C.venuesText}</p>
         </div>
       </div>
+      {links.length > 0 && (
+        <div class="docs">
+          <h3 class="hl-h3">{C.links}</h3>
+          <ul class="link-list">{links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.title}<Icon name="external" size={14} label={t.site.newTab} /></a></li>)}</ul>
+        </div>
+      )}
     </section>
+
 
     {committee.length > 0 && (
       <section id="vybor" class="part" aria-labelledby="h-vybor">
@@ -153,59 +154,11 @@ const toc = [
       </ul>
     </section>
 
-    <section id="kontakt" class="part" aria-labelledby="h-kontakt">
-      <h2 class="hl-h2" id="h-kontakt">{C.contact}</h2>
-      <div class="contact">
-        <div class="hl-panel card">
-          <Crest team="HC Lány" size={64} />
-          <address>
-            <strong>{contact.legalName}</strong><br />
-            {contact.address}<br />
-            {contact.ico && <>{C.ico} {contact.ico}<br /></>}
-            {contact.bank && <>{C.bank} {contact.bank}<br /></>}
-          </address>
-          <ul class="ways">
-            <li><Icon name="phone" size={18} /><a href={`tel:+420${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></li>
-            <li><Icon name="mail" size={18} /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-            {(contact.other ?? []).map((o) => <li><Icon name="info" size={18} /><span>{o}</span></li>)}
-          </ul>
-          <h3 class="hl-h3">{t.site.followUs}</h3>
-          <SocialLinks />
-        </div>
-        <div class="hl-panel card">
-          <h3 class="hl-h3">{C.findUs}</h3>
-          <ul class="ways">
-            {Object.values(VENUES).map((v) => <li><Icon name="pin" size={18} /><a href={v.map} target="_blank" rel="noopener">{tx(v.name)}<Icon name="external" size={14} label={C.mapNewTab} /></a></li>)}
-          </ul>
-          <p class="hl-muted">{C.venuesText}</p>
-        </div>
-      </div>
-      {links.length > 0 && (
-        <div class="docs">
-          <h3 class="hl-h3">{C.links}</h3>
-          <ul class="link-list">{links.map((l) => <li><a href={l.url} target="_blank" rel="noopener">{l.title}<Icon name="external" size={14} label={t.site.newTab} /></a></li>)}</ul>
-        </div>
-      )}
-    </section>
   </div>
 </BaseLayout>
 <style>
   .club { padding-bottom: var(--space-7); }
   .part { margin-top: var(--space-7); display: flex; flex-direction: column; gap: var(--space-4); scroll-margin-top: 90px; }
-  .history { display: grid; gap: var(--space-5); }
-  .decades { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-family: var(--font-display); font-weight: 600; font-size: 17px; }
-  .decades a { color: var(--link); }
-  .yr { color: var(--ink-muted); margin-right: 4px; }
-  .decade { scroll-margin-top: 90px; }
-  .chronicle :global(h3) { margin-top: var(--space-6); }
-  /* Seasons are bold in the chronicle (as on the original page); each season starts a paragraph. */
-  .chronicle :global(strong) { font-family: var(--font-display); font-weight: 700; font-size: 1.12em; letter-spacing: .01em; color: var(--primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .chronicle :global(#historie-zalozeni strong) { white-space: normal; }
-  @media (min-width: 900px) {
-    .history { grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
-    .decades { flex-direction: column; position: sticky; top: 96px; border-left: 3px solid var(--accent); padding-left: var(--space-4); }
-  }
-  .past { margin-top: var(--space-5); white-space: normal; }
   .committee { list-style: none; margin: 0; padding: 0; }
   .member { display: flex; align-items: center; gap: var(--space-4); }
   .member :global(.face), .face { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }

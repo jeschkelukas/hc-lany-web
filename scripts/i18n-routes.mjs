@@ -5,7 +5,7 @@ import { readdirSync, statSync, mkdirSync, writeFileSync, existsSync, readFileSy
 import { join, relative, dirname } from "node:path";
 
 const PAGES = new URL("../src/pages/", import.meta.url).pathname;
-const SECTIONS = { zapasy: "games", zapas: "game", tabulka: "standings", statistiky: "stats", soupiska: "roster", hrac: "player", aktuality: "news", galerie: "gallery", klub: "club", sezony: "past-seasons" };
+const SECTIONS = { zapasy: "games", zapas: "game", tabulka: "standings", statistiky: "stats", soupiska: "roster", hrac: "player", aktuality: "news", galerie: "gallery", klub: "club", sezony: "past-seasons", historie: "history" };
 const SEGMENTS = { reporty: "reports", klub: "club", akce: "events", strana: "page" };
 const SKIP = new Set(["build.json.ts", "data/snapshot.json.ts", "aktuality/rss.xml.ts"]);
 

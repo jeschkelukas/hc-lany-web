@@ -2,7 +2,8 @@
 // Roster of the current season grouped by position, then every player in the club's history A–Z.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PlayerCard from "../../components/PlayerCard.astro";
-import { currentPlayers, CURRENT_SEASON_LABEL, GOALIE, LEAGUE_LABEL } from "../../lib/current";
+import RosterSwitcher from "../../components/RosterSwitcher.astro";
+import { currentPlayers, CURRENT_SEASON_ID, CURRENT_SEASON_LABEL, GOALIE, LEAGUE_LABEL } from "../../lib/current";
 import { people } from "../../lib/people";
 import { playerHref } from "../../lib/players";
 import { seasonLabel } from "../../lib/format";
@@ -24,7 +25,7 @@ const letters = [...new Set(history.map((p) => p.name.split(" ").at(-1)!.charAt(
 ---
 <BaseLayout title={t.roster.title} description={t.roster.description(CURRENT_SEASON_LABEL)}>
   <div class="hl-container">
-    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">{t.matches.season(CURRENT_SEASON_LABEL)} · {LEAGUE_LABEL}</span><h1 class="hl-h1">{t.roster.title}</h1></div></div>
+    <div class="hl-page-head"><div class="hl-page-head__text"><span class="hl-eyebrow">{t.matches.season(CURRENT_SEASON_LABEL)} · {LEAGUE_LABEL}</span><h1 class="hl-h1">{t.roster.title}</h1></div><RosterSwitcher current={CURRENT_SEASON_ID} /></div>
     {groups.map((g) => (
       <section class="pos" aria-labelledby={`pos-${g.id}`}>
         <h2 class="hl-h2" id={`pos-${g.id}`}>{g.label}</h2>

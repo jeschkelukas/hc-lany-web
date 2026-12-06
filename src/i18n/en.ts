@@ -26,7 +26,7 @@ export const en: Dict = {
   },
   nav: {
     zapasy: "Games", tabulka: "Standings", statistiky: "Stats", soupiska: "Roster", aktuality: "News",
-    galerie: "Gallery", klub: "Club history", sezony: "Past seasons", home: "Home",
+    galerie: "Gallery", historie: "Club history", klub: "About", sezony: "Past seasons", home: "Home",
   },
   header: { against: (opp: string) => `vs ${opp}`, place: (n: number) => `${nth(n)} place` },
   theme: { label: "Colour theme", system: "System", light: "Light", dark: "Dark" },
@@ -133,6 +133,9 @@ export const en: Dict = {
     noTable: "table not available",
     earlier: "earlier stage",
     tableSource: "table source",
+    tableSources: "table sources",
+    srcArticle: "article",
+    srcPage: "page",
     notPlayed: "not played (covid-19)",
   },
   chart: {
@@ -151,7 +154,7 @@ export const en: Dict = {
     noMatch: "No game matches the filter.",
     tableHead: { date: "Date", round: "Round", game: "Game", result: "Result", venue: "Venue" },
   },
-  season: { label: "Season", past: "Past seasons" },
+  season: { label: "Season", past: "Past seasons", cancelled: "not played (COVID-19)" },
   stats: {
     title: "Stats",
     description: (s: string) => `Scoring and goalies of HC Lány, season ${s}.`,
@@ -257,6 +260,12 @@ export const en: Dict = {
     history: "Players in the club's history",
     historyText: (n: number) => `All players from the rosters and scoring tables since the 2006/07 season (${n}). Each has a season-by-season career in HC Lány.`,
     letters: "Letters",
+    other: "Players",
+    seasonTitle: (s: string) => `Roster ${s}`,
+    seasonDescription: (s: string) => `HC Lány players in the ${s} season by team and position, with scoring.`,
+    seasonNote: "From the rosters and scoring tables of the club's old website. Position and number are shown only where the roster had them.",
+    line: (gp: number | null, g: number | null, a: number | null) => [gp != null ? `${gp} GP` : null, g != null || a != null ? `${g ?? 0}+${a ?? 0}` : null].filter(Boolean).join(" · "),
+    goalieLine: (gp: number | null, gaa: string | null) => [gp != null ? `${gp} GP` : null, gaa ? `GAA ${gaa}` : null].filter(Boolean).join(" · "),
   },
   player: {
     description: (name: string, pos: string | null, cur: boolean) => `${name}${pos ? `, ${pos.toLowerCase()}` : ""}, HC Lány. Career in the club season by season${cur ? " and the games of the current season" : ""}.`,
@@ -347,8 +356,10 @@ export const en: Dict = {
     next: "Next photo",
   },
   club: {
-    title: "Club history",
-    description: "Ice hockey club Lány: history since 1934, committee, documents, meeting minutes, partners and contact.",
+    title: "About the club",
+    historyTitle: "Club history",
+    historyDescription: "Ice hockey in Lány since the club was founded in the 1934/35 season: the club chronicle by decade and season.",
+    description: "Ice hockey club Lány: contact, committee, partners, documents and meeting minutes.",
     eyebrow: "Hokejový klub Lány, z.s. · since 1934",
     toc: "Page contents",
     history: "History",

@@ -22,7 +22,7 @@ export const cs = {
   },
   nav: {
     zapasy: "Zápasy", tabulka: "Tabulka", statistiky: "Statistiky", soupiska: "Soupiska", aktuality: "Aktuality",
-    galerie: "Galerie", klub: "Historie klubu", sezony: "Minulé sezóny", home: "Úvod",
+    galerie: "Galerie", historie: "Historie klubu", klub: "O klubu", sezony: "Minulé sezóny", home: "Úvod",
   },
   header: { against: (opp: string) => `proti ${opp}`, place: (n: number) => `${n}. místo` },
   theme: { label: "Režim zobrazení", system: "Systém", light: "Světlý", dark: "Tmavý" },
@@ -129,6 +129,9 @@ export const cs = {
     noTable: "tabulka nedostupná",
     earlier: "předchozí fáze",
     tableSource: "zdroj tabulky",
+    tableSources: "zdroje tabulky",
+    srcArticle: "článek",
+    srcPage: "stránka",
     notPlayed: "neodehráno (covid-19)",
   },
   chart: {
@@ -147,7 +150,7 @@ export const cs = {
     noMatch: "Žádný zápas neodpovídá filtru.",
     tableHead: { date: "Datum", round: "Kolo", game: "Zápas", result: "Výsledek", venue: "Místo" },
   },
-  season: { label: "Sezóna", past: "Minulé sezóny" },
+  season: { label: "Sezóna", past: "Minulé sezóny", cancelled: "neodehrála se (covid-19)" },
   stats: {
     title: "Statistiky",
     description: (s: string) => `Kanadské bodování a brankáři HC Lány, sezóna ${s}.`,
@@ -253,6 +256,12 @@ export const cs = {
     history: "Hráči v historii klubu",
     historyText: (n: number) => `Všichni hráči ze soupisek a bodování od sezóny 2006/07 (${n}). U každého je kariéra v HC Lány po sezónách.`,
     letters: "Písmena",
+    other: "Hráči",
+    seasonTitle: (s: string) => `Soupiska ${s}`,
+    seasonDescription: (s: string) => `Hráči HC Lány v sezóně ${s} podle týmů a postů, s bodováním.`,
+    seasonNote: "Podle soupisek a kanadského bodování ze starého webu klubu. Post a číslo uvádíme, jen pokud je soupiska měla.",
+    line: (gp: number | null, g: number | null, a: number | null) => [gp != null ? `${gp} z` : null, g != null || a != null ? `${g ?? 0}+${a ?? 0}` : null].filter(Boolean).join(" · "),
+    goalieLine: (gp: number | null, gaa: string | null) => [gp != null ? `${gp} z` : null, gaa ? `průměr ${gaa}` : null].filter(Boolean).join(" · "),
   },
   player: {
     description: (name: string, pos: string | null, cur: boolean) => `${name}${pos ? `, ${pos.toLowerCase()}` : ""} HC Lány. Kariéra v klubu po sezónách${cur ? " a zápasy aktuální sezóny" : ""}.`,
@@ -343,8 +352,10 @@ export const cs = {
     next: "Další fotka",
   },
   club: {
-    title: "Historie klubu",
-    description: "Hokejový klub Lány: historie od roku 1934, výbor, dokumenty, zápisy ze schůzí, partneři a kontakt.",
+    title: "O klubu",
+    historyTitle: "Historie klubu",
+    historyDescription: "Historie lánského hokeje od založení v sezóně 1934/35: kronika klubu po desetiletích a ročnících.",
+    description: "Hokejový klub Lány: kontakt, výbor, partneři, dokumenty a zápisy ze schůzí.",
     eyebrow: "Hokejový klub Lány, z.s. · od roku 1934",
     toc: "Obsah stránky",
     history: "Historie",

@@ -7,13 +7,14 @@ import PlayerFace from "../../components/PlayerFace.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ResultBadge from "../../components/ResultBadge.astro";
 import Icon from "../../components/Icon.astro";
+import SourceLinks from "../../components/SourceLinks.astro";
 import { people, type Person } from "../../lib/people";
 import { currentPlayers, CURRENT_SEASON_ID, CURRENT_SEASON_LABEL, GOALIE, LEAGUE_LABEL, playerGamestatsUrl } from "../../lib/current";
 import { playerPhoto, assetsIn } from "../../lib/images";
 import { decimal, formatDate, slugify, splitName, sumBy } from "../../lib/format";
 import { seasonById } from "../../lib/archive";
 import { useI18n, tx } from "../../i18n";
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const P = t.player;
 
 export const getStaticPaths = () => people.map((person) => ({ params: { slug: person.slug }, props: { person } }));
@@ -112,8 +113,8 @@ const gameLog = cur?.gameLog ?? [];
             <thead><tr><th scope="col" class="hl-l">{P.seasonCol}</th><th scope="col" class="hl-l">{P.club}</th><th scope="col" class="hl-l">{P.competition}</th><th scope="col">{t.table.cols.gp![0]}</th><th scope="col">G</th><th scope="col">A</th><th scope="col">{t.table.pts[0]}</th><th scope="col" class="hl-l">{P.source}</th></tr></thead>
             <tbody>
               {[...person.external].sort((a, b) => b.season.localeCompare(a.season)).map((e) => (
-                <tr><td class="hl-l">{e.season}</td><td class="hl-l">{e.club}</td><td class="hl-l">{tx(e.league)}</td><td>{n(e.gp)}</td><td>{n(e.g)}</td><td>{n(e.a)}</td><td class="hl-strong">{n(e.pts)}</td>
-                  <td class="hl-l"><a href={e.source} target="_blank" rel="noopener">{new URL(e.source).hostname.replace(/^www\./, "")}</a></td></tr>
+                <tr><td class="hl-l">{e.season}</td><td class="hl-l">{e.club}</td><td class="hl-l">{tx(e.league)}{e.honours?.map((h) => <span class="honour"><Icon name="trophy" size={14} />{locale === "en" ? h.en : h.cs}</span>)}</td><td>{n(e.gp)}</td><td>{n(e.g)}</td><td>{n(e.a)}</td><td class="hl-strong">{n(e.pts)}</td>
+                  <td class="hl-l"><SourceLinks bare urls={[...(e.sources ?? [e.source]), ...(e.honours ?? []).flatMap((h) => h.sources ?? [])]} /></td></tr>
               ))}
             </tbody>
           </table>
@@ -175,4 +176,6 @@ const gameLog = cur?.gameLog ?? [];
   .hl-profile__stats dt { order: 2; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--on-band-muted); }
   tfoot td { border-top: 2px solid var(--line-strong); font-weight: 700; }
   .log-res { display: inline-flex; gap: var(--space-2); align-items: center; }
+  .honour { display: flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .honour :global(svg) { color: var(--accent); flex: none; }
 </style>
