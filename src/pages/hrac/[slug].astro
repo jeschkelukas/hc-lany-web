@@ -96,7 +96,7 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
       <h2 class="hl-h2" id="kariera">{P.career}</h2>
       {career.length === 0 ? <p class="hl-empty">{P.noGames}</p> : (
         <div class="hl-table-wrap">
-          <table class="hl-table">
+          <table class="hl-table career-table">
             <caption class="visually-hidden">{P.careerCaption(person.name)}</caption>
             <thead><tr><th scope="col" class="hl-l">{P.seasonCol}</th><th scope="col" class="hl-l">{P.competition}</th>
               {isGoalie ? <Fragment><th scope="col" title={t.table.cols.gp![1]}>{t.table.cols.gp![0]}</th><th scope="col" title={t.goalie.ga[1]}>{t.goalie.ga[0]}</th><th scope="col" title={P.gaaTitle}>{t.goalie.gaa[0]}</th><th scope="col" title={t.table.pts[1]}>{t.table.pts[0]}</th></Fragment>
@@ -256,5 +256,22 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
     .hl-table.ext-table tr.season-alt { background: color-mix(in srgb, var(--surface-sunken) 70%, transparent); }
     .hl-table.ext-table tr.has-honour { background: color-mix(in srgb, var(--accent) 9%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
     .hl-table.ext-table tr.is-nhl { background: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+  }
+  /* Phones: the HC Lány career fits the width (competition wraps, tighter cells), no sideways scrolling. */
+  @media (max-width: 599px) {
+    .hl-table.career-table { font-size: 14px; }
+    .hl-table.career-table th, .hl-table.career-table td { padding: var(--space-2) 6px; }
+    .hl-table.career-table th:first-child, .hl-table.career-table td:first-child { padding-left: var(--space-3); }
+    .hl-table.career-table th:last-child, .hl-table.career-table td:last-child { padding-right: var(--space-3); }
+    .hl-table.career-table td:nth-child(2), .hl-table.career-table tr.also td { white-space: normal; overflow-wrap: anywhere; }
+    .hl-table.career-table .season-cell { font-size: 14px; }
+    .hl-table.career-table .hl-strong { font-size: 15px; }
+    .hl-table.career-table .also__item { display: inline; margin-right: var(--space-2); }
+    .hl-table.career-table .also__logo { display: inline-block; vertical-align: -4px; margin-right: 4px; }
+  }
+  @media (max-width: 359px) {
+    .hl-table.career-table { font-size: 13px; }
+    .hl-table.career-table th, .hl-table.career-table td { padding-left: 4px; padding-right: 4px; }
+    .hl-table.career-table .season-cell { font-size: 13px; }
   }
 </style>
