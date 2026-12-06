@@ -1,8 +1,11 @@
 ---
-// Club page: history (full text of the club's own chronicle), documents, minutes of meetings,
+// Club page: history (full text of the club's own chronicle) with old team photos (the former
+// gallery album "Trocha historie", src/lib/gallery.ts), documents, minutes of meetings,
 // partners and links. Contact and committee have their own page (/kontakt/). Data comes from data/club/ (migrated from the old website).
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../../components/Icon.astro";
+import PhotoGrid from "../../components/PhotoGrid.astro";
+import { historyAlbum, HISTORY_ANCHOR } from "../../lib/gallery";
 import { marked } from "../../lib/markdown";
 import { documents, links, minutes, partners } from "../../lib/club";
 import { decimal, formatDateLong } from "../../lib/format";
@@ -35,6 +38,7 @@ const minutesByYear = [...new Set(minutes.map((m) => m.date?.slice(0, 4) ?? C.no
   .map((y) => ({ year: y, items: minutes.filter((m) => (m.date?.slice(0, 4) ?? C.noDate) === y).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")) }));
 const toc = [
   { id: "historie", label: C.history },
+  ...(historyAlbum ? [{ id: HISTORY_ANCHOR, label: C.historyPhotosShort }] : []),
   ...(documents.length ? [{ id: "dokumenty", label: C.documents }] : []),
   ...(minutes.length ? [{ id: "zapisy", label: C.minutes }] : []),
   { id: "partneri", label: C.partners },
@@ -69,6 +73,13 @@ const toc = [
       </div>
     </section>
 
+    {historyAlbum && (
+      <section id={HISTORY_ANCHOR} class="part" aria-labelledby={`h-${HISTORY_ANCHOR}`}>
+        <h2 class="hl-h2" id={`h-${HISTORY_ANCHOR}`}>{C.historyPhotos}</h2>
+        <p class="hl-muted history-photos__text">{C.historyPhotosText}</p>
+        <PhotoGrid images={historyAlbum.images} title={C.historyPhotos} eager={0} />
+      </section>
+    )}
 
     {documents.length > 0 && (
       <section id="dokumenty" class="part" aria-labelledby="h-dokumenty">
@@ -154,6 +165,7 @@ const toc = [
     .history { grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
     .decades { flex-direction: column; position: sticky; top: 96px; border-left: 3px solid var(--accent); padding-left: var(--space-4); }
   }
+  .history-photos__text { margin: 0; max-width: 70ch; }
   .past { margin-top: var(--space-5); white-space: normal; }
   .docs { display: flex; flex-direction: column; gap: var(--space-3); }
   .doc-list { border-top: 1px solid var(--line); }

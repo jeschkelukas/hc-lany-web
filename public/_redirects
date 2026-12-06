@@ -1,4 +1,9 @@
 # Cloudflare Pages redirects (renamed sections, December 2026). Old links keep working.
+# Gallery album "Trocha historie" moved to the club history (December 2026).
+/galerie/trocha-historie-aneb-zacatky-nekterych-z-nas      /klub/#historie-fotky      301
+/galerie/trocha-historie-aneb-zacatky-nekterych-z-nas/     /klub/#historie-fotky      301
+/en/gallery/trocha-historie-aneb-zacatky-nekterych-z-nas   /en/club/#historie-fotky   301
+/en/gallery/trocha-historie-aneb-zacatky-nekterych-z-nas/  /en/club/#historie-fotky   301
 /novinky              /aktuality/              301
 /novinky/rss.xml      /aktuality/rss.xml       301
 /novinky/*            /aktuality/:splat        301
