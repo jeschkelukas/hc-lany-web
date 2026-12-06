@@ -198,6 +198,9 @@ const toc = [
   .yr { color: var(--ink-muted); margin-right: 4px; }
   .decade { scroll-margin-top: 90px; }
   .chronicle :global(h3) { margin-top: var(--space-6); }
+  /* Seasons are bold in the chronicle (as on the original page); each season starts a paragraph. */
+  .chronicle :global(strong) { font-family: var(--font-display); font-weight: 700; font-size: 1.12em; letter-spacing: .01em; color: var(--primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chronicle :global(#historie-zalozeni strong) { white-space: normal; }
   @media (min-width: 900px) {
     .history { grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
     .decades { flex-direction: column; position: sticky; top: 96px; border-left: 3px solid var(--accent); padding-left: var(--space-4); }
