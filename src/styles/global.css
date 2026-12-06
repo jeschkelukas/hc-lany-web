@@ -95,6 +95,9 @@ a { color: var(--link); }
 /* Team crest (logo or initials) */
 .hl-crest { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--surface-sunken); color: var(--ink-muted); font-family: var(--font-display); font-weight: 700; font-size: 13px; overflow: hidden; }
 .hl-crest img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+/* No logo: a filled circle with a ring and strong initials, the same size as a logo, so it never
+   melts into the card. Bands (featured cards, scoreboard, hero) override the --crest-* tokens. */
+.hl-crest--initials { background: var(--crest-fill, color-mix(in srgb, var(--line-strong) 30%, var(--surface-raised))); color: var(--crest-ink, var(--ink)); box-shadow: inset 0 0 0 1.5px var(--crest-ring, var(--line-strong)); font-weight: 800; letter-spacing: .02em; }
 .hl-tricolor { --tri-white: #ffffff; height: 4px; width: 96px; border-radius: 2px; background: linear-gradient(90deg, var(--tri-white) 0 33.333%, var(--crest-red) 33.333% 66.667%, var(--jersey-blue) 66.667% 100%); }
 /* Static brand accent (never tied to scroll); the white third is toned down in the dark theme. */
 [data-theme="dark"] .hl-tricolor { --tri-white: var(--on-band-muted); }
@@ -131,7 +134,7 @@ a { color: var(--link); }
 .hl-table-note { font-size: 13px; color: var(--ink-muted); margin-top: var(--space-2); }
 
 /* Season switcher and filter chips */
-.hl-season { display: inline-flex; align-items: center; gap: var(--space-2); }
+.hl-season { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); max-width: 100%; }
 .hl-season label { font-size: 14px; color: var(--ink-muted); }
 .hl-season select { appearance: none; min-height: 44px; padding: 0 40px 0 var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 17px; cursor: pointer; }
 .hl-select { position: relative; display: inline-flex; }
@@ -155,12 +158,11 @@ a { color: var(--link); }
 .hl-duo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.08) brightness(1.06); mix-blend-mode: luminosity; opacity: .92; display: block; transition: filter .25s, opacity .35s ease; }
 .js .hl-duo:not(:has(img.is-loaded)) { background: var(--surface-sunken); }
 .js .hl-duo img:not(.is-loaded) { opacity: 0; }
-/* One shared rule: a row, card or link that holds a duotone photo gets .hl-duo-host; hovering it or
-   focusing anything inside it (keyboard) shows the photo in full colour. Touch screens (no hover)
-   show colour right away. */
-.hl-duo-host:hover .hl-duo img, .hl-duo-host:focus-within .hl-duo img, .hl-duo-host:focus-visible .hl-duo img,
-.hl-duo-host:hover img.hl-duo, .hl-duo-host:focus-within img.hl-duo { filter: none; mix-blend-mode: normal; opacity: 1; }
-@media (hover: none) { .hl-duo img, img.hl-duo { filter: none; mix-blend-mode: normal; opacity: 1; } }
+/* One shared rule: a row, card or link that holds a duotone photo gets .hl-duo-host; hovering it,
+   pressing it (a tap on touch screens) or focusing anything inside it (keyboard) shows the photo in
+   full colour. Touch screens show the same duotone as the desktop. */
+.hl-duo-host:hover .hl-duo img, .hl-duo-host:active .hl-duo img, .hl-duo-host:focus-within .hl-duo img, .hl-duo-host:focus-visible .hl-duo img,
+.hl-duo-host:hover img.hl-duo, .hl-duo-host:active img.hl-duo, .hl-duo-host:focus-within img.hl-duo { filter: none; mix-blend-mode: normal; opacity: 1; }
 /* No photo: a quiet silhouette (small sizes) or the number on a soft gradient with the crest (cards). */
 .hl-noface { position: relative; display: block; flex: none; overflow: hidden; background: var(--surface-sunken); color: color-mix(in srgb, var(--ink-muted) 45%, transparent); }
 .hl-noface__sil { position: absolute; inset: 18% 8% 0; width: 84%; height: 82%; fill: currentColor; }

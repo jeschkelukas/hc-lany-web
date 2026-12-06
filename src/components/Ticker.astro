@@ -10,7 +10,7 @@ const items = recentResults(8);
 ---
 {items.length > 0 && (
   <div class="hl-ticker" aria-label={locale === "en" ? "Latest results, newest first" : "Poslední výsledky, nejnovější první"}>
-    <ul class="hl-container">
+    <ul class="hl-container" data-ticker>
       {items.map((m, i) => (
         <li class:list={{ first: i === 0 }}>
           {i === 0 && <span class="hl-ticker__lead">{locale === "en" ? "Latest" : "Naposledy"}</span>}
@@ -26,8 +26,12 @@ const items = recentResults(8);
 )}
 <style>
   .hl-ticker { background: var(--surface-sunken); color: var(--ink); font-size: 14px; border-bottom: 1px solid var(--line); }
-  .hl-ticker ul { position: relative; display: flex; align-items: center; overflow-x: auto; list-style: none; margin: 0; padding-block: var(--space-2); scrollbar-width: thin; }
-  .hl-ticker li { flex: none; display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-4); }
+  /* A strip that scrolls sideways: whole games snap into place and the cut-off edge fades out
+     (the fade goes away at the end), so no game ends mid-word against a hard edge. */
+  .hl-ticker ul { position: relative; display: flex; align-items: center; overflow-x: auto; list-style: none; margin: 0; padding-block: var(--space-2); scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--space-4); overscroll-behavior-x: contain; }
+  .hl-ticker ul::-webkit-scrollbar { display: none; }
+  .hl-ticker ul.is-more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); }
+  .hl-ticker li { flex: none; display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-4); scroll-snap-align: start; }
   .hl-ticker li + li { border-left: 1px solid var(--line-strong); }
   .hl-ticker li.first { padding-left: 0; }
   .hl-ticker__lead { font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); }
@@ -35,3 +39,12 @@ const items = recentResults(8);
   .hl-ticker a:hover .hl-ticker__teams, .hl-ticker a:focus-visible .hl-ticker__teams { text-decoration: underline; }
   .hl-ticker__score { font-family: var(--font-display); font-size: 16px; font-variant-numeric: tabular-nums; min-width: 3.2ch; text-align: right; }
 </style>
+<script>
+  const strip = document.querySelector<HTMLElement>("[data-ticker]");
+  if (strip) {
+    const update = () => strip.classList.toggle("is-more", strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4);
+    strip.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  }
+</script>

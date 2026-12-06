@@ -1,0 +1,70 @@
+---
+// Home page: the next game as on the old site's widget – both crests, kick-off time and date in the
+// middle, each team's form (last five league results, newest on the left) and a countdown. The
+// whole card links to the game detail. Friendlies (Winter Classic) have no form.
+import Crest from "./Crest.astro";
+import ResultBadge from "./ResultBadge.astro";
+import { countdown, formatDate } from "../lib/format";
+import { formOf } from "../lib/current";
+import { BUILD_TODAY } from "../lib/site";
+import type { MatchView } from "../lib/model";
+import { useI18n, tx } from "../i18n";
+const { t } = useI18n();
+const HM = t.homeMatch;
+interface Props { match: MatchView }
+const { match: m } = Astro.props;
+const href = m.slug ? `/zapas/${m.slug}/` : null;
+const Tag = href ? "a" : "div";
+const time = m.time ?? m.exhibition?.ice ?? "–:–";
+const top = [HM.nextGame, m.exhibition ? tx(m.exhibition.label) : tx(m.round)].filter(Boolean).join(" · ");
+const venue = tx(m.exhibition ? m.exhibition.venue : m.venue);
+const forms = m.exhibition ? null : { home: formOf(m.home), away: formOf(m.away) };
+const label = `${HM.nextGame}: ${m.home} – ${m.away}${m.date ? `, ${formatDate(m.date)}` : ""}${m.time ? ` ${m.time}` : ""}`;
+---
+<Tag href={href ?? undefined} class:list={["nm", { "nm--link": href }]} aria-label={href ? label : undefined}>
+  <div class="nm__top">
+    <span class="hl-eyebrow">{top}</span>
+    {m.date && <span class="hl-badge hl-badge--accent" data-countdown={m.date}>{countdown(m.date, BUILD_TODAY)}</span>}
+  </div>
+  <div class="nm__row">
+    {(["home", "away"] as const).map((side) => {
+      const team = side === "home" ? m.home : m.away;
+      const form = forms?.[side] ?? [];
+      return (
+        <div class:list={["nm__team", `nm__team--${side}`, { ours: m.ours === side }]}>
+          <Crest team={team} size={56} />
+          <span class="nm__name">{team}</span>
+          {form.length > 0 && (
+            <span class="hl-form nm__form" role="img" aria-label={`${HM.form(team)}: ${form.map((f) => t.result.letter[f.result]).join(" ")}`}>
+              {form.map((f) => <ResultBadge result={f.result} size="xs" />)}
+            </span>
+          )}
+        </div>
+      );
+    })}
+    <div class="nm__mid">
+      <span class="nm__time">{time}</span>
+      {m.date && <span class="nm__date">{formatDate(m.date)}</span>}
+    </div>
+  </div>
+  {venue && <p class="nm__meta">{venue}</p>}
+</Tag>
+<style>
+  .nm { position: relative; display: flex; flex-direction: column; gap: var(--space-4); background: var(--surface-raised); color: var(--ink); text-decoration: none; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); border-top: 4px solid var(--accent); padding: var(--space-4); min-width: 0; }
+  @media (min-width: 720px) { .nm { padding: var(--space-5); } }
+  .nm--link:hover { box-shadow: var(--shadow-pop); }
+  .nm--link:hover .nm__name { text-decoration: underline; text-underline-offset: 3px; }
+  .nm__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); }
+  .nm__top .hl-eyebrow { color: var(--ink); }
+  .nm__row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: var(--space-2); }
+  .nm__team { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; min-width: 0; }
+  .nm__team--home { grid-column: 1; grid-row: 1; }
+  .nm__team--away { grid-column: 3; grid-row: 1; }
+  .nm__mid { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding-top: var(--space-3); }
+  .nm__name { font-family: var(--font-display); font-weight: 700; font-size: clamp(17px, 4.6vw, 22px); line-height: 1.1; text-transform: uppercase; overflow-wrap: anywhere; }
+  .nm__team.ours .nm__name { color: var(--link); }
+  .nm__form { gap: 2px; flex-wrap: wrap; justify-content: center; }
+  .nm__time { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 8.5vw, 40px); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .nm__date { font-size: 14px; color: var(--ink-muted); white-space: nowrap; }
+  .nm__meta { margin: 0; text-align: center; font-size: 14px; color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: var(--space-3); }
+</style>

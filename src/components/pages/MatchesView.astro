@@ -1,7 +1,8 @@
 ---
 // Rozpis a výsledky of one season: filter chips (Vše, Odehrané, Nadcházející, Mimosoutěžní when the
 // season has any; no home/away – the whole BNB Cup is played at one rink in Rakovník), games
-// grouped by competition and month, friendlies on the band.
+// grouped by competition and month, friendlies on the band. Newest first: played games from the
+// latest back, then the games still to come from the nearest on.
 import MatchCard from "../MatchCard.astro";
 import SeasonSwitcher from "../SeasonSwitcher.astro";
 import { monthLabel } from "../../lib/format";
@@ -23,6 +24,14 @@ const groupByMonth = (matches: MatchView[]) => {
   return groups;
 };
 const comps = season.competitions.filter((c) => c.matches.length);
+const groupsOf = (matches: MatchView[]) => {
+  const played = matches.filter((m) => m.status !== "upcoming").reverse();
+  const upcoming = matches.filter((m) => m.status === "upcoming");
+  return [
+    { key: "played", label: t.matches.filters.played!, matches: played },
+    { key: "upcoming", label: t.matches.filters.upcoming!, matches: upcoming },
+  ].filter((g) => g.matches.length);
+};
 const isFriendly = (m: MatchView) => Boolean(m.exhibition) || /p[řr][aá]tel|mimosout/i.test(`${m.competition} ${m.round ?? ""}`);
 const all = comps.flatMap((c) => c.matches);
 const filters = (["all", "played", "upcoming", "friendly"] as const).map((k) => [k, t.matches.filters[k]!] as const)
@@ -44,25 +53,36 @@ const filters = (["all", "played", "upcoming", "friendly"] as const).map((k) => 
     {comps.length > 1 && <h2 class="hl-h2 comp__title" id={`comp-${c.id}`}>{tx(c.label)}</h2>}
     {comps.length === 1 && <h2 class="visually-hidden" id={`comp-${c.id}`}>{tx(c.label)}</h2>}
     {c.fromReports && <p class="hl-muted">{t.matches.fromReports}</p>}
-    {groupByMonth(c.matches).map((g) => (
-      <div class="month" data-month>
-        <h3 class="hl-eyebrow month__label">{g.label}</h3>
-        <div class="hl-grid" style="--min: 260px">
-          {g.matches.map((m) => (
-            <div class="match-item" data-friendly={isFriendly(m) ? "1" : undefined} data-state={m.status === "upcoming" ? "upcoming" : m.status === "played" || m.status === "live" ? "played" : "other"}>
-              <MatchCard match={m} />
-              {m.note && <p class="match-item__note">{tx(m.note)}</p>}
+    {groupsOf(c.matches).map((grp, _i, groups) => {
+      const MonthTag = groups.length > 1 ? "h4" : "h3";
+      return (
+        <div class="group" data-group>
+          {groups.length > 1 && <h3 class="hl-h3 group__title">{grp.label}</h3>}
+          {groupByMonth(grp.matches).map((g) => (
+            <div class="month" data-month>
+              <MonthTag class="hl-eyebrow month__label">{g.label}</MonthTag>
+              <div class="hl-grid" style="--min: 260px">
+                {g.matches.map((m) => (
+                  <div class="match-item" data-friendly={isFriendly(m) ? "1" : undefined} data-state={m.status === "upcoming" ? "upcoming" : m.status === "played" || m.status === "live" ? "played" : "other"}>
+                    <MatchCard match={m} />
+                    {m.note && <p class="match-item__note">{tx(m.note)}</p>}
+                  </div>
+                ))}
+              </div>
             </div>
           ))}
         </div>
-      </div>
-    ))}
+      );
+    })}
   </section>
 ))}
 <p class="hl-empty" data-filter-empty hidden>{t.matches.noMatch}</p>
 <style>
-  .hl-chips { margin-bottom: var(--space-5); }
+  .hl-chips { margin-bottom: var(--space-5); flex-wrap: wrap; }
   .comp { display: flex; flex-direction: column; gap: var(--space-5); margin-bottom: var(--space-7); }
+  .group { display: flex; flex-direction: column; gap: var(--space-5); }
+  .group + .group { margin-top: var(--space-3); }
+  .group__title { text-transform: uppercase; }
   .month { display: flex; flex-direction: column; gap: var(--space-3); }
   .month__label { padding-bottom: var(--space-1); border-bottom: 1px solid var(--line); }
   .match-item { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
@@ -80,6 +100,7 @@ const filters = (["all", "played", "upcoming", "friendly"] as const).map((k) => 
       if (ok) shown += 1;
     });
     document.querySelectorAll<HTMLElement>("[data-month]").forEach((m) => { m.hidden = !m.querySelector(".match-item:not([hidden])"); });
+    document.querySelectorAll<HTMLElement>("[data-group]").forEach((g) => { g.hidden = !g.querySelector(".match-item:not([hidden])"); });
     const empty = document.querySelector<HTMLElement>("[data-filter-empty]");
     if (empty) empty.hidden = shown > 0;
   };

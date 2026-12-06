@@ -1,9 +1,12 @@
 ---
-// Home: hero with the next game or event (waving jersey), match center (next game, last result,
-// live), standings around HC Lány, top scorers, news, Winter Classic, photos and videos, partners.
+// Home: the last result (or the live game) on the team photo (waving jersey), the next game with
+// both teams' form and the games after it, standings around HC Lány, top scorers, news,
+// Winter Classic, photos and videos, partners.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
-import MatchCard from "../components/MatchCard.astro";
+import LastMatchHero from "../components/LastMatchHero.astro";
+import NextMatch from "../components/NextMatch.astro";
+import UpcomingList from "../components/UpcomingList.astro";
 import StandingsTable from "../components/StandingsTable.astro";
 import ScorerList from "../components/ScorerList.astro";
 import Card from "../components/Card.astro";
@@ -28,21 +31,22 @@ const H = t.home;
 const live = liveMatch();
 const next = nextMatch();
 const last = lastResult();
-const featured = live ?? next;
-// Chronological strip: last result → next game (main card) → later games.
-const after = upcomingMatches(5).filter((m) => m !== featured).slice(0, last ? 2 : 3);
+// Headline: the game being played, else the last result; without either (season start) the next
+// game on the photo as before.
+const main = live ?? last;
+const upcoming = upcomingMatches(4);
+const featured = upcoming[0] ?? null;
+const later = upcoming.slice(1, 4);
 const winterClassic = currentMatches.find((m) => m.exhibition);
 
-const eyebrow = featured
-  ? live
-    ? `${H.playingNow} · ${tx(live.liveNote) ?? CURRENT_LEAGUE}`
-    : [featured.exhibition ? tx(featured.exhibition.label) : CURRENT_LEAGUE, tx(featured.round), featured.date && formatDate(featured.date), featured.time].filter(Boolean).join(" · ")
+const eyebrow = next
+  ? [next.exhibition ? tx(next.exhibition.label) : CURRENT_LEAGUE, tx(next.round), next.date && formatDate(next.date), next.time].filter(Boolean).join(" · ")
   : H.season(CURRENT_SEASON_LABEL);
-const heroTitle = featured ? `${featured.home} – ${featured.away}` : H.heroTitle;
-const heroText = featured
-  ? featured.exhibition
-    ? `${H.openAir(featured.exhibition.edition ?? null)}, ${tx(featured.exhibition.venue)}${featured.exhibition.ice ? `, ${H.ice(featured.exhibition.ice)}` : ""}.`
-    : `${tx(featured.venue ?? "Zimní stadion Rakovník")}.`
+const heroTitle = next ? `${next.home} – ${next.away}` : H.heroTitle;
+const heroText = next
+  ? next.exhibition
+    ? `${H.openAir(next.exhibition.edition ?? null)}, ${tx(next.exhibition.venue)}${next.exhibition.ice ? `, ${H.ice(next.exhibition.ice)}` : ""}.`
+    : `${tx(next.venue ?? "Zimní stadion Rakovník")}.`
   : H.seasonOver;
 
 const ours = currentStandings.findIndex((t) => t.ours);
@@ -52,24 +56,30 @@ const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
 ---
 <BaseLayout title="HC Lány" ticker>
   <div class="hl-container home">
-    <Hero image={heroImage} alt={H.heroAlt} eyebrow={eyebrow} title={heroTitle} flutter={HERO_FLUTTER}
-      layout="below" position="50% 75%"
-      flutterMask={{ x0: 0.555, x1: 0.66, y0: 0.39, y1: 0.5 }}>
-      <p>{heroText}</p>
-      <div class="home__cta">
-        {featured?.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${featured.slug}/`}>{live ? t.match.follow : t.match.detail}</a>}
-        <a class="hl-btn hl-btn--on-band" href="/zapasy/">{H.schedule}</a>
-      </div>
-    </Hero>
+    {main ? (
+      <LastMatchHero match={main} image={heroImage} alt={H.heroAlt} flutter={HERO_FLUTTER} position="50% 75%"
+        flutterMask={{ x0: 0.555, x1: 0.66, y0: 0.39, y1: 0.5 }} />
+    ) : (
+      <Hero image={heroImage} alt={H.heroAlt} eyebrow={eyebrow} title={heroTitle} flutter={HERO_FLUTTER}
+        layout="below" position="50% 75%"
+        flutterMask={{ x0: 0.555, x1: 0.66, y0: 0.39, y1: 0.5 }}>
+        <p>{heroText}</p>
+        <div class="home__cta">
+          {next?.slug && <a class="hl-btn hl-btn--accent" href={`/zapas/${next.slug}/`}>{t.match.detail}</a>}
+          <a class="hl-btn hl-btn--on-band" href="/zapasy/">{H.schedule}</a>
+        </div>
+      </Hero>
+    )}
 
-    <section class="hl-section" aria-labelledby="match-center">
-      <div class="hl-section-head"><h2 class="hl-h2" id="match-center">{H.games}</h2><a class="hl-btn hl-btn--ghost" href="/zapasy/">{H.fullSchedule}<Icon name="arrow" size={18} /></a></div>
-      <ol class="mc" data-mc style={`--after: ${after.length}`}>
-        {last && <li class="mc__item mc__item--past"><span class="mc__lbl">{H.last}</span><MatchCard match={last} variant="past" /></li>}
-        {featured && <li class="mc__item mc__item--next" data-mc-next><span class="mc__lbl mc__lbl--now">{live ? H.now : H.next}</span><MatchCard match={featured} variant="featured" eyebrow={live ? H.playingNow : undefined} /></li>}
-        {after.map((m, i) => <li class="mc__item"><span class="mc__lbl" aria-hidden={i > 0 ? "true" : undefined}>{i === 0 ? H.later : "\u00a0"}</span><MatchCard match={m} /></li>)}
-      </ol>
-    </section>
+    {(main || later.length > 0) && (
+      <section class="hl-section home__games" aria-labelledby="match-center">
+        <div class="hl-section-head"><h2 class="hl-h2" id="match-center">{H.games}</h2><a class="hl-btn hl-btn--ghost" href="/zapasy/">{H.fullSchedule}<Icon name="arrow" size={18} /></a></div>
+        <div class="mc">
+          {main && featured && <NextMatch match={featured} />}
+          <UpcomingList matches={later} titleId="upcoming-title" />
+        </div>
+      </section>
+    )}
 
     <div class="home__two hl-section">
       <section aria-labelledby="tabulka-title">
@@ -116,34 +126,15 @@ const wcAlbum = albumHref("winter-classic-2026") ?? "/galerie/";
     </section>
   </div>
 </BaseLayout>
-<script>
-  // Open the mobile strip on the next game (the last result stays one swipe to the left).
-  const strip = document.querySelector<HTMLElement>("[data-mc]");
-  const next = strip?.querySelector<HTMLElement>("[data-mc-next]");
-  if (strip && next && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = next.offsetLeft - 4; // offsetLeft is relative to the strip (position: relative)
-</script>
 <style>
   .home { padding-top: var(--space-4); }
   .home__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
   .home__two { display: grid; gap: var(--space-7); grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 900px) { .home__two { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-6); } }
   .home__news { --min: 260px; }
-  /* Match strip: a timeline left to right. Mobile: a horizontal scroll-snap strip that opens on
-     the next game; desktop: one row, the next game wider. */
-  .mc { list-style: none; margin: 0; padding: 0 0 var(--space-2); display: flex; gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-1); position: relative; scrollbar-width: thin; }
-  .mc__item { flex: 0 0 min(84%, 340px); scroll-snap-align: start; display: flex; flex-direction: column; gap: var(--space-2); position: relative; }
-  .mc__item--next { flex-basis: min(88%, 380px); }
-  .mc__item > :global(.hl-match) { flex: 1; }
-  /* The timeline: a line with a dot above each card, labels on it. */
-  .mc__lbl { font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); padding-left: 18px; position: relative; border-top: 2px solid var(--line-strong); padding-top: var(--space-2); }
-  .mc__lbl::before { content: ""; position: absolute; left: 0; top: -7px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-strong); }
-  .mc__item:not(:last-child) .mc__lbl { margin-right: calc(-1 * var(--space-4)); }
-  .mc__lbl--now { color: var(--ink); }
-  .mc__lbl--now::before { background: var(--accent); border-color: var(--accent); }
-  @media (min-width: 900px) {
-    .mc { display: grid; overflow: visible; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) repeat(var(--after), minmax(0, 1fr)); }
-    .mc__item, .mc__item--next { flex-basis: auto; }
-  }
+  /* Next game (highlighted, on the left) and the games after it. */
+  .mc { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 900px) { .mc { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-5); } }
   .wc { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); background: var(--surface-band); color: var(--on-band); border-radius: var(--radius-lg); padding: var(--space-5) var(--space-4); }
   @media (min-width: 720px) { .wc { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); padding: var(--space-6); align-items: center; } }
   .wc__text { display: flex; flex-direction: column; gap: var(--space-3); }
