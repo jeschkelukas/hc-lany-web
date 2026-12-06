@@ -3,7 +3,7 @@
 // results ticker. A website, not an app: from 900 px the full navigation, below it a "Menu" button
 // opening a large list. Sticky at the top.
 import { Image } from "astro:assets";
-import logo from "../assets/brand/hc-lany-logo.jpg";
+import logo from "../assets/brand/hc-lany-crest.png";
 import SocialLinks from "./SocialLinks.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
 import Ticker from "./Ticker.astro";
@@ -30,7 +30,7 @@ const context: Record<string, string> = {
 <header class="hl-header" data-header>
   <div class="hl-header__bar hl-container">
     <a class="hl-header__brand" href="/" aria-label={t.site.homeLabel} aria-current={path === "/" ? "page" : undefined}>
-      <span class="hl-header__logo"><Image src={logo} alt="" width={88} height={85} loading="eager" /></span>
+      <span class="hl-header__logo"><Image src={logo} alt="" width={80} height={91} loading="eager" /></span>
       <span class="hl-header__name">HC LÁNY<small>{t.site.since}</small><span class="hl-tricolor hl-header__tri" aria-hidden="true"></span></span>
     </a>
     <nav class="hl-nav" aria-label={t.site.mainNav}>
@@ -64,6 +64,9 @@ const context: Record<string, string> = {
   .hl-header__brand { display: flex; align-items: center; gap: var(--space-3); color: var(--on-band); text-decoration: none; flex: none; }
   .hl-header__logo { width: 46px; height: 46px; border-radius: 50%; background: #fff; padding: 3px; display: grid; place-items: center; flex: none; }
   .hl-header__logo img { width: 100%; height: 100%; object-fit: contain; }
+  /* Dark theme: the crest sits straight on the dark band with its own white rim, as on the dark jersey. */
+  :global([data-theme="dark"]) .hl-header__logo { background: none; padding: 0; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .hl-header__logo { background: none; padding: 0; } }
   .hl-header__name { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: .02em; line-height: 1; }
   .hl-header__name small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--on-band-muted); margin-top: 2px; }
   .hl-nav { display: none; gap: 2px; margin-left: auto; }

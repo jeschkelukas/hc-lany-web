@@ -49,7 +49,8 @@ const alternates = is404 ? [] : (["cs", "en"] as const).map((l) => ({ l, href: a
     <meta property="og:type" content={type} />
     {image && <meta property="og:image" content={image} />}
     <meta name="theme-color" content="#2e2d6e" />
-    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="icon" href="/favicon.png" type="image/png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={t.site.rssTitle} href="/aktuality/rss.xml" />
     <!-- Theme before first paint: an explicit choice (light/dark) sets data-theme; "system" leaves it
