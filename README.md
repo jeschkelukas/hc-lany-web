@@ -2,7 +2,7 @@
 
 The website of **HC Lány**, an amateur ice hockey club from Lány near Rakovník (Czech Republic), where hockey has been played since the 1934/35 season – first on the castle pond, today in the **BNB Cup 2nd league** at the Rakovník ice rink.
 
-**Website:** `https://hc-lany.pages.dev` *(placeholder – the final address will be announced at launch)*
+**Website:** `https://hclany.cz`
 
 | Desktop, light | Desktop, dark |
 | --- | --- |

@@ -3,9 +3,9 @@ import { defineConfig } from "astro/config";
 
 // Static output only: the site is deployable to Cloudflare Pages (or any static host) as-is.
 export default defineConfig({
-  // Set SITE_URL (e.g. https://hclany.cz) once the domain is known; used for canonical URLs,
-  // hreflang alternates, the sitemap and RSS. The default is the planned Cloudflare Pages address.
-  site: process.env.SITE_URL || "https://hc-lany.pages.dev",
+  // Canonical URLs, hreflang alternates, the sitemap and RSS. SITE_URL overrides it (e.g. for a
+  // preview deployment); www.hclany.cz and http:// redirect here.
+  site: process.env.SITE_URL || "https://hclany.cz",
   output: "static",
   trailingSlash: "always",
   build: { format: "directory" },
