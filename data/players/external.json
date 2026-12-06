@@ -14,12 +14,100 @@
         "gaa": null,
         "svp": null,
         "source": "https://www.hokej.cz/hrac/ivan-hauf/8472/career"
+      },
+      {
+        "season": "2012/13",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 12,
+        "g": 6,
+        "a": 4,
+        "pts": 10,
+        "pim": 22,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/330732/ivan-hauf"
+      },
+      {
+        "season": "2013/14",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 10,
+        "g": 8,
+        "a": 6,
+        "pts": 14,
+        "pim": 48,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/330732/ivan-hauf"
+      },
+      {
+        "season": "2014/15",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 11,
+        "g": 3,
+        "a": 6,
+        "pts": 9,
+        "pim": 28,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/330732/ivan-hauf"
       }
     ],
     "sources": [
-      "https://www.hokej.cz/hrac/ivan-hauf/8472/career"
+      "https://www.hokej.cz/hrac/ivan-hauf/8472/career",
+      "https://www.eliteprospects.com/player/330732/ivan-hauf"
     ],
-    "checkedAt": "2026-12-05"
+    "checkedAt": "2026-12-06"
+  },
+  "jaroslav-stechmiler": {
+    "name": "Jaroslav Štechmiler",
+    "entries": [
+      {
+        "season": "2012/13",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 15,
+        "g": 13,
+        "a": 7,
+        "pts": 20,
+        "pim": 16,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/296873/jaroslav-stechmiler"
+      },
+      {
+        "season": "2013/14",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 15,
+        "g": 2,
+        "a": 9,
+        "pts": 11,
+        "pim": 10,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/296873/jaroslav-stechmiler"
+      },
+      {
+        "season": "2014/15",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 18,
+        "g": 6,
+        "a": 8,
+        "pts": 14,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/296873/jaroslav-stechmiler"
+      }
+    ],
+    "sources": [
+      "https://www.eliteprospects.com/player/296873/jaroslav-stechmiler"
+    ],
+    "checkedAt": "2026-12-06"
   },
   "lukas-jeschke": {
     "name": "Lukáš Jeschke",
@@ -51,6 +139,32 @@
         "source": "https://www.hokej.cz/hrac/lukas-jeschke/10974/career"
       },
       {
+        "season": "2006/07",
+        "club": "HK Kralupy nad Vltavou – junioři",
+        "league": "junioři (EP: Czechia U20)",
+        "gp": 2,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2007/08",
+        "club": "PZ Kladno – junioři",
+        "league": "junioři (EP: Czechia U20)",
+        "gp": 2,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
         "season": "2008/09",
         "club": "HC Roudnice nad Labem",
         "league": "2. liga – Západ",
@@ -75,16 +189,234 @@
         "gaa": null,
         "svp": null,
         "source": "https://www.hokej.cz/hrac/lukas-jeschke/10974/career"
+      },
+      {
+        "season": "2009/10",
+        "club": "PZ Kladno – junioři",
+        "league": "junioři (EP: Czechia U20)",
+        "gp": 2,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2010/11",
+        "club": "HK Lev Slaný",
+        "league": "krajská liga (EP: Czechia4)",
+        "gp": 21,
+        "g": 7,
+        "a": 10,
+        "pts": 17,
+        "pim": 12,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2011/12",
+        "club": "HK Lev Slaný",
+        "league": "krajská liga (EP: Czechia4)",
+        "gp": 13,
+        "g": 3,
+        "a": 3,
+        "pts": 6,
+        "pim": 14,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2012/13",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 15,
+        "g": 9,
+        "a": 21,
+        "pts": 30,
+        "pim": 18,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2012/13",
+        "club": "HK Lev Slaný",
+        "league": "krajská liga (EP: Czechia4)",
+        "gp": 7,
+        "g": 0,
+        "a": 3,
+        "pts": 3,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2013/14",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 12,
+        "g": 12,
+        "a": 13,
+        "pts": 25,
+        "pim": 34,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2014/15",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 16,
+        "g": 11,
+        "a": 18,
+        "pts": 29,
+        "pim": 78,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2019/20",
+        "club": "HC Zlonice",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 12,
+        "g": 7,
+        "a": 6,
+        "pts": 13,
+        "pim": 20,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2020/21",
+        "club": "HC Zlonice",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 3,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2022/23",
+        "club": "SK Žižkov Praha",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 16,
+        "g": 7,
+        "a": 7,
+        "pts": 14,
+        "pim": 18,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      },
+      {
+        "season": "2023/24",
+        "club": "HC Rakovník B",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 13,
+        "g": 4,
+        "a": 6,
+        "pts": 10,
+        "pim": 16,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
       }
     ],
     "sources": [
-      "https://www.hokej.cz/hrac/lukas-jeschke/10974/career"
+      "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
+      "https://www.eliteprospects.com/player/174064/lukas-jeschke"
     ],
-    "checkedAt": "2026-12-05"
+    "checkedAt": "2026-12-06"
+  },
+  "marek-hoffmann": {
+    "name": "Marek Hoffmann",
+    "entries": [
+      {
+        "season": "2012/13",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 13,
+        "g": 5,
+        "a": 2,
+        "pts": 7,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/333531/marek-hoffmann"
+      },
+      {
+        "season": "2013/14",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 11,
+        "g": 6,
+        "a": 2,
+        "pts": 8,
+        "pim": 12,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/333531/marek-hoffmann"
+      },
+      {
+        "season": "2014/15",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 6,
+        "g": 1,
+        "a": 3,
+        "pts": 4,
+        "pim": 38,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/333531/marek-hoffmann"
+      }
+    ],
+    "sources": [
+      "https://www.eliteprospects.com/player/333531/marek-hoffmann"
+    ],
+    "checkedAt": "2026-12-06"
   },
   "petr-ungrman": {
     "name": "Petr Ungrman",
     "entries": [
+      {
+        "season": "2013/14",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 9,
+        "g": 7,
+        "a": 2,
+        "pts": 9,
+        "pim": 12,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/333534/petr-ungrman"
+      },
+      {
+        "season": "2014/15",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 15,
+        "g": 9,
+        "a": 9,
+        "pts": 18,
+        "pim": 41,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/333534/petr-ungrman"
+      },
       {
         "season": "2021/22",
         "club": "HC Sršni Praha",
@@ -129,8 +461,105 @@
       "https://www.phmcup.cz/hracske-statistiky/",
       "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59",
       "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72",
-      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54"
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54",
+      "https://www.eliteprospects.com/player/333534/petr-ungrman"
     ],
-    "checkedAt": "2026-12-05"
+    "checkedAt": "2026-12-06"
+  },
+  "radek-pokorny": {
+    "name": "Radek Pokorný",
+    "entries": [
+      {
+        "season": "2012/13",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 12,
+        "g": 6,
+        "a": 9,
+        "pts": 15,
+        "pim": 28,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/27610/radek-pokorny"
+      },
+      {
+        "season": "2013/14",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 14,
+        "g": 3,
+        "a": 9,
+        "pts": 12,
+        "pim": 36,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/27610/radek-pokorny"
+      },
+      {
+        "season": "2014/15",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 17,
+        "g": 8,
+        "a": 8,
+        "pts": 16,
+        "pim": 53,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/27610/radek-pokorny"
+      }
+    ],
+    "sources": [
+      "https://www.eliteprospects.com/player/27610/radek-pokorny"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "radek-soukup": {
+    "name": "Radek Soukup",
+    "entries": [
+      {
+        "season": "2012/13",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 10,
+        "g": 1,
+        "a": 6,
+        "pts": 7,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/333539/radek-soukup"
+      },
+      {
+        "season": "2013/14",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 11,
+        "g": 3,
+        "a": 6,
+        "pts": 9,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/333539/radek-soukup"
+      },
+      {
+        "season": "2014/15",
+        "club": "HC Důl Kladno",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 14,
+        "g": 1,
+        "a": 3,
+        "pts": 4,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "source": "https://www.eliteprospects.com/player/333539/radek-soukup"
+      }
+    ],
+    "sources": [
+      "https://www.eliteprospects.com/player/333539/radek-soukup"
+    ],
+    "checkedAt": "2026-12-06"
   }
 }
