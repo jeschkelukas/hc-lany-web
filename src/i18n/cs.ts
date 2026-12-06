@@ -291,6 +291,7 @@ export const cs = {
     season: (s: string) => `Sezóna ${s}`,
     lastSeason: (s: string) => `Naposledy ${s}`,
     born: (y: number) => `ročník ${y}`,
+    height: (cm: number) => `${cm}\u00a0cm`,
     concurrent: "souběžně:",
     concurrentBadge: "souběžně s HC Lány",
     gpShort: "z",

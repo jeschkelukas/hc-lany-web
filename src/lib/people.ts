@@ -13,7 +13,7 @@ import { clubBornOf, seasonFiles } from "./season-files";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const seasonsRaw: ArchiveSeason[] = seasonFiles;
 const externalFiles = import.meta.glob<{ default: unknown }>("../../data/players/external.json", { eager: true });
-const external = (Object.values(externalFiles)[0]?.default ?? {}) as Record<string, { name: string; born?: number; hand?: "L" | "R"; handType?: "shoots" | "catches"; entries: ExternalRow[]; sources: string[] }>;
+const external = (Object.values(externalFiles)[0]?.default ?? {}) as Record<string, { name: string; born?: number; height?: number; hand?: "L" | "R"; handType?: "shoots" | "catches"; entries: ExternalRow[]; sources: string[] }>;
 
 const snapshot = snapshotJson as any;
 const CURRENT = "2026-27";
@@ -37,6 +37,8 @@ export interface Person extends PersonRef {
   numbers: string[];
   /** Birth year only (public player pages, else the club's rosters; never the full date). */
   born: number | null;
+  /** Height in cm, only from public player pages (hokej.cz, EliteProspects, eurohockey); never weight. */
+  height: number | null;
   /** Stick hand (goalies: catching hand), from player pages or the old rosters. */
   hand: "L" | "R" | null;
   handType: "shoots" | "catches" | null;
@@ -96,6 +98,7 @@ export const people: Person[] = identities.map((p) => {
     slug: p.slug, name: p.name, aliases: p.aliases, gsName: gs?.name ?? null, career,
     external: ext?.entries ?? [], externalSources: ext?.sources ?? [], positions: [...positions], numbers: [...numbers],
     born: ext?.born ?? p.aliases.map(clubBornOf).find((y) => y != null) ?? null,
+    height: ext?.height ?? null,
     hand: ext?.hand ?? archiveHand(sticks),
     handType: ext?.handType ?? (ext?.hand || archiveHand(sticks) ? (positions.has("Brankář") || [...positions].some((x) => /gólman|golman/i.test(x)) ? "catches" : "shoots") : null),
   };

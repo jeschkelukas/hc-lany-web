@@ -4,6 +4,7 @@
     "born": 1981,
     "hand": "R",
     "handType": "shoots",
+    "height": 188,
     "bioSources": [
       "https://www.hokej.cz/hrac/ivan-hauf/8472/career",
       "https://www.eliteprospects.com/player/330732/ivan-hauf"
@@ -81,6 +82,7 @@
     "born": 1978,
     "hand": "R",
     "handType": "shoots",
+    "height": 180,
     "bioSources": [
       "https://www.eliteprospects.com/player/296873/jaroslav-stechmiler"
     ],
@@ -141,6 +143,7 @@
     "born": 1989,
     "hand": "L",
     "handType": "shoots",
+    "height": 173,
     "bioSources": [
       "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
       "https://www.eliteprospects.com/player/174064/lukas-jeschke",
@@ -622,6 +625,7 @@
     "born": 1976,
     "hand": "L",
     "handType": "shoots",
+    "height": 180,
     "bioSources": [
       "https://www.eliteprospects.com/player/333531/marek-hoffmann"
     ],
@@ -749,6 +753,7 @@
     "born": 1986,
     "hand": "L",
     "handType": "shoots",
+    "height": 182,
     "bioSources": [
       "https://www.eliteprospects.com/player/333534/petr-ungrman"
     ],
@@ -882,6 +887,7 @@
     "born": 1975,
     "hand": "R",
     "handType": "shoots",
+    "height": 189,
     "bioSources": [
       "https://www.eliteprospects.com/player/27610/radek-pokorny"
     ],
@@ -1086,6 +1092,7 @@
     "born": 1991,
     "hand": "L",
     "handType": "shoots",
+    "height": 185,
     "bioSources": [
       "https://www.eliteprospects.com/player/333539/radek-soukup"
     ],
@@ -1146,6 +1153,7 @@
     "born": 1976,
     "hand": "L",
     "handType": "shoots",
+    "height": 176,
     "bioSources": [
       "https://www.eliteprospects.com/player/333532/vaclav-chysky"
     ],
@@ -1273,6 +1281,7 @@
     "born": 1978,
     "hand": "L",
     "handType": "shoots",
+    "height": 181,
     "bioSources": [
       "https://www.eliteprospects.com/player/333543/jan-braun"
     ],
@@ -1303,6 +1312,7 @@
     "born": 1996,
     "hand": "L",
     "handType": "catches",
+    "height": 180,
     "bioSources": [
       "https://www.hokej.cz/hrac/michal-schroder/14942/career",
       "https://www.eliteprospects.com/player/228614/michal-schroder"
@@ -1408,6 +1418,7 @@
   "jiri-pavlat": {
     "name": "Jiří Pavlát",
     "born": 1989,
+    "height": 173,
     "bioSources": [
       "https://www.eliteprospects.com/player/314488/jiri-pavlat"
     ],
@@ -1601,6 +1612,7 @@
     "born": 1987,
     "hand": "L",
     "handType": "shoots",
+    "height": 180,
     "bioSources": [
       "https://www.eliteprospects.com/player/314486/martin-karas"
     ],
@@ -1895,6 +1907,7 @@
     "born": 1983,
     "hand": "L",
     "handType": "shoots",
+    "height": 183,
     "bioSources": [
       "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
       "https://www.eliteprospects.com/player/247847/ondrej-michl"
@@ -2022,6 +2035,7 @@
     "born": 1985,
     "hand": "L",
     "handType": "shoots",
+    "height": 173,
     "bioSources": [
       "https://www.hokej.cz/hrac/frantisek-kuna/5584/career",
       "https://www.eurohockey.com/player/86936-frantisek-kuna.html"
@@ -2197,6 +2211,7 @@
     "born": 1982,
     "hand": "L",
     "handType": "shoots",
+    "height": 180,
     "bioSources": [
       "https://www.hokej.cz/hrac/petr-safranek/4697/career"
     ],
@@ -2227,6 +2242,7 @@
     "born": 1985,
     "hand": "L",
     "handType": "catches",
+    "height": 171,
     "bioSources": [
       "https://www.hokej.cz/hrac/michal-kolisek/5514/career"
     ],
@@ -2332,6 +2348,7 @@
     "born": 1985,
     "hand": "R",
     "handType": "shoots",
+    "height": 178,
     "bioSources": [
       "https://www.hokej.cz/hrac/lukas-lev/7558/career",
       "https://www.eurohockey.com/player/76014-lukas-lev.html"
@@ -2412,6 +2429,7 @@
     "born": 1991,
     "hand": "L",
     "handType": "shoots",
+    "height": 181,
     "bioSources": [
       "https://www.hokej.cz/hrac/miroslav-sucha/11174/career",
       "https://www.eurohockey.com/player/112058-miroslav-sucha.html"
@@ -2461,6 +2479,7 @@
     "born": 1984,
     "hand": "L",
     "handType": "shoots",
+    "height": 183,
     "bioSources": [
       "https://www.hokej.cz/hrac/jakub-evan/3963/career",
       "https://www.eurohockey.com/player/47027-jakub-evan.html"
@@ -3153,6 +3172,7 @@
     "born": 1975,
     "hand": "L",
     "handType": "shoots",
+    "height": 182,
     "bioSources": [
       "https://www.hokej.cz/hrac/zdenek-nedved/8952/career",
       "https://www.eliteprospects.com/player/20854/zdenek-nedved",

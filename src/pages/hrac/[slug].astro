@@ -82,7 +82,7 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
         <span class="hl-eyebrow">{[cur ? P.season(CURRENT_SEASON_LABEL) : latest ? P.lastSeason(latest.seasonLabel) : "HC Lány", number != null && `#${number}`].filter(Boolean).join(" · ")}</span>
         <h1 class="hl-profile__name"><span>{first}</span> {last}</h1>
         <p class="hl-profile__meta">
-          {[tx(position), person.born && P.born(person.born), person.hand && P.hand(person.hand, person.handType ?? "shoots"), cur?.leagueRank && P.leagueRank(cur.leagueRank), seasonsCount > 0 && P.seasonsIn(seasonsCount)].filter(Boolean).join(" · ")}
+          {[tx(position), person.born && P.born(person.born), person.hand && P.hand(person.hand, person.handType ?? "shoots"), person.height && P.height(person.height), cur?.leagueRank && P.leagueRank(cur.leagueRank), seasonsCount > 0 && P.seasonsIn(seasonsCount)].filter(Boolean).join(" · ")}
         </p>
         {latest && (
           <dl class="hl-profile__stats" aria-label={P.seasonStats(latest.seasonLabel)}>

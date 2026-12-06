@@ -295,6 +295,7 @@ export const en: Dict = {
     season: (s: string) => `Season ${s}`,
     lastSeason: (s: string) => `Last played ${s}`,
     born: (y: number) => `born ${y}`,
+    height: (cm: number) => `${cm}\u00a0cm`,
     concurrent: "also:",
     concurrentBadge: "alongside HC Lány",
     gpShort: "GP",
