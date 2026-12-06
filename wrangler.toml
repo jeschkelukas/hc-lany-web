@@ -11,6 +11,3 @@ compatibility_date = "2026-11-01"
 # The public GameStats league the live endpoint reads.
 GAMESTATS_URL = "https://mini.gamestats.cz/i/bnb-cup"
 
-[observability]
-enabled = true
-head_sampling_rate = 1
