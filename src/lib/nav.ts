@@ -12,8 +12,8 @@ const ITEMS: NavItem[] = [
   { href: "/soupiska/", key: "soupiska", also: ["/hrac/"] },
   { href: "/aktuality/", key: "aktuality" },
   { href: "/galerie/", key: "galerie" },
-  { href: "/historie/", key: "historie" },
   { href: "/klub/", key: "klub" },
+  { href: "/kontakt/", key: "kontakt" },
 ];
 const withLabel = (items: NavItem[]) => items.map((i) => ({ ...i, label: dict().nav[i.key] }));
 export const nav = () => withLabel(ITEMS);

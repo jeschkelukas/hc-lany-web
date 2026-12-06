@@ -26,7 +26,7 @@ export const en: Dict = {
   },
   nav: {
     zapasy: "Games", tabulka: "Standings", statistiky: "Stats", soupiska: "Roster", aktuality: "News",
-    galerie: "Gallery", historie: "Club history", klub: "About", sezony: "Past seasons", home: "Home",
+    galerie: "Gallery", klub: "About", kontakt: "Contact", sezony: "Past seasons", home: "Home",
   },
   header: { against: (opp: string) => `vs ${opp}`, place: (n: number) => `${nth(n)} place` },
   theme: { label: "Colour theme", system: "System", light: "Light", dark: "Dark" },
@@ -357,9 +357,9 @@ export const en: Dict = {
   },
   club: {
     title: "About the club",
-    historyTitle: "Club history",
-    historyDescription: "Ice hockey in Lány since the club was founded in the 1934/35 season: the club chronicle by decade and season.",
-    description: "Ice hockey club Lány: contact, committee, partners, documents and meeting minutes.",
+    contactTitle: "Contact",
+    contactDescription: "Contact Hokejový klub Lány: address, phone, e-mail, social networks, rinks and the club committee.",
+    description: "Ice hockey club Lány: history since 1934, partners, documents and meeting minutes.",
     eyebrow: "Hokejový klub Lány, z.s. · since 1934",
     toc: "Page contents",
     history: "History",

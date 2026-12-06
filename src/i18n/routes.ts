@@ -16,7 +16,7 @@ const SECTIONS: Record<string, string> = {
   galerie: "gallery",
   klub: "club",
   sezony: "past-seasons",
-  historie: "history",
+  kontakt: "contact",
 };
 /** Further segments inside a section (news filters and pagination). */
 const SEGMENTS: Record<string, string> = { reporty: "reports", klub: "club", akce: "events", strana: "page" };

@@ -22,7 +22,7 @@ export const cs = {
   },
   nav: {
     zapasy: "Zápasy", tabulka: "Tabulka", statistiky: "Statistiky", soupiska: "Soupiska", aktuality: "Aktuality",
-    galerie: "Galerie", historie: "Historie klubu", klub: "O klubu", sezony: "Minulé sezóny", home: "Úvod",
+    galerie: "Galerie", klub: "O klubu", kontakt: "Kontakt", sezony: "Minulé sezóny", home: "Úvod",
   },
   header: { against: (opp: string) => `proti ${opp}`, place: (n: number) => `${n}. místo` },
   theme: { label: "Režim zobrazení", system: "Systém", light: "Světlý", dark: "Tmavý" },
@@ -353,9 +353,9 @@ export const cs = {
   },
   club: {
     title: "O klubu",
-    historyTitle: "Historie klubu",
-    historyDescription: "Historie lánského hokeje od založení v sezóně 1934/35: kronika klubu po desetiletích a ročnících.",
-    description: "Hokejový klub Lány: kontakt, výbor, partneři, dokumenty a zápisy ze schůzí.",
+    contactTitle: "Kontakt",
+    contactDescription: "Kontakt na Hokejový klub Lány: adresa, telefon, e-mail, sociální sítě, zimní stadiony a výbor klubu.",
+    description: "Hokejový klub Lány: historie od roku 1934, partneři, dokumenty a zápisy ze schůzí.",
     eyebrow: "Hokejový klub Lány, z.s. · od roku 1934",
     toc: "Obsah stránky",
     history: "Historie",
