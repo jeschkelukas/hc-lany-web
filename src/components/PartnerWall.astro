@@ -9,6 +9,8 @@ import { useI18n } from "../i18n";
 const { t } = useI18n();
 interface Props { title?: boolean }
 const { title = true } = Astro.props;
+// Business names stay in Czech; marked as such on English pages.
+const nameLang = t.lang.htmlLang === "cs" ? undefined : "cs";
 ---
 <section class="partners" aria-labelledby={title ? "partners-title" : undefined}>
   {title && <h2 id="partners-title" class="hl-eyebrow">{t.partners.title}</h2>}
@@ -18,7 +20,7 @@ const { title = true } = Astro.props;
       const inner = (
         <Fragment>
           {logo && <Image src={logo} alt={p.main ? t.partners.obecAlt : t.partners.logo(p.name)} height={56} width={Math.round((56 * logo.width) / logo.height)} />}
-          <span>{p.name}</span>
+          <span lang={nameLang}>{p.name}</span>
         </Fragment>
       );
       return (

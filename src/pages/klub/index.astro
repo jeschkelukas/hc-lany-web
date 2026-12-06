@@ -147,7 +147,7 @@ const toc = [
         {partners.map((p) => (
           <li class:list={["partner hl-panel", { "partner--main": p.main }]}>
             {p.main && <span class="hl-eyebrow">{C.mainPartner}</span>}
-            {p.url ? <a href={p.url} target="_blank" rel="noopener">{p.name}<Icon name="external" size={14} label={t.site.newTab} /></a> : <span>{p.name}</span>}
+            {p.url ? <a href={p.url} target="_blank" rel="noopener">{p.name}<Icon name="external" size={14} label={t.site.newTab} /></a> : <span lang={t.lang.htmlLang === "cs" ? undefined : "cs"}>{p.name}</span>}
           </li>
         ))}
       </ul>

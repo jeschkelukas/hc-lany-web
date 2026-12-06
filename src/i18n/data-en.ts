@@ -70,6 +70,8 @@ export const DATA_EN: Record<string, string> = {
   "gólman": "goalie",
   "17.12 od 18:00 hod.": "17.12 from 18:00",
   "Ze zápisu výborové schůze 23. 4. 2012: „Konečné umístění HC Lány „B“ v AMHL Slaný je 4. místo.“ V předkole play-off vyřazen Atraps Kladno (3:9, 11:2), v semifinále prohra se Strix Chomutov (2:4, 1:11).": "From the minutes of the committee meeting of 23 April 2012: “The final placement of HC Lány B in AMHL Slaný is 4th place.” In the play-off preliminary round the team knocked out Atraps Kladno (3:9, 11:2); in the semi-final it lost to Strix Chomutov (2:4, 1:11).",
+  "I. ročník turnaje o putovní pohár Antonína Bechyně": "1st Antonín Bechyně Challenge Cup",
+  "II. ročník turnaje o putovní pohár Antonína Bechyně": "2nd Antonín Bechyně Challenge Cup",
   "zrušeno": "cancelled",
   "vstřelil svůj první gól v BNB Cupu. Skóroval ve 2. třetině v čase 8:46 a zvýšil na 9:1 pro Lány.": "scored his first goal in the BNB Cup. He scored in the 2nd period at 8:46 to make it 9:1 for Lány.",
   "útočník / obránce": "forward / defenseman",

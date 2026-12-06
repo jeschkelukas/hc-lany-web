@@ -10,6 +10,7 @@ import { TEAM, seasonLabel, seasonOfDate, slugify } from "./format";
 import { orient, resultOf, type MatchView, type Score, type Side } from "./model";
 import type { ArchiveCompetition, ArchiveMatch, ArchiveSeason, ArchiveStanding, ArchiveTraining, RawTable, SeasonIndexEntry } from "./schema";
 import { playerHref } from "./players";
+import { dict } from "../i18n";
 import { competitionLabel as labelOf, competitionName } from "./competition";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -392,5 +393,5 @@ export const mainPlace = (s: SeasonView): CompetitionSummary | null => {
 /** Season picker entry: "2025/26 · 3. místo" (A team), plain label without a table. */
 export const seasonOptionLabel = (s: SeasonView): string => {
   const x = mainPlace(s);
-  return x?.place ? `${s.label} · ${x.place}. místo` : s.label;
+  return x?.place ? `${s.label} · ${dict().header.place(x.place)}` : s.label;
 };

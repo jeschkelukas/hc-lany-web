@@ -74,10 +74,10 @@ const EN = locale() === "en" ? (seasonsEn as Record<string, { intro?: string; to
         <h2 class="hl-h2" id="h-turnaje">{S.tournaments}</h2>
         {season.tournaments.map((t) => { const enText = EN?.tournaments?.[t.id]; return (
           <div class="block" id={t.id}>
-            <h3 class="hl-h3">{t.title}{t.date && <span class="hl-muted"> · {formatDate(t.date)}</span>}</h3>
+            <h3 class="hl-h3">{tx(t.title)}{t.date && <span class="hl-muted"> · {formatDate(t.date)}</span>}</h3>
             {t.text && <div class="hl-prose" lang={EN && !enText ? "cs" : undefined} set:html={marked(enText ?? t.text)} />}
-            {t.matches.length > 0 && <MatchTable matches={t.matches} caption={t.title} />}
-            {t.standings.length > 0 && <StandingsTable rows={t.standings} caption={t.title} showForm={false} sortable={false} />}
+            {t.matches.length > 0 && <MatchTable matches={t.matches} caption={tx(t.title)} />}
+            {t.standings.length > 0 && <StandingsTable rows={t.standings} caption={tx(t.title)} showForm={false} sortable={false} />}
             {t.extraTables.map((x) => <RawTableView table={x} />)}
           </div>
         ); })}
