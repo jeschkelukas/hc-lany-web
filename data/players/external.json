@@ -13,12 +13,14 @@
         "pim": 0,
         "gaa": null,
         "svp": null,
-        "source": "https://www.hokej.cz/hrac/ivan-hauf/8472/career"
+        "sources": [
+          "https://www.hokej.cz/hrac/ivan-hauf/8472/career"
+        ]
       },
       {
         "season": "2012/13",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
         "gp": 12,
         "g": 6,
         "a": 4,
@@ -26,12 +28,14 @@
         "pim": 22,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/330732/ivan-hauf"
+        "sources": [
+          "https://www.eliteprospects.com/player/330732/ivan-hauf"
+        ]
       },
       {
         "season": "2013/14",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
         "gp": 10,
         "g": 8,
         "a": 6,
@@ -39,12 +43,14 @@
         "pim": 48,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/330732/ivan-hauf"
+        "sources": [
+          "https://www.eliteprospects.com/player/330732/ivan-hauf"
+        ]
       },
       {
         "season": "2014/15",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor (EP: Czechia5)",
         "gp": 11,
         "g": 3,
         "a": 6,
@@ -52,7 +58,9 @@
         "pim": 28,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/330732/ivan-hauf"
+        "sources": [
+          "https://www.eliteprospects.com/player/330732/ivan-hauf"
+        ]
       }
     ],
     "sources": [
@@ -67,7 +75,7 @@
       {
         "season": "2012/13",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
         "gp": 15,
         "g": 13,
         "a": 7,
@@ -75,12 +83,14 @@
         "pim": 16,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/296873/jaroslav-stechmiler"
+        "sources": [
+          "https://www.eliteprospects.com/player/296873/jaroslav-stechmiler"
+        ]
       },
       {
         "season": "2013/14",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
         "gp": 15,
         "g": 2,
         "a": 9,
@@ -88,12 +98,14 @@
         "pim": 10,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/296873/jaroslav-stechmiler"
+        "sources": [
+          "https://www.eliteprospects.com/player/296873/jaroslav-stechmiler"
+        ]
       },
       {
         "season": "2014/15",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor (EP: Czechia5)",
         "gp": 18,
         "g": 6,
         "a": 8,
@@ -101,7 +113,9 @@
         "pim": 8,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/296873/jaroslav-stechmiler"
+        "sources": [
+          "https://www.eliteprospects.com/player/296873/jaroslav-stechmiler"
+        ]
       }
     ],
     "sources": [
@@ -123,7 +137,11 @@
         "pim": 2,
         "gaa": null,
         "svp": null,
-        "source": "https://www.hokej.cz/hrac/lukas-jeschke/10974/career"
+        "sources": [
+          "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://www.eurohockey.com/player/103226-lukas-jeschke.html"
+        ]
       },
       {
         "season": "2005/06",
@@ -136,33 +154,41 @@
         "pim": 2,
         "gaa": null,
         "svp": null,
-        "source": "https://www.hokej.cz/hrac/lukas-jeschke/10974/career"
+        "sources": [
+          "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://www.eurohockey.com/player/103226-lukas-jeschke.html"
+        ]
       },
       {
         "season": "2006/07",
         "club": "HK Kralupy nad Vltavou – junioři",
-        "league": "junioři (EP: Czechia U20)",
-        "gp": 2,
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
         "g": null,
         "a": null,
         "pts": null,
         "pim": null,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ]
       },
       {
         "season": "2007/08",
         "club": "PZ Kladno – junioři",
-        "league": "junioři (EP: Czechia U20)",
-        "gp": 2,
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
         "g": null,
         "a": null,
         "pts": null,
         "pim": null,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ]
       },
       {
         "season": "2008/09",
@@ -175,7 +201,11 @@
         "pim": 22,
         "gaa": null,
         "svp": null,
-        "source": "https://www.hokej.cz/hrac/lukas-jeschke/10974/career"
+        "sources": [
+          "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://www.eurohockey.com/player/103226-lukas-jeschke.html"
+        ]
       },
       {
         "season": "2009/10",
@@ -188,25 +218,31 @@
         "pim": 4,
         "gaa": null,
         "svp": null,
-        "source": "https://www.hokej.cz/hrac/lukas-jeschke/10974/career"
+        "sources": [
+          "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://www.eurohockey.com/player/103226-lukas-jeschke.html"
+        ]
       },
       {
         "season": "2009/10",
         "club": "PZ Kladno – junioři",
-        "league": "junioři (EP: Czechia U20)",
-        "gp": 2,
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
         "g": null,
         "a": null,
         "pts": null,
         "pim": null,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ]
       },
       {
         "season": "2010/11",
         "club": "HK Lev Slaný",
-        "league": "krajská liga (EP: Czechia4)",
+        "league": "Středočeská krajská liga (EP: Czechia4)",
         "gp": 21,
         "g": 7,
         "a": 10,
@@ -214,12 +250,14 @@
         "pim": 12,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ]
       },
       {
         "season": "2011/12",
         "club": "HK Lev Slaný",
-        "league": "krajská liga (EP: Czechia4)",
+        "league": "Středočeská krajská liga (EP: Czechia4)",
         "gp": 13,
         "g": 3,
         "a": 3,
@@ -227,12 +265,49 @@
         "pim": 14,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ],
+        "honours": [
+          {
+            "cs": "mistr soutěže (vítěz play-off Středočeské krajské ligy)",
+            "en": "league champion (Central Bohemian regional league play-off winner)",
+            "sources": [
+              "https://cs.wikipedia.org/wiki/HK_Lev_Slan%C3%BD",
+              "https://cs.wikipedia.org/wiki/2._%C4%8Desk%C3%A1_hokejov%C3%A1_liga_2011/2012"
+            ]
+          },
+          {
+            "cs": "vítěz kvalifikační skupiny B o baráž o 2. ligu",
+            "en": "winner of qualification group B for the 2. liga promotion play-off",
+            "sources": [
+              "https://www.eliteprospects.com/league/czechia4/standings/2011-2012",
+              "https://cs.wikipedia.org/wiki/2._%C4%8Desk%C3%A1_hokejov%C3%A1_liga_2011/2012"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2011/12",
+        "club": "HK Lev Slaný",
+        "league": "baráž o 2. ligu (eurohockey: 2. liga – Promotion group)",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eurohockey.com/player/103226-lukas-jeschke.html",
+          "https://www.eurohockey.com/game/detail/35653-hc-banik-sokolov--uhk-lev-slany.html",
+          "https://www.eurohockey.com/game/detail/35654-uhk-lev-slany--hc-banik-sokolov.html"
+        ]
       },
       {
         "season": "2012/13",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
         "gp": 15,
         "g": 9,
         "a": 21,
@@ -240,12 +315,14 @@
         "pim": 18,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ]
       },
       {
         "season": "2012/13",
         "club": "HK Lev Slaný",
-        "league": "krajská liga (EP: Czechia4)",
+        "league": "Středočeská krajská liga (EP: Czechia4)",
         "gp": 7,
         "g": 0,
         "a": 3,
@@ -253,12 +330,14 @@
         "pim": 4,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ]
       },
       {
         "season": "2013/14",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
         "gp": 12,
         "g": 12,
         "a": 13,
@@ -266,12 +345,14 @@
         "pim": 34,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ]
       },
       {
         "season": "2014/15",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor (EP: Czechia5)",
         "gp": 16,
         "g": 11,
         "a": 18,
@@ -279,7 +360,9 @@
         "pim": 78,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ]
       },
       {
         "season": "2019/20",
@@ -292,7 +375,9 @@
         "pim": 20,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ]
       },
       {
         "season": "2020/21",
@@ -305,7 +390,24 @@
         "pim": 0,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ]
+      },
+      {
+        "season": "2021/22",
+        "club": "HC Zlonice",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ]
       },
       {
         "season": "2022/23",
@@ -318,7 +420,9 @@
         "pim": 18,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ]
       },
       {
         "season": "2023/24",
@@ -331,12 +435,15 @@
         "pim": 16,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        "sources": [
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+        ]
       }
     ],
     "sources": [
       "https://www.hokej.cz/hrac/lukas-jeschke/10974/career",
-      "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+      "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+      "https://www.eurohockey.com/player/103226-lukas-jeschke.html"
     ],
     "checkedAt": "2026-12-06"
   },
@@ -346,7 +453,7 @@
       {
         "season": "2012/13",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
         "gp": 13,
         "g": 5,
         "a": 2,
@@ -354,12 +461,14 @@
         "pim": 4,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/333531/marek-hoffmann"
+        "sources": [
+          "https://www.eliteprospects.com/player/333531/marek-hoffmann"
+        ]
       },
       {
         "season": "2013/14",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
         "gp": 11,
         "g": 6,
         "a": 2,
@@ -367,12 +476,14 @@
         "pim": 12,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/333531/marek-hoffmann"
+        "sources": [
+          "https://www.eliteprospects.com/player/333531/marek-hoffmann"
+        ]
       },
       {
         "season": "2014/15",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor (EP: Czechia5)",
         "gp": 6,
         "g": 1,
         "a": 3,
@@ -380,7 +491,9 @@
         "pim": 38,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/333531/marek-hoffmann"
+        "sources": [
+          "https://www.eliteprospects.com/player/333531/marek-hoffmann"
+        ]
       }
     ],
     "sources": [
@@ -394,7 +507,7 @@
       {
         "season": "2013/14",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
         "gp": 9,
         "g": 7,
         "a": 2,
@@ -402,12 +515,14 @@
         "pim": 12,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/333534/petr-ungrman"
+        "sources": [
+          "https://www.eliteprospects.com/player/333534/petr-ungrman"
+        ]
       },
       {
         "season": "2014/15",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor (EP: Czechia5)",
         "gp": 15,
         "g": 9,
         "a": 9,
@@ -415,7 +530,9 @@
         "pim": 41,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/333534/petr-ungrman"
+        "sources": [
+          "https://www.eliteprospects.com/player/333534/petr-ungrman"
+        ]
       },
       {
         "season": "2021/22",
@@ -428,7 +545,9 @@
         "pim": 5.25,
         "gaa": null,
         "svp": null,
-        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59"
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59"
+        ]
       },
       {
         "season": "2022/23",
@@ -441,7 +560,9 @@
         "pim": 0,
         "gaa": null,
         "svp": null,
-        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72"
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72"
+        ]
       },
       {
         "season": "2023/24",
@@ -454,15 +575,17 @@
         "pim": 5.25,
         "gaa": null,
         "svp": null,
-        "source": "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54"
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54"
+        ]
       }
     ],
     "sources": [
+      "https://www.eliteprospects.com/player/333534/petr-ungrman",
       "https://www.phmcup.cz/hracske-statistiky/",
       "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59",
       "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72",
-      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54",
-      "https://www.eliteprospects.com/player/333534/petr-ungrman"
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54"
     ],
     "checkedAt": "2026-12-06"
   },
@@ -472,7 +595,7 @@
       {
         "season": "2012/13",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
         "gp": 12,
         "g": 6,
         "a": 9,
@@ -480,12 +603,14 @@
         "pim": 28,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/27610/radek-pokorny"
+        "sources": [
+          "https://www.eliteprospects.com/player/27610/radek-pokorny"
+        ]
       },
       {
         "season": "2013/14",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
         "gp": 14,
         "g": 3,
         "a": 9,
@@ -493,12 +618,14 @@
         "pim": 36,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/27610/radek-pokorny"
+        "sources": [
+          "https://www.eliteprospects.com/player/27610/radek-pokorny"
+        ]
       },
       {
         "season": "2014/15",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor (EP: Czechia5)",
         "gp": 17,
         "g": 8,
         "a": 8,
@@ -506,7 +633,9 @@
         "pim": 53,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/27610/radek-pokorny"
+        "sources": [
+          "https://www.eliteprospects.com/player/27610/radek-pokorny"
+        ]
       }
     ],
     "sources": [
@@ -520,7 +649,7 @@
       {
         "season": "2012/13",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
         "gp": 10,
         "g": 1,
         "a": 6,
@@ -528,12 +657,14 @@
         "pim": 8,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/333539/radek-soukup"
+        "sources": [
+          "https://www.eliteprospects.com/player/333539/radek-soukup"
+        ]
       },
       {
         "season": "2013/14",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
         "gp": 11,
         "g": 3,
         "a": 6,
@@ -541,12 +672,14 @@
         "pim": 2,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/333539/radek-soukup"
+        "sources": [
+          "https://www.eliteprospects.com/player/333539/radek-soukup"
+        ]
       },
       {
         "season": "2014/15",
         "club": "HC Důl Kladno",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Středočeský meziokresní přebor (EP: Czechia5)",
         "gp": 14,
         "g": 1,
         "a": 3,
@@ -554,11 +687,2655 @@
         "pim": 8,
         "gaa": null,
         "svp": null,
-        "source": "https://www.eliteprospects.com/player/333539/radek-soukup"
+        "sources": [
+          "https://www.eliteprospects.com/player/333539/radek-soukup"
+        ]
       }
     ],
     "sources": [
       "https://www.eliteprospects.com/player/333539/radek-soukup"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "vaclav-chysky": {
+    "name": "Václav Chýský",
+    "entries": [
+      {
+        "season": "2012/13",
+        "club": "HC Důl Kladno",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
+        "gp": 14,
+        "g": 10,
+        "a": 4,
+        "pts": 14,
+        "pim": 35,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/333532/vaclav-chysky"
+        ]
+      },
+      {
+        "season": "2013/14",
+        "club": "HC Důl Kladno",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
+        "gp": 11,
+        "g": 8,
+        "a": 1,
+        "pts": 9,
+        "pim": 35,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/333532/vaclav-chysky"
+        ]
+      },
+      {
+        "season": "2014/15",
+        "club": "HC Důl Kladno",
+        "league": "Středočeský meziokresní přebor (EP: Czechia5)",
+        "gp": 15,
+        "g": 13,
+        "a": 6,
+        "pts": 19,
+        "pim": 42,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/333532/vaclav-chysky"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.eliteprospects.com/player/333532/vaclav-chysky"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "jan-braun": {
+    "name": "Jan Braun",
+    "entries": [
+      {
+        "season": "2012/13",
+        "club": "HC Důl Kladno",
+        "league": "Středočeský meziokresní přebor – sk. A (EP: Czechia5)",
+        "gp": 5,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/333543/jan-braun"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.eliteprospects.com/player/333543/jan-braun"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "michal-schroder": {
+    "name": "Michal Schröder",
+    "entries": [
+      {
+        "season": "2009/10",
+        "club": "PZ Kladno – mladší dorost",
+        "league": "Extraliga mladšího dorostu",
+        "gp": 1,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": 0,
+        "gaa": 8.57,
+        "svp": 87.5,
+        "sources": [
+          "https://www.hokej.cz/hrac/michal-schroder/14942/career",
+          "https://www.eliteprospects.com/player/228614/michal-schroder"
+        ]
+      },
+      {
+        "season": "2010/11",
+        "club": "HC Kladno – mladší dorost",
+        "league": "Extraliga mladšího dorostu",
+        "gp": 7,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": 0,
+        "gaa": 4.26,
+        "svp": 85.07,
+        "sources": [
+          "https://www.hokej.cz/hrac/michal-schroder/14942/career",
+          "https://www.eliteprospects.com/player/228614/michal-schroder"
+        ]
+      },
+      {
+        "season": "2014/15",
+        "club": "HC Důl Kladno",
+        "league": "Středočeský meziokresní přebor (EP: Czechia5)",
+        "gp": 1,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": 7.0,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/228614/michal-schroder"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/michal-schroder/14942/career",
+      "https://www.eliteprospects.com/player/228614/michal-schroder"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "ota-machacek": {
+    "name": "Ota Macháček",
+    "entries": [
+      {
+        "season": "2019/20",
+        "club": "SK Žilina",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 1,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": 9.0,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/739466/ota-machacek"
+        ]
+      },
+      {
+        "season": "2021/22",
+        "club": "SK Žilina",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/739466/ota-machacek"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.eliteprospects.com/player/739466/ota-machacek"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "jiri-pavlat": {
+    "name": "Jiří Pavlát",
+    "entries": [
+      {
+        "season": "2006/07",
+        "club": "PZ Kladno – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/314488/jiri-pavlat"
+        ]
+      },
+      {
+        "season": "2007/08",
+        "club": "HK Lev Slaný – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/314488/jiri-pavlat"
+        ]
+      },
+      {
+        "season": "2008/09",
+        "club": "HK Lev Slaný – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/314488/jiri-pavlat"
+        ]
+      },
+      {
+        "season": "2019/20",
+        "club": "SK Žilina",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 20,
+        "g": 14,
+        "a": 3,
+        "pts": 17,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/314488/jiri-pavlat"
+        ]
+      },
+      {
+        "season": "2020/21",
+        "club": "SK Žilina",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 4,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/314488/jiri-pavlat"
+        ]
+      },
+      {
+        "season": "2021/22",
+        "club": "SK Žilina",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/314488/jiri-pavlat"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "club": "HC Rakovník B",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 20,
+        "g": 7,
+        "a": 7,
+        "pts": 14,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/314488/jiri-pavlat"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.eliteprospects.com/player/314488/jiri-pavlat"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "radim-volf": {
+    "name": "Radim Volf",
+    "entries": [
+      {
+        "season": "2019/20",
+        "club": "SK Žilina",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 10,
+        "g": 6,
+        "a": 1,
+        "pts": 7,
+        "pim": 10,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/739471/radim-volf"
+        ]
+      },
+      {
+        "season": "2020/21",
+        "club": "SK Žilina",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 4,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/739471/radim-volf"
+        ]
+      },
+      {
+        "season": "2021/22",
+        "club": "SK Žilina",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/739471/radim-volf"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "club": "HC Rakovník B",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 6,
+        "g": 1,
+        "a": 2,
+        "pts": 3,
+        "pim": 29,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/739471/radim-volf"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.eliteprospects.com/player/739471/radim-volf"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "martin-karas": {
+    "name": "Martin Karas",
+    "entries": [
+      {
+        "season": "2006/07",
+        "club": "PZ Kladno – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/314486/martin-karas"
+        ]
+      },
+      {
+        "season": "2019/20",
+        "club": "HC Rakovník B",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 18,
+        "g": 10,
+        "a": 5,
+        "pts": 15,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/314486/martin-karas"
+        ]
+      },
+      {
+        "season": "2020/21",
+        "club": "HC Rakovník B",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 3,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/314486/martin-karas"
+        ]
+      },
+      {
+        "season": "2021/22",
+        "club": "HC Rakovník B",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/314486/martin-karas"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "club": "HC Rakovník B",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 20,
+        "g": 8,
+        "a": 5,
+        "pts": 13,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/314486/martin-karas"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.eliteprospects.com/player/314486/martin-karas"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "michal-karas": {
+    "name": "Michal Karas",
+    "entries": [
+      {
+        "season": "2019/20",
+        "club": "HC Rakovník B",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 15,
+        "g": 0,
+        "a": 4,
+        "pts": 4,
+        "pim": 12,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/739499/michal-karas"
+        ]
+      },
+      {
+        "season": "2020/21",
+        "club": "HC Rakovník B",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 3,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/739499/michal-karas"
+        ]
+      },
+      {
+        "season": "2021/22",
+        "club": "HC Rakovník B",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/739499/michal-karas"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "club": "HC Rakovník B",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 10,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/739499/michal-karas"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.eliteprospects.com/player/739499/michal-karas"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "roman-omrai": {
+    "name": "Roman Omrai",
+    "entries": [
+      {
+        "season": "2000/01",
+        "club": "PZ Kladno – dorost",
+        "league": "Liga dorostu – sk. A",
+        "gp": 3,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/roman-omrai/7760/career",
+          "https://www.eliteprospects.com/player/233983/roman-omrai",
+          "https://www.eurohockey.com/player/87006-roman-omrai.html"
+        ]
+      },
+      {
+        "season": "2000/01",
+        "club": "PZ Kladno – dorost",
+        "league": "Liga dorostu – o postup",
+        "gp": 12,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/roman-omrai/7760/career",
+          "https://www.eliteprospects.com/player/233983/roman-omrai",
+          "https://www.eurohockey.com/player/87006-roman-omrai.html"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "PZ Kladno – dorost",
+        "league": "Liga dorostu – sk. A",
+        "gp": 30,
+        "g": 11,
+        "a": 6,
+        "pts": 17,
+        "pim": 42,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/roman-omrai/7760/career",
+          "https://www.eliteprospects.com/player/233983/roman-omrai"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "PZ Kladno – dorost",
+        "league": "Liga dorostu – o postup",
+        "gp": 14,
+        "g": 1,
+        "a": 2,
+        "pts": 3,
+        "pim": 14,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/roman-omrai/7760/career"
+        ]
+      },
+      {
+        "season": "2004/05",
+        "club": "UHK Lev Slaný",
+        "league": "2. liga – Západ",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/roman-omrai/7760/career",
+          "https://www.eliteprospects.com/player/233983/roman-omrai",
+          "https://www.eurohockey.com/player/87006-roman-omrai.html"
+        ]
+      },
+      {
+        "season": "2020/21",
+        "club": "SK Žilina",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 2,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/233983/roman-omrai"
+        ]
+      },
+      {
+        "season": "2021/22",
+        "club": "SK Žilina",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/233983/roman-omrai"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/roman-omrai/7760/career",
+      "https://www.eliteprospects.com/player/233983/roman-omrai",
+      "https://www.eurohockey.com/player/87006-roman-omrai.html"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "ondrej-michl": {
+    "name": "Ondřej Michl",
+    "entries": [
+      {
+        "season": "1999/00",
+        "club": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu",
+        "gp": 38,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+          "https://www.eliteprospects.com/player/247847/ondrej-michl"
+        ]
+      },
+      {
+        "season": "1999/00",
+        "club": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu – play-off",
+        "gp": 3,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+          "https://www.eliteprospects.com/player/247847/ondrej-michl"
+        ]
+      },
+      {
+        "season": "2000/01",
+        "club": "PZ Kladno – junioři",
+        "league": "Extraliga juniorů",
+        "gp": 13,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 10,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+          "https://www.eliteprospects.com/player/247847/ondrej-michl"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "PZ Kladno – junioři",
+        "league": "Liga juniorů – sk. A",
+        "gp": 23,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 10,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+          "https://www.eliteprospects.com/player/247847/ondrej-michl"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "PZ Kladno – junioři",
+        "league": "Liga juniorů – o postup",
+        "gp": 12,
+        "g": 0,
+        "a": 3,
+        "pts": 3,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+          "https://www.eliteprospects.com/player/247847/ondrej-michl"
+        ]
+      },
+      {
+        "season": "2009/10",
+        "club": "HC Zlonice",
+        "league": "krajská liga (EP: Czechia4)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/247847/ondrej-michl"
+        ]
+      },
+      {
+        "season": "2019/20",
+        "club": "SK Žilina",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 9,
+        "g": 3,
+        "a": 4,
+        "pts": 7,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/247847/ondrej-michl"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/ondrej-michl/7022/career",
+      "https://www.eliteprospects.com/player/247847/ondrej-michl"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "frantisek-kuna": {
+    "name": "František Kuna",
+    "entries": [
+      {
+        "season": "2000/01",
+        "club": "PZ Kladno – dorost",
+        "league": "Liga dorostu – o postup",
+        "gp": 3,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/frantisek-kuna/5584/career",
+          "https://www.eurohockey.com/player/86936-frantisek-kuna.html"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "PZ Kladno – dorost",
+        "league": "Liga dorostu – sk. A",
+        "gp": 21,
+        "g": 0,
+        "a": 3,
+        "pts": 3,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/frantisek-kuna/5584/career"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "PZ Kladno – dorost",
+        "league": "Liga dorostu – o postup",
+        "gp": 12,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/frantisek-kuna/5584/career"
+        ]
+      },
+      {
+        "season": "2004/05",
+        "club": "UHK Lev Slaný",
+        "league": "2. liga – Západ",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/frantisek-kuna/5584/career",
+          "https://www.eurohockey.com/player/86936-frantisek-kuna.html"
+        ]
+      },
+      {
+        "season": "2004/05",
+        "club": "UHK Lev Slaný",
+        "league": "2. liga – Západ, o 9.–12. místo",
+        "gp": 3,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/frantisek-kuna/5584/career"
+        ]
+      },
+      {
+        "season": "2005/06",
+        "club": "UHK Lev Slaný",
+        "league": "2. liga – Západ",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/frantisek-kuna/5584/career",
+          "https://www.eurohockey.com/player/86936-frantisek-kuna.html"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/frantisek-kuna/5584/career",
+      "https://www.eurohockey.com/player/86936-frantisek-kuna.html"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "ivan-bergmann": {
+    "name": "Ivan Bergmann",
+    "entries": [
+      {
+        "season": "1999/00",
+        "club": "UHK Lev Slaný",
+        "league": "2. liga",
+        "gp": 11,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 29,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/ivan-bergmann/3217/career",
+          "https://www.eurohockey.com/player/93595-ivan-bergmann.html"
+        ]
+      },
+      {
+        "season": "2000/01",
+        "club": "UHK Lev Slaný",
+        "league": "2. liga – Západ",
+        "gp": 9,
+        "g": 2,
+        "a": 0,
+        "pts": 2,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/ivan-bergmann/3217/career",
+          "https://www.eurohockey.com/player/93595-ivan-bergmann.html"
+        ]
+      },
+      {
+        "season": "2005/06",
+        "club": "HC Řisuty",
+        "league": "2. liga – Západ",
+        "gp": 17,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/ivan-bergmann/3217/career",
+          "https://www.eurohockey.com/player/93595-ivan-bergmann.html"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/ivan-bergmann/3217/career",
+      "https://www.eurohockey.com/player/93595-ivan-bergmann.html"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "petr-safranek": {
+    "name": "Petr Šafránek",
+    "entries": [
+      {
+        "season": "2000/01",
+        "club": "UHK Lev Slaný",
+        "league": "2. liga – Západ",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/petr-safranek/4697/career"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/petr-safranek/4697/career"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "michal-kolisek": {
+    "name": "Michal Kolísek",
+    "entries": [
+      {
+        "season": "2000/01",
+        "club": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu",
+        "gp": 1,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": 0,
+        "gaa": 0.0,
+        "svp": 100.0,
+        "sources": [
+          "https://www.hokej.cz/hrac/michal-kolisek/5514/career"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/michal-kolisek/5514/career"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "milan-kolisek": {
+    "name": "Milan Kolísek",
+    "entries": [
+      {
+        "season": "1999/00",
+        "club": "PZ Kladno – junioři",
+        "league": "Liga juniorů – sk. A",
+        "gp": 19,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": 2.54,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/milan-kolisek/7525/career"
+        ]
+      },
+      {
+        "season": "1999/00",
+        "club": "PZ Kladno – junioři",
+        "league": "Liga juniorů – o postup",
+        "gp": 5,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": 0,
+        "gaa": 2.62,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/milan-kolisek/7525/career"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/milan-kolisek/7525/career"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "jiri-dolhy": {
+    "name": "Jiří Dolhý",
+    "entries": [
+      {
+        "season": "2000/01",
+        "club": "PZ Kladno – dorost",
+        "league": "Liga dorostu – o postup",
+        "gp": 4,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jiri-dolhy/6611/career"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/jiri-dolhy/6611/career"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "lukas-lev": {
+    "name": "Lukáš Lev",
+    "entries": [
+      {
+        "season": "2000/01",
+        "club": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu",
+        "gp": 31,
+        "g": 1,
+        "a": 3,
+        "pts": 4,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/lukas-lev/7558/career",
+          "https://www.eurohockey.com/player/76014-lukas-lev.html"
+        ]
+      },
+      {
+        "season": "2000/01",
+        "club": "PZ Kladno – dorost",
+        "league": "Liga dorostu – sk. A",
+        "gp": 1,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/lukas-lev/7558/career"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu",
+        "gp": 45,
+        "g": 20,
+        "a": 11,
+        "pts": 31,
+        "pim": 14,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/lukas-lev/7558/career",
+          "https://www.eurohockey.com/player/76014-lukas-lev.html"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "Rytíři Kladno – junioři",
+        "league": "Extraliga juniorů",
+        "gp": 5,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/lukas-lev/7558/career",
+          "https://www.eurohockey.com/player/76014-lukas-lev.html"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/lukas-lev/7558/career",
+      "https://www.eurohockey.com/player/76014-lukas-lev.html"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "miroslav-sucha": {
+    "name": "Miroslav Šucha",
+    "entries": [
+      {
+        "season": "2006/07",
+        "club": "PZ Kladno – dorost",
+        "league": "Extraliga dorostu",
+        "gp": 16,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/miroslav-sucha/11174/career",
+          "https://www.eurohockey.com/player/112058-miroslav-sucha.html"
+        ]
+      },
+      {
+        "season": "2006/07",
+        "club": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/miroslav-sucha/11174/career",
+          "https://www.eurohockey.com/player/112058-miroslav-sucha.html"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/miroslav-sucha/11174/career",
+      "https://www.eurohockey.com/player/112058-miroslav-sucha.html"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "jakub-evan": {
+    "name": "Jakub Evan",
+    "entries": [
+      {
+        "season": "1999/00",
+        "club": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu",
+        "gp": 44,
+        "g": 2,
+        "a": 8,
+        "pts": 10,
+        "pim": 84,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "1999/00",
+        "club": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu – play-off",
+        "gp": 4,
+        "g": 1,
+        "a": 0,
+        "pts": 1,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2000/01",
+        "club": "Rytíři Kladno – junioři",
+        "league": "Extraliga juniorů",
+        "gp": 42,
+        "g": 6,
+        "a": 6,
+        "pts": 12,
+        "pim": 32,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2000/01",
+        "club": "Rytíři Kladno – dorost",
+        "league": "Extraliga dorostu",
+        "gp": 2,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 16,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "SK Kadaň",
+        "league": "1. liga",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "SK Kadaň",
+        "league": "1. liga – play-off",
+        "gp": 5,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "Rytíři Kladno – junioři",
+        "league": "Extraliga juniorů",
+        "gp": 43,
+        "g": 8,
+        "a": 9,
+        "pts": 17,
+        "pim": 77,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2002/03",
+        "club": "HC Vagnerplast Kladno",
+        "league": "1. liga",
+        "gp": 9,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ],
+        "honours": [
+          {
+            "cs": "vítěz základní části",
+            "en": "regular-season winner",
+            "sources": [
+              "https://cs.wikipedia.org/wiki/1._%C4%8Desk%C3%A1_hokejov%C3%A1_liga_2002/2003"
+            ]
+          },
+          {
+            "cs": "vítěz play-off",
+            "en": "play-off winner",
+            "sources": [
+              "https://cs.wikipedia.org/wiki/1._%C4%8Desk%C3%A1_hokejov%C3%A1_liga_2002/2003"
+            ]
+          },
+          {
+            "cs": "postup do extraligy",
+            "en": "promotion to the Extraliga",
+            "sources": [
+              "https://cs.wikipedia.org/wiki/1._%C4%8Desk%C3%A1_hokejov%C3%A1_liga_2002/2003"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2002/03",
+        "club": "Rytíři Kladno – junioři",
+        "league": "Extraliga juniorů",
+        "gp": 35,
+        "g": 5,
+        "a": 10,
+        "pts": 15,
+        "pim": 75,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2002/03",
+        "club": "Rytíři Kladno – junioři",
+        "league": "Extraliga juniorů – play-off",
+        "gp": 7,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 24,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2003/04",
+        "club": "HC Rabat Kladno",
+        "league": "Extraliga",
+        "gp": 10,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2003/04",
+        "club": "HC Slovan Ústečtí Lvi",
+        "league": "1. liga",
+        "gp": 29,
+        "g": 1,
+        "a": 2,
+        "pts": 3,
+        "pim": 18,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2003/04",
+        "club": "Rytíři Kladno – junioři",
+        "league": "Extraliga juniorů",
+        "gp": 9,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2003/04",
+        "club": "Rytíři Kladno – junioři",
+        "league": "Extraliga juniorů – play-off",
+        "gp": 7,
+        "g": 3,
+        "a": 1,
+        "pts": 4,
+        "pim": 10,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2003/04",
+        "club": "HC Slovan Ústí nad Labem – junioři",
+        "league": "Extraliga juniorů",
+        "gp": 10,
+        "g": 1,
+        "a": 4,
+        "pts": 5,
+        "pim": 28,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2004/05",
+        "club": "HC Rabat Kladno",
+        "league": "Extraliga",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2004/05",
+        "club": "HC Slovan Ústečtí Lvi",
+        "league": "1. liga",
+        "gp": 3,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2004/05",
+        "club": "HC VČE Hradec Králové",
+        "league": "1. liga",
+        "gp": 27,
+        "g": 1,
+        "a": 4,
+        "pts": 5,
+        "pim": 26,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2004/05",
+        "club": "Rytíři Kladno – junioři",
+        "league": "Extraliga juniorů",
+        "gp": 8,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 16,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2005/06",
+        "club": "HC Rabat Kladno",
+        "league": "Extraliga",
+        "gp": 35,
+        "g": 2,
+        "a": 2,
+        "pts": 4,
+        "pim": 18,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2005/06",
+        "club": "HC Slovan Ústečtí Lvi",
+        "league": "1. liga",
+        "gp": 15,
+        "g": 0,
+        "a": 3,
+        "pts": 3,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2005/06",
+        "club": "HC Slovan Ústečtí Lvi",
+        "league": "1. liga – play-off",
+        "gp": 3,
+        "g": 1,
+        "a": 0,
+        "pts": 1,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2005/06",
+        "club": "HC Slovan Ústečtí Lvi",
+        "league": "baráž o extraligu",
+        "gp": 5,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2006/07",
+        "club": "HC Rabat Kladno",
+        "league": "Extraliga",
+        "gp": 35,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "pim": 40,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2006/07",
+        "club": "HC Rabat Kladno",
+        "league": "Extraliga – play-off",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2006/07",
+        "club": "HC Slovan Ústečtí Lvi",
+        "league": "1. liga",
+        "gp": 6,
+        "g": 1,
+        "a": 4,
+        "pts": 5,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ],
+        "honours": [
+          {
+            "cs": "vítěz play-off",
+            "en": "play-off winner",
+            "sources": [
+              "https://cs.wikipedia.org/wiki/1._%C4%8Desk%C3%A1_hokejov%C3%A1_liga_2006/2007"
+            ]
+          },
+          {
+            "cs": "postup do extraligy",
+            "en": "promotion to the Extraliga",
+            "sources": [
+              "https://cs.wikipedia.org/wiki/1._%C4%8Desk%C3%A1_hokejov%C3%A1_liga_2006/2007"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2007/08",
+        "club": "HC Slovan Ústečtí Lvi",
+        "league": "Extraliga",
+        "gp": 37,
+        "g": 1,
+        "a": 2,
+        "pts": 3,
+        "pim": 52,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2007/08",
+        "club": "HC Slovan Ústečtí Lvi",
+        "league": "Extraliga – o umístění",
+        "gp": 6,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2007/08",
+        "club": "HC Slovan Ústečtí Lvi",
+        "league": "baráž o extraligu",
+        "gp": 5,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2007/08",
+        "club": "HC Most",
+        "league": "1. liga",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2008/09",
+        "club": "Havířovská hokejová společnost",
+        "league": "1. liga",
+        "gp": 45,
+        "g": 3,
+        "a": 13,
+        "pts": 16,
+        "pim": 71,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2008/09",
+        "club": "Havířovská hokejová společnost",
+        "league": "1. liga – play-off",
+        "gp": 4,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career"
+        ]
+      },
+      {
+        "season": "2009/10",
+        "club": "HC Chrudim",
+        "league": "1. liga",
+        "gp": 27,
+        "g": 1,
+        "a": 5,
+        "pts": 6,
+        "pim": 18,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2010/11",
+        "club": "HC Stadion Litoměřice",
+        "league": "1. liga",
+        "gp": 34,
+        "g": 1,
+        "a": 9,
+        "pts": 10,
+        "pim": 26,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2011/12",
+        "club": "HC Stadion Litoměřice",
+        "league": "1. liga",
+        "gp": 37,
+        "g": 2,
+        "a": 5,
+        "pts": 7,
+        "pim": 44,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2011/12",
+        "club": "HC Stadion Litoměřice",
+        "league": "1. liga – play-out",
+        "gp": 8,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 10,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2012/13",
+        "club": "HC Stadion Litoměřice",
+        "league": "1. liga",
+        "gp": 40,
+        "g": 0,
+        "a": 5,
+        "pts": 5,
+        "pim": 36,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2012/13",
+        "club": "HC Stadion Litoměřice",
+        "league": "1. liga – play-out",
+        "gp": 2,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2013/14",
+        "club": "HC Stadion Litoměřice",
+        "league": "1. liga",
+        "gp": 26,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "pim": 24,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2014/15",
+        "club": "HC Kobra Praha",
+        "league": "2. liga",
+        "gp": 30,
+        "g": 3,
+        "a": 15,
+        "pts": 18,
+        "pim": 16,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      },
+      {
+        "season": "2014/15",
+        "club": "HC Kobra Praha",
+        "league": "2. liga – play-off",
+        "gp": 10,
+        "g": 1,
+        "a": 3,
+        "pts": 4,
+        "pim": 10,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+          "https://www.eurohockey.com/player/47027-jakub-evan.html"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/jakub-evan/3963/career",
+      "https://www.eurohockey.com/player/47027-jakub-evan.html"
+    ],
+    "checkedAt": "2026-12-06"
+  },
+  "zdenek-nedved": {
+    "name": "Zdeněk Nedvěd",
+    "entries": [
+      {
+        "season": "1991/92",
+        "club": "Rytíři Kladno – junioři",
+        "league": "Extraliga juniorů (EP: Czechoslovakia U20)",
+        "gp": 19,
+        "g": 15,
+        "a": 12,
+        "pts": 27,
+        "pim": 22,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1992/93",
+        "club": "Sudbury Wolves",
+        "league": "OHL",
+        "gp": 19,
+        "g": 3,
+        "a": 9,
+        "pts": 12,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1993/94",
+        "club": "Sudbury Wolves",
+        "league": "OHL",
+        "gp": 60,
+        "g": 50,
+        "a": 50,
+        "pts": 100,
+        "pim": 42,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1993/94",
+        "club": "Sudbury Wolves",
+        "league": "OHL – play-off",
+        "gp": 10,
+        "g": 7,
+        "a": 8,
+        "pts": 15,
+        "pim": 10,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1993/94",
+        "club": "Česko U20",
+        "league": "MS juniorů (WJC-20)",
+        "gp": 7,
+        "g": 4,
+        "a": 3,
+        "pts": 7,
+        "pim": 10,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1994/95",
+        "club": "Sudbury Wolves",
+        "league": "OHL",
+        "gp": 59,
+        "g": 47,
+        "a": 51,
+        "pts": 98,
+        "pim": 36,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1994/95",
+        "club": "Sudbury Wolves",
+        "league": "OHL – play-off",
+        "gp": 18,
+        "g": 12,
+        "a": 16,
+        "pts": 28,
+        "pim": 16,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1994/95",
+        "club": "Toronto Maple Leafs",
+        "league": "NHL",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/zdenek-nedved/8952/career",
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1994/95",
+        "club": "Česko U20",
+        "league": "MS juniorů (WJC-20)",
+        "gp": 7,
+        "g": 4,
+        "a": 4,
+        "pts": 8,
+        "pim": 10,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1995/96",
+        "club": "Toronto Maple Leafs",
+        "league": "NHL",
+        "gp": 7,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/zdenek-nedved/8952/career",
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1995/96",
+        "club": "St. John's Maple Leafs",
+        "league": "AHL",
+        "gp": 41,
+        "g": 13,
+        "a": 14,
+        "pts": 27,
+        "pim": 22,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1995/96",
+        "club": "St. John's Maple Leafs",
+        "league": "AHL – play-off",
+        "gp": 4,
+        "g": 2,
+        "a": 0,
+        "pts": 2,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1996/97",
+        "club": "Toronto Maple Leafs",
+        "league": "NHL",
+        "gp": 23,
+        "g": 3,
+        "a": 5,
+        "pts": 8,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/zdenek-nedved/8952/career",
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1996/97",
+        "club": "St. John's Maple Leafs",
+        "league": "AHL",
+        "gp": 51,
+        "g": 9,
+        "a": 25,
+        "pts": 34,
+        "pim": 34,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1996/97",
+        "club": "St. John's Maple Leafs",
+        "league": "AHL – play-off",
+        "gp": 7,
+        "g": 2,
+        "a": 2,
+        "pts": 4,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved"
+        ]
+      },
+      {
+        "season": "1997/98",
+        "club": "St. John's Maple Leafs",
+        "league": "AHL",
+        "gp": 45,
+        "g": 7,
+        "a": 8,
+        "pts": 15,
+        "pim": 24,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1997/98",
+        "club": "St. John's Maple Leafs",
+        "league": "AHL – play-off",
+        "gp": 3,
+        "g": 1,
+        "a": 0,
+        "pts": 1,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved"
+        ]
+      },
+      {
+        "season": "1997/98",
+        "club": "Long Beach Ice Dogs",
+        "league": "IHL",
+        "gp": 19,
+        "g": 3,
+        "a": 8,
+        "pts": 11,
+        "pim": 18,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1998/99",
+        "club": "HC Sparta Praha",
+        "league": "Extraliga",
+        "gp": 10,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/zdenek-nedved/8952/career",
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1998/99",
+        "club": "HC Sparta Praha",
+        "league": "Evropská hokejová liga (EHL)",
+        "gp": 3,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1998/99",
+        "club": "Lukko Rauma",
+        "league": "SM-liiga",
+        "gp": 30,
+        "g": 4,
+        "a": 7,
+        "pts": 11,
+        "pim": 22,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1999/00",
+        "club": "Lukko Rauma",
+        "league": "SM-liiga",
+        "gp": 54,
+        "g": 28,
+        "a": 18,
+        "pts": 46,
+        "pim": 50,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "1999/00",
+        "club": "Lukko Rauma",
+        "league": "SM-liiga – play-off",
+        "gp": 4,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2000/01",
+        "club": "Lukko Rauma",
+        "league": "SM-liiga",
+        "gp": 51,
+        "g": 17,
+        "a": 14,
+        "pts": 31,
+        "pim": 36,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2000/01",
+        "club": "Lukko Rauma",
+        "league": "SM-liiga – play-off",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "HPK Hämeenlinna",
+        "league": "SM-liiga",
+        "gp": 55,
+        "g": 18,
+        "a": 15,
+        "pts": 33,
+        "pim": 38,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "HPK Hämeenlinna",
+        "league": "SM-liiga – play-off",
+        "gp": 8,
+        "g": 4,
+        "a": 3,
+        "pts": 7,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ],
+        "honours": [
+          {
+            "cs": "3. místo v soutěži (bronz)",
+            "en": "3rd place in the league (bronze)",
+            "sources": [
+              "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+              "https://www.eliteprospects.com/team/610/hpk/2001-2002"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2002/03",
+        "club": "Kassel Huskies",
+        "league": "DEL",
+        "gp": 48,
+        "g": 16,
+        "a": 10,
+        "pts": 26,
+        "pim": 26,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2002/03",
+        "club": "Kassel Huskies",
+        "league": "DEL – play-off",
+        "gp": 7,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2003/04",
+        "club": "Hannover Scorpions",
+        "league": "DEL",
+        "gp": 51,
+        "g": 12,
+        "a": 17,
+        "pts": 29,
+        "pim": 28,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2003/04",
+        "club": "Hannover Scorpions",
+        "league": "DEL – o udržení",
+        "gp": 5,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2004/05",
+        "club": "Kärpät Oulu",
+        "league": "SM-liiga",
+        "gp": 4,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ],
+        "honours": [
+          {
+            "cs": "vítěz základní části",
+            "en": "regular-season winner",
+            "sources": [
+              "https://www.eliteprospects.com/team/43/karpat/2004-2005"
+            ]
+          },
+          {
+            "cs": "mistr soutěže",
+            "en": "league champion",
+            "sources": [
+              "https://www.eliteprospects.com/team/43/karpat/2004-2005"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2004/05",
+        "club": "Stavanger Oilers",
+        "league": "norská liga (UPC-ligaen)",
+        "gp": 26,
+        "g": 14,
+        "a": 6,
+        "pts": 20,
+        "pim": 28,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2004/05",
+        "club": "Stavanger Oilers",
+        "league": "norská liga – play-off",
+        "gp": 3,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2005/06",
+        "club": "Anyang Halla",
+        "league": "Asia League",
+        "gp": 38,
+        "g": 26,
+        "a": 23,
+        "pts": 49,
+        "pim": 18,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2005/06",
+        "club": "Anyang Halla",
+        "league": "Asia League – play-off",
+        "gp": 4,
+        "g": 1,
+        "a": 2,
+        "pts": 3,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved"
+        ]
+      },
+      {
+        "season": "2006/07",
+        "club": "Anyang Halla",
+        "league": "Asia League",
+        "gp": 28,
+        "g": 16,
+        "a": 20,
+        "pts": 36,
+        "pim": 36,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2006/07",
+        "club": "Anyang Halla",
+        "league": "Asia League – play-off",
+        "gp": 3,
+        "g": 2,
+        "a": 2,
+        "pts": 4,
+        "pim": 20,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2007/08",
+        "club": "HC GEUS OKNA Kladno",
+        "league": "Extraliga",
+        "gp": 29,
+        "g": 4,
+        "a": 4,
+        "pts": 8,
+        "pim": 28,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/zdenek-nedved/8952/career",
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2007/08",
+        "club": "HC GEUS OKNA Kladno",
+        "league": "Extraliga – play-off",
+        "gp": 9,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/zdenek-nedved/8952/career",
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2008/09",
+        "club": "HC GEUS OKNA Kladno",
+        "league": "Extraliga",
+        "gp": 14,
+        "g": 1,
+        "a": 3,
+        "pts": 4,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/zdenek-nedved/8952/career",
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2009/10",
+        "club": "HK Lev Slaný",
+        "league": "Středočeská krajská liga (EP: Czechia4)",
+        "gp": 2,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved"
+        ],
+        "honours": [
+          {
+            "cs": "mistr soutěže (vítěz play-off Středočeské krajské ligy)",
+            "en": "league champion (Central Bohemian regional league play-off winner)",
+            "sources": [
+              "https://www.eliteprospects.com/team/6643/hk-lev-slany/2009-2010",
+              "https://cs.wikipedia.org/wiki/HK_Lev_Slan%C3%BD"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2009/10",
+        "club": "HC 05 Banská Bystrica",
+        "league": "slovenská extraliga",
+        "gp": 15,
+        "g": 4,
+        "a": 5,
+        "pts": 9,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2009/10",
+        "club": "HKM Zvolen",
+        "league": "slovenská extraliga",
+        "gp": 21,
+        "g": 6,
+        "a": 5,
+        "pts": 11,
+        "pim": 10,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2009/10",
+        "club": "HKM Zvolen",
+        "league": "slovenská extraliga – play-off",
+        "gp": 5,
+        "g": 2,
+        "a": 1,
+        "pts": 3,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2010/11",
+        "club": "IHC Písek",
+        "league": "1. liga",
+        "gp": 12,
+        "g": 3,
+        "a": 5,
+        "pts": 8,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/zdenek-nedved/8952/career",
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      },
+      {
+        "season": "2010/11",
+        "club": "HK Lev Slaný",
+        "league": "Středočeská krajská liga (EP: Czechia4)",
+        "gp": 5,
+        "g": 2,
+        "a": 3,
+        "pts": 5,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved"
+        ]
+      },
+      {
+        "season": "2010/11",
+        "club": "HC Meran/Merano",
+        "league": "Serie A2",
+        "gp": 14,
+        "g": 6,
+        "a": 9,
+        "pts": 15,
+        "pim": 14,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+          "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/zdenek-nedved/8952/career",
+      "https://www.eliteprospects.com/player/20854/zdenek-nedved",
+      "https://www.eurohockey.com/player/6690-zdenek-nedved.html"
     ],
     "checkedAt": "2026-12-06"
   }
