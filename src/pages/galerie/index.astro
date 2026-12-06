@@ -46,7 +46,7 @@ const featHref = feat ? `/galerie/${feat.album.slug}/` : "";
             <h2 class="hl-h2" id="h-nejnovejsi">{featTitle}</h2>
             <p class="hl-muted">{G.featuredText(feat.album.images.length)}</p>
             <ul class="feature__thumbs">
-              {feat.album.images.filter((p) => p.image !== feat.album.cover).slice(0, 3).map((p) => (
+              {feat.previews.map((p) => (
                 <li><a href={featHref} tabindex="-1" aria-hidden="true"><Image src={p.image} alt="" widths={[160, 240]} sizes="120px" /></a></li>
               ))}
             </ul>

@@ -60,10 +60,14 @@ export const youtubeLists = external.filter((e) => e.kind === "youtube").sort(by
 
 /** Newest local album that also has an album on Rajče (same slug in the Rajče address, e.g.
  *  winter-classic-2026): shown at the top of the gallery as one block with links to both. */
-export const featuredAlbum: { album: AlbumView; rajce: ExternalView } | null = (() => {
+const highlights = read<Record<string, string[]>>("highlights", {});
+export const featuredAlbum: { album: AlbumView; rajce: ExternalView; previews: AlbumView["images"] } | null = (() => {
   for (const album of albums) {
     const rajce = rajceAlbums.find((e) => e.url.replace(/\/$/, "").endsWith(`/${album.slug}`));
-    if (rajce) return { album, rajce };
+    if (!rajce) continue;
+    const picked = (highlights[album.slug] ?? []).map((f) => album.images.find((p) => p.file === f)).filter((p): p is AlbumView["images"][number] => !!p);
+    const previews = picked.length ? picked : album.images.filter((p) => p.image !== album.cover).slice(0, 3);
+    return { album, rajce, previews };
   }
   return null;
 })();
