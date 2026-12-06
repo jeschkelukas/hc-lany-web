@@ -126,7 +126,7 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
             <thead><tr><th scope="col" class="hl-l">{P.seasonCol}</th><th scope="col" class="hl-l">{P.club}</th><th scope="col" class="hl-l">{P.competition}</th><th scope="col">{t.table.cols.gp![0]}</th><th scope="col">G</th><th scope="col">A</th><th scope="col">{t.table.pts[0]}</th><th scope="col" class="hl-l">{P.source}</th></tr></thead>
             <tbody>
               {externalRows.map(({ r: e, first, cls }) => (
-                <tr class:list={[{ "is-nhl": isNhl(e.league), "has-honour": !!e.honours?.length }, cls]}><td class="hl-l season-cell">{first ? e.season : <span class="visually-hidden">{e.season}</span>}</td><td class="hl-l"><span class="club">{(() => { const logo = clubLogo(e.club); return logo ? <Image src={logo} alt="" width={22} height={22} class="club__logo" /> : <span class="club__logo club__logo--none" aria-hidden="true" />; })()}<span>{e.club}</span></span></td><td class="hl-l">{isNhl(e.league) ? <><span class="nhl-badge">NHL</span>{tx(e.league).replace(/^NHL\s*[–-]?\s*/, "")}</> : tx(e.league)}{e.honours?.map((h) => <span class="honour"><Icon name="trophy" size={14} />{locale === "en" ? h.en : h.cs}</span>)}</td><td>{n(e.gp)}</td><td>{n(e.g)}</td><td>{n(e.a)}</td><td class="hl-strong">{n(e.pts)}</td>
+                <tr class:list={[{ "is-nhl": isNhl(e.league), "has-honour": !!e.honours?.length }, cls]}><td class="hl-l season-cell">{first ? e.season : <span class="visually-hidden">{e.season}</span>}</td><td class="hl-l"><span class="club">{(() => { const logo = clubLogo(e.club); return logo ? <Image src={logo} alt="" width={26} height={26} densities={[1.5, 2, 3]} class="club__logo" /> : <span class="club__logo club__logo--none" aria-hidden="true" />; })()}<span>{e.club}</span></span></td><td class="hl-l">{isNhl(e.league) ? <><span class="nhl-badge">NHL</span>{tx(e.league).replace(/^NHL\s*[–-]?\s*/, "")}</> : tx(e.league)}{e.honours?.map((h) => <span class="honour"><Icon name="trophy" size={14} />{locale === "en" ? h.en : h.cs}</span>)}</td><td>{n(e.gp)}</td><td>{n(e.g)}</td><td>{n(e.a)}</td><td class="hl-strong">{n(e.pts)}</td>
                   <td class="hl-l"><SourceLinks bare urls={[...(e.sources ?? [e.source]), ...(e.honours ?? []).flatMap((h) => h.sources ?? [])]} /></td></tr>
               ))}
             </tbody>
@@ -192,8 +192,8 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
   .honour { display: flex; align-items: center; gap: 4px; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--ink); }
   .honour :global(svg) { color: var(--accent); flex: none; }
   .club { display: inline-flex; align-items: center; gap: var(--space-2); }
-  .club__logo { width: 22px; height: 22px; object-fit: contain; flex: none; }
-  .club__logo--none { display: inline-block; width: 22px; height: 22px; }
+  .club__logo { width: 26px; height: 26px; object-fit: contain; flex: none; }
+  .club__logo--none { display: inline-block; width: 26px; height: 26px; }
   .season-cell { font-family: var(--font-display); font-weight: 700; font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .hl-table tr.season-alt:not(.hl-ours) td { background: color-mix(in srgb, var(--surface-sunken) 70%, transparent); }
   .hl-table tr.season-start td { border-top: 2px solid var(--line-strong, var(--line)); }
