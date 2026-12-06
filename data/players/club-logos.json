@@ -5,6 +5,10 @@
       "file": "anyang-halla.png",
       "source": "https://seeklogo.com/vector-logo/515890/hl-anyang"
     },
+    "Biturbostav": {
+      "file": "biturbostav.jpg",
+      "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&teamId=DDF37790-6965-11F1-901E-A1A35E19FF53"
+    },
     "Česko U20": {
       "file": "czech-flag.svg",
       "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Czech_Republic.svg"
@@ -17,9 +21,21 @@
       "file": "hc-havirov-panthers.png",
       "source": "https://www.eliteprospects.com/team/9551/hc-havi%C5%99ov-panthers/2008-2009"
     },
+    "H.O.V.N.A.": {
+      "file": "hovna.jpg",
+      "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&teamId=5AECE010-3787-11EE-B89B-D72EE44CA9A6"
+    },
     "HC 05 Banská Bystrica": {
       "file": "hc-05-banska-bystrica.png",
       "source": "https://www.eliteprospects.com/team/777/hc-banska-bystrica/2009-2010"
+    },
+    "HC Domynos Praha": {
+      "file": "hc-domynos-praha.png",
+      "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&teamId=8C035C24-5703-4628-9F71-E0B6280196DB"
+    },
+    "HC Ducks Praha": {
+      "file": "hc-ducks-praha.png",
+      "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&teamId=19449BC0-2413-11EF-A273-133473940692"
     },
     "HC Důl Kladno": {
       "file": "hc-dul-kladno.png",
@@ -76,6 +92,10 @@
     "HC Sparta Praha": {
       "file": "hc-sparta-praha.svg",
       "source": "https://commons.wikimedia.org/wiki/File:HC_Sparta_Praha_Logo_1993-2014.svg"
+    },
+    "HC Sršni Praha": {
+      "file": "hc-srsni-praha.png",
+      "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C"
     },
     "HC Stadion Litoměřice": {
       "file": "hc-stadion-litomerice.svg",
@@ -148,6 +168,10 @@
     "PZ Kladno (junioři)": {
       "file": "rytiri-kladno.png",
       "source": "https://en.wikipedia.org/wiki/File:Ryt%C3%AD%C5%99i_Kladno_logo.png"
+    },
+    "Roosters": {
+      "file": "roosters.png",
+      "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&teamId=F09990A1-3234-4A38-BDCE-E3F4EB6ED222"
     },
     "Rytíři Kladno – dorost": {
       "file": "rytiri-kladno.png",
