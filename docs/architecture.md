@@ -1,6 +1,6 @@
 # How the website works
 
-Technical notes for maintainers: data flow, automation, limits, configuration. For a quick start see the [README](../README.md).
+Technical notes for maintainers: data flow, automation, limits, configuration. For a quick start see the [README](../README.md); for building the same kind of site for another club with AI coding agents, see the [agentic playbook](agentic-playbook.md).
 
 ## Automation (GameStats → website)
 

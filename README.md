@@ -52,6 +52,7 @@ The website of **HC Lány**, an amateur ice hockey club from Lány near Rakovní
 - **Data** from the public pages of [GameStats](https://mini.gamestats.cz/i/bnb-cup) (BNB Cup), the club's previous website (`hclany.estranky.cz`), the club archive and public hockey sources for careers outside the club.
 - **Design system** in [`design-system/`](design-system/README.md): brand book, design tokens, components.
 - How the data update, live scores, the two languages and limits work in detail: [`docs/architecture.md`](docs/architecture.md).
+- Building the same kind of website for another club with AI coding agents (guide and prompt kit): [`docs/agentic-playbook.md`](docs/agentic-playbook.md).
 
 ```
 GitHub Actions "Update data" (every 15 min) ── GameStats, Rajče/YouTube (hourly), PHM Cup (daily)
