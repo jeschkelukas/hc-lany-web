@@ -140,13 +140,13 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
       <section aria-labelledby="jinde">
         <h2 class="hl-h2" id="jinde">{P.elsewhere}</h2>
         <div class="hl-table-wrap">
-          <table class="hl-table">
+          <table class="hl-table ext-table">
             <caption class="visually-hidden">{P.elsewhereCaption(person.name)}</caption>
             <thead><tr><th scope="col" class="hl-l">{P.seasonCol}</th><th scope="col" class="hl-l">{P.club}</th><th scope="col" class="hl-l">{P.competition}</th><th scope="col">{t.table.cols.gp![0]}</th><th scope="col">G</th><th scope="col">A</th><th scope="col">{t.table.pts[0]}</th><th scope="col" class="hl-l">{P.source}</th></tr></thead>
             <tbody>
               {externalRows.map(({ r: e, first, cls }) => (
-                <tr class:list={[{ "is-nhl": isNhl(e.league), "has-honour": !!e.honours?.length }, cls]}><td class="hl-l season-cell">{first ? e.season : <span class="visually-hidden">{e.season}</span>}</td><td class="hl-l"><span class="club">{(() => { const logo = clubLogo(e.club); return logo ? <Image src={logo} alt="" width={26} height={26} densities={[1.5, 2, 3]} class="club__logo" /> : <span class="club__logo club__logo--none" aria-hidden="true" />; })()}<span>{e.club}</span></span></td><td class="hl-l">{isNhl(e.league) ? <><span class="nhl-badge">NHL</span>{tx(e.league).replace(/^NHL\s*[–-]?\s*/, "")}</> : tx(e.league)}{lanySeasons.has(e.season) && <span class="also-badge">{P.concurrentBadge}</span>}{e.honours?.map((h) => <span class="honour"><Icon name="trophy" size={14} />{locale === "en" ? h.en : h.cs}</span>)}</td><td>{n(e.gp)}</td><td>{n(e.g)}</td><td>{n(e.a)}</td><td class="hl-strong">{n(e.pts)}</td>
-                  <td class="hl-l"><SourceLinks bare urls={[...(e.sources ?? [e.source]), ...(e.honours ?? []).flatMap((h) => h.sources ?? [])]} /></td></tr>
+                <tr class:list={[{ "is-nhl": isNhl(e.league), "has-honour": !!e.honours?.length }, cls]}><td class="hl-l season-cell">{first ? e.season : <span class="visually-hidden">{e.season}</span>}</td><td class="hl-l club-cell"><span class="club">{(() => { const logo = clubLogo(e.club); return logo ? <Image src={logo} alt="" width={26} height={26} densities={[1.5, 2, 3]} class="club__logo" /> : <span class="club__logo club__logo--none" aria-hidden="true" />; })()}<span>{e.club}</span></span></td><td class="hl-l league-cell">{isNhl(e.league) ? <><span class="nhl-badge">NHL</span>{tx(e.league).replace(/^NHL\s*[–-]?\s*/, "")}</> : tx(e.league)}{lanySeasons.has(e.season) && <span class="also-badge">{P.concurrentBadge}</span>}{e.honours?.map((h) => <span class="honour"><Icon name="trophy" size={14} />{locale === "en" ? h.en : h.cs}</span>)}</td><td class="num" data-label={t.table.cols.gp![0]}>{n(e.gp)}</td><td class="num" data-label="G">{n(e.g)}</td><td class="num" data-label="A">{n(e.a)}</td><td class="num hl-strong" data-label={t.table.pts[0]}>{n(e.pts)}</td>
+                  <td class="hl-l src-cell"><SourceLinks stack urls={[...(e.sources ?? [e.source]), ...(e.honours ?? []).flatMap((h) => h.sources ?? [])]} /></td></tr>
               ))}
             </tbody>
           </table>
@@ -213,6 +213,11 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
   .club { display: inline-flex; align-items: center; gap: var(--space-2); }
   .club__logo { width: 26px; height: 26px; object-fit: contain; flex: none; }
   .club__logo--none { display: inline-block; width: 26px; height: 26px; }
+  /* Long club and competition names wrap and sources stack, so the table fits without sideways scrolling. */
+  .hl-table td.club-cell, .hl-table td.league-cell { white-space: normal; }
+  .hl-table td.club-cell { min-width: 11em; }
+  .hl-table td.league-cell { min-width: 14em; }
+  .hl-table td.src-cell { vertical-align: middle; }
   .season-cell { font-family: var(--font-display); font-weight: 700; font-size: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .hl-table tr.season-alt:not(.hl-ours) td { background: color-mix(in srgb, var(--surface-sunken) 70%, transparent); }
   .hl-table tr.season-start td { border-top: 2px solid var(--line-strong, var(--line)); }
@@ -228,4 +233,22 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
   .also__item:hover b { text-decoration: underline; }
   .also__logo { width: 18px; height: 18px; object-fit: contain; }
   .also-badge { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: var(--radius-pill, 999px); border: 1px solid var(--line-strong, var(--line)); color: var(--ink-muted); font-size: 12px; font-weight: 600; white-space: nowrap; vertical-align: 1px; }
+  /* Phones: each row becomes a card (season, club, competition, stats + sources) instead of a wide table. */
+  @media (max-width: 879px) {
+    .ext-table thead { display: none; }
+    .ext-table, .ext-table tbody { display: block; }
+    .hl-table.ext-table tr { display: grid; grid-template-columns: repeat(4, auto) 1fr; align-items: baseline; column-gap: var(--space-3); padding: var(--space-2) var(--space-3); border-top: 1px solid var(--line); }
+    .hl-table.ext-table tr:first-child { border-top: 0; }
+    .hl-table.ext-table.ext-table tr td { display: block; padding: 0; border: 0; background: none; box-shadow: none; white-space: normal; min-width: 0; text-align: left; position: static; }
+    .hl-table.ext-table td.season-cell { grid-column: 1 / -1; font-size: 14px; color: var(--ink-muted); }
+    .hl-table.ext-table td.club-cell, .hl-table.ext-table td.league-cell { grid-column: 1 / -1; }
+    .hl-table.ext-table td.league-cell { margin: 2px 0 6px 34px; color: var(--ink-muted); font-size: 14px; }
+    .hl-table.ext-table td.league-cell + td.num { margin-left: 34px; }
+    .hl-table.ext-table td.num::before { content: attr(data-label) " "; color: var(--ink-muted); font-size: 12px; font-weight: 600; }
+    .hl-table.ext-table td.src-cell { justify-self: end; text-align: right; font-size: 13px; }
+    .hl-table.ext-table tr.season-start { border-top: 2px solid var(--line-strong, var(--line)); }
+    .hl-table.ext-table tr.season-alt { background: color-mix(in srgb, var(--surface-sunken) 70%, transparent); }
+    .hl-table.ext-table tr.has-honour { background: color-mix(in srgb, var(--accent) 9%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+    .hl-table.ext-table tr.is-nhl { background: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+  }
 </style>
