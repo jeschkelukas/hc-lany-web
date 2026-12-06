@@ -37,8 +37,12 @@ every push to main (code or data) ──Git integration──▶ Cloudflare Page
 Browser on match day ──polls──▶ /api/live (Pages Function, cached 30 s) ──▶ GameStats
 ```
 
-- **Trigger**: the GitHub schedule alone, no external scheduler (such as cron-job.org). GitHub runs
-  schedules best effort (sometimes a few minutes late, rarely skipped); the gate makes every run cheap, so a late or extra run does no harm. A run can
+- **Trigger**: the GitHub schedule (no external scheduler is set up today). GitHub runs schedules
+  best effort (sometimes 5–20 minutes late, rarely skipped); the gate makes every run cheap, so a late
+  or extra run does no harm. If the delays matter, cron-job.org can additionally call
+  `POST /repos/jeschkelukas/hc-lany-web/actions/workflows/update.yml/dispatches` (`{"ref":"main"}`)
+  every 15 minutes with a fine-grained token (this repository only, Actions: write); the token is
+  stored only in cron-job.org. Concurrent runs queue (`concurrency: data`). A run can
   also be started by hand (Actions → "Update data" → Run workflow, inputs `force`, `refresh_games`). A
   `keepalive` job re-enables the workflow, because GitHub disables schedules after 60 days without
   repository activity.

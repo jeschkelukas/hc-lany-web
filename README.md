@@ -45,6 +45,8 @@ The website of **HC Lány**, an amateur ice hockey club from Lány near Rakovní
   - **GameStats**, current season: a quick check of the public schedule, the full update only when something changed (and once a day for late corrections, rosters and player pages);
   - **Rajče and YouTube** feeds: once an hour;
   - **PHM Cup** stats of HC Lány players who also play there: once a day.
+
+  GitHub runs schedules on a best-effort basis: runs can start 5–20 minutes late or, at busy times, be skipped. If that ever gets in the way (for example live scores on a match day), the same workflow can be started on time from outside: a free [cron-job.org](https://cron-job.org) job every 15 minutes sends a `workflow_dispatch` request to the GitHub API (`POST /repos/jeschkelukas/hc-lany-web/actions/workflows/update.yml/dispatches` with `{"ref":"main"}`), authenticated with a fine-grained GitHub token limited to this repository with **Actions: write** only. The token lives only in cron-job.org, never in this repository. Extra runs are harmless: the gate makes them cheap and the workflow queues instead of overlapping.
 - **Data** from the public pages of [GameStats](https://mini.gamestats.cz/i/bnb-cup) (BNB Cup), the club's previous website (`hclany.estranky.cz`), the club archive and public hockey sources for careers outside the club.
 - **Design system** in [`design-system/`](design-system/README.md): brand book, design tokens, components.
 - How the data update, live scores, the two languages and limits work in detail: [`docs/architecture.md`](docs/architecture.md).
