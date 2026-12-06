@@ -1,0 +1,189 @@
+{
+  "_comment": "Club logos for outside-club career rows on player profiles. Keys are club strings exactly as in data/players/external.json; file is relative to src/assets/clubs/; source is the page the logo came from. Era-specific logos (eliteprospects season pages) are used where the club logo differed in the season the player played there. Clubs without a findable logo are omitted.",
+  "logos": {
+    "Anyang Halla": {
+      "file": "anyang-halla.png",
+      "source": "https://www.eliteprospects.com/team/1497/anyang-halla/2005-2006"
+    },
+    "Česko U20": {
+      "file": "czech-flag.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Czech_Republic.svg"
+    },
+    "Hannover Scorpions": {
+      "file": "hannover-scorpions.svg",
+      "source": "https://en.wikipedia.org/wiki/File:Hannover_Scorpions_logo.svg"
+    },
+    "Havířovská hokejová společnost": {
+      "file": "hc-havirov-panthers.png",
+      "source": "https://www.eliteprospects.com/team/9551/hc-havi%C5%99ov-panthers/2008-2009"
+    },
+    "HC 05 Banská Bystrica": {
+      "file": "hc-05-banska-bystrica.png",
+      "source": "https://www.eliteprospects.com/team/777/hc-banska-bystrica/2009-2010"
+    },
+    "HC GEUS OKNA Kladno": {
+      "file": "hc-kladno-geus-okna.png",
+      "source": "https://www.eliteprospects.com/team/646/hc-kladno/2007-2008"
+    },
+    "HC Chrudim": {
+      "file": "hc-chrudim.png",
+      "source": "https://en.wikipedia.org/wiki/File:HC_Chrudim_logo.png"
+    },
+    "HC Kladno – mladší dorost": {
+      "file": "rytiri-kladno.png",
+      "source": "https://en.wikipedia.org/wiki/File:Ryt%C3%AD%C5%99i_Kladno_logo.png"
+    },
+    "HC Kobra Praha": {
+      "file": "hc-kobra-praha.png",
+      "source": "https://www.eliteprospects.com/team/2538/hc-kobra-praha/2014-2015"
+    },
+    "HC Meran/Merano": {
+      "file": "hc-merano.png",
+      "source": "https://en.wikipedia.org/wiki/File:HC_Merano_logo.png"
+    },
+    "HC Most": {
+      "file": "hc-most.png",
+      "source": "https://en.wikipedia.org/wiki/File:HC_Most_logo.png"
+    },
+    "HC Rabat Kladno": {
+      "file": "hc-kladno-rabat.png",
+      "source": "https://www.eliteprospects.com/team/646/hc-kladno/2004-2005"
+    },
+    "HC Rakovník B": {
+      "file": "hc-rakovnik.png",
+      "source": "https://www.eliteprospects.com/team/26116/hc-rakovnik-b/2021-2022"
+    },
+    "HC Roudnice nad Labem": {
+      "file": "hc-roudnice-nad-labem.png",
+      "source": "https://www.eliteprospects.com/team/3812/hc-roudnice-nad-labem/2008-2009"
+    },
+    "HC Řisuty": {
+      "file": "hc-risuty.png",
+      "source": "https://www.eliteprospects.com/team/2146/hc-%C5%98isuty/2005-2006"
+    },
+    "HC Slovan Ústečtí Lvi": {
+      "file": "hc-slovan-usti.svg",
+      "source": "https://en.wikipedia.org/wiki/File:HC_Slovan_%C3%9Ast%C3%AD_nad_Labem_logo.svg"
+    },
+    "HC Slovan Ústí nad Labem – junioři": {
+      "file": "hc-slovan-usti.svg",
+      "source": "https://en.wikipedia.org/wiki/File:HC_Slovan_%C3%9Ast%C3%AD_nad_Labem_logo.svg"
+    },
+    "HC Sparta Praha": {
+      "file": "hc-sparta-praha.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:HC_Sparta_Praha_Logo_1993-2014.svg"
+    },
+    "HC Stadion Litoměřice": {
+      "file": "hc-stadion-litomerice.svg",
+      "source": "https://en.wikipedia.org/wiki/File:HC_Stadion_Litom%C4%9B%C5%99ice_logo.svg"
+    },
+    "HC Vagnerplast Kladno": {
+      "file": "hc-kladno-vagnerplast.png",
+      "source": "https://www.eliteprospects.com/team/646/hc-kladno/2002-2003"
+    },
+    "HC VČE Hradec Králové": {
+      "file": "hc-vces-hradec-kralove.png",
+      "source": "https://www.eliteprospects.com/team/15659/hc-hradec-kralove/2004-2005"
+    },
+    "HC Zlonice": {
+      "file": "hc-zlonice.png",
+      "source": "https://www.eliteprospects.com/team/12665/hc-zlonice/2020-2021"
+    },
+    "HK Kralupy nad Vltavou – junioři": {
+      "file": "hk-kralupy-nad-vltavou.png",
+      "source": "https://www.eliteprospects.com/team/12564/hk-kralupy-nad-vltavou-u20/2006-2007"
+    },
+    "HK Lev Slaný": {
+      "file": "hk-lev-slany.png",
+      "source": "https://www.eliteprospects.com/team/6643/hk-lev-slany/2011-2012"
+    },
+    "HK Lev Slaný – junioři": {
+      "file": "hk-lev-slany-junior.png",
+      "source": "https://www.eliteprospects.com/team/18124/hk-lev-slany-u20/2007-2008"
+    },
+    "HKM Zvolen": {
+      "file": "hkm-zvolen.png",
+      "source": "https://www.eliteprospects.com/team/172/hkm-zvolen/2009-2010"
+    },
+    "HPK Hämeenlinna": {
+      "file": "hpk.png",
+      "source": "https://www.eliteprospects.com/team/610/hpk/2001-2002"
+    },
+    "IHC Písek": {
+      "file": "ihc-pisek.png",
+      "source": "https://en.wikipedia.org/wiki/File:IHC_Pisek_logo.png"
+    },
+    "Kärpät Oulu": {
+      "file": "karpat.svg",
+      "source": "https://en.wikipedia.org/wiki/File:K%C3%A4rp%C3%A4t_logo.svg"
+    },
+    "Kassel Huskies": {
+      "file": "kassel-huskies.svg",
+      "source": "https://en.wikipedia.org/wiki/File:Kassel_Huskies_Logo_2007.svg"
+    },
+    "Long Beach Ice Dogs": {
+      "file": "long-beach-ice-dogs.png",
+      "source": "https://en.wikipedia.org/wiki/File:LongBeachIceDogs.png"
+    },
+    "Lukko Rauma": {
+      "file": "lukko.png",
+      "source": "https://www.eliteprospects.com/team/45/lukko/1999-2000"
+    },
+    "PZ Kladno – dorost": {
+      "file": "pz-kladno.png",
+      "source": "https://www.eliteprospects.com/team/12361/pz-kladno-u20/2000-2001"
+    },
+    "PZ Kladno – junioři": {
+      "file": "pz-kladno.png",
+      "source": "https://www.eliteprospects.com/team/12361/pz-kladno-u20/2007-2008"
+    },
+    "PZ Kladno – mladší dorost": {
+      "file": "pz-kladno.png",
+      "source": "https://www.eliteprospects.com/team/9537/pz-kladno-u16/2009-2010"
+    },
+    "PZ Kladno (junioři)": {
+      "file": "pz-kladno.png",
+      "source": "https://www.eliteprospects.com/team/12361/pz-kladno-u20/2000-2001"
+    },
+    "Rytíři Kladno – dorost": {
+      "file": "rytiri-kladno.png",
+      "source": "https://en.wikipedia.org/wiki/File:Ryt%C3%AD%C5%99i_Kladno_logo.png"
+    },
+    "Rytíři Kladno – junioři": {
+      "file": "rytiri-kladno.png",
+      "source": "https://en.wikipedia.org/wiki/File:Ryt%C3%AD%C5%99i_Kladno_logo.png"
+    },
+    "SK Kadaň": {
+      "file": "sk-kadan.png",
+      "source": "https://www.eliteprospects.com/team/1418/sk-kada%C5%88/2001-2002"
+    },
+    "SK Žilina": {
+      "file": "sk-zilina.png",
+      "source": "https://www.eliteprospects.com/team/17949/sk-zilina/2020-2021"
+    },
+    "SK Žižkov Praha": {
+      "file": "sk-zizkov-praha.png",
+      "source": "https://www.eliteprospects.com/team/11584/sk-zizkov-praha/2022-2023"
+    },
+    "St. John's Maple Leafs": {
+      "file": "st-johns-maple-leafs.svg",
+      "source": "https://en.wikipedia.org/wiki/File:St._John%27s_Maple_Leafs.svg"
+    },
+    "Stavanger Oilers": {
+      "file": "stavanger-oilers.svg",
+      "source": "https://en.wikipedia.org/wiki/File:Stavanger_Oilers_logo.svg"
+    },
+    "Sudbury Wolves": {
+      "file": "sudbury-wolves.png",
+      "source": "https://www.eliteprospects.com/team/551/sudbury-wolves/1993-1994"
+    },
+    "Toronto Maple Leafs": {
+      "file": "toronto-maple-leafs.png",
+      "source": "https://www.eliteprospects.com/team/76/toronto-maple-leafs/1995-1996"
+    },
+    "UHK Lev Slaný": {
+      "file": "uhk-lev-slany.png",
+      "source": "https://www.eliteprospects.com/team/1393/hk-slany/2004-2005"
+    }
+  }
+}
