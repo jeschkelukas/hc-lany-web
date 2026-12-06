@@ -516,7 +516,8 @@
           "note": "Z prezentace „Vyhodnocení sezóny“ HC Lány A. Prezentace se kvůli osobním údajům nezveřejňuje. Stejná tabulka skupiny A je na vysledky.lidovky.cz (archiv web.archive.org) a eliteprospects.com.",
           "sources": [
             "https://www.eliteprospects.com/league/czechia5/standings/2011-2012",
-            "https://web.archive.org/web/20201031082014/https://vysledky.lidovky.cz/soutez.php?id_soutez=4680"
+            "https://web.archive.org/web/20201031082014/https://vysledky.lidovky.cz/soutez.php?id_soutez=4680",
+            "archiv-klubu"
           ]
         },
         {
@@ -567,7 +568,10 @@
           "l": 8,
           "gf": 41,
           "ga": 74,
-          "pts": 7
+          "pts": 7,
+          "sources": [
+            "archiv-klubu"
+          ]
         },
         {
           "stage": "play-off",
@@ -659,7 +663,8 @@
           "pts": 20,
           "source": "https://hclany.estranky.cz/file/53/hc-lany----b---prezentace.pps",
           "sources": [
-            "https://web.archive.org/web/20110615093316/http://www.amhl.info:80/amhl.php?idsezony=10"
+            "https://web.archive.org/web/20110615093316/http://www.amhl.info:80/amhl.php?idsezony=10",
+            "archiv-klubu"
           ],
           "note": "Z prezentace „Vyhodnocení sezóny“ HC Lány B (snímek Konečné umístění v základní části AMHL). Prezentace se kvůli osobním údajům nezveřejňuje. Potvrzuje to tabulka AMHL 2010 na webu soutěže amhl.info (archiv web.archive.org z 15. 6. 2011): Lány B 5. z 8, 21 z., 8-4-9, 65:64, 20 b.; do play-off (Strix Chomutov, Středokluky, Super-Bazar, B.Angels/Č.Jestřábi) nepostoupilo, takže 5. místo je konečné."
         }
@@ -761,6 +766,37 @@
             "https://web.archive.org/web/20080418030357/http://www.amhl.info:80/amhl.php?idsezony=7"
           ],
           "note": "Konečná tabulka AMHL 2007 (sezóna 2006/07) na webu soutěže amhl.info (archiv web.archive.org): Lány B 3. ze 6 (první sezóna Lán v AMHL – v archivovaných tabulkách AMHL 2001/02–2005/06 Lány nejsou). Strom play-off stránka sezóny nemá. Bilance Lán souhlasí s rozpisem na starém webu i s jeho tabulkou."
+        }
+      ]
+    },
+    {
+      "seasonId": "2005-06",
+      "competitionId": "a",
+      "competition": "Okresní přebor mužů",
+      "stages": [
+        {
+          "stage": "základní část",
+          "place": 2,
+          "teams": 6,
+          "gp": 10,
+          "w": 7,
+          "d": 1,
+          "l": 2,
+          "gf": 53,
+          "ga": 33,
+          "pts": 15,
+          "sources": [
+            "archiv-klubu"
+          ]
+        },
+        {
+          "stage": "konečné pořadí po play-off",
+          "place": 4,
+          "teams": 6,
+          "sources": [
+            "archiv-klubu"
+          ],
+          "note": "Ve čtvrtfinále play-off prohra s 5H Kralupy 4:6. Finálovou skupinu vyhrály 5H Kralupy před HC Důl a V&M Ford; konečné pořadí podle archivu klubu (zpracoval L. Slapnička, březen 2006)."
         }
       ]
     }

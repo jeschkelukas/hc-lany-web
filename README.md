@@ -105,6 +105,7 @@ public/               files served as they are (documents, redirects of old URLs
 - **Club data**: `data/club/*.json`, documents in `public/dokumenty/`.
 - **Hide an album or video** that appeared automatically: add its URL (or YouTube id) to `data/manual/media-hidden.json`.
 - **Corrections of past tables**: `data/manual/table-fixes.json` and `data/manual/league-tables.json` (with sources).
+- **Club archive (chairman)**: `data/manual/club-archive.json` holds seasons the old website never had (2004/05, 2005/06) and patches of migrated seasons (game fixes, rosters, goalie stats, team staff, birth years only), applied by `src/lib/season-files.ts` on top of `data/seasons/` so a re-migration keeps them; its photos are in `data/gallery/club-archive.json`. The source is not public and is cited as text (`"archiv-klubu"` → "archiv klubu (předseda)"), never as a link.
 - **Player identities**: `data/players/identities.json` (`merge` / `separate`); careers in other clubs: `data/players/external.json` (hockey data with a public source only).
 
 `npm run build` must pass after every change.

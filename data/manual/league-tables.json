@@ -1,5 +1,5 @@
 {
-  "_comment": "Final tables and earlier stages (base season, play-off, nadstavba) by competition, read by src/lib/archive.ts. One entry per stage in order, the last is the final one; shown only when the competition in data/seasons/<id>.json has no `standings` of its own, but kept here for every table found so that re-running the migration (scripts/migrate/seasons.mjs rewrites data/seasons) does not lose them. Sources: LeagueRepublic (https://bnbcup.leaguerepublic.com, December 2026; its only season '2024/2025' (seasonID 987213408) holds two seasons: groups 'I. Liga' belong to 2024/25, groups '… 25/26' to 2025/26; adjusted = the site marks the row '* Úprava provedena'), amhl.estranky.cz, amhl.info via web.archive.org, vysledky.lidovky.cz / vysledky.com and eliteprospects.com (see `source`, `sources`, `note` of each table and notes/migration-report.md).",
+  "_comment": "Final tables and earlier stages (base season, play-off, nadstavba) by competition, read by src/lib/archive.ts. One entry per stage in order, the last is the final one; shown only when the competition in data/seasons/<id>.json has no `standings` of its own, but kept here for every table found so that re-running the migration (scripts/migrate/seasons.mjs rewrites data/seasons) does not lose them. Sources: LeagueRepublic (https://bnbcup.leaguerepublic.com, December 2026; its only season '2024/2025' (seasonID 987213408) holds two seasons: groups 'I. Liga' belong to 2024/25, groups '… 25/26' to 2025/26; adjusted = the site marks the row '* Úprava provedena'), amhl.estranky.cz, amhl.info via web.archive.org, vysledky.lidovky.cz / vysledky.com and eliteprospects.com (see `source`, `sources`, `note` of each table and notes/migration-report.md). Tables with `source: \"archiv-klubu\"` come from the club archive kept by the chairman (not public, shown as text without a link; see data/manual/club-archive.json).",
   "tables": [
     {
       "seasonId": "2024-25",
@@ -610,7 +610,105 @@
     {
       "seasonId": "2009-10",
       "competitionId": "b",
-      "stage": null,
+      "stage": "základní část",
+      "title": "AMHL Slaný 2009/10",
+      "source": "archiv-klubu",
+      "note": "Konečné umístění v základní části AMHL podle prezentace sezóny HC Lány B (archiv klubu).",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Strix Chomutov",
+          "gp": 21,
+          "w": 15,
+          "d": 3,
+          "l": 3,
+          "gf": 98,
+          "ga": 51,
+          "pts": 33
+        },
+        {
+          "rank": 2,
+          "team": "HC Středokluky",
+          "gp": 21,
+          "w": 12,
+          "d": 0,
+          "l": 9,
+          "gf": 93,
+          "ga": 61,
+          "pts": 24
+        },
+        {
+          "rank": 3,
+          "team": "HC Super-Bazar",
+          "gp": 21,
+          "w": 10,
+          "d": 4,
+          "l": 7,
+          "gf": 73,
+          "ga": 63,
+          "pts": 24
+        },
+        {
+          "rank": 4,
+          "team": "HC B.Angels/Č.Jestřábi",
+          "gp": 21,
+          "w": 10,
+          "d": 3,
+          "l": 8,
+          "gf": 86,
+          "ga": 72,
+          "pts": 23
+        },
+        {
+          "rank": 5,
+          "team": "HC Lány B",
+          "gp": 21,
+          "w": 8,
+          "d": 4,
+          "l": 9,
+          "gf": 65,
+          "ga": 64,
+          "pts": 20
+        },
+        {
+          "rank": 6,
+          "team": "HC SKI-Čnes",
+          "gp": 21,
+          "w": 8,
+          "d": 4,
+          "l": 9,
+          "gf": 63,
+          "ga": 96,
+          "pts": 20
+        },
+        {
+          "rank": 7,
+          "team": "HC Nové Strašecí",
+          "gp": 21,
+          "w": 6,
+          "d": 2,
+          "l": 13,
+          "gf": 76,
+          "ga": 96,
+          "pts": 14
+        },
+        {
+          "rank": 8,
+          "team": "HC Triss Kladno",
+          "gp": 21,
+          "w": 5,
+          "d": 0,
+          "l": 16,
+          "gf": 64,
+          "ga": 115,
+          "pts": 10
+        }
+      ]
+    },
+    {
+      "seasonId": "2009-10",
+      "competitionId": "b",
+      "stage": "po play-off (amhl.info)",
       "title": "AMHL Slaný 2009/10",
       "source": "https://web.archive.org/web/20110615093316/http://www.amhl.info:80/amhl.php?idsezony=10",
       "note": "Tabulka AMHL Slaný 2010 z webu soutěže amhl.info (archiv web.archive.org z 15. 6. 2011: https://web.archive.org/web/20110615093316/http://www.amhl.info:80/amhl.php?idsezony=10). U týmů z play-off (první čtyřka) jsou zřejmě započteny i zápasy play-off; řádky Super-Bazaru a B.Angels jsou ve zdroji nesoučtové.",
@@ -2271,6 +2369,720 @@
           "gf": 22,
           "ga": 58,
           "pts": 0
+        }
+      ]
+    },
+    {
+      "seasonId": "2004-05",
+      "competitionId": "a",
+      "stage": "1. polovina",
+      "title": "Okresní přebor mužů 2004/05",
+      "source": "archiv-klubu",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Ford V & M",
+          "gp": 6,
+          "w": 5,
+          "d": 0,
+          "l": 1,
+          "gf": 29,
+          "ga": 19,
+          "pts": 10
+        },
+        {
+          "rank": 2,
+          "team": "HC Lány",
+          "gp": 6,
+          "w": 3,
+          "d": 2,
+          "l": 1,
+          "gf": 23,
+          "ga": 16,
+          "pts": 8
+        },
+        {
+          "rank": 3,
+          "team": "HC Důl",
+          "gp": 6,
+          "w": 3,
+          "d": 1,
+          "l": 2,
+          "gf": 29,
+          "ga": 26,
+          "pts": 7
+        },
+        {
+          "rank": 4,
+          "team": "5H Kralupy",
+          "gp": 6,
+          "w": 2,
+          "d": 1,
+          "l": 3,
+          "gf": 17,
+          "ga": 26,
+          "pts": 5
+        },
+        {
+          "rank": 5,
+          "team": "CNES Braškov",
+          "gp": 6,
+          "w": 1,
+          "d": 2,
+          "l": 3,
+          "gf": 29,
+          "ga": 27,
+          "pts": 4
+        },
+        {
+          "rank": 6,
+          "team": "HC 1988 „B“",
+          "gp": 6,
+          "w": 2,
+          "d": 0,
+          "l": 4,
+          "gf": 31,
+          "ga": 30,
+          "pts": 4
+        },
+        {
+          "rank": 7,
+          "team": "Velc Žilina",
+          "gp": 6,
+          "w": 1,
+          "d": 2,
+          "l": 3,
+          "gf": 19,
+          "ga": 33,
+          "pts": 4
+        }
+      ]
+    },
+    {
+      "seasonId": "2004-05",
+      "competitionId": "a",
+      "stage": "2. polovina",
+      "title": "Okresní přebor mužů 2004/05",
+      "source": "archiv-klubu",
+      "note": "HC 1988 „B“ ve druhé polovině odstoupil ze soutěže.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Lány",
+          "gp": 5,
+          "w": 3,
+          "d": 2,
+          "l": 0,
+          "gf": 24,
+          "ga": 13,
+          "pts": 8
+        },
+        {
+          "rank": 2,
+          "team": "HC Ford V & M",
+          "gp": 5,
+          "w": 3,
+          "d": 0,
+          "l": 2,
+          "gf": 25,
+          "ga": 21,
+          "pts": 6
+        },
+        {
+          "rank": 3,
+          "team": "5H Kralupy",
+          "gp": 5,
+          "w": 3,
+          "d": 0,
+          "l": 2,
+          "gf": 23,
+          "ga": 24,
+          "pts": 6
+        },
+        {
+          "rank": 4,
+          "team": "HC Důl",
+          "gp": 5,
+          "w": 2,
+          "d": 1,
+          "l": 2,
+          "gf": 27,
+          "ga": 26,
+          "pts": 5
+        },
+        {
+          "rank": 5,
+          "team": "CNES Braškov",
+          "gp": 5,
+          "w": 1,
+          "d": 1,
+          "l": 3,
+          "gf": 18,
+          "ga": 25,
+          "pts": 3
+        },
+        {
+          "rank": 6,
+          "team": "Velc Žilina",
+          "gp": 5,
+          "w": 0,
+          "d": 2,
+          "l": 3,
+          "gf": 17,
+          "ga": 25,
+          "pts": 2
+        },
+        {
+          "rank": 7,
+          "team": "HC 1988 „B“",
+          "gp": 0,
+          "w": 0,
+          "d": 0,
+          "l": 0,
+          "gf": 0,
+          "ga": 0,
+          "pts": 0
+        }
+      ]
+    },
+    {
+      "seasonId": "2004-05",
+      "competitionId": "a",
+      "stage": "konečná tabulka",
+      "title": "Okresní přebor mužů 2004/05",
+      "source": "archiv-klubu",
+      "note": "Konečná tabulka podle archivu klubu. HC Lány a HC Ford V & M mají shodně 16 bodů, Lány jsou první s lepším skóre. Zápis zpracoval L. Slapnička.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Lány",
+          "gp": 11,
+          "w": 6,
+          "d": 4,
+          "l": 1,
+          "gf": 47,
+          "ga": 29,
+          "pts": 16
+        },
+        {
+          "rank": 2,
+          "team": "HC Ford V & M",
+          "gp": 11,
+          "w": 8,
+          "d": 0,
+          "l": 3,
+          "gf": 54,
+          "ga": 40,
+          "pts": 16
+        },
+        {
+          "rank": 3,
+          "team": "HC Důl",
+          "gp": 11,
+          "w": 5,
+          "d": 2,
+          "l": 4,
+          "gf": 56,
+          "ga": 52,
+          "pts": 12
+        },
+        {
+          "rank": 4,
+          "team": "5H Kralupy",
+          "gp": 11,
+          "w": 5,
+          "d": 1,
+          "l": 5,
+          "gf": 40,
+          "ga": 50,
+          "pts": 11
+        },
+        {
+          "rank": 5,
+          "team": "CNES Braškov",
+          "gp": 11,
+          "w": 2,
+          "d": 3,
+          "l": 6,
+          "gf": 47,
+          "ga": 52,
+          "pts": 7
+        },
+        {
+          "rank": 6,
+          "team": "Velc Žilina",
+          "gp": 11,
+          "w": 1,
+          "d": 4,
+          "l": 6,
+          "gf": 36,
+          "ga": 58,
+          "pts": 6
+        },
+        {
+          "rank": 7,
+          "team": "HC 1988 „B“",
+          "gp": 6,
+          "w": 2,
+          "d": 0,
+          "l": 4,
+          "gf": 31,
+          "ga": 30,
+          "pts": 4
+        }
+      ]
+    },
+    {
+      "seasonId": "2005-06",
+      "competitionId": "a",
+      "stage": "1. polovina",
+      "title": "Okresní přebor mužů 2005/06",
+      "source": "archiv-klubu",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Důl",
+          "gp": 5,
+          "w": 4,
+          "d": 0,
+          "l": 1,
+          "gf": 30,
+          "ga": 15,
+          "pts": 8
+        },
+        {
+          "rank": 2,
+          "team": "HC Lány",
+          "gp": 5,
+          "w": 3,
+          "d": 1,
+          "l": 1,
+          "gf": 27,
+          "ga": 19,
+          "pts": 7
+        },
+        {
+          "rank": 3,
+          "team": "Velc Žilina",
+          "gp": 5,
+          "w": 3,
+          "d": 0,
+          "l": 2,
+          "gf": 22,
+          "ga": 21,
+          "pts": 6
+        },
+        {
+          "rank": 4,
+          "team": "5H Kralupy",
+          "gp": 5,
+          "w": 2,
+          "d": 1,
+          "l": 2,
+          "gf": 29,
+          "ga": 24,
+          "pts": 5
+        },
+        {
+          "rank": 5,
+          "team": "HC Ford V & M",
+          "gp": 5,
+          "w": 1,
+          "d": 0,
+          "l": 4,
+          "gf": 21,
+          "ga": 30,
+          "pts": 2
+        },
+        {
+          "rank": 6,
+          "team": "CNES Braškov",
+          "gp": 5,
+          "w": 1,
+          "d": 0,
+          "l": 4,
+          "gf": 16,
+          "ga": 36,
+          "pts": 2
+        }
+      ]
+    },
+    {
+      "seasonId": "2005-06",
+      "competitionId": "a",
+      "stage": "2. polovina",
+      "title": "Okresní přebor mužů 2005/06",
+      "source": "archiv-klubu",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Důl",
+          "gp": 5,
+          "w": 5,
+          "d": 0,
+          "l": 0,
+          "gf": 48,
+          "ga": 16,
+          "pts": 10
+        },
+        {
+          "rank": 2,
+          "team": "HC Lány",
+          "gp": 5,
+          "w": 4,
+          "d": 0,
+          "l": 1,
+          "gf": 26,
+          "ga": 14,
+          "pts": 8
+        },
+        {
+          "rank": 3,
+          "team": "HC Ford V & M",
+          "gp": 5,
+          "w": 3,
+          "d": 0,
+          "l": 2,
+          "gf": 32,
+          "ga": 28,
+          "pts": 6
+        },
+        {
+          "rank": 4,
+          "team": "Velc Žilina",
+          "gp": 5,
+          "w": 2,
+          "d": 0,
+          "l": 3,
+          "gf": 17,
+          "ga": 25,
+          "pts": 4
+        },
+        {
+          "rank": 5,
+          "team": "5H Kralupy",
+          "gp": 5,
+          "w": 1,
+          "d": 0,
+          "l": 4,
+          "gf": 18,
+          "ga": 29,
+          "pts": 2
+        },
+        {
+          "rank": 6,
+          "team": "CNES Braškov",
+          "gp": 5,
+          "w": 0,
+          "d": 0,
+          "l": 5,
+          "gf": 12,
+          "ga": 41,
+          "pts": 0
+        }
+      ]
+    },
+    {
+      "seasonId": "2005-06",
+      "competitionId": "a",
+      "stage": "základní část",
+      "title": "Okresní přebor mužů 2005/06",
+      "source": "archiv-klubu",
+      "note": "Konečná tabulka po základní části. Pak play-off: Lány vypadly ve čtvrtfinále s 5H Kralupy (4:6), konečné pořadí viz níže.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Důl",
+          "gp": 10,
+          "w": 9,
+          "d": 0,
+          "l": 1,
+          "gf": 78,
+          "ga": 31,
+          "pts": 18
+        },
+        {
+          "rank": 2,
+          "team": "HC Lány",
+          "gp": 10,
+          "w": 7,
+          "d": 1,
+          "l": 2,
+          "gf": 53,
+          "ga": 33,
+          "pts": 15
+        },
+        {
+          "rank": 3,
+          "team": "Velc Žilina",
+          "gp": 10,
+          "w": 5,
+          "d": 0,
+          "l": 5,
+          "gf": 39,
+          "ga": 46,
+          "pts": 10
+        },
+        {
+          "rank": 4,
+          "team": "HC Ford V & M",
+          "gp": 10,
+          "w": 4,
+          "d": 0,
+          "l": 6,
+          "gf": 53,
+          "ga": 58,
+          "pts": 8
+        },
+        {
+          "rank": 5,
+          "team": "5H Kralupy",
+          "gp": 10,
+          "w": 3,
+          "d": 1,
+          "l": 6,
+          "gf": 47,
+          "ga": 53,
+          "pts": 7
+        },
+        {
+          "rank": 6,
+          "team": "CNES Braškov",
+          "gp": 10,
+          "w": 1,
+          "d": 0,
+          "l": 9,
+          "gf": 28,
+          "ga": 77,
+          "pts": 2
+        }
+      ]
+    },
+    {
+      "seasonId": "2005-06",
+      "competitionId": "b",
+      "stage": null,
+      "title": "Okresní přebor Rakovník 2005/06",
+      "source": "archiv-klubu",
+      "note": "Konečná tabulka soutěže podle archivu klubu.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Lány B",
+          "gp": 6,
+          "w": 4,
+          "d": 2,
+          "l": 0,
+          "gf": 49,
+          "ga": 26,
+          "pts": 10
+        },
+        {
+          "rank": 2,
+          "team": "So. Hořesedly",
+          "gp": 6,
+          "w": 4,
+          "d": 1,
+          "l": 1,
+          "gf": 50,
+          "ga": 27,
+          "pts": 9
+        },
+        {
+          "rank": 3,
+          "team": "TJ Kněževes",
+          "gp": 6,
+          "w": 2,
+          "d": 1,
+          "l": 3,
+          "gf": 31,
+          "ga": 26,
+          "pts": 5
+        },
+        {
+          "rank": 4,
+          "team": "1.LHC Kralovice B",
+          "gp": 6,
+          "w": 0,
+          "d": 0,
+          "l": 6,
+          "gf": 15,
+          "ga": 66,
+          "pts": 0
+        }
+      ]
+    },
+    {
+      "seasonId": "2011-12",
+      "competitionId": "a",
+      "stage": "základní část, skupina A",
+      "title": "Meziokresní přebor mužů 2011/12",
+      "source": "archiv-klubu",
+      "note": "Tabulka skupiny A po základní části podle prezentace sezóny HC Lány A (archiv klubu); stejná je na vysledky.lidovky.cz a eliteprospects.com. Pozor: bilance Lán (6-1-5, 62:47) odpovídá výhře 11:1 nad Žilinou, rozpis klubu ale uvádí 1:11 (prohru), a s ní počítá i tabulka finálové skupiny.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "SK Velc Žilina",
+          "gp": 12,
+          "w": 10,
+          "d": 0,
+          "l": 2,
+          "gf": 105,
+          "ga": 31,
+          "pts": 20
+        },
+        {
+          "rank": 2,
+          "team": "SK Černošice J",
+          "gp": 12,
+          "w": 9,
+          "d": 1,
+          "l": 2,
+          "gf": 106,
+          "ga": 45,
+          "pts": 19
+        },
+        {
+          "rank": 3,
+          "team": "HC Důl Kladno",
+          "gp": 12,
+          "w": 8,
+          "d": 0,
+          "l": 4,
+          "gf": 79,
+          "ga": 43,
+          "pts": 16
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány",
+          "gp": 12,
+          "w": 6,
+          "d": 1,
+          "l": 5,
+          "gf": 62,
+          "ga": 47,
+          "pts": 13
+        },
+        {
+          "rank": 5,
+          "team": "TJ Sokol Solopisky",
+          "gp": 12,
+          "w": 6,
+          "d": 0,
+          "l": 6,
+          "gf": 73,
+          "ga": 50,
+          "pts": 12
+        },
+        {
+          "rank": 6,
+          "team": "HC Dobřichovice",
+          "gp": 12,
+          "w": 1,
+          "d": 0,
+          "l": 11,
+          "gf": 33,
+          "ga": 135,
+          "pts": 2
+        },
+        {
+          "rank": 7,
+          "team": "TJ Sokol Mníšek pod Brdy",
+          "gp": 12,
+          "w": 1,
+          "d": 0,
+          "l": 11,
+          "gf": 35,
+          "ga": 142,
+          "pts": 2
+        }
+      ]
+    },
+    {
+      "seasonId": "2011-12",
+      "competitionId": "b",
+      "stage": "základní část",
+      "title": "AMHL Slaný 2011/12",
+      "source": "archiv-klubu",
+      "note": "Tabulka AMHL Slaný po základní části podle prezentace sezóny HC Lány B (archiv klubu); web soutěže ji v archivu nemá. Do play-off postoupili všichni.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Strix Chomutov",
+          "gp": 12,
+          "w": 9,
+          "d": 0,
+          "l": 3,
+          "gf": 74,
+          "ga": 39,
+          "pts": 18
+        },
+        {
+          "rank": 2,
+          "team": "HC ATRAPS Kladno",
+          "gp": 12,
+          "w": 8,
+          "d": 2,
+          "l": 2,
+          "gf": 63,
+          "ga": 45,
+          "pts": 18
+        },
+        {
+          "rank": 3,
+          "team": "HC SKI-ČNES",
+          "gp": 12,
+          "w": 7,
+          "d": 0,
+          "l": 5,
+          "gf": 50,
+          "ga": 41,
+          "pts": 14
+        },
+        {
+          "rank": 4,
+          "team": "HC Blue-Středokluky",
+          "gp": 12,
+          "w": 4,
+          "d": 3,
+          "l": 5,
+          "gf": 45,
+          "ga": 45,
+          "pts": 11
+        },
+        {
+          "rank": 5,
+          "team": "HC SUPER-BAZAR",
+          "gp": 12,
+          "w": 3,
+          "d": 2,
+          "l": 7,
+          "gf": 37,
+          "ga": 49,
+          "pts": 8
+        },
+        {
+          "rank": 6,
+          "team": "HC Nové Strašecí",
+          "gp": 12,
+          "w": 3,
+          "d": 2,
+          "l": 7,
+          "gf": 42,
+          "ga": 59,
+          "pts": 8
+        },
+        {
+          "rank": 7,
+          "team": "HC Lány B",
+          "gp": 12,
+          "w": 3,
+          "d": 1,
+          "l": 8,
+          "gf": 41,
+          "ga": 74,
+          "pts": 7
         }
       ]
     }

@@ -8,12 +8,10 @@ import { buildIdentities, fold } from "./identity.mjs";
 import { flipName, seasonLabel } from "./format";
 import type { ArchiveSeason } from "./schema";
 
+import { clubBornOf, seasonFiles } from "./season-files";
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
-const files = import.meta.glob<{ default: unknown }>("../../data/seasons/*.json", { eager: true });
-const seasonsRaw = Object.entries(files)
-  .filter(([p]) => /\/\d{4}-\d{2}\.json$/.test(p))
-  .map(([, m]) => m.default as ArchiveSeason)
-  .sort((a, b) => a.id.localeCompare(b.id));
+const seasonsRaw: ArchiveSeason[] = seasonFiles;
 const externalFiles = import.meta.glob<{ default: unknown }>("../../data/players/external.json", { eager: true });
 const external = (Object.values(externalFiles)[0]?.default ?? {}) as Record<string, { name: string; born?: number; hand?: "L" | "R"; handType?: "shoots" | "catches"; entries: ExternalRow[]; sources: string[] }>;
 
@@ -37,7 +35,7 @@ export interface Person extends PersonRef {
   externalSources: string[];
   positions: string[];
   numbers: string[];
-  /** Birth year only (from public player pages; never the full date). */
+  /** Birth year only (public player pages, else the club's rosters; never the full date). */
   born: number | null;
   /** Stick hand (goalies: catching hand), from player pages or the old rosters. */
   hand: "L" | "R" | null;
@@ -97,7 +95,7 @@ export const people: Person[] = identities.map((p) => {
   return {
     slug: p.slug, name: p.name, aliases: p.aliases, gsName: gs?.name ?? null, career,
     external: ext?.entries ?? [], externalSources: ext?.sources ?? [], positions: [...positions], numbers: [...numbers],
-    born: ext?.born ?? null,
+    born: ext?.born ?? p.aliases.map(clubBornOf).find((y) => y != null) ?? null,
     hand: ext?.hand ?? archiveHand(sticks),
     handType: ext?.handType ?? (ext?.hand || archiveHand(sticks) ? (positions.has("Brankář") || [...positions].some((x) => /gólman|golman/i.test(x)) ? "catches" : "shoots") : null),
   };

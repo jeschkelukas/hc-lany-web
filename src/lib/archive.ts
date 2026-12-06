@@ -1,5 +1,5 @@
-// Seasons from 2006/07 to today in one shape: archived seasons migrated from the old website
-// (data/seasons/<id>.json) plus the current season from GameStats. Club match reports (news
+// Seasons from 2004/05 to today in one shape: archived seasons migrated from the old website
+// (data/seasons/<id>.json, with the club archive applied: src/lib/season-files.ts) plus the current season from GameStats. Club match reports (news
 // articles with a parsed `report`) are linked to their games here, both archived and current;
 // a report whose game is not in any schedule (seasons the old site has no page for) becomes a
 // game of its own, so its result and scorers are not lost.
@@ -8,14 +8,15 @@ import { currentMatches, currentPlayers, currentStandings, CURRENT_SEASON_ID, CU
 import { currentGoalies, currentScoring, rankRows, type GoalieRow, type ScoringRow } from "./stats";
 import { TEAM, seasonLabel, seasonOfDate, slugify } from "./format";
 import { orient, resultOf, type MatchView, type Score, type Side } from "./model";
-import type { ArchiveCompetition, ArchiveMatch, ArchiveSeason, ArchiveStanding, ArchiveTraining, RawTable, SeasonIndexEntry } from "./schema";
+import type { ArchiveCompetition, ArchiveMatch, ArchiveSeason, ArchiveStanding, ArchiveTraining, RawTable, SeasonIndexEntry, StaffMember } from "./schema";
 import { playerHref } from "./players";
 import { dict } from "../i18n";
 import { competitionLabel as labelOf, competitionName } from "./competition";
 
+import { extraIndexEntries, seasonFile } from "./season-files";
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
-const files = import.meta.glob<{ default: unknown }>("../../data/seasons/*.json", { eager: true });
-const seasonFile = (id: string) => files[`../../data/seasons/${id}.json`]?.default as ArchiveSeason | undefined;
+const files = import.meta.glob<{ default: unknown }>("../../data/seasons/index.json", { eager: true });
 
 export interface CompetitionView {
   id: string;
@@ -31,6 +32,10 @@ export interface CompetitionView {
   extraTables: RawTable[];
   /** Players of the season's roster and scoring (archive only; the current roster is GameStats). */
   roster?: RosterRow[];
+  /** Coach, team manager… (club archive). */
+  staff?: StaffMember[];
+  /** Sources of data added beyond the old website (URLs or the club archive token). */
+  sources?: string[];
   fromReports?: boolean;
   standingsNote?: string;
   /** Tables by stage (base season, play-off group) from data/manual/league-tables.json; the last is
@@ -107,7 +112,7 @@ const reportFits = (entry: NewsEntry, m: MatchView): boolean => {
 
 // ------------------------------------------------------------------ archive conversion
 
-const toMatch = (season: ArchiveSeason, c: ArchiveCompetition, a: ArchiveMatch & { note?: string; reportSourceUrl?: string }, i: number): MatchView => {
+const toMatch = (season: ArchiveSeason, c: ArchiveCompetition, a: ArchiveMatch & { reportSourceUrl?: string }, i: number): MatchView => {
   const ours: Side | null = isOurs(a.home) ? "home" : isOurs(a.away) ? "away" : null;
   const home = ours === "home" ? TEAM : a.home;
   const away = ours === "away" ? TEAM : a.away;
@@ -132,8 +137,9 @@ const toMatch = (season: ArchiveSeason, c: ArchiveCompetition, a: ArchiveMatch &
     liveNote: null,
     exhibition: null,
     venue: a.venue,
-    periods: null, periodsEstimated: false, penalties: null, notes: [], goals: null, lineups: null, scorers: [],
-    gamestatsUrl: null, reportSlug: null, report: null,
+    periods: a.report?.periods ?? null, periodsEstimated: false, penalties: a.report?.penalties ?? null, notes: [], goals: null, lineups: null, scorers: [],
+    gamestatsUrl: null, reportSlug: null,
+    report: a.report ? { goals: a.report.goals, periods: a.report.periods, penalties: a.report.penalties, raw: [] } : null,
     note: a.note ?? null,
     source: "archive",
     ...(a.reportSourceUrl ? { _reportSource: a.reportSourceUrl } : {}),
@@ -169,7 +175,7 @@ const toScoring = (c: ArchiveCompetition): ScoringRow[] => {
 
 const toGoalies = (c: ArchiveCompetition): GoalieRow[] => (c.goalies ?? []).map((g) => ({
   name: g.name, href: playerHref(g.name), number: null, gp: g.gp, w: null, d: null, l: null, ga: g.ga,
-  gaa: g.gaa ?? (g.ga != null && g.gp ? g.ga / g.gp : null), so: g.so, photo: photoOfName(g.name),
+  gaa: g.gaa ?? (g.ga != null && g.gp ? g.ga / g.gp : null), so: g.so, svp: g.svp ?? null, photo: photoOfName(g.name),
 }));
 
 const groupOf = (pos: string | null | undefined): RosterRow["group"] => {
@@ -216,7 +222,9 @@ const fallbackIndex = (): SeasonIndexEntry[] => {
   }
   return out;
 };
-const index = (indexFile ?? fallbackIndex()).map((s) => ({ ...s, label: seasonLabel(s.id) }));
+const index = [...extraIndexEntries, ...(indexFile ?? fallbackIndex())]
+  .sort((a, b) => a.id.localeCompare(b.id))
+  .map((s) => ({ ...s, label: seasonLabel(s.id) }));
 
 const archiveCompetitions: CompetitionView[] = [];
 const seasonViews: SeasonView[] = index.map((entry) => {
@@ -238,6 +246,7 @@ const seasonViews: SeasonView[] = index.map((entry) => {
       standings: stages.length ? stages.at(-1)!.standings : toStandings(c), scoring: toScoring(c), goalies: toGoalies(c), roster: toRoster(c),
       trainings: c.trainings ?? [], extraTables: c.extraTables ?? [], standingsNote: c.standingsNote,
       stages: stages.length ? stages : undefined,
+      staff: c.staff?.length ? c.staff : undefined, sources: c.sources?.length ? c.sources : undefined,
     };
     archiveCompetitions.push(view);
     return view;
@@ -328,8 +337,8 @@ for (const c of archiveCompetitions.filter((x) => x.fromReports)) c.matches.sort
 // Detail pages for archived games with more than a score (a report).
 const taken = new Set(currentMatches.map((m) => m.slug).filter(Boolean));
 for (const m of archiveCompetitions.flatMap((c) => c.matches)) {
-  if (!m.reportSlug) continue;
-  const base = m.date ? `${m.date}-${slugify(m.opponent)}` : `${m.seasonId}-${slugify(m.opponent)}-${slugify(m.reportSlug)}`.slice(0, 80);
+  if (!m.reportSlug && !m.report) continue;
+  const base = m.date ? `${m.date}-${slugify(m.opponent)}` : `${m.seasonId}-${slugify(m.opponent)}-${slugify(m.reportSlug ?? m.round ?? m.key)}`.slice(0, 80);
   let slug = base;
   for (let n = 2; taken.has(slug); n += 1) slug = `${base}-${n}`;
   taken.add(slug);

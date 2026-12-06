@@ -9,6 +9,8 @@ export interface ScoringRow {
 export interface GoalieRow {
   name: string; href: string | null; number: string | null; gp: number | null; w: number | null; d: number | null; l: number | null;
   ga: number | null; gaa: number | null; so: number | null; photo: string | null;
+  /** Save percentage (club archive records with shots). */
+  svp?: number | null;
 }
 
 const byScoring = (x: ScoringRow, y: ScoringRow) =>

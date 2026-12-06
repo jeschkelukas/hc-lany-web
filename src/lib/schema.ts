@@ -54,6 +54,10 @@ export interface ArchiveCompetition {
   trainings: ArchiveTraining[] | null;
   /** Any other table on the page that does not fit above, kept verbatim. */
   extraTables: RawTable[];
+  /** Team staff of the season (club archive only). */
+  staff?: StaffMember[];
+  /** Sources of data added from outside the old website: URLs or "archiv-klubu" (club archive). */
+  sources?: string[];
 }
 
 export interface ArchiveMatch {
@@ -68,6 +72,17 @@ export interface ArchiveMatch {
   venue: string | null;
   /** Verbatim result cell, for the migration report and debugging. */
   rawResult: string;
+  /** Free note ("víkend 28.–29. 10. 2006"). */
+  note?: string | null;
+  /** Our goals, periods and penalties from the club archive (data/manual/club-archive.json);
+   *  periods and penalties home:away. */
+  report?: { goals: { scorer: string; assists: string[] }[]; periods: Score[] | null; penalties: Score | null } | null;
+}
+
+/** Coach, team manager… of one team in one season (club archive). */
+export interface StaffMember {
+  role: "coach" | "manager" | "captain" | "kit";
+  name: string;
 }
 
 export interface ArchiveStanding {
@@ -106,6 +121,8 @@ export interface ArchiveGoalieLine {
   ga: number | null; // goals against
   gaa: number | null; // goals against per game
   so: number | null; // shutouts
+  /** Save percentage, when the club's records have shots (club archive). */
+  svp?: number | null;
   raw: Record<string, string>;
 }
 

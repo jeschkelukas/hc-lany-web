@@ -1,5 +1,5 @@
 // Photo gallery: albums downloaded from the old website (data/gallery/albums.json, photos in
-// src/assets/gallery/<slug>/) and links to Rajče albums and YouTube playlists (data/gallery/external.json).
+// src/assets/gallery/<slug>/), albums from the club archive (data/gallery/club-archive.json) and links to Rajče albums and YouTube playlists (data/gallery/external.json).
 import type { ImageMetadata } from "astro";
 import type { Album, ExternalAlbum, VideoItem } from "./schema";
 import { isHiddenMedia } from "./news";
@@ -14,14 +14,17 @@ export interface AlbumView extends Album {
   cover: ImageMetadata | null;
 }
 
-export const albums: AlbumView[] = read<Album[]>("albums", []).map((a) => {
+// Albums from the old website plus photos from the club archive kept by the chairman
+// (data/gallery/club-archive.json; the migration rewrites albums.json, so they live apart).
+const allAlbums = [...read<Album[]>("albums", []), ...read<Album[]>("club-archive", [])];
+export const albums: AlbumView[] = allAlbums.map((a) => {
   const images = a.photos.map((p) => ({ ...p, image: assetOrNull(`gallery/${a.slug}/${p.file}`) })).filter((p): p is AlbumView["images"][number] => !!p.image);
   return { ...a, images, cover: images[0]?.image ?? null };
 }).filter((a) => a.images.length > 0).sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.title.localeCompare(b.title, "cs"));
 
 /** Albums grouped by the top-level folders of the old website (HC Lány – žáci, HC Lány A, …), in
  *  the original order; each section holds the folder's own photos and all nested albums, newest first. */
-const raw = read<Album[]>("albums", []);
+const raw = allAlbums;
 const topOf = (a: Album): Album => {
   let x = a;
   for (let i = 0; i < 10 && x.parent; i += 1) x = raw.find((y) => y.slug === x.parent) ?? x;
