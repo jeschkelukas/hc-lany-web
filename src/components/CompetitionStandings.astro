@@ -5,7 +5,7 @@ import StandingsTable from "./StandingsTable.astro";
 import Icon from "./Icon.astro";
 import type { CompetitionView } from "../lib/archive";
 import { CLUB_ARCHIVE } from "../lib/season-files";
-import { useI18n, tx } from "../i18n";
+import { useI18n, tx, czechIfUntranslated } from "../i18n";
 const { t } = useI18n();
 interface Props { c: CompetitionView; season: string; showForm?: boolean }
 const { c, season, showForm = false } = Astro.props;
@@ -18,7 +18,7 @@ const tables = c.stages?.length
     {x.title && <h4 class="hl-eyebrow cs__stage">{x.title}</h4>}
     <StandingsTable rows={x.rows} caption={t.table.caption(c.label, season, x.title)} showForm={showForm} />
     {(x.note || x.source) && (
-      <p class="hl-table-note">{tx(x.note)}{x.note && x.source && " "}{x.source === CLUB_ARCHIVE
+      <p class="hl-table-note"><span lang={czechIfUntranslated(x.note)}>{tx(x.note)}</span>{x.note && x.source && " "}{x.source === CLUB_ARCHIVE
         ? <span>{t.summary.tableSource.charAt(0).toUpperCase() + t.summary.tableSource.slice(1)}: {t.summary.srcClubArchive}</span>
         : x.source && <a href={x.source} target="_blank" rel="noopener">{t.table.source}<Icon name="external" size={14} label={t.site.newTab} /></a>}</p>
     )}

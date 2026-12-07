@@ -38,3 +38,7 @@ export function tx<T extends string | null | undefined>(text: T): T {
   if (process.env.I18N_MISSES) missed.add(text);
   return text;
 }
+
+/** "cs" on an English page when a data text has no English version (WCAG 3.1.2, language of parts). */
+export const czechIfUntranslated = (text: string | null | undefined): "cs" | undefined =>
+  text && locale() === "en" && tx(text) === text ? "cs" : undefined;
