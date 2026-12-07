@@ -1,3 +1,4 @@
+// @ts-check
 // After the data update (GitHub Actions): did the data really change? The snapshot gets a new
 // updatedAt on every run; when nothing else changed, the committed snapshot is restored so no
 // commit (and no Cloudflare build) happens. New or changed photos and logos count as a change, and
@@ -6,10 +7,12 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync, readFileSync } from "node:fs";
 
+/** @param {string[]} args */
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" });
 const SNAPSHOT = "data/gamestats/snapshot.json";
 const status = git("status", "--porcelain", "--untracked-files=all", "--", "data/", "src/assets/gamestats/", "src/assets/gallery/external/", "src/content/news/", "src/content/news-en/").split("\n").filter(Boolean);
 const files = status.map((l) => l.slice(3).trim());
+/** @param {unknown} json */
 const strip = (json) => JSON.stringify(json, (k, v) => (k === "updatedAt" ? undefined : v));
 
 let snapshotChanged = false;

@@ -1,5 +1,7 @@
+// @ts-check
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
+import { errorMessage } from "./util.mjs";
 
 // GameStats upload names are content hashes, so a cached image in src/assets/gamestats/ stays valid
 // for as long as the URL stays the same: only new or changed images are downloaded. Images are
@@ -7,12 +9,20 @@ import sharp from "sharp";
 const SIZES = { players: { width: 640, height: 800 }, logos: { width: 256, height: 256 } };
 export const IMAGE_DIR = "src/assets/gamestats";
 
+/** @typedef {keyof typeof SIZES} ImageKind */
+
 let downloads = 0;
 export const imageDownloads = () => downloads;
 
+/**
+ * Downloads one image (unless cached) and returns its file name in IMAGE_DIR/<kind>/, or null.
+ * @param {ImageKind} kind
+ * @param {string | null | undefined} url
+ * @returns {Promise<string | null>}
+ */
 export const saveImage = async (kind, url) => {
   if (!url) return null;
-  const base = new URL(url).pathname.split("/").pop().replace(/\.[a-z0-9]+$/i, "");
+  const base = (new URL(url).pathname.split("/").pop() ?? "").replace(/\.[a-z0-9]+$/i, "");
   const file = `${base}.webp`;
   const path = `${IMAGE_DIR}/${kind}/${file}`;
   if (existsSync(path)) return file;
@@ -30,7 +40,7 @@ export const saveImage = async (kind, url) => {
     writeFileSync(path, out);
     return file;
   } catch (error) {
-    console.warn(`${kind}: ${url} failed (${error.message}), no image`);
+    console.warn(`${kind}: ${url} failed (${errorMessage(error)}), no image`);
     return null;
   }
 };

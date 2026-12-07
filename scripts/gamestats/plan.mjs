@@ -1,3 +1,4 @@
+// @ts-check
 // When the data update runs. The GitHub Actions schedule starts the "Update data" workflow every 15
 // minutes (:02, :17, :32, :47; workflow_dispatch for manual runs). Each run first does a quick check
 // (scripts/gate.mjs: only the public GameStats schedule against the snapshot committed in git) and
@@ -12,22 +13,32 @@
 // push to main is built and deployed by Cloudflare Pages – so builds follow data changes.
 // Pure functions only (shared by scripts and the /api/live function).
 
+/** @import { Schedule, ScheduleMatch } from "./schedule.mjs" */
+
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
 
 // Kick-off times are Prague local time (the season is in winter, CET).
+/** @param {{ kickoff: string }} m */
 export const kickoffDate = (m) => new Date(`${m.kickoff.replace(" ", "T")}:00+01:00`);
 
 // A played (or running) game's public match page is read on every full update while the game is
 // up to two weeks old, so late corrections (e.g. assists) show up by the next daily refresh; older
 // games are read once and then kept from the snapshot.
 export const GAME_REFRESH_DAYS = 14;
-export const gameDue = (m, entry, now) => !entry || now - kickoffDate(m) <= GAME_REFRESH_DAYS * DAY;
+/**
+ * @param {{ kickoff: string }} m
+ * @param {object | null | undefined} entry the stored game, if any
+ * @param {Date} now
+ */
+export const gameDue = (m, entry, now) => !entry || now.getTime() - kickoffDate(m).getTime() <= GAME_REFRESH_DAYS * DAY;
 
 /** Daily refresh window: the run that starts between 04:00 and 04:14 Prague time (runs at :02). */
 export const DAILY_HOUR = 4;
+/** @param {Date} now */
 export const isDailyWindow = (now) => {
   const y = now.getUTCFullYear();
+  /** @param {number} m */
   const lastSunday = (m) => { const d = new Date(Date.UTC(y, m + 1, 0, 1)); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return d; };
   const local = new Date(now.getTime() + (now >= lastSunday(2) && now < lastSunday(9) ? 2 : 1) * 3_600_000);
   return local.getUTCHours() === DAILY_HOUR && local.getUTCMinutes() < 15;
@@ -36,19 +47,22 @@ export const isDailyWindow = (now) => {
 /**
  * The gate decision. `fresh` is the parsed GameStats schedule ({ league, matches }), `snapshot` the
  * committed data/gamestats/snapshot.json. Returns a reason string (run the update) or null (skip).
+ * @param {{ fresh: Schedule, snapshot: { schedule?: Schedule | null } | null | undefined, now: Date, force?: boolean }} input
+ * @returns {string | null}
  */
 export const gateReason = ({ fresh, snapshot, now, force = false }) => {
   if (force) return "forced";
   const known = snapshot?.schedule;
   if (!known?.matches) return "no snapshot";
   if (fresh.league !== known.league) return "new season";
+  /** @param {ScheduleMatch} m */
   const key = (m) => `${m.kickoff}|${m.home}|${m.away}`;
   const byKey = new Map(known.matches.map((m) => [key(m), m]));
   // A final result (new, changed, or a game that was live last time) runs right away; the running
   // score of a live game does not.
   const changed = fresh.matches.find((m) => m.score && !m.live
     && (JSON.stringify(m.score) !== JSON.stringify(byKey.get(key(m))?.score ?? null) || byKey.get(key(m))?.live));
-  if (changed) return `result ${changed.home} – ${changed.away} ${changed.score.join(":")}`;
+  if (changed?.score) return `result ${changed.home} – ${changed.away} ${changed.score.join(":")}`;
   const freshKeys = new Set(fresh.matches.map(key));
   const moved = fresh.matches.find((m) => !byKey.has(key(m))) ?? known.matches.find((m) => !freshKeys.has(key(m)));
   if (moved) return `schedule changed (${moved.home} – ${moved.away}, ${moved.kickoff ?? "no date"})`;
