@@ -247,8 +247,6 @@ export const cs = {
     report: "Report ze zápasu",
     nextGame: "Příští zápas",
     upcoming: "Další zápasy",
-    homeGame: "doma",
-    awayGame: "venku",
     form: (team: string) => `Forma ${team}, posledních 5 zápasů, nejnovější vlevo`,
     noUpcoming: "Další zápasy zatím nejsou v rozpisu.",
     heroLabel: (game: string) => `Poslední zápas: ${game}`,

@@ -1,6 +1,8 @@
 ---
 // Home page: the next few games after the featured one as a compact list (as "Další zápasy" on the
-// old site's widget): date, time, home/away or the friendly's label, opponent with crest.
+// old site's widget): date, time, opponent with crest. Every league game is played at the Rakovník
+// rink, so there is no home/away label; only a game elsewhere (Winter Classic) shows its label and,
+// under it, its venue.
 import Crest from "./Crest.astro";
 import { formatDate } from "../lib/format";
 import type { MatchView } from "../lib/model";
@@ -16,14 +18,15 @@ const { matches, titleId } = Astro.props;
     <ol class="upl__list">
       {matches.map((m) => {
         const Tag = m.slug ? "a" : "div";
-        const where = m.exhibition ? tx(m.exhibition.label) : m.ours === "home" ? HM.homeGame : m.ours === "away" ? HM.awayGame : "";
+        const label = m.exhibition ? tx(m.exhibition.label) : null;
+        const venue = m.exhibition ? tx(m.exhibition.venue) : null;
         const time = m.time ?? m.exhibition?.ice ?? "";
         return (
           <li>
             <Tag class="upl__row" href={m.slug ? `/zapas/${m.slug}/` : undefined}>
               <span class="upl__when"><span class="upl__date">{m.date ? formatDate(m.date) : "–"}</span><span class="upl__time">{time}</span></span>
               <span class="upl__vs"><Crest team={m.opponent} size={24} /><span class="upl__opp">{m.opponent}</span></span>
-              <span class="upl__where">{where}</span>
+              {label && <span class="upl__where"><span class="upl__label">{label}</span>{venue && <span class="upl__venue">{venue}</span>}</span>}
             </Tag>
           </li>
         );
@@ -42,6 +45,8 @@ const { matches, titleId } = Astro.props;
   .upl__when { grid-area: when; display: flex; gap: var(--space-2); font-size: 14px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
   .upl__time { font-weight: 600; color: var(--ink); }
   .upl__vs { grid-area: vs; display: flex; align-items: center; gap: var(--space-2); min-width: 0; font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.15; }
+  .upl__venue { font-size: 13px; }
   .upl__opp { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .upl__where { grid-area: where; font-size: 13px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; white-space: nowrap; }
+  .upl__where { grid-area: where; display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-size: 13px; line-height: 1.3; color: var(--ink-muted); }
+  .upl__label { text-transform: uppercase; letter-spacing: .06em; font-weight: 700; white-space: nowrap; }
 </style>

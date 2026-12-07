@@ -251,8 +251,6 @@ export const en: Dict = {
     report: "Game report",
     nextGame: "Next game",
     upcoming: "More games",
-    homeGame: "home",
-    awayGame: "away",
     form: (team: string) => `${team} form, last 5 games, newest on the left`,
     noUpcoming: "No more games in the schedule yet.",
     heroLabel: (game: string) => `Last game: ${game}`,
