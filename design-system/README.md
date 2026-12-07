@@ -51,7 +51,7 @@ src/components/*.astro              the components, named as in components/ (Mat
 
 ## How to change the system
 
-1. **A colour or spacing value**: edit `tokens.json`, run `npm run tokens`, check both themes (`npm run dev`, switch the theme in the header). Text colour pairs must keep WCAG AA contrast; the only deliberate exception is written in the brand book (white letters on result badges in dark mode).
+1. **A colour or spacing value**: edit `tokens.json`, run `npm run tokens`, check both themes (`npm run dev`, switch the theme in the header). Text colour pairs must keep WCAG AA contrast in both themes, with no exceptions (check with any contrast checker; the brand book lists the badge pairs).
 2. **A rule** (how something is used): edit `brand-book.md` or the component's `README.md`, then the component in `src/components/`.
 3. **A new component**: add `components/<Name>/README.md` (when to use it, when not, states) and a `preview.html`, then the `.astro` component with the same name.
 4. Keep the online version in step if it is still being used for reviews.
@@ -60,7 +60,7 @@ src/components/*.astro              the components, named as in components/ (Mat
 
 Decisions made while building the site, already written into the brand book and the component READMEs:
 
-- **Result badges in dark mode**: the lighter fills stay (win `#4ccb8f`, loss `#ff7a6b`, draw `#a6abcb`, live `#ff5c4d`) with **white letters** – the club's choice, below AA contrast; the letter carries the meaning.
+- **Result badges in dark mode**: white letters on mid-tone fills (win `#1a7f4f` 5.0:1, draw `#646a92` 5.2:1, loss `#cc2f24` 5.3:1, live `#d42c1f` 5.0:1), WCAG AA. The earlier lighter fills (`#4ccb8f`, `#a6abcb`, `#ff7a6b`, `#ff5c4d`, 2.0–3.1:1 with white) were a documented exception and are gone (December 2026).
 - **Form column**: newest result on the left, marked only by a larger size (no white ring), older ones dimmed, hint „← nejnovější“, legend, every dot labelled and linked to the match.
 - **Player photos**: blue duotone everywhere (in dark mode a neutral grey instead of blue), full colour on hover and keyboard focus through one shared class (`hl-duo-host`), full colour on touch screens; micro photos as in the old widgets (18×24 px in line-ups, 21×28 px in the timeline and tables, 3 px corners). No blue placeholder blocks: a silhouette for small sizes, the jersey number on a blue gradient with the crest watermark for cards.
 - **News cards**: preview by type (mini scoreboard for match reports, date and time for training and club notices, a topic photo, or a text card); title underlined only on hover/focus.

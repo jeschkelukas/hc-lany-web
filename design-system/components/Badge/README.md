@@ -1,6 +1,6 @@
 # Badge
 
-Štítky stavů a výsledků; vždy nesou písmeno nebo slovo, nikdy jen barvu.
+Štítky stavů a výsledků; vždy nesou písmeno nebo slovo, nikdy jen barvu. Bílé písmo na výplni má v obou režimech aspoň 4,5:1 (tabulka v brand booku).
 
 - `hl-badge--live` (`live` / `on-live`): jen u právě hraného zápasu, s pulzující tečkou (vypnutá při `prefers-reduced-motion`).
 - `hl-result--w|d|l` (`win`, `draw`, `loss` / `on-result`): V výhra, R remíza, P prohra; PP a SN (prodloužení, nájezdy) mají barvu podle výsledku pro Lány.

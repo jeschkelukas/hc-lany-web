@@ -24,7 +24,16 @@ HC Lány je amatérský hokejový klub z Lán u Rakovníka, obce se zámkem a le
 - `row-ours` podbarvuje vše, co patří HC Lány v kontextu soupeřů: řádek v tabulce, naše góly v průběhu.
 - Stavy: `live` jen pro probíhající zápas; `win`, `draw`, `loss` jen ve štítcích výsledku a vždy s písmenem V/R/P. Červená ze znaku (`crest-red`) se mimo stavy objevuje jen v trikolóře (`hl-tricolor`).
 - `crest-sky`, `castle-cream`, `obec-green` jsou doplňky pro historii, Winter Classic a partnera Obec Lány; na běžných stránkách je nepoužívej.
-- Kontrast: textové dvojice splňují WCAG AA v obou režimech (viz poznámky u tokenů). Vědomá výjimka: písmena ve štítcích V/R/P/PP/SN a LIVE jsou v tmavém režimu bílá na světlejších výplních (win #4ccb8f, loss #ff7a6b, draw #a6abcb, live #ff5c4d) – volba klubu, význam nese i písmeno. Focus je 2px plný prstenec `focus-ring` s 2px mezerou.
+- Kontrast: všechny textové dvojice splňují WCAG AA v obou režimech, bez výjimek (viz poznámky u tokenů). Štítky V/R/P/PP/SN a LIVE mají bílé písmo v obou režimech; v tmavém jsou výplně středně tmavé, aby bílá měla aspoň 4,5:1 a barvy zůstaly poznat:
+
+  | Token | Světlý | Kontrast s bílou | Tmavý | Kontrast s bílou |
+  | --- | --- | --- | --- | --- |
+  | `win` (V) | #16794a | 5,4:1 | #1a7f4f | 5,0:1 |
+  | `draw` (R) | #5d6283 | 5,9:1 | #646a92 | 5,2:1 |
+  | `loss` (P) | #b42318 | 6,6:1 | #cc2f24 | 5,3:1 |
+  | `live` (LIVE) | #c8261a | 5,6:1 | #d42c1f | 5,0:1 |
+
+  Starší, zesvětlené tmavé výplně (win #4ccb8f, loss #ff7a6b, draw #a6abcb, live #ff5c4d) měly s bílou jen 2,0–3,1:1 a už se nepoužívají. Ztlumení starších zápasů ve formě (`saturate`) kontrast nesnižuje. Focus je 2px plný prstenec `focus-ring` s 2px mezerou.
 
 ## Typografie
 

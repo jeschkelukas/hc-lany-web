@@ -217,7 +217,7 @@ a:hover .hl-duo img, a:focus-visible .hl-duo img { filter: none; mix-blend-mode:
 .hl-docs { list-style: none; margin: 0; padding: 0; width: min(100%, 560px); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); }
 .hl-docs li + li { border-top: 1px solid var(--line); }
 .hl-docs a { display: grid; grid-template-columns: 40px 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); color: var(--ink); text-decoration: none; }
-.hl-docs__ico { width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--surface-sunken); display: grid; place-items: center; font-size: 11px; font-weight: 800; color: var(--loss); letter-spacing: .04em; }
+.hl-docs__ico { width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--surface-sunken); display: grid; place-items: center; font-size: 11px; font-weight: 800; color: var(--ink-muted); letter-spacing: .04em; }
 .hl-docs__meta { font-size: 13px; color: var(--ink-muted); }
 
 /* Footer */

@@ -36,7 +36,7 @@ The website of **HC Lány**, an amateur ice hockey club from Lány near Rakovní
 - **Czech and English**: the whole site in both languages (`/` and `/en/`), a CS/EN switch that keeps you on the same page, hreflang and a sitemap.
 - **Privacy page** (`/soukromi/`, `/en/privacy/`): no cookies, no consent banner, cookieless Cloudflare Web Analytics, hosting, player data and visitors' rights.
 - Light and dark theme (follows the system or a manual choice), mobile first, no cookies and no third-party tracking.
-- **Accessible**: keyboard and screen readers (announced filter results and live goals, visible focus, 24 px targets, `lang` on Czech texts inside English pages), WCAG AA contrast with one documented exception in the brand book, animations that stop within 5 s; checked with axe at 0 violations on the key pages in both themes and both languages.
+- **Accessible**: keyboard and screen readers (announced filter results and live goals, visible focus, 24 px targets, `lang` on Czech texts inside English pages), WCAG AA contrast in both themes (result and LIVE badges included), animations that stop within 5 s; checked with axe at 0 violations on the key pages in both themes and both languages.
 - **Search and sharing**: canonical URLs on `hclany.cz`, hreflang, a sitemap and robots.txt from the build, titles and descriptions on every page, and link previews (Open Graph) with the page's own photo or the team photo.
 
 ## Technology
