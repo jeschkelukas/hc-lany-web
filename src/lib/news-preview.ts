@@ -6,12 +6,13 @@
 // Plus a readable perex: "2.9.2026 od 20:15 hod. - ZS Rakovník" → "2. 9. 2026, 20:15, Zimní stadion Rakovník".
 import type { ImageMetadata } from "astro";
 import type { NewsEntry } from "./news";
-import { allNews, excerptOf } from "./news";
+import { allNews, excerptOf, newsTitle } from "./news";
 import { matchOfReport } from "./archive";
 import { allMatches } from "./matches";
 import { assetOrNull, assetsIn } from "./images";
 import { resultOf, type Result } from "./model";
 import { dict, locale, tx } from "../i18n";
+import { plainText as plain, reportDescription, repeatsTitle, SCORE_TITLE, scorerTally } from "./report-description";
 
 export type NewsPreview =
   | { kind: "photo"; image: ImageMetadata; alt: string }
@@ -21,7 +22,6 @@ export type NewsPreview =
 
 const WD = ["ne", "po", "út", "st", "čt", "pá", "so"];
 const isOurs = (team: string) => /l[aá]ny/i.test(team);
-const plain = (s: string) => s.replace(/[*_`#>]/g, "").replace(/\s+/g, " ").trim();
 
 // ------------------------------------------------------------------ text formatting
 
@@ -42,8 +42,6 @@ export const formatPerex = (text: string): string => locale() === "en"
     .replace(/\s+([,.])/g, "$1").replace(/\s{2,}/g, " ").trim();
 
 // ------------------------------------------------------------------ match reports
-
-const SCORE_TITLE = /^(.+?)\s+(?:-|–|x|vs\.?)\s+(.+?)\s+(\d+)\s*:\s*(\d+)(.*)$/i;
 
 const matchPreview = (n: NewsEntry): Extract<NewsPreview, { kind: "match" }> | null => {
   const m = matchOfReport(n.id) ?? (n.data.match ? allMatches.find((x) => x.slug === n.data.match) : undefined);
@@ -121,11 +119,10 @@ export const cardText = (n: NewsEntry): string => {
   const ex = excerptOf(n);
   const r = n.data.report;
   // a perex that only repeats the scoreline ("HC Lány - HC Old Stars 6 : 7") says nothing new
-  const isTitle = !ex || plain(ex).replace(/\s/g, "") === plain(n.data.title).replace(/\s/g, "") || SCORE_TITLE.test(plain(ex)) || (locale() === "en" && /^.+ \d+\s*:\s*\d+/.test(plain(ex)) && ex.length < 70);
+  const isTitle = repeatsTitle(ex, n.data.title, locale());
   if (r && isTitle) {
-    const tally = new Map<string, number>();
-    for (const g of r.goals) tally.set(g.scorer, (tally.get(g.scorer) ?? 0) + 1);
-    if (tally.size) return `${locale() === "en" ? "Goals" : "Branky"}: ${[...tally].map(([name, k]) => (k > 1 ? `${name} ${k}×` : name)).join(", ")}`;
+    const tally = scorerTally(r.goals.map((g) => g.scorer));
+    if (tally.length) return `${locale() === "en" ? "Goals" : "Branky"}: ${tally.join(", ")}`;
     if (r.periods?.length) return dict().news.periods(r.periods.map((p) => `${p[0]}:${p[1]}`).join(", "));
     return "";
   }
@@ -134,6 +131,21 @@ export const cardText = (n: NewsEntry): string => {
   return /[\p{L}\d]{3}/u.test(t) ? t : "";
 };
 
+/**
+ * Meta description of a match report whose perex only repeats the scoreline: competition, date,
+ * score and scorers (or periods) of the linked game. Null for other articles, or when the game
+ * data adds nothing; the page then keeps its usual description.
+ */
+export const reportMetaDescription = (n: NewsEntry): string | null => {
+  if (!repeatsTitle(excerptOf(n), newsTitle(n), locale())) return null;
+  const m = matchOfReport(n.id) ?? (n.data.match ? allMatches.find((x) => x.slug === n.data.match) : undefined);
+  if (!m?.score) return null;
+  const competition = m.exhibition?.label ?? (m.competitionId === "reporty" && !/bnb/i.test(m.competition) ? null : m.competition);
+  const scorers = m.report?.goals.map((g) => g.scorer) ?? (m.goals ?? []).flatMap((g) => (g.ours && g.scorer ? [g.scorer] : []));
+  return reportDescription({ competition: competition ? tx(competition) : null, date: m.date, home: m.home, away: m.away, score: m.score, scoreNote: tx(m.scoreNote), scorers,
+    // periods of a forfeited game do not add up to its score; estimated ones are not facts
+    periods: m.scoreNote === "kont." || m.periodsEstimated ? null : m.periods }, locale());
+};
 
 // ------------------------------------------------------------------ filters on /aktuality/
 
