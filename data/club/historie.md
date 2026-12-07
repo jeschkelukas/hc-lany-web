@@ -4,7 +4,7 @@
 
 V sezóně **1935-36** mužstvo Lán sehrálo 6 přátelských zápasů a to všechny vítězně.
 
-Od sezóny **1936-37** se hrálo se pod názvem Sokol Lány. Kluziště bylo za sokolovnou nebo na obecním rybníku. Bylo sehráno 13 zápasů, z toho 7 vítězných, 3 nerozhodné a 3 prohrané.
+Od sezóny **1936-37** se hrálo pod názvem Sokol Lány. Kluziště bylo za sokolovnou nebo na obecním rybníku. Bylo sehráno 13 zápasů, z toho 7 vítězných, 3 nerozhodné a 3 prohrané.
 
 Od sezóny **1937-38** mělo mužstvo Lán nové červené dresy s modrým znakem Sokola a sehrálo pouze 5 přátelských zápasů – všechny doma a vítězně. Družstvo Sokola Lány B sehrálo 2 zápasy a oba vítězně. V této sezóně bylo k 1. mužstvu ustaveno též družstvo dorostu.
 
@@ -24,7 +24,7 @@ V sezóně **1943-44** hrálo mužstvo HC Lány ve 2. třídě a zvítězilo.
 
 Začíná sezónou **1945-46**. Skončila 2. světová válka a skončil i protektorát Čechy a Morava. V obnovené Československé republice se pak s příchodem zimy rozeběhly všechny hokejové soutěže naplno. Přebor župy se hrál za účasti nejlepších mužstev okresu ve dvou skupinách. Skupinu A vyhrála Čechie Louny a skupinu B HC Lány. Ve finále zvítězila Čechie Louny 5:1. Přesto jsme postoupili do středočeské divize, což byla po lize 2. nejvyšší soutěž v republice. Význačnou událostí pro lánský hokej bylo zavedení elektrického osvětlení kluziště, které bylo slavnostně rozsvíceno 17.1.1946. Hlavní zásluhu na tomto díle měli členové HC Z. Loskot a K. Tvarožek. Od tohoto data jsme již nebyli odkázáni na hraní zápasů pouze v neděli, ale hrálo se i ve všední dny večer za umělého osvětlení.
 
-V sezóně **1946-47** hrálo mužstvo v divizi, kde jsme skončili jsme na 5. místě a z divizní soutěže jsme sestoupili do 1. třídy.
+V sezóně **1946-47** hrálo mužstvo v divizi, kde jsme skončili na 5. místě a z divizní soutěže jsme sestoupili do 1. třídy.
 
 Sezóna **1947-48** měla tak nepříznivé povětrnostní podmínky, že mistrovská soutěž vůbec nebyla zahájena a pouze v Lánech jsme dokázali udělat led pro 5 přátelských zápasů.
 
@@ -44,7 +44,7 @@ V sezóně **1956-57** jsme byli zařazeni do krajské soutěže oddělení F, k
 
 V sezóně **1957-58** jsme hráli v krajské soutěži oddělení B, kde jsme skončili na 4. místě.
 
-Sezóna **1958-59** přinesla mistrovství Středočeského kraje – 1. třída kde jme se umístili na 2. místě. Dramatický byl zápas s Baníkem Švermov v Lánech, kdy hosté vedli již 0:4, ale dokázali jsme zvítězit 7:6. V kvalifikaci o postup do mistrovství v oblasti Čechy jsme skončili na 3. místě.
+Sezóna **1958-59** přinesla mistrovství Středočeského kraje – 1. třída, kde jsme se umístili na 2. místě. Dramatický byl zápas s Baníkem Švermov v Lánech, kdy hosté vedli již 0:4, ale dokázali jsme zvítězit 7:6. V kvalifikaci o postup do mistrovství v oblasti Čechy jsme skončili na 3. místě.
 
 V sezóně **1959-60** jsme v krajském přeboru 1. třídy obsadili 3. místo.
 
@@ -72,7 +72,7 @@ V sezóně **1969-70** jsme v krajském přeboru získali 3. místo a v sezóně
 
 Sezóna **1971-72** začala pro naše družstvo neobvykle časně. Bez přípravy na ledě jsme byli vyzváni k přátelskému zápasu s reprezentačním mužstvem Jugoslávie. Na zimním stadionu v Kladně jsme prohráli 1:5 (branku dal Slapnička). Mužstvo bylo doplněno o dorostence J. Jirkovského, J. Kánského a K. Skleničku. V krajském přeboru jsme obsadili 3. místo (12b), když zvítězila B.Příbram se 16 b.
 
-V sezóně **1972-73** hráli dorostenci i 1. mužstvo v krajském přeboru . S aktivní činností skončil J.Černý, ze zdravotních důvodů J. Kestner. Fr. Havlík přestoupil do Rynholce, J. Adam postupně přestával hrát a stal se rozhodčím./ později i na mezinárodní úrovni/. Rovněž V. Frohlich se stal ligovým rozhodčím.
+V sezóně **1972-73** hráli dorostenci i 1. mužstvo v krajském přeboru . S aktivní činností skončil J.Černý, ze zdravotních důvodů J. Kestner. Fr. Havlík přestoupil do Rynholce, J. Adam postupně přestával hrát a stal se rozhodčím (později i na mezinárodní úrovni). Rovněž V. Frohlich se stal ligovým rozhodčím.
 
 V sezóně **1973-74** hrálo 1. mužstvo opět krajský přebor ve skupině o 10 účastnících. Jak se ukázalo, soutěž byla pro náš oddíl velice náročná jak po stránce ekonomické, tak i po stránce fyzické (nedostatek přípravy).
 
@@ -88,13 +88,13 @@ Sezona **1977-78**. Zima byla velmi vrtkavá a poprvé jsme nemohli na vlastním
 
 Sezona **1978-79**. 1. mužstvo bylo zařazeno do krajské soutěže skupina D. Umístili jsme se na 3. místě. Příprava před sezonou byla velmi náročná – ve spolupráci s MNV Lány byl položen na hrací plochu za sokolovnou asfaltový koberec a byly zhotoveny nové mantinely , již s předepsaným zaoblením rohů (r=7 m), což nebylo ani na zimních stadionech , kde se hrály ligové zápasy. Počasí bylo zvláštní. Na Silvestra 1978 byla denní teplota +15°C.V noci nastal obrat a ráno 1. ledna 1979 bylo již -20° C. Kolem 10 hod. dopoledne se bez předchozí domluvy na kluzišti sešli členové výboru a hráči. Začal se odklízet čerstvě napadaný sníh. Postupně se přidávali další a další pomocníci, takže v 15 hod. se již mohlo začít stříkat a ve 23 hod. byl hotový led. Od 2. ledna se mohlo trénovat i hrát.
 
-Sezona **1979-80**. V krajských soutěžích opět došlo k další a to zásadní reorganizaci. Vznikl krajský přebor 1. třídy o 10 účastnících a krajský přebor 2. třídy ve skupinách o 6 účastnících. Obě soutěže se byly hrány čtyřkolově, tzn. v 1. třídě 36 zápasů a ve 2. třídě 20 zápasů pro každé mužstvo. Nové uspořádání bylo výhodné pro mužstva se zimním stadionem a nevýhodou pro venkovský hokej. Ekonomicky neúnosná situace za těchto podmínek znamenala, že jsme se odhlásili z krajských soutěží. Družstva dospělých, dorostu i žáků jsme přihlásili do okresního přeboru Rakovník. Družstva žáků a dorostu získala suverénním způsobem titul přeborníka okresu, zatímco 1. mužstvo skončilo na 3. místě za Baníkem Rynholec a Lokomotivou Rakovník.
+Sezona **1979-80**. V krajských soutěžích opět došlo k další a to zásadní reorganizaci. Vznikl krajský přebor 1. třídy o 10 účastnících a krajský přebor 2. třídy ve skupinách o 6 účastnících. Obě soutěže byly hrány čtyřkolově, tzn. v 1. třídě 36 zápasů a ve 2. třídě 20 zápasů pro každé mužstvo. Nové uspořádání bylo výhodné pro mužstva se zimním stadionem a nevýhodou pro venkovský hokej. Ekonomicky neúnosná situace za těchto podmínek znamenala, že jsme se odhlásili z krajských soutěží. Družstva dospělých, dorostu i žáků jsme přihlásili do okresního přeboru Rakovník. Družstva žáků a dorostu získala suverénním způsobem titul přeborníka okresu, zatímco 1. mužstvo skončilo na 3. místě za Baníkem Rynholec a Lokomotivou Rakovník.
 
-Sezona **1980-81**. Opět všechna lánská družstva hrála přebor okresu Rakovník. Nově bylo ustaveno družstvo přípravky, které vedli D. Řáda a A. Bechyně. U žáků pracoval K. Kestner st. a Ing. T. Sedláček. V 1. mužstvu předal A. Bechyně funkci trenéra J. Eiesenhammerovi. Ve výboru skončil J. Ryšlink , zakládající člen hokeje v Lánech a současně předal kroniku, kterou vedl posledních 8 let. Umístění v okresním přeboru: žáci 1. místo, dorost 1. místo, A-mužstvo 2. místo.
+Sezona **1980-81**. Opět všechna lánská družstva hrála přebor okresu Rakovník. Nově bylo ustaveno družstvo přípravky, které vedli D. Řáda a A. Bechyně. U žáků pracoval K. Kestner st. a Ing. T. Sedláček. V 1. mužstvu předal A. Bechyně funkci trenéra J. Eisenhammerovi. Ve výboru skončil J. Ryšlink , zakládající člen hokeje v Lánech a současně předal kroniku, kterou vedl posledních 8 let. Umístění v okresním přeboru: žáci 1. místo, dorost 1. místo, A-mužstvo 2. místo.
 
 Sezona **1981-82**. Na zahájení sezony porazilo A-mužstvo Lán účastníka krajského přeboru Loko Rakovník 3:2. Dorost i A - mužstvo zvítězily v okresním přeboru. A - mužstvo v kvalifikaci o postup do krajského přeboru skončilo na 2. místě za Sl. Velvary.
 
-Sezona **1982-83**. Práci ve výboru ukončil ze zdravotních důvodů Ing. J.Hošek, jehož dlouholetá činnost jako organizačního pracovníka byla pro oddíl neocenitelná. Organizačním pracovníkem se stal Z. Štancl. J. Eishammer přerušil trenérskou činnost z rodinných důvodů a funkci trenéra přebral I. Trpák. V okresním přeboru zvítězilo družstvo dorostu, ale 1. mužstvo loňský titul neobhájilo, když v posledním zápase prohrálo s Rynholcem 4:6 (bez 8 hráčů základní sestavy). U žáků došlo k poklesu výkonnosti, neboť řada žáků přešla do dorostu a žáci z přípravky na starší žáky dosud nestačili. Zvláštností této sezony bylo, že se opět nepodařilo na kluzišti udělat led.
+Sezona **1982-83**. Práci ve výboru ukončil ze zdravotních důvodů Ing. J.Hošek, jehož dlouholetá činnost jako organizačního pracovníka byla pro oddíl neocenitelná. Organizačním pracovníkem se stal Z. Štancl. J. Eisenhammer přerušil trenérskou činnost z rodinných důvodů a funkci trenéra přebral I. Trpák. V okresním přeboru zvítězilo družstvo dorostu, ale 1. mužstvo loňský titul neobhájilo, když v posledním zápase prohrálo s Rynholcem 4:6 (bez 8 hráčů základní sestavy). U žáků došlo k poklesu výkonnosti, neboť řada žáků přešla do dorostu a žáci z přípravky na starší žáky dosud nestačili. Zvláštností této sezony bylo, že se opět nepodařilo na kluzišti udělat led.
 
 Sezona **1983-84**. Všechna 3 družstva opět hrála v okresním přeboru Rakovnicka a všechna se stala přeborníky okresu. Příprava na sezonu byla včasná, i led se podařilo brzo udělat. Než se však začaly hrát mistrovské zápasy, zima polevila a i jako pořádající jsme opět museli hrát soutěže na zimním stadionu v Rakovníku. Okresní přebor žáků se hrál pouze se 3 účastníky. Kromě uvedených 3 družstev, hrajících v okresním přeboru, pilně trénovalo družstvo přípravky, kam bylo zařazeno 14 malých hokejistů vč. 1 hokejistky – Pavlíny Kasáčkové – pozdější členky ligového družstva Kladna žen.
 
@@ -104,7 +104,7 @@ Sezona **1984-85**. Tato sezona 50. výročí trvání ledního hokeje v Lánech
 
 Sezona **1985-86**. 1. mužstvo se stalo okresním přeborníkem Rakovnicka.
 
-Sezona **1986-87**. V okresní přeboru Rakovníka jsme získali 2. místo za Baníkem Rynholec. 1. mužstvo obhájilo prvenství na turnaji v Rakovníku, když ve finále porazilo Nové Strašecí (3:3) až na penalty. Ve funkci předsedy skončil A. Bechyně a místo něho byl zvolen M.Porcal. Trenérem 1. mužstva se stal opět J. Eisenhammer.
+Sezona **1986-87**. V okresním přeboru Rakovníka jsme získali 2. místo za Baníkem Rynholec. 1. mužstvo obhájilo prvenství na turnaji v Rakovníku, když ve finále porazilo Nové Strašecí (3:3) až na penalty. Ve funkci předsedy skončil A. Bechyně a místo něho byl zvolen M.Porcal. Trenérem 1. mužstva se stal opět J. Eisenhammer.
 
 Sezona **1987-88**. 1. mužstvo získalo titul okresního přeborníka před B. Rynholec a Novým Strašecí. V tomto roce byl zpracován projektový úkol na výstavbu zimního stadionu s umělou ledovou plochou v Lánech. Byl to již 2. pokus o výstavbu zimního stadionu v obci. Skončil opět neúspěšně, neboť nikdo z vyzvaných možných uživatelů nepřevzal záruky za provozování zimního stadionu.
 
@@ -116,7 +116,7 @@ Sezona **1990-91**. 1. mužstvo se stalo opět přeborníkem okresu. Nejlepším
 
 Sezona **1991-92** byla zahájena schůzí 14.10.1991, kde došlo ke změně předsedy. Místo M. Porcala byl do funkce zvolen L. Zelenka. 1. mužstvo se stalo okresním přeborníkem Rakovnicka. Stejného výsledku dosáhlo i mužstvo dorostu.
 
-Sezona **1992-93**. Název oddílu LH se změnil na původní název HC Lány. V 1. mužstvu došlo ke střídání trenérů. Místo J. Eiesenhammera nastoupil do funkce F. Hamoun ml. Zakládajícími členy obnoveného HC Lány byli: M. Porcal, F. Hamoun ml., A. Bechyně, M. Zelenka, L. Zelenka, K. Sklenička, K. Kestner st., D. Řáda, H. Jelínek, F. Vondruška. Družstva mužů i dorostu opět zvítězila v přeboru okresu Rakovník.
+Sezona **1992-93**. Název oddílu LH se změnil na původní název HC Lány. V 1. mužstvu došlo ke střídání trenérů. Místo J. Eisenhammera nastoupil do funkce F. Hamoun ml. Zakládajícími členy obnoveného HC Lány byli: M. Porcal, F. Hamoun ml., A. Bechyně, M. Zelenka, L. Zelenka, K. Sklenička, K. Kestner st., D. Řáda, H. Jelínek, F. Vondruška. Družstva mužů i dorostu opět zvítězila v přeboru okresu Rakovník.
 
 Sezona **1993-94**. Ve výboru HC došlo ke změně jednatele, kde místo M. Porcala nastoupil do funkce J. Krůta. Družstva mužů a žáků získala v této sezoně titul přeborníka okresu Rakovník. A-mužstvo vedl Fr. Hamouz a žáky trénovali A. Bechyně a K. Sklenička.
 
@@ -126,15 +126,15 @@ Sezona **1994-95**. 1. mužstvo zvítězilo v OP Rakovnicka a stalo se okresním
 
 Sezona **1995-96**. 1. mužstvo přestoupilo na vlastní žádost ze soutěží okresu Rakovník do okresu Kladno. Vstup 1. mužstva do kladenské soutěže byl úspěšný a hned v prvé sezoně získalo titul přeborníka okresu Kladno. Na závěr sezony byl sehrán opět turnaj v Berouně – II.ročník Dynastav Cup 95, kde se HC Lány umístil na 2. místě. Fr. Vondruška byl vyhlášen nejlepším brankářem na turnaji. Dorost byl zařazen do okresního přeboru Rakovník. Zápasy okresního přeboru se hrály tříkolově. Konečné umístění 3. místo. Rovněž žáci byli zařazeni do okresního přeboru Rakovník a obsadili 2. místo.
 
-Sezona **1996-97**. 1. mužstvo v okresním přeboru Kladna získalo 3. místo. Dorost získal v okresním přeboru Rakovnicka 1. místo Hrálo se čtyřkolově . Dorost se zúčastnil Memoriálu Leo Urbana. Celkově zvítězil a získal pohár. Žáci hráli rovněž v přeboru Rakovnicka a stali se rovněž vítězem, když z 10 zápasů 9 vyhráli a 1 prohráli – skóre 79:36.
+Sezona **1996-97**. 1. mužstvo v okresním přeboru Kladna získalo 3. místo. Dorost získal v okresním přeboru Rakovnicka 1. místo. Hrálo se čtyřkolově. Dorost se zúčastnil Memoriálu Leo Urbana. Celkově zvítězil a získal pohár. Žáci hráli rovněž v přeboru Rakovnicka a stali se rovněž vítězem, když z 10 zápasů 9 vyhráli a 1 prohráli – skóre 79:36.
 
 Sezona **1997-98**. 1. mužstvo v okresním přeboru Kladenska získalo 4. místo. Dorost v okresním přeboru Rakovnicka získal 2. místo. Družstvo žáků získalo v okresním přeboru Rakovnicka rovněž 2. místo.
 
-Sezona **1998-99**. 1. mužstvo získalo 2. místo v okresním přeboru Kladenska, skóre 90:52 - 21 bodů. Dorostenecké mužstvo hrálo v OP Rakovník a umístnilo se na celkovém 2. místě. Mistrovské zápasy se hrály opět tříkolově. Družstvo žáků se vyznamenalo a stalo se okresním přeborníkem Rakovnicka. Rovněž v žákovském turnaji „Memoriál Leo Urbana“ získalo 1. místo a současně i pohár.
+Sezona **1998-99**. 1. mužstvo získalo 2. místo v okresním přeboru Kladenska, skóre 90:52 - 21 bodů. Dorostenecké mužstvo hrálo v OP Rakovník a umístilo se na celkovém 2. místě. Mistrovské zápasy se hrály opět tříkolově. Družstvo žáků se vyznamenalo a stalo se okresním přeborníkem Rakovnicka. Rovněž v žákovském turnaji „Memoriál Leo Urbana“ získalo 1. místo a současně i pohár.
 
 Sezona **1999-2000**. 1. mužstvo získalo v kladenském okresním přeboru titul přeborníka. Dorost hrál v okresním přeboru Rakovník a umístil se na 2. místě, když měl za soupeře pouze 2 mužstva, HC Rakovník a Nové Strašecí. Hrálo se čtyřkolově. Družstvo žáků v okrese Rakovník obhájilo i v této sezoně titul přeborníka. V Memoriálu Leo Urbana však již žáci neobhájili loňské vítězství a umístili se na 3. místě.
 
-Sezona **2000-01**. 1. mužstvo hrálo v okresním přeboru Kladenska a obsadilo 2. Pro nedostatek družstev dorostu v jednotlivých okresech byla ustavena nová meziokresní soutěž složená z okresů Beroun, Příbram a Rakovník. Dorostenci skončili v soutěži na 2. místě. Rovněž v soutěži žáků byl uspořádán meziokresní přebor za účasti 10 družstev (Rakovník, Beroun, Příbram, Plzeň-sever). Hned v první sezoně se stali žáci HC Lány meziokresním přeborníkem a získali pohár.
+Sezona **2000-01**. 1. mužstvo hrálo v okresním přeboru Kladenska a obsadilo 2. místo. Pro nedostatek družstev dorostu v jednotlivých okresech byla ustavena nová meziokresní soutěž složená z okresů Beroun, Příbram a Rakovník. Dorostenci skončili v soutěži na 2. místě. Rovněž v soutěži žáků byl uspořádán meziokresní přebor za účasti 10 družstev (Rakovník, Beroun, Příbram, Plzeň-sever). Hned v první sezoně se stali žáci HC Lány meziokresním přeborníkem a získali pohár.
 
 Sezona **2001-02**. 1. mužstvo v kladenském okresním přeboru se umístilo na 3. místě s celkovým poměrem branek 47:39 Pro zajímavost – při utkání HC 1988 B-Lány 6:10 docílil J. Švácha branku v rekordním čase v 5. vteřině po zahájení. K 1. mužstvu nastoupil jako vedoucí mužstva L. Cepák. Dorost hrál v meziokresním přeboru a umístil se celkově na 2. místě. Žáci hráli v meziokresním přeboru a z 8 mužstev se umístili na 2. místě. Touto sezonou byla ukončena pro nedostatek hráčů účast lánských žáků v mistrovských soutěžích.
 
