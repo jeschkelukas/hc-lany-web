@@ -116,7 +116,7 @@ export const DATA_EN: Record<string, string> = {
   "Sběr šrotu": "Scrap collection",
   "Program víkendu": "Weekend programme",
   "Soustředění": "Training camp",
-  "Rozpis tréninků": "Training schedule",
+  "Rozpis tréninků": "Practice schedule",
   "Trénink": "Practice",
   "Klub": "Club",
   "Lány": "Lány",

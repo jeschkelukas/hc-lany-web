@@ -109,7 +109,7 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
                 return (<Fragment>
                   <tr class:list={[{ "hl-ours": c.current, "has-also": also.length > 0 }, cls]}>
                     <td class="hl-l season-cell">{first ? (href ? <a href={href}>{c.seasonLabel}</a> : c.seasonLabel) : <span class="visually-hidden">{c.seasonLabel}</span>}</td>
-                    <td class="hl-l">{tx(c.competition)}{c.team !== "HC Lány" && <span class="hl-dim"> · {c.team.replace("HC Lány ", "")}</span>}</td>
+                    <td class="hl-l">{tx(c.competition)}{c.team !== "HC Lány" && c.team !== c.competition && <span class="hl-dim"> · {c.team.replace("HC Lány ", "")}</span>}</td>
                     {isGoalie ? <Fragment><td>{n(c.goalie?.gp ?? c.gp)}</td><td>{n(c.goalie?.ga)}</td><td>{c.goalie?.gaa == null ? "–" : decimal(c.goalie.gaa)}</td><td>{n(c.pts)}</td></Fragment>
                       : <Fragment><td>{n(c.gp)}</td><td>{n(c.g)}</td><td>{n(c.a)}</td><td class="hl-strong">{n(c.pts)}</td><td>{n(c.pim)}</td></Fragment>}
                   </tr>
@@ -133,7 +133,7 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
           </table>
         </div>
       )}
-      <p class="hl-table-note">{P.careerNote}</p>
+      {career.some((c) => !c.current) && <p class="hl-table-note">{P.careerNote}</p>}
     </section>
 
     {person.external.length > 0 && (
