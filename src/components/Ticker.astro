@@ -9,8 +9,8 @@ const { t, locale } = useI18n();
 const items = recentResults(8);
 ---
 {items.length > 0 && (
-  <div class="hl-ticker" aria-label={locale === "en" ? "Latest results, newest first" : "Poslední výsledky, nejnovější první"}>
-    <ul class="hl-container" data-ticker>
+  <div class="hl-ticker">
+    <ul class="hl-container" data-ticker aria-label={locale === "en" ? "Latest results, newest first" : "Poslední výsledky, nejnovější první"}>
       {items.map((m, i) => (
         <li class:list={{ first: i === 0 }}>
           {i === 0 && <span class="hl-ticker__lead">{locale === "en" ? "Latest" : "Naposledy"}</span>}
