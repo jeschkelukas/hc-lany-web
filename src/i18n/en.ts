@@ -126,7 +126,6 @@ export const en: Dict = {
   scoring: {
     head: "# Player",
     league: ["League", "Rank in the scoring of the whole league"] as [string, string],
-    legend: "GP games played, G goals, A assists, PTS points, PIM penalty minutes, League rank in the scoring of the whole league.",
   },
   summary: {
     wdl: (w: number, d: number, l: number) => `W ${w} · T ${d} · L ${l}`,

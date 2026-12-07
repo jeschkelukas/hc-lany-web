@@ -1,14 +1,17 @@
 ---
 // Canadian scoring: #, Hráč, Z, G, A, B (bold), TM, Liga (league-wide rank). Sorted by points then
 // goals; players without a game are left out. A 21×28 duotone portrait (silhouette without a photo).
+// The legend right under the table explains only the columns this table actually shows.
 import PlayerFace from "./PlayerFace.astro";
 import type { ScoringRow } from "../lib/stats";
 import { useI18n } from "../i18n";
-const { t } = useI18n();
+const { t, intl } = useI18n();
 interface Props { rows: ScoringRow[]; caption: string; showLeague?: boolean; showPim?: boolean }
 const { rows, caption, showLeague = rows.some((r) => r.leagueRank), showPim = rows.some((r) => r.pim) } = Astro.props;
 const n = (v: number | null) => (v == null ? "–" : v);
 const head: [string, string][] = [t.table.cols.gp!, t.lineup.g, t.lineup.a, t.table.pts, ...(showPim ? [t.lineup.pim] : [])];
+const lowerFirst = (s: string) => s.charAt(0).toLocaleLowerCase(intl) + s.slice(1);
+const legend = `${[...head, ...(showLeague ? [t.scoring.league] : [])].map(([c, title]) => `${c} ${lowerFirst(title)}`).join(", ")}.`;
 ---
 <div class="hl-table-wrap">
   <table class="hl-table scoring" data-sortable>
@@ -37,6 +40,7 @@ const head: [string, string][] = [t.table.cols.gp!, t.lineup.g, t.lineup.a, t.ta
     </tbody>
   </table>
 </div>
+<p class="hl-table-note">{legend}</p>
 <style>
   .scoring__who { display: flex; align-items: center; gap: var(--space-2); }
   .scoring__rank { width: 3ch; text-align: right; color: var(--ink-muted); flex: none; }

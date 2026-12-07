@@ -43,7 +43,6 @@ const comps = season.competitions.filter((c) => c.scoring.length || c.goalies.le
     )}
   </section>
 ))}
-<p class="hl-table-note">{t.scoring.legend}</p>
 <style>
   .stats-block { display: flex; flex-direction: column; gap: var(--space-5); margin-bottom: var(--space-7); }
   .stats-block__grid { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }

@@ -122,7 +122,6 @@ export const cs = {
   scoring: {
     head: "# Hráč",
     league: ["Liga", "Pořadí v kanadském bodování celé ligy"] as [string, string],
-    legend: "Z zápasy, G góly, A asistence, B body, TM trestné minuty, Liga pořadí v bodování celé ligy.",
   },
   summary: {
     wdl: (w: number, d: number, l: number) => `V ${w} · R ${d} · P ${l}`,
