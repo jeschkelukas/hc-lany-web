@@ -16,12 +16,14 @@ export interface GoalieRow {
 const byScoring = (x: ScoringRow, y: ScoringRow) =>
   (y.pts ?? -1) - (x.pts ?? -1) || (y.g ?? -1) - (x.g ?? -1) || (x.gp ?? 99) - (y.gp ?? 99) || x.name.localeCompare(y.name, "cs");
 
-/** Dense ranking as the club prefers: players tied on points, goals and games share a number. */
+/**
+ * Standard competition ranking ("1224"): players tied on points, goals and games share a number and
+ * the next player skips the places they took (14., 14., 16.), as sports tables usually count.
+ */
 export const rankRows = (rows: ScoringRow[]): ScoringRow[] => {
   const sorted = [...rows].sort(byScoring);
   const key = (r: ScoringRow) => `${r.pts}|${r.g}|${r.gp}`;
-  const groups = [...new Set(sorted.map(key))];
-  return sorted.map((r) => ({ ...r, rank: `${groups.indexOf(key(r)) + 1}.` }));
+  return sorted.map((r) => ({ ...r, rank: `${sorted.findIndex((x) => key(x) === key(r)) + 1}.` }));
 };
 
 export const currentScoring: ScoringRow[] = rankRows(currentPlayers

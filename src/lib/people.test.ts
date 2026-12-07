@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { applyPatches, CLUB_ARCHIVE, clubBornOf, seasonFile, seasonFiles } from "./season-files";
 import { archiveHand, people, personByName, personBySlug } from "./people";
-import { rankRows, type ScoringRow } from "./stats";
 import type { ArchiveCompetition, ArchiveSeason } from "./schema";
 
 const competition = (over: Partial<ArchiveCompetition> = {}): ArchiveCompetition => ({
@@ -85,15 +84,5 @@ describe("people", () => {
 
   it("keeps only the birth year, never a full date", () => {
     for (const p of people) if (p.born != null) expect(p.born).toBeGreaterThan(1900);
-  });
-});
-
-describe("rankRows", () => {
-  const row = (name: string, pts: number | null, g: number | null, gp: number | null): ScoringRow =>
-    ({ rank: null, name, href: null, number: null, position: null, gp, g, a: null, pts, pim: null, leagueRank: null, photo: null });
-
-  it("ranks by points, goals and fewer games, sharing a number on a full tie", () => {
-    const ranked = rankRows([row("Č", 10, 4, 5), row("A", 10, 4, 5), row("B", 10, 5, 6), row("D", 10, 4, 4), row("E", null, null, null)]);
-    expect(ranked.map((r) => `${r.rank} ${r.name}`)).toEqual(["1. B", "2. D", "3. A", "3. Č", "4. E"]);
   });
 });

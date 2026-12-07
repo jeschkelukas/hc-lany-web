@@ -1,5 +1,6 @@
 ---
-// Short leaderboard (top 3–5) with photos; the leader on the band.
+// Short leaderboard (top 3–5) with photos; the leader on the band. Tied players share the rank
+// computed by rankRows (1, 1, 3), so the list agrees with the full scoring table.
 import PlayerFace from "./PlayerFace.astro";
 import type { ScoringRow } from "../lib/stats";
 import { tx } from "../i18n";
@@ -12,7 +13,7 @@ const { rows } = Astro.props;
     return (
       <li>
         <Tag href={r.href ?? undefined} class:list={["hl-scorer", "hl-duo-host", { "hl-scorer--lead": i === 0 }]}>
-          <span class="hl-scorer__rank">{i + 1}</span>
+          <span class="hl-scorer__rank">{r.rank ? r.rank.replace(/\.$/, "") : i + 1}</span>
           <PlayerFace file={r.photo} number={r.number} width={48} height={56} class="hl-scorer__face" />
           <span class="hl-scorer__name">{r.name}<small>{[tx(r.position), r.number && `#${r.number}`].filter(Boolean).join(" · ")}</small></span>
           <span class="hl-scorer__pts">{r.pts}<small>{r.g}+{r.a}</small></span>
