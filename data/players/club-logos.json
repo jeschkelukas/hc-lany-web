@@ -212,6 +212,10 @@
     "UHK Lev Slaný": {
       "file": "hk-lev-slany.png",
       "source": "https://www.hklevslany.cz/"
+    },
+    "Flyers Hockey team (Kladno)": {
+      "file": "flyers-hockey-team.png",
+      "source": "https://www.eliteprospects.com/team/44263/flyers-hockey-team"
     }
   }
 }
