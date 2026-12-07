@@ -2,7 +2,7 @@
 
 The website of **HC Lány**, an amateur ice hockey club from Lány near Rakovník (Czech Republic), where hockey has been played since the 1934/35 season – first on the castle pond, today in the **BNB Cup 2nd league** at the Rakovník ice rink.
 
-**Website:** [https://hclany.cz](https://hclany.cz) (preview: [https://hc-lany.pages.dev](https://hc-lany.pages.dev))
+**Website:** [https://hclany.cz](https://hclany.cz)
 
 | Desktop, light | Desktop, dark |
 | --- | --- |
@@ -35,13 +35,17 @@ The website of **HC Lány**, an amateur ice hockey club from Lány near Rakovní
 - **New albums and videos announce themselves**: once an hour the workflow reads the public Rajče and YouTube feeds; a new album or video is added to the gallery and gets a short news item („Nové fotky: …“ / „Nové video: …“). No API keys.
 - **Czech and English**: the whole site in both languages (`/` and `/en/`), a CS/EN switch that keeps you on the same page, hreflang and a sitemap.
 - **Privacy page** (`/soukromi/`, `/en/privacy/`): no cookies, no consent banner, cookieless Cloudflare Web Analytics, hosting, player data and visitors' rights.
-- Light and dark theme (follows the system or a manual choice), mobile first, accessible (keyboard, screen readers, WCAG AA contrast with one documented exception), no cookies and no third-party tracking.
+- Light and dark theme (follows the system or a manual choice), mobile first, no cookies and no third-party tracking.
+- **Accessible**: keyboard and screen readers (announced filter results and live goals, visible focus, 24 px targets, `lang` on Czech texts inside English pages), WCAG AA contrast with one documented exception in the brand book, animations that stop within 5 s; checked with axe at 0 violations on the key pages in both themes and both languages.
+- **Search and sharing**: canonical URLs on `hclany.cz`, hreflang, a sitemap and robots.txt from the build, titles and descriptions on every page, and link previews (Open Graph) with the page's own photo or the team photo.
 
 ## Technology
 
-- **[Astro](https://astro.build)** – static site, TypeScript, no UI framework; only small vanilla-JS islands (theme switch, menu, sortable tables, countdown, live score, photo viewer, hero animation).
-- **[Cloudflare Pages](https://pages.cloudflare.com)** (project `hc-lany`) – connected to this repository through the Git integration: builds every push to `main` (`npm run build` → `dist/`) and serves the site; one Pages Function (`/api/live`) for live scores; response headers in `public/_headers` (the `pages.dev` addresses are `noindex`). Visitor statistics with **Cloudflare Web Analytics**, which uses no cookies.
-- **[GitHub Actions](https://docs.github.com/actions)** – the workflow **"Update data"** (`.github/workflows/update.yml`) runs every 15 minutes (at :00, :15, :30 and :45, started by [cron-job.org](https://cron-job.org); an hourly GitHub schedule at :40 is the backup) and commits only real changes, so every state of the data is in git history:
+- **[Astro](https://astro.build)** – static site, no UI framework; only small vanilla-JS islands (theme switch, menu, sortable tables, countdown, live score, photo viewer, hero animation).
+- **Type-checked everywhere, strict** (`noUncheckedIndexedAccess`): the site and the Pages Function are TypeScript; the Node scripts stay `.mjs` with `// @ts-check` and JSDoc types, because the data workflow runs some of them on plain Node without `npm ci`. `npm run typecheck` checks all three programs ([why and how](docs/architecture.md#typescript)).
+- **Unit tests** with [Vitest](https://vitest.dev) – 240 tests of the logic and of the GameStats parsers on saved real pages, V8 coverage with thresholds (about 95 % of lines of the covered set); see [Tests](#tests).
+- **[Cloudflare Pages](https://pages.cloudflare.com)** (project `hc-lany`) – connected to this repository through the Git integration: builds every push to `main` (`npm run build` → `dist/`) and serves the site on **[hclany.cz](https://hclany.cz)** (`www` and `http://` redirect there); one Pages Function (`/api/live`) for live scores; response headers in `public/_headers` (the `hc-lany.pages.dev` addresses stay reachable but `noindex`), old URLs in `public/_redirects`. Visitor statistics with **Cloudflare Web Analytics**, which uses no cookies.
+- **[GitHub Actions](https://docs.github.com/actions)** – the workflow **"CI"** (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm run test:coverage` and `npm run build` for every code change; the workflow **"Update data"** (`.github/workflows/update.yml`) runs every 15 minutes (at :00, :15, :30 and :45, started by [cron-job.org](https://cron-job.org); an hourly GitHub schedule at :40 is the backup) and commits only real changes, so every state of the data is in git history:
   - **GameStats**, current season: a quick check of the public schedule, the full update only when something changed (and once a day for late corrections, rosters and player pages);
   - **Rajče and YouTube** feeds: once an hour;
   - **PHM Cup** stats of HC Lány players who also play there: once a day.
@@ -50,15 +54,18 @@ The website of **HC Lány**, an amateur ice hockey club from Lány near Rakovní
 
   ![cron-job.org job that starts the workflow every 15 minutes](docs/screenshots/cron-job-org.webp)
 - **Data** from the public pages of [GameStats](https://mini.gamestats.cz/i/bnb-cup) (BNB Cup), the club's previous website (`hclany.estranky.cz`), the club archive and public hockey sources for careers outside the club.
-- **Design system** in [`design-system/`](design-system/README.md): brand book, design tokens, components.
-- How the data update, live scores, the two languages and limits work in detail: [`docs/architecture.md`](docs/architecture.md).
-- Building the same kind of website for another club with AI coding agents (guide and prompt kit): [`docs/agentic-playbook.md`](docs/agentic-playbook.md).
 
 ```
 GitHub Actions "Update data" (every 15 min) ── GameStats, Rajče/YouTube (hourly), PHM Cup (daily)
         └──▶ commit data/ to main only when it changed
 push to main ──Git integration──▶ Cloudflare Pages: npm run build ──▶ static site + /api/live
 ```
+
+## Documentation
+
+- [`docs/architecture.md`](docs/architecture.md) – how the data update, hosting, live scores, TypeScript, tests, the two languages and the limits of the free plans work.
+- [`design-system/README.md`](design-system/README.md) – brand book, design tokens and components (the site's components carry the same names).
+- [`docs/agentic-playbook.md`](docs/agentic-playbook.md) – how this website was built with AI coding agents, and a guide with a prompt kit for building the same kind of website for another club.
 
 ## Run it locally
 
@@ -75,8 +82,12 @@ npm run cf:dev           # dist/ + the /api/live function via wrangler (no accou
 
 | Command | What it does |
 | --- | --- |
-| `npm run check` | TypeScript and template diagnostics of the site (`astro check`). |
-| `npm run typecheck` | Everything typed: `astro check` plus `tsc` for the Node scripts (`scripts/`) and the Pages Function (`functions/`); see [docs/architecture.md](docs/architecture.md#typescript). |
+| `npm run typecheck` | Everything typed: `astro check` plus `tsc` for the Node scripts (`scripts/`), the Pages Function (`functions/`) and its tests; see [docs/architecture.md](docs/architecture.md#typescript). |
+| `npm run check` | Only the site part of it (`astro check`). |
+| `npm test` | Unit tests (Vitest), about a second. |
+| `npm run test:watch` | The tests again on every change. |
+| `npm run test:coverage` | The tests with V8 coverage; fails below the thresholds in `vitest.config.ts` (CI runs this). |
+| `npm run preview:live` | Build, then serve `dist/` with the `/api/live` function through wrangler. |
 | `npm run data:gate` | Would the scheduled data update run now? Prints the reason. |
 | `npm run tokens` | Regenerates the CSS custom properties from `design-system/tokens.json`. |
 | `npm run links:external` | Checks every external link in `dist/`. |

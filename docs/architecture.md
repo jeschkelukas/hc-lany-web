@@ -68,8 +68,11 @@ Browser on match day ──polls──▶ /api/live (Pages Function, cached 30 s
 
 - **Project** `hc-lany` (`wrangler.toml`), connected to the GitHub repository through the Cloudflare
   Pages Git integration: build command `npm run build`, output directory `dist`, Pages Functions from
-  `functions/`. Production is `https://hc-lany.pages.dev`; the site's own domain is `https://hclany.cz`
-  (`site` in `astro.config.mjs`, overridable with `SITE_URL`).
+  `functions/`. The site is served on its own domain `https://hclany.cz` (custom domain of the
+  project; `www` and `http://` redirect to it) and stays reachable on `https://hc-lany.pages.dev`.
+  `site` in `astro.config.mjs` (overridable with `SITE_URL`) makes canonical URLs, hreflang, Open Graph
+  images and the sitemap point to `hclany.cz`. The English 404 page is copied to `en/404.html` after the
+  build, because Pages answers a missing URL with the nearest `404.html` up the path.
 - **Headers** (`public/_headers`): basic security headers on every page, a one-year cache for the
   hashed files in `/_astro/`, and `X-Robots-Tag: noindex` on the `pages.dev` addresses (production and
   previews) so only `hclany.cz` is indexed. URLs of renamed or moved sections redirect through
@@ -206,7 +209,7 @@ below the thresholds in `vitest.config.ts`). They sit next to the code they test
   `data/players`, `data/gallery`, `src/assets/gamestats`, `src/assets/gallery/external`, `src/content/news*`) are
   ignored, so the 15-minute data commits do not start it; Cloudflare still builds them.
 
-Coverage on 7 Dec 2026: 236 tests, 94.6 % lines, 95.2 % functions, 80.7 % branches of the covered set
+Coverage on 7 Dec 2026: 240 tests, 94.6 % lines, 95.2 % functions, 80.8 % branches of the covered set
 (`src/lib` 99.8 % lines, GameStats parsers 99.1 %, `/api/live` 100 %; `phm/update.mjs` 63 %, its `main()` is not run).
 
 ## Secrets and environment variables
