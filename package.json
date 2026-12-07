@@ -10,6 +10,7 @@
     "build": "astro build && node scripts/sitemap.mjs && node scripts/check-links.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "typecheck": "astro check && tsc --noEmit -p scripts && tsc --noEmit -p functions",
     "data:update": "node scripts/update.mjs",
     "data:gate": "node scripts/gate.mjs",
     "migrate": "node scripts/migrate/run.mjs && node scripts/old-site-map.mjs && node scripts/fix-links.mjs && node scripts/archive-check.mjs && node scripts/report-archive.mjs",

@@ -1,3 +1,4 @@
+// @ts-check
 // Writes the English twin of every Czech page in src/pages/ into src/pages/en/ (English slugs from
 // src/i18n/routes.ts). A twin only re-renders the Czech page component; texts come from the i18n
 // dictionaries, links are mapped by src/middleware.ts. Run after adding a page: npm run i18n:routes
@@ -5,17 +6,24 @@ import { readdirSync, statSync, mkdirSync, writeFileSync, existsSync, readFileSy
 import { join, relative, dirname } from "node:path";
 
 const PAGES = new URL("../src/pages/", import.meta.url).pathname;
+/** @type {Record<string, string>} */
 const SECTIONS = { zapasy: "games", zapas: "game", tabulka: "standings", statistiky: "stats", soupiska: "roster", hrac: "player", aktuality: "news", galerie: "gallery", klub: "club", sezony: "past-seasons", kontakt: "contact", soukromi: "privacy" };
+/** @type {Record<string, string>} */
 const SEGMENTS = { reporty: "reports", klub: "club", akce: "events", strana: "page" };
 const SKIP = new Set(["build.json.ts", "data/snapshot.json.ts", "aktuality/rss.xml.ts"]);
 
+/** @param {string} dir @returns {string[]} */
 const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? (f === "en" && dir === PAGES ? [] : walk(join(dir, f))) : [join(dir, f)]));
 let written = 0;
 for (const file of walk(PAGES)) {
   const rel = relative(PAGES, file);
   if (!rel.endsWith(".astro") || SKIP.has(rel)) continue;
   const parts = rel.split("/");
-  const out = parts.map((p, i) => (i === 0 ? SECTIONS[p] ?? p : parts[0] === "aktuality" && SEGMENTS[p] ? SEGMENTS[p] : p));
+  const out = parts.map((p, i) => {
+    if (i === 0) return SECTIONS[p] ?? p;
+    const segment = SEGMENTS[p];
+    return parts[0] === "aktuality" && segment ? segment : p;
+  });
   const target = join(PAGES, "en", ...out);
   const imp = relative(dirname(target), file);
   const code = readFileSync(file, "utf8");

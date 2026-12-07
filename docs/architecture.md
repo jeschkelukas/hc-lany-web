@@ -143,6 +143,36 @@ within 30 s after it is a cache hit. After launch, the real numbers are in the C
 If it ever stopped fitting, the fallback is to serve `/api/live` from a precomputed JSON or to switch
 to Workers Paid (USD 5 a month, 30 s CPU).
 
+## TypeScript
+
+`npm run typecheck` checks three programs, all `strict` with `noUncheckedIndexedAccess`:
+
+| Part | Language | Checked by |
+| --- | --- | --- |
+| Site (`src/`) | TypeScript and Astro | `astro check` (root `tsconfig.json`) |
+| Pages Function (`functions/api/live.ts`) | TypeScript, bundled by wrangler | `tsc -p functions` (`@cloudflare/workers-types`, no DOM, no Node) |
+| Node scripts (`scripts/`) and `src/lib/identity.mjs`, `src/lib/external-links.mjs` | JavaScript with `// @ts-check` and JSDoc types | `tsc -p scripts` (`allowJs` + `checkJs`, `@types/node`) |
+
+**Why the scripts stay `.mjs`.** The "Update data" workflow runs `scripts/gate.mjs`,
+`scripts/media/due.mjs`, `scripts/media/update.mjs`, `scripts/phm/update.mjs` and
+`scripts/data-changed.mjs` every 15 minutes **before** (or without) `npm ci`, so they must run on
+plain Node 22 with no dependency at all – a TypeScript loader such as `tsx` would force an `npm ci`
+into every run, and Node 22's type stripping is still experimental. JSDoc types give the same compile-
+time checks with zero runtime change: the GameStats parsers and guards execute exactly the code that
+was checked. Shared types live next to their producers (`Schedule` in `schedule.mjs`, `Game` in
+`game.mjs`, `Snapshot` in `snapshot.mjs`, …) and are imported with `/** @import … */`; TypeScript
+files import them as types (`functions/api/live.ts`). The two `src/lib/*.mjs` modules stay JavaScript
+for the same reason: `npm run players` and `npm run links:fix` import them from Node. Writers of
+`data/gallery/*.json` use the data contract in `src/lib/schema.ts` as JSDoc types.
+
+The `functions/` program also type-checks the GameStats parsers it imports, which proves they use
+nothing Node-only. `npm run bench:cpu` transpiles `live.ts` with the project's TypeScript (types
+erased only, as wrangler's esbuild does) before measuring it.
+
+Left as JavaScript without type checking: `public/*.js` (served to browsers as they are),
+`scripts/migrate/` and the archive tools that belong to the one-off migration (`archive-check`,
+`report-archive`, `old-site-map`, `fix-links`, `check-external`), and the config files.
+
 ## Secrets and environment variables
 
 | Name | Where | Secret | Purpose |

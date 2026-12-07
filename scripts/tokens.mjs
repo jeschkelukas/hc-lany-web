@@ -1,3 +1,4 @@
+// @ts-check
 // npm run tokens — turns the design system tokens (design-system/tokens.json, copied from the
 // "HC Lány" design system) into CSS custom properties in src/styles/tokens.css:
 // :root = light theme, [data-theme="dark"] and prefers-color-scheme: dark (unless the visitor chose

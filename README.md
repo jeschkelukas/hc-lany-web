@@ -75,7 +75,8 @@ npm run cf:dev           # dist/ + the /api/live function via wrangler (no accou
 
 | Command | What it does |
 | --- | --- |
-| `npm run check` | TypeScript and template diagnostics (`astro check`). |
+| `npm run check` | TypeScript and template diagnostics of the site (`astro check`). |
+| `npm run typecheck` | Everything typed: `astro check` plus `tsc` for the Node scripts (`scripts/`) and the Pages Function (`functions/`); see [docs/architecture.md](docs/architecture.md#typescript). |
 | `npm run data:gate` | Would the scheduled data update run now? Prints the reason. |
 | `npm run tokens` | Regenerates the CSS custom properties from `design-system/tokens.json`. |
 | `npm run links:external` | Checks every external link in `dist/`. |
@@ -108,7 +109,7 @@ data/
   players/            player identity decisions, careers in other clubs, club logos, PHM Cup mapping
   club/  gallery/     club section and photo albums
 scripts/              data update, GameStats parsers, migration, checks
-functions/api/live.js Pages Function for live scores
+functions/api/live.ts Pages Function for live scores
 .github/workflows/    the scheduled data update ("Update data")
 design-system/        brand book, tokens, components, assets
 public/               files served as they are (documents, redirects of old URLs)
