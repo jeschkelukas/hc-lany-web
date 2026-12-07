@@ -95,7 +95,7 @@ const games = videoGames(read<VideoItem[]>("videos", []).filter((v) => !isHidden
 export const latestVideoGames: VideoGameView[] = games.map((g) => {
   const first = g.parts[0]!;
   return {
-    title: g.title, date: g.date, url: g.playlist?.url ?? first.url,
+    title: g.playlist?.title ?? g.title, date: g.date, url: g.playlist?.url ?? first.url,
     count: Math.max(g.parts.length, g.playlist?.count ?? 0),
     image: assetOrNull(first.thumbnail ? `gallery/external/${first.thumbnail}` : null) ?? g.playlist?.image ?? null,
   };
