@@ -4391,5 +4391,90 @@
       "https://www.hokej.cz/hrac/lukas-petrus/7763/career"
     ],
     "checkedAt": "2026-12-07"
+  },
+  "michael-kohler": {
+    "name": "Michael Köhler",
+    "hand": "R",
+    "handType": "shoots",
+    "bioSources": [
+      "https://stredocesky.ceskyhokej.cz/player/detail/49683"
+    ],
+    "entries": [
+      {
+        "season": "2024/25",
+        "club": "Flyers Hockey team (Kladno)",
+        "league": "Krajská liga mužů Středočeského kraje",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://stredocesky.ceskyhokej.cz/player/detail/49683"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "club": "Flyers Hockey team (Kladno)",
+        "league": "Krajská liga mužů Středočeského kraje – předkolo play-off",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://stredocesky.ceskyhokej.cz/player/detail/49683"
+        ]
+      },
+      {
+        "season": "2025/26",
+        "club": "Flyers Hockey team (Kladno)",
+        "league": "Krajská liga mužů Středočeského kraje",
+        "gp": 20,
+        "g": 1,
+        "a": 1,
+        "pts": 2,
+        "pim": 16,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://stredocesky.ceskyhokej.cz/player/detail/49683"
+        ]
+      },
+      {
+        "season": "2025/26",
+        "club": "Flyers Hockey team (Kladno)",
+        "league": "Krajská liga mužů Středočeského kraje – play-down",
+        "gp": 2,
+        "g": 0,
+        "a": 2,
+        "pts": 2,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://stredocesky.ceskyhokej.cz/player/detail/49683"
+        ]
+      },
+      {
+        "season": "2025/26",
+        "club": "Pross Sport Superheroes",
+        "league": "PHM Cup – Super divize",
+        "gp": 2,
+        "g": 4,
+        "a": 3,
+        "pts": 7,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=A85DB200-066D-11F0-B72E-0B0A1745243B&groupId=28B1DE40-066E-11F0-B72E-0B0A1745243B&phaseId=81EE66B0-4235-11F0-AC6B-B1F8CB1DBB0B"
+        ]
+      }
+    ]
   }
 }
