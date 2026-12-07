@@ -61,7 +61,7 @@
     // While live, the goals so far replace the (static) timeline.
     if (timeline && m.live && m.goals?.length) {
       const rows = m.goals.map((g) => `<div class="live-ev${g.team === "HC Lány" ? " live-ev--ours" : ""}"><span class="live-ev__p">${esc(names[g.period] ?? "")} ${esc(g.time)}</span><span class="live-ev__who"><b>${esc(flip(g.scorer))}</b>${g.assists?.length ? `<small>${g.assists.map((a) => esc(flip(a))).join(", ")}</small>` : ""}<small>${esc(g.team)}</small></span><b class="live-ev__s">${g.score ? `${g.score[0]}:${g.score[1]}` : ""}</b></div>`).join("");
-      timeline.innerHTML = `<div class="live-tl">${rows}</div><p class="live-note">${esc(L.note ?? "Obnovuje se automaticky · zdroj GameStats")}</p>`;
+      timeline.innerHTML = `<div class="live-tl">${rows}</div><p class="live-note">${esc(L.note ?? "Obnovuje se automaticky · zdroj")} <a href="${esc(L.source ?? "https://mini.gamestats.cz/i/bnb-cup")}" target="_blank" rel="noopener">GameStats</a></p>`;
     }
     announce(m);
   };

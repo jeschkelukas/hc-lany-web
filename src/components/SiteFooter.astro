@@ -44,7 +44,7 @@ const updated = UPDATED_AT ? new Intl.DateTimeFormat(intl, { day: "numeric", mon
     </div>
   </div>
   <div class="hl-container hl-footer__bottom">
-    <span>{t.footer.data}{updated && ` · ${t.footer.updated} ${updated}`} · <a href="/soukromi/">{t.footer.privacy}</a></span>
+    <span>{t.footer.data} <a href={LINKS.gamestats} target="_blank" rel="noopener">GameStats</a>{updated && ` · ${t.footer.updated} ${updated}`} · <a href="/soukromi/">{t.footer.privacy}</a></span>
     <ThemeSwitch variant="band" />
   </div>
 </footer>
