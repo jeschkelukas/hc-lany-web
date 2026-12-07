@@ -1,0 +1,15 @@
+{
+  "_comment": "Team logos from GameStats for teams outside the current HC Lány league (BNB Cup 1. liga), so past seasons show crests too. Files live in src/assets/gamestats/logos/ (downloaded with scripts/gamestats/images.mjs from https://mini.gamestats.cz/i/bnb-cup). aliases maps older spellings used in season files to these names. The current league's logos come from data/gamestats/snapshot.json and win over this file.",
+  "logos": {
+    "BNB": "e4274ca8cc2c1d65db1f00e4.webp",
+    "Gladiators": "0d03d6f096a928df140f949b.webp",
+    "HT99": "5b69948e68d0dd77f44d8ce7.webp",
+    "Team Kladno": "d8e63142843846e31292a0de.webp",
+    "Velc Žilina": "fc4409a6993b5c38c9ef8e8b.webp"
+  },
+  "aliases": {
+    "HT 99": "HT99",
+    "HC Gladiators": "Gladiators",
+    "Team Klando": "Team Kladno"
+  }
+}

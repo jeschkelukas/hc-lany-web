@@ -6,6 +6,7 @@ import { competitionName } from "./competition";
 import snapshotJson from "../../data/gamestats/snapshot.json";
 import seasonJson from "../../data/manual/season-2026-27.json";
 import extrasJson from "../../data/manual/match-extras.json";
+import teamLogosJson from "../../data/manual/team-logos.json";
 import { timeInPeriod, periodOfClock } from "../../scripts/gamestats/clock.mjs";
 import { TEAM, flipName, slugify, decimal } from "./format";
 import { orient, parsePair, resultOf, type Goal, type Lineup, type MatchNote, type MatchView, type Score, type Side } from "./model";
@@ -30,7 +31,11 @@ export const GOALIE = "Brankář";
 const images = (snapshot.images ?? { photos: {}, logos: {} }) as { photos: Record<string, string>; logos: Record<string, string> };
 /** GameStats name ("Last First") -> image file in src/assets/gamestats/players/. */
 export const photoFileOf = (gsName: string): string | null => images.photos[gsName] ?? null;
-export const logoFileOf = (team: string): string | null => images.logos[team] ?? null;
+const extraLogos = teamLogosJson as { logos: Record<string, string>; aliases: Record<string, string> };
+export const logoFileOf = (team: string): string | null => {
+  const name = extraLogos.aliases[team] ?? team;
+  return images.logos[team] ?? images.logos[name] ?? extraLogos.logos[name] ?? null;
+};
 
 const kickoffSlug = (kickoff: string, home: string, away: string) => `${kickoff.slice(0, 10)}-${slugify(home === TEAM ? away : home)}`;
 const sideOf = (home: string, away: string): Side | null => (home === TEAM ? "home" : away === TEAM ? "away" : null);
