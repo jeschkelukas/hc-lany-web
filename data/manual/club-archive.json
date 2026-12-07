@@ -2008,7 +2008,7 @@
        "report": {
         "goals": [
          {
-          "scorer": "F. Ságner",
+          "scorer": "Filip Ságner",
           "assists": []
          },
          {
@@ -2024,7 +2024,7 @@
           "assists": []
          },
          {
-          "scorer": "M. Prokop",
+          "scorer": "Michal Prokop",
           "assists": []
          }
         ],
@@ -2148,11 +2148,11 @@
           "assists": []
          },
          {
-          "scorer": "F. Ságner",
+          "scorer": "Filip Ságner",
           "assists": []
          },
          {
-          "scorer": "F. Ságner",
+          "scorer": "Filip Ságner",
           "assists": []
          },
          {
@@ -2236,7 +2236,7 @@
           "assists": []
          },
          {
-          "scorer": "F. Ságner",
+          "scorer": "Filip Ságner",
           "assists": []
          }
         ],
@@ -2289,7 +2289,7 @@
       },
       {
        "rank": null,
-       "name": "F. Ságner",
+       "name": "Filip Ságner",
        "nameRaw": "Ságner F.",
        "number": null,
        "position": null,
@@ -2385,7 +2385,7 @@
       },
       {
        "rank": null,
-       "name": "M. Prokop",
+       "name": "Michal Prokop",
        "nameRaw": "Prokop M.",
        "number": null,
        "position": null,
@@ -2581,7 +2581,7 @@
        "stick": null
       },
       {
-       "name": "F. Ságner",
+       "name": "Filip Ságner",
        "nameRaw": "Ságner",
        "number": null,
        "position": "Útočník",
@@ -2683,6 +2683,20 @@
        "nameRaw": "Melen",
        "number": null,
        "position": "Útočník",
+       "stick": null
+      },
+      {
+       "name": "Jan Jirásek",
+       "nameRaw": "Jirásek",
+       "number": null,
+       "position": "Obránce",
+       "stick": null
+      },
+      {
+       "name": "Michal Prokop",
+       "nameRaw": "Prokop",
+       "number": null,
+       "position": "Obránce",
        "stick": null
       }
      ],
