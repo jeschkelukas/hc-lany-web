@@ -109,18 +109,26 @@ export const videosByDay = (videos) => {
 };
 
 /**
- * The news item about the videos of one day; null for an empty list. The feed lists the newest
- * first, so the last video of the list is the first part.
+ * The parts of one game in order ("… 01", "… 02", … "… 17": numbers compared as numbers). The feed
+ * order says nothing about it: the parts are uploaded in batches, a few seconds apart.
+ * @param {FeedItem[]} list
+ */
+export const inPartOrder = (list) => list.slice().sort((x, y) => x.title.localeCompare(y.title, "cs", { numeric: true }));
+
+/**
+ * The news item about the videos of one day; null for an empty list. Its link and cover are those of
+ * the first part (inPartOrder).
  * @param {string} day
  * @param {FeedItem[]} list
  * @param {string | null} thumb thumbnail of that first part
  * @returns {ArticlePair | null}
  */
 export const videoArticle = (day, list, thumb) => {
-  const first = list.at(-1);
+  const parts = inPartOrder(list);
+  const [first] = parts;
   if (!first) return null;
   const name = list.length === 1 ? first.title : first.title.replace(/\s*\d+$/, "").trim();
-  const links = () => list.slice().sort((x, y) => x.title.localeCompare(y.title, "cs", { numeric: true })).map((v) => `- [${v.title}](${v.url})`).join("\n");
+  const links = () => parts.map((v) => `- [${v.title}](${v.url})`).join("\n");
   return {
     slug: `${list.length === 1 ? "nove-video" : "nova-videa"}-${slugify(`${day}-${name}`)}`,
     cs: {

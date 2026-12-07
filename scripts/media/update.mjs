@@ -13,7 +13,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { errorMessage } from "../gamestats/util.mjs";
-import { albumArticle, articleFile, pragueDay, rajceItems, slugify, videoArticle, videosByDay, youtubeItems } from "./feeds.mjs";
+import { albumArticle, articleFile, inPartOrder, pragueDay, rajceItems, slugify, videoArticle, videosByDay, youtubeItems } from "./feeds.mjs";
 
 const ROOT = new URL("../../", import.meta.url).pathname;
 const RAJCE_RSS = "https://www.rajce.idnes.cz/export/user/hclany/albums.rss";
@@ -120,7 +120,7 @@ const main = async () => {
       articles += 1;
     }
     for (const [day, list] of videosByDay(newVideos)) {
-      const first = list.at(-1);
+      const [first] = inPartOrder(list);
       const article = videoArticle(day, list, (first && videoList.find((x) => x.id === first.id)?.thumbnail) ?? null);
       if (!article) continue;
       writeArticle(article);

@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  albumArticle, articleFile, attr, czDate, decode, enDate, pragueDay, rajceItems, slugify, tag, videoArticle, videosByDay, videosCs, youtubeItems,
+  albumArticle, articleFile, attr, czDate, decode, enDate, inPartOrder, pragueDay, rajceItems, slugify, tag, videoArticle, videosByDay, videosCs, youtubeItems,
 } from "./feeds.mjs";
 
 /** @import { FeedItem } from "./feeds.mjs" */
@@ -125,6 +125,17 @@ describe("news items", () => {
     expect(article?.en.excerpt).toBe("4 new videos on the club's YouTube channel: 2022 03 29 HC Lány HC Mladotice.");
     const links = (article?.cs.body ?? "").split("\n").filter((l) => l.startsWith("- ["));
     expect(links.map((l) => l.slice(3, l.indexOf("]")).split(" ").at(-1))).toEqual(["09", "11", "14", "17"]);
+  });
+
+  it("links the first part and shows its thumbnail", () => {
+    // The feed lists parts 09, 17, 14, 11 (upload order); part 09 is the first of the four.
+    const videos = youtubeItems(feed("youtube.xml"));
+    expect(inPartOrder(videos).map((v) => v.title.slice(-2))).toEqual(["09", "11", "14", "17"]);
+    const article = videoArticle("2022-04-01", videos, "youtube-8wOdUg9-NOk.jpg");
+    expect(article?.cs.url).toBe("https://www.youtube.com/watch?v=8wOdUg9-NOk");
+    expect(article?.en.url).toBe("https://www.youtube.com/watch?v=8wOdUg9-NOk");
+    const part = (/** @type {string} */ title) => ({ id: title, url: "", title, date: null, thumb: null });
+    expect(inPartOrder([part("Zápas 10"), part("Zápas 9")]).map((v) => v.title)).toEqual(["Zápas 9", "Zápas 10"]);
   });
 
   it("writes a single video item with its full title", () => {
