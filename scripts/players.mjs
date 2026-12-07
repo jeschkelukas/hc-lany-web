@@ -1,3 +1,4 @@
+// @ts-check
 // npm run players — merges players across seasons with the same rules as the site build
 // (src/lib/identity.mjs) and writes notes/needs-review.json: name pairs that may be one person
 // (typo, swapped name, "ml."/"st.") and automatic merges of spelling variants, for the user to decide.
@@ -5,6 +6,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { buildIdentities } from "../src/lib/identity.mjs";
 
+/** @param {string} gs */
 const flip = (gs) => { const [last, ...first] = gs.trim().split(/\s+/); return [...first, last].join(" "); };
 const appearances = [];
 for (const file of readdirSync("data/seasons").filter((f) => /^\d{4}-\d{2}\.json$/.test(f)).sort()) {

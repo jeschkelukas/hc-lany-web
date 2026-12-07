@@ -57,7 +57,7 @@ for (const r of currentRoster) {
   if (st?.gp > 0 || st?.number != null) appearances.push({ name: flipName(r.name), seasonId: CURRENT, competitionId: "bnb-cup", source: "gamestats" });
 }
 
-const { people: identities } = buildIdentities(appearances, identitiesJson as any);
+const { people: identities } = buildIdentities(appearances, identitiesJson);
 
 const aliasIndex = new Map<string, string>();
 for (const p of identities) for (const a of p.aliases) aliasIndex.set(fold(a), p.slug);
