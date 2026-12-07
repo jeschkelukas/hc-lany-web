@@ -14,8 +14,8 @@
 // `--dry-run` prints what would change without writing anything. PHM_API_BASE overrides the API base URL.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
 import { errorMessage } from "../gamestats/util.mjs";
+import { isMain } from "../lib/is-main.mjs";
 
 /** @typedef {string | number} PhmId GUIDs as the API returns them */
 
@@ -394,7 +394,7 @@ const main = async () => {
   writeJson(STATE, { lastSuccess: new Date().toISOString(), seasons: seasonsDone, playersChanged: changed });
 };
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+if (isMain(import.meta.url)) {
   process.on("unhandledRejection", (e) => { console.warn(`phm: warning — ${errorMessage(e)}`); process.exit(0); });
   main().catch((e) => { console.warn(`phm: warning — update skipped: ${errorMessage(e)}`); process.exitCode = 0; });
 }
