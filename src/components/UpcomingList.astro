@@ -1,8 +1,8 @@
 ---
 // Home page: the next few games after the featured one as a compact list (as "Další zápasy" on the
 // old site's widget): date, time, opponent with crest. Every league game is played at the Rakovník
-// rink, so there is no home/away label; only a game elsewhere (Winter Classic) shows its label and,
-// under it, its venue.
+// rink, so there is no home/away label, just the venue; a game elsewhere (Winter Classic) shows its
+// label with its venue under it.
 import Crest from "./Crest.astro";
 import { formatDate } from "../lib/format";
 import type { MatchView } from "../lib/model";
@@ -19,14 +19,14 @@ const { matches, titleId } = Astro.props;
       {matches.map((m) => {
         const Tag = m.slug ? "a" : "div";
         const label = m.exhibition ? tx(m.exhibition.label) : null;
-        const venue = m.exhibition ? tx(m.exhibition.venue) : null;
+        const venue = tx(m.exhibition ? m.exhibition.venue : m.venue) || null;
         const time = m.time ?? m.exhibition?.ice ?? "";
         return (
           <li>
             <Tag class="upl__row" href={m.slug ? `/zapas/${m.slug}/` : undefined}>
               <span class="upl__when"><span class="upl__date">{m.date ? formatDate(m.date) : "–"}</span><span class="upl__time">{time}</span></span>
               <span class="upl__vs"><Crest team={m.opponent} size={24} /><span class="upl__opp">{m.opponent}</span></span>
-              {label && <span class="upl__where"><span class="upl__label">{label}</span>{venue && <span class="upl__venue">{venue}</span>}</span>}
+              {(label || venue) && <span class="upl__where">{label && <span class="upl__label">{label}</span>}{venue && <span class="upl__venue">{venue}</span>}</span>}
             </Tag>
           </li>
         );
