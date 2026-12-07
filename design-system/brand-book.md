@@ -8,7 +8,7 @@ HC Lány je amatérský hokejový klub z Lán u Rakovníka, obce se zámkem a le
 - Titulky říkají fakt: „Lány vyhrály v Rynholci 13:3“, „Derby s Novým Strašecím“. Ne „Skvělý výkon našich borců!“.
 - O klubu v první osobě množného čísla („jedeme“, „naše výhra“), fanouškům vykej jen v kontaktních a organizačních textech.
 - Jména hráčů na webu vždy „Křestní Příjmení“ (GameStats má „Příjmení Křestní“, převeď). V kartách příjmení velkými písmeny.
-- Zápasy a výsledky v pořadí týmů podle rozpisu („Rynholec – HC Lány 3:13“), štítek V/R/P z pohledu Lán. Celý BNB Cup se hraje na jednom zimáku (Rakovník), takže nepiš „doma“ / „venku“ ani „vs“ / „@“; v game logu hráče „proti <soupeř>“. Stadion uváděj jen u zápasů jinde (Winter Classic v Dobříši).
+- Zápasy a výsledky v pořadí týmů podle rozpisu („Rynholec – HC Lány 3:13“), štítek V/R/P z pohledu Lán. Celý BNB Cup se hraje na jednom zimáku (Rakovník), takže nepiš „doma“ / „venku“ ani „vs“ / „@“. České názvy týmů neskloňujeme (nejde to automaticky), proto ani „proti <soupeř>“: v game logu hráče stojí soupeř sám ve sloupci Soupeř, v hlavičce dvojice v pořadí rozpisu („HC Lány – Rynholec“). Stadion uváděj jen u zápasů jinde (Winter Classic v Dobříši).
 - Název soutěže vždy jednotně: „BNB Cup 2. liga“ (2025/26 a dál), „BNB Cup 1. liga“ (2021/22–2024/25); na webu ho skládá jedna funkce (`src/lib/competition.ts`).
 - Datum „pá 18. 12. 2026“, čas „20:15“, desetinná čárka („Ø 3,80“), mezera mezi číslem a jednotkou.
 - Časy gólů vždy v třetině; třetiny v této lize trvají **15 minut** (GameStats 23:46 = 2. třetina 8:46).

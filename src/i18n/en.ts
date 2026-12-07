@@ -28,7 +28,7 @@ export const en: Dict = {
     zapasy: "Games", tabulka: "Standings", statistiky: "Stats", soupiska: "Roster", aktuality: "News",
     galerie: "Gallery", klub: "About", kontakt: "Contact", sezony: "Past seasons", home: "Home",
   },
-  header: { against: (opp: string) => `vs ${opp}`, place: (n: number) => `${nth(n)} place` },
+  header: { game: (home: string, away: string) => `${home} – ${away}`, place: (n: number) => `${nth(n)} place` },
   theme: { label: "Colour theme", system: "System", light: "Light", dark: "Dark" },
   social: { videos: "game videos", albums: "photo albums" },
   footer: {
@@ -324,7 +324,6 @@ export const en: Dict = {
     games: (s: string) => `Games of the ${s} season`,
     gamesCaption: (name: string, s: string) => `Games of ${name} in the ${s} season`,
     opponent: "Opponent",
-    against: (o: string) => `vs ${o}`,
     ourView: "Result from HC Lány's point of view.",
     gamestats: "Profile on GameStats",
   },

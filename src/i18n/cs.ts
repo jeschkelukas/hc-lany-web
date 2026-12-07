@@ -24,7 +24,7 @@ export const cs = {
     zapasy: "Zápasy", tabulka: "Tabulka", statistiky: "Statistiky", soupiska: "Soupiska", aktuality: "Aktuality",
     galerie: "Galerie", klub: "O klubu", kontakt: "Kontakt", sezony: "Minulé sezóny", home: "Úvod",
   },
-  header: { against: (opp: string) => `proti ${opp}`, place: (n: number) => `${n}. místo` },
+  header: { game: (home: string, away: string) => `${home} – ${away}`, place: (n: number) => `${n}. místo` },
   theme: { label: "Režim zobrazení", system: "Systém", light: "Světlý", dark: "Tmavý" },
   social: { videos: "videa ze zápasů", albums: "fotoalba" },
   footer: {
@@ -320,7 +320,6 @@ export const cs = {
     games: (s: string) => `Zápasy sezóny ${s}`,
     gamesCaption: (name: string, s: string) => `${name}: zápasy v sezóně ${s}`,
     opponent: "Soupeř",
-    against: (o: string) => `proti ${o}`,
     ourView: "Výsledek z pohledu HC Lány.",
     gamestats: "Profil na GameStats",
   },

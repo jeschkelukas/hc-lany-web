@@ -170,7 +170,7 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
                 return (
                   <tr data-href={m.slug ? `/zapas/${m.slug}/` : undefined} class:list={{ "hl-row-link": m.slug }}>
                     <td class="hl-l">{m.slug ? <a href={`/zapas/${m.slug}/`}>{formatDate(m.date!, { year: false })}</a> : formatDate(m.date!, { year: false })}</td>
-                    <td class="hl-l">{P.against(m.opponent)}</td>
+                    <td class="hl-l">{m.opponent}</td>
                     <td class="hl-c"><span class="log-res"><ResultBadge result={m.result} size="s" />{ourScore && `${ourScore[0]}:${ourScore[1]}`}</span></td>
                     {isGoalie ? <td>{n(r.ga)}</td> : <Fragment><td>{r.g}</td><td>{r.a}</td><td class="hl-strong">{r.pts}</td></Fragment>}
                   </tr>

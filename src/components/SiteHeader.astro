@@ -23,7 +23,7 @@ const isActive = (href: string, also: string[] = []) =>
 const next = nextMatch();
 const standing = ourStanding();
 const context: Record<string, string> = {
-  "/zapasy/": next ? `${t.header.against(next.opponent)}, ${formatDate(next.date!, { year: false })}` : "",
+  "/zapasy/": next ? `${t.header.game(next.home, next.away)}, ${formatDate(next.date!, { year: false })}` : "",
   "/tabulka/": standing?.rank ? t.header.place(standing.rank) : "",
 };
 ---
