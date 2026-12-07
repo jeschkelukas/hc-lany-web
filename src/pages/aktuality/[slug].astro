@@ -19,8 +19,9 @@ interface Props { entry: NewsEntry; newer: NewsEntry | null; older: NewsEntry | 
 const { entry, newer, older } = Astro.props;
 const { t, locale } = useI18n();
 // English page: the English version when there is one, otherwise the Czech text with a note.
+const translated = !!englishOf(entry.id);
 const en = locale === "en" ? englishOf(entry.id) : undefined;
-const czechOnly = locale === "en" && !en;
+const czechOnly = locale === "en" && !translated;
 const { Content } = await render(en ?? entry);
 const d = entry.data;
 const title = newsTitle(entry);
@@ -31,7 +32,7 @@ const match = matchOfReport(entry.id) ?? (d.match ? allMatches.find((m) => m.slu
 // The body often repeats the title as its first line ("HC Lány - Team Kladno 4 : 5"); it stays,
 // the original text is kept verbatim.
 ---
-<BaseLayout title={title} description={excerptOf(entry, 160) || firstImageAlt((en ?? entry).body) || title} image={cover?.src} type="article">
+<BaseLayout title={title} description={excerptOf(entry, 160) || firstImageAlt((en ?? entry).body) || title} image={cover?.src} type="article" translated={translated}>
   <article class="hl-container article">
     <nav aria-label={L.crumbs}><ol class="hl-crumbs"><li><a href="/aktuality/">{t.news.title}</a></li><li aria-current="page">{title}</li></ol></nav>
     <header class="head">

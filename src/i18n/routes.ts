@@ -62,3 +62,15 @@ export const localeOf = (pathname: string): Locale => (pathname === "/en" || pat
 
 /** The path of the same page in the given language. */
 export const pathIn = (locale: Locale, path: string) => (locale === "en" ? toEn(toCs(path)) : toCs(path));
+
+/**
+ * Canonical path and hreflang alternates of a page. An untranslated page (an article without an
+ * English version, shown in Czech on its English URL too) has one canonical address, the Czech one,
+ * and advertises no language alternates on either URL; translated pages are canonical at their own
+ * URL and list both languages.
+ */
+export const seoPaths = (pathname: string, translated = true): { canonical: string; alternates: { lang: Locale; path: string }[] } => {
+  const csPath = toCs(pathname);
+  if (!translated) return { canonical: csPath, alternates: [] };
+  return { canonical: pathname, alternates: LOCALES.map((lang) => ({ lang, path: pathIn(lang, csPath) })) };
+};

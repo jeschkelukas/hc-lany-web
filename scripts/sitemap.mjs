@@ -1,10 +1,12 @@
 // @ts-check
 // Sitemap and robots.txt for the built site (dist/). Runs after `astro build` (npm run build).
 // Every HTML page except 404 goes into sitemap.xml with its Czech and English versions as
-// xhtml:link alternates. The addresses come from the pages themselves (canonical and hreflang
+// xhtml:link alternates; a page canonical at another URL (the English URL of a Czech-only article)
+// is left out. The addresses come from the pages themselves (canonical and hreflang
 // links written by BaseLayout), so they always use the same SITE_URL as the build.
 import { readdir, readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, relative, sep } from "node:path";
+import { sitemapEntry } from "./lib/sitemap.mjs";
 
 const DIST = new URL("../dist/", import.meta.url).pathname;
 
@@ -16,23 +18,14 @@ const walk = async (dir) => (await Promise.all((await readdir(dir, { withFileTyp
 
 /** @param {string} s */
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-/** @param {string} tag @param {string} name */
-const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
 
 const pages = (await walk(DIST)).filter((f) => f.endsWith(".html") && !/(^|\/)404\.html$/.test(f.slice(DIST.length)));
 /** @type {{ loc: string, alternates: { lang: string, href: string }[] }[]} */
 const entries = [];
 for (const file of pages) {
-  const head = (await readFile(file, "utf8")).split("</head>")[0] ?? "";
-  if (/<meta[^>]+name="robots"[^>]+noindex/.test(head)) continue;
-  const links = head.match(/<link\b[^>]*>/g) ?? [];
-  const canonical = links.map((l) => (attr(l, "rel") === "canonical" ? attr(l, "href") : undefined)).find(Boolean);
-  if (!canonical) continue;
-  const alternates = links.flatMap((l) => {
-    const lang = attr(l, "hreflang");
-    return attr(l, "rel") === "alternate" && lang ? [{ lang, href: attr(l, "href") ?? "" }] : [];
-  });
-  entries.push({ loc: canonical, alternates });
+  const path = `/${relative(DIST, file).split(sep).join("/")}`.replace(/index\.html$/, "");
+  const entry = sitemapEntry(path, (await readFile(file, "utf8")).split("</head>")[0] ?? "");
+  if (entry) entries.push(entry);
 }
 entries.sort((a, b) => a.loc.localeCompare(b.loc));
 

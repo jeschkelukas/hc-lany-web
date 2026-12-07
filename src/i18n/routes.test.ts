@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { localeOf, pathIn, splitPath, toCs, toEn } from "./routes";
+import { localeOf, pathIn, seoPaths, splitPath, toCs, toEn } from "./routes";
 
 describe("splitPath", () => {
   it("separates the path from its query string and fragment", () => {
@@ -85,5 +85,18 @@ describe("localeOf / pathIn", () => {
     expect(pathIn("en", "/en/standings/")).toBe("/en/standings/");
     expect(pathIn("cs", "/en/standings/")).toBe("/tabulka/");
     expect(pathIn("cs", "/tabulka/")).toBe("/tabulka/");
+  });
+});
+
+describe("seoPaths", () => {
+  it("makes a translated page canonical at its own URL with both languages as alternates", () => {
+    const both = [{ lang: "cs", path: "/aktuality/clanek/" }, { lang: "en", path: "/en/news/clanek/" }];
+    expect(seoPaths("/aktuality/clanek/")).toEqual({ canonical: "/aktuality/clanek/", alternates: both });
+    expect(seoPaths("/en/news/clanek/")).toEqual({ canonical: "/en/news/clanek/", alternates: both });
+  });
+
+  it("points both URLs of an untranslated page to the Czech one and advertises no alternates", () => {
+    expect(seoPaths("/aktuality/clanek/", false)).toEqual({ canonical: "/aktuality/clanek/", alternates: [] });
+    expect(seoPaths("/en/news/clanek/", false)).toEqual({ canonical: "/aktuality/clanek/", alternates: [] });
   });
 });

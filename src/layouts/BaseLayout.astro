@@ -15,7 +15,8 @@ import PartnerWall from "../components/PartnerWall.astro";
 import { getImage } from "astro:assets";
 import shareImage from "../assets/photos/winter-classic/hero-tym-na-lede.jpg";
 import { BUILD_TODAY } from "../lib/site";
-import { useI18n, pathIn, toCs, dict } from "../i18n";
+import { useI18n, dict } from "../i18n";
+import { seoPaths } from "../i18n/routes";
 
 interface Props {
   title: string;
@@ -24,16 +25,20 @@ interface Props {
   partners?: boolean;
   image?: string;
   type?: "website" | "article";
+  /** False for a page without an English version (a Czech-only article): one canonical URL, the
+   * Czech one, and no hreflang alternates on either language URL. */
+  translated?: boolean;
 }
 const { t, locale } = useI18n();
-const { title, description = t.site.defaultDescription, ticker = false, partners = true, image, type = "website" } = Astro.props;
+const { title, description = t.site.defaultDescription, ticker = false, partners = true, image, type = "website", translated = true } = Astro.props;
 const fullTitle = title === "HC Lány" ? t.site.homeTitle : `${title} | HC Lány`;
 const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
-const canonical = Astro.site ? abs(Astro.url.pathname) : undefined;
-// The same page in both languages (hreflang); 404 has no alternates.
-const csPath = toCs(Astro.url.pathname);
+// The same page in both languages (hreflang); 404 has no alternates, an untranslated page neither
+// (its English URL is canonical at the Czech one, see seoPaths).
+const seo = seoPaths(Astro.url.pathname, translated);
+const canonical = Astro.site ? abs(seo.canonical) : undefined;
 const is404 = /\/404(\.html|\/)?$/.test(Astro.url.pathname);
-const alternates = is404 ? [] : (["cs", "en"] as const).map((l) => ({ l, href: abs(pathIn(l, csPath)) }));
+const alternates = is404 ? [] : seo.alternates.map((a) => ({ l: a.lang, href: abs(a.path) }));
 // Link previews (Facebook, WhatsApp, Messenger…) need an absolute image URL; pages without a photo of
 // their own share the team photo from the home page, 1200 px wide.
 const defaultShare = await getImage({ src: shareImage, width: 1200, format: "jpg" });
@@ -53,7 +58,7 @@ const ogImage = abs(image ?? defaultShare.src);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={t.lang.ogLocale} />
-    <meta property="og:locale:alternate" content={dict(locale === "en" ? "cs" : "en").lang.ogLocale} />
+    {translated && <meta property="og:locale:alternate" content={dict(locale === "en" ? "cs" : "en").lang.ogLocale} />}
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="HC Lány" />
     {canonical && !is404 && <meta property="og:url" content={canonical} />}

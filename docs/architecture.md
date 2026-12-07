@@ -283,15 +283,18 @@ articles, seasons) are the same in both languages.
   They are generated – after adding or renaming a page run `npm run i18n:routes`.
 - **Content**: English versions of articles are in `src/content/news-en/` with the same file name
   (collection `newsEn`). An article without one is shown on the English site in Czech, with an
-  „Available in Czech only“ note and `lang="cs"`. Club history, documents and season texts:
+  „Available in Czech only“ note and `lang="cs"`; its English URL is canonical at the Czech one
+  and neither URL advertises hreflang alternates (`seoPaths` in `src/i18n/routes.ts`), so the
+  sitemap lists only the Czech URL. Club history, documents and season texts:
   `data/club/historie.en.md`, `data/club/club.en.json`, `data/club/documents.en.json`,
   `data/seasons/en.json`. Documents and meeting minutes themselves stay Czech („in Czech“).
   The media update writes new album and video news items in both languages.
 - **Switch**: the CS/EN control in the header (in the menu below 900 px) links to the same page in
   the other language and remembers the choice in `localStorage` (`hl-lang`); only the home page
   follows the remembered choice when the visitor comes from outside the site.
-- **SEO**: `<html lang>`, canonical, `hreflang` cs/en/x-default on every page, `og:locale`;
-  `scripts/sitemap.mjs` writes `dist/sitemap.xml` (with the language alternates) and
+- **SEO**: `<html lang>`, canonical, `hreflang` cs/en/x-default on every translated page, `og:locale`;
+  `scripts/sitemap.mjs` writes `dist/sitemap.xml` (with the language alternates, without pages
+  canonical at another URL) and
   `dist/robots.txt` after the build. Both use `SITE_URL`.
 - **Finding untranslated strings**: `I18N_MISSES=1 npm run build` writes the data strings that had
   no English version to `notes/i18n-misses.txt` (git-ignored).
