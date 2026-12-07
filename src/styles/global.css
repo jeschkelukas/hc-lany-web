@@ -41,7 +41,7 @@ a { color: var(--link); }
 @media (min-width: 900px) { .hl-section { margin-block: var(--space-8); } }
 .hl-page-head { padding-block: var(--space-6) var(--space-5); display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: end; justify-content: space-between; }
 .hl-page-head__text { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
-.hl-h1 { font-weight: var(--type-display-l-weight); font-size: clamp(34px, 6vw, 44px); line-height: 1; text-transform: uppercase; }
+.hl-h1 { font-weight: var(--type-display-l-weight); font-size: clamp(34px, 6vw, 44px); line-height: 1; text-transform: uppercase; overflow-wrap: anywhere; text-wrap: balance; }
 .hl-h2 { font-weight: var(--type-headline-weight); font-size: clamp(24px, 4vw, 30px); line-height: 1.05; text-transform: uppercase; }
 .hl-h3 { font-weight: 700; font-size: 22px; line-height: 1.15; }
 .hl-section-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-4); }
@@ -186,6 +186,8 @@ img[loading="lazy"] { transition: opacity .35s ease; }
 .hl-crumbs { font-size: 14px; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
 .hl-crumbs li + li::before { content: "/"; margin-right: var(--space-1); color: var(--line-strong); }
 .hl-crumbs a { color: var(--ink-muted); }
+/* The current page (often a long article title) stays on one line; its full text is the h1 below. */
+.hl-crumbs li[aria-current] { min-width: 0; flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

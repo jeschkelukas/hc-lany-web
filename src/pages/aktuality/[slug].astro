@@ -88,5 +88,5 @@ const match = matchOfReport(entry.id) ?? (d.match ? allMatches.find((m) => m.slu
   @media (min-width: 720px) { .pager { grid-template-columns: 1fr 1fr; } .pager__link--older { text-align: right; align-items: flex-end; } }
   .pager__link { display: flex; flex-direction: column; gap: var(--space-1); color: var(--ink); text-decoration: none; padding: var(--space-3); border-radius: var(--radius-md); }
   .pager__link:hover .pager__title { text-decoration: underline; }
-  .pager__title { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.15; }
+  .pager__title { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 </style>
