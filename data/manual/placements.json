@@ -1,5 +1,5 @@
 {
-  "_comment": "Final places that the archive tables do not give (no table on the old website, a broken table, or a later stage). Matched to a competition of data/seasons/<seasonId>.json by competitionId. When a competition has several stages, list them in order; the last one is the final place. `approx: true` marks a place worked out from the schedule. Fill in what is missing (see data/migration-report.md, section 'Umístění v archivu') and rebuild.",
+  "_comment": "Final places that the archive tables do not give (no table on the old website, a broken table, or a later stage). Matched to a competition of data/seasons/<seasonId>.json by competitionId. When a competition has several stages, list them in order; the last one is the final place. `approx: true` marks a place worked out from the schedule. Fill in what is missing (see data/migration-report.md, section 'Umístění v archivu') and rebuild. `move: \"up\"|\"down\"` on the last stage marks a promotion or relegation (badge on the season and in player careers).",
   "placements": [
     {
       "seasonId": "2025-26",
@@ -51,7 +51,21 @@
           "gf": 88,
           "ga": 146,
           "pts": 9,
-          "source": "https://bnbcup.leaguerepublic.com/fg/1_774191913.html"
+          "source": "https://bnbcup.leaguerepublic.com/fg/1_774191913.html",
+          "move": "down"
+        }
+      ]
+    },
+    {
+      "seasonId": "2021-22",
+      "competitionId": "bnb-cup",
+      "competition": "BNB Cup 2. liga",
+      "stages": [
+        {
+          "stage": null,
+          "place": 1,
+          "teams": 10,
+          "move": "up"
         }
       ]
     },

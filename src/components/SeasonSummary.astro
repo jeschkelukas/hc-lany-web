@@ -6,6 +6,7 @@ import { count } from "../lib/format";
 import { useI18n, tx, dict, czechIfUntranslated } from "../i18n";
 import { noteParts } from "../lib/old-site";
 import SourceLinks from "./SourceLinks.astro";
+import LeagueMoveBadge from "./LeagueMoveBadge.astro";
 import { CLUB_ARCHIVE } from "../lib/season-files";
 const { t } = useI18n();
 interface Props { summary: CompetitionSummary; showLabel?: boolean }
@@ -25,6 +26,7 @@ const urls = x.sources.filter((u) => u !== CLUB_ARCHIVE);
   {x.place
     ? <strong class="sum__place">{x.approx ? t.summary.approx : x.final ? t.summary.final : t.summary.running} {t.summary.place(x.place)}{x.teams && t.summary.of(x.teams)}{x.stage && <span class="sum__stage"> · {tx(x.stage)}</span>}</strong>
     : <span class="sum__none">{t.summary.noTable}</span>}
+  <LeagueMoveBadge move={x.move} />
   {x.earlier.map((e) => e.place && <span class="sum__earlier">{tx(e.stage) ?? t.summary.earlier}: {t.summary.place(e.place)}{e.teams && t.summary.of(e.teams)}</span>)}
   {facts.length > 0 && <span class="sum__facts hl-num">{facts.join(" · ")}</span>}
   {(x.note || x.sources.length > 0) && <span class="sum__note"><span lang={czechIfUntranslated(x.note)}>{note.map((p) => (typeof p === "string" ? p : <a href={p.href}>PDF</a>))}</span>{x.note && x.sources.length > 0 && " · "}<SourceLinks urls={urls} label={t.summary.tableSource} labelMany={t.summary.tableSources} />{fromClub && <span>{urls.length > 0 ? " · " : `${t.summary.tableSource}: `}{t.summary.srcClubArchive}</span>}</span>}

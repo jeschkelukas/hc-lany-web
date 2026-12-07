@@ -2,6 +2,7 @@
 // with the career by season from the archive and GameStats, and confirmed outside careers.
 // Reads the raw season files (not archive.ts) to stay free of import cycles.
 import { competitionName } from "./competition";
+import { leagueMove, type LeagueMove } from "./placements";
 import snapshotJson from "../../data/gamestats/snapshot.json";
 import identitiesJson from "../../data/players/identities.json";
 import { buildIdentities, fold } from "./identity.mjs";
@@ -25,6 +26,7 @@ export interface CareerRow {
   gp: number | null; g: number | null; a: number | null; pts: number | null; pim: number | null;
   goalie: { gp: number | null; ga: number | null; gaa: number | null; so: number | null } | null;
   current: boolean;
+  move: LeagueMove | null; // promoted or relegated after the season
 }
 
 export interface PersonRef { slug: string; name: string; aliases: string[] }
@@ -88,7 +90,7 @@ export const people: Person[] = identities.map((p) => {
         seasonId: s.id, seasonLabel: seasonLabel(s.id), competitionId: c.id, competition: competitionName(c.league, c.team, s.id), team: c.team,
         gp: line?.gp ?? gk?.gp ?? null, g: line?.g ?? null, a: line?.a ?? null, pts: line?.pts ?? (line ? (line.g ?? 0) + (line.a ?? 0) : null), pim: line?.pim ?? null,
         goalie: gk ? { gp: gk.gp, ga: gk.ga, gaa: gk.gaa ?? (gk.ga != null && gk.gp ? gk.ga / gk.gp : null), so: gk.so } : null,
-        current: false,
+        current: false, move: leagueMove(s.id, c.id),
       });
     }
   }

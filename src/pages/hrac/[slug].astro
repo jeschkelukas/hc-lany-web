@@ -9,6 +9,7 @@ import { portraitPath } from "../../lib/share-card";
 import ResultBadge from "../../components/ResultBadge.astro";
 import Icon from "../../components/Icon.astro";
 import SourceLinks from "../../components/SourceLinks.astro";
+import LeagueMoveBadge from "../../components/LeagueMoveBadge.astro";
 import { clubLogo, isNhl } from "../../lib/club-logos";
 import { people, type Person } from "../../lib/people";
 import { currentPlayers, CURRENT_SEASON_ID, CURRENT_SEASON_LABEL, GOALIE, LEAGUE_LABEL, playerGamestatsUrl } from "../../lib/current";
@@ -37,7 +38,7 @@ const career = [
   ...(cur && (cur.gp ?? 0) > 0 ? [{
     seasonId: CURRENT_SEASON_ID, seasonLabel: CURRENT_SEASON_LABEL, competitionId: "bnb-cup", competition: LEAGUE_LABEL, team: "HC Lány",
     gp: cur.gp, g: cur.g, a: cur.a, pts: cur.pts, pim: cur.pim,
-    goalie: cur.goalie ? { gp: cur.goalie.gp, ga: cur.goalie.ga, gaa: cur.goalie.gaa, so: cur.goalie.so } : null, current: true,
+    goalie: cur.goalie ? { gp: cur.goalie.gp, ga: cur.goalie.ga, gaa: cur.goalie.gaa, so: cur.goalie.so } : null, current: true, move: null,
   }] : []),
   ...[...person.career].reverse(),
 ];
@@ -110,7 +111,7 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
                 return (<Fragment>
                   <tr class:list={[{ "hl-ours": c.current, "has-also": also.length > 0 }, cls]}>
                     <td class="hl-l season-cell">{first ? (href ? <a href={href}>{c.seasonLabel}</a> : c.seasonLabel) : <span class="visually-hidden">{c.seasonLabel}</span>}</td>
-                    <td class="hl-l">{c.team !== "HC Lány" && c.team !== c.competition ? <>{c.team}<span class="hl-dim"> · {tx(c.competition)}</span></> : tx(c.competition)}</td>
+                    <td class="hl-l">{c.team !== "HC Lány" && c.team !== c.competition ? <>{c.team}<span class="hl-dim"> · {tx(c.competition)}</span></> : tx(c.competition)}{c.move && <> <LeagueMoveBadge move={c.move} small /></>}</td>
                     {isGoalie ? <Fragment><td>{n(c.goalie?.gp ?? c.gp)}</td><td>{n(c.goalie?.ga)}</td><td>{c.goalie?.gaa == null ? "–" : decimal(c.goalie.gaa)}</td><td>{n(c.pts)}</td></Fragment>
                       : <Fragment><td>{n(c.gp)}</td><td>{n(c.g)}</td><td>{n(c.a)}</td><td class="hl-strong">{n(c.pts)}</td><td>{n(c.pim)}</td></Fragment>}
                   </tr>

@@ -15,6 +15,7 @@ import { dict } from "../i18n";
 import { competitionLabel as labelOf, competitionName } from "./competition";
 
 import { extraIndexEntries, seasonFile } from "./season-files";
+import { placementOf } from "./placements";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const files = import.meta.glob<{ default: unknown }>("../../data/seasons/index.json", { eager: true });
@@ -340,11 +341,6 @@ export const matchOfReport = (newsId: string): MatchView | undefined =>
 
 // ------------------------------------------------------------------ season summaries
 
-interface PlacementStage { stage: string | null; place: number | null; teams: number | null; approx?: boolean; gp?: number; w?: number; d?: number; l?: number; gf?: number; ga?: number; pts?: number; source?: string; sources?: string[]; note?: string }
-interface Placement { seasonId: string; competitionId: string; competition?: string; stages: PlacementStage[] }
-const placementsFile = import.meta.glob<{ default: { placements: Placement[] } }>("../../data/manual/placements.json", { eager: true });
-const placements: Placement[] = Object.values(placementsFile)[0]?.default.placements ?? [];
-
 export type { CompetitionSummary };
 
 /** Our place and record in one competition: from the table when there is one, else from the games. */
@@ -352,7 +348,7 @@ export const summaryOf = (c: CompetitionView, final = c.seasonId !== CURRENT_SEA
 
 /** summaryOf, completed by data/manual/placements.json where the archive table is missing or wrong. */
 const withPlacement = (x: CompetitionSummary, seasonId: string): CompetitionSummary => {
-  const p = placements.find((q) => q.seasonId === seasonId && q.competitionId === x.competitionId);
+  const p = placementOf(seasonId, x.competitionId);
   const last = p?.stages.at(-1);
   if (!p || !last) return x;
   return {
@@ -361,7 +357,7 @@ const withPlacement = (x: CompetitionSummary, seasonId: string): CompetitionSumm
     place: last.place, teams: last.teams,
     w: last.w ?? x.w, d: last.d ?? x.d, l: last.l ?? x.l, games: last.gp ?? x.games,
     gf: last.gf ?? x.gf, ga: last.ga ?? x.ga, pts: last.pts ?? x.pts,
-    hasTable: true, approx: !!last.approx, stage: last.stage,
+    hasTable: true, approx: !!last.approx, stage: last.stage, move: last.move ?? null,
     earlier: p.stages.slice(0, -1).map((q) => ({ stage: q.stage, place: q.place, teams: q.teams })),
     note: last.note ?? null, sources: [...new Set([...(last.source ? [last.source] : []), ...(last.sources ?? [])])],
   };

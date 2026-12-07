@@ -5,6 +5,7 @@ import { TEAM, slugify } from "./format";
 import type { MatchView, Score } from "./model";
 import type { ArchiveCompetition } from "./schema";
 import type { StandingRow } from "./current";
+import type { LeagueMove } from "./placements";
 
 export const isOurs = (team: string) => team === TEAM || /^HC Lány\b/i.test(team) || /^Lány\b/i.test(team);
 // Which of our teams a table row is: "HC LÁNY", "Lány A", "HC Lány B", "HC Lány dorost"…
@@ -82,6 +83,7 @@ export interface CompetitionSummary {
   hasTable: boolean;
   approx: boolean;
   stage: string | null; // stage of the final place ("nadstavba, skupina A")
+  move: LeagueMove | null; // promoted or relegated after the season
   earlier: { stage: string | null; place: number | null; teams: number | null }[]; // earlier stages
   note: string | null;
   sources: string[];
@@ -107,6 +109,6 @@ export const summarize = (c: SummaryInput, final: boolean): CompetitionSummary =
     ga: useRow ? row!.ga : played.length ? fromGames.ga : null,
     pts: row?.pts ?? null,
     hasTable: !!row,
-    approx: false, stage: null, earlier: [], note: null, sources: [],
+    approx: false, stage: null, move: null, earlier: [], note: null, sources: [],
   };
 };

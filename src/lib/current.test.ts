@@ -99,6 +99,7 @@ describe("competition names", () => {
     expect(competitionName("2. liga 2026/27")).toBe("BNB Cup 2. liga");
     expect(competitionName("1. liga 2023/24")).toBe("BNB Cup 1. liga");
     expect(competitionName("BNB Cup Rakovník", "HC Lány", "2022-23")).toBe("BNB Cup 1. liga");
+    expect(competitionName("BNB Cup Rakovník", "HC Lány", "2021-22")).toBe("BNB Cup 2. liga");
     expect(competitionName("BNB Cup Rakovník", "HC Lány", "2019-20")).toBe("BNB Cup");
     expect(competitionName("AMHL 2010-11")).toBe("AMHL Slaný");
     expect(competitionName("MOP dorostu")).toBe("Meziokresní přebor dorostu");

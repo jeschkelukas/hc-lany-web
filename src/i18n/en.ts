@@ -143,6 +143,7 @@ export const en: Dict = {
     srcPage: "page",
     srcClubArchive: "club archive (chairman)",
     notPlayed: "not played (covid-19)",
+    move: { up: "promoted", down: "relegated" },
   },
   chart: {
     caption: "HC Lány (A team) league placings",

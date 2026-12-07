@@ -1,0 +1,17 @@
+---
+// Promotion or relegation after a season ("↑ postup", "↓ sestup"), set in data/manual/placements.json.
+// On the season summaries and, smaller, in the player career table.
+import type { LeagueMove } from "../lib/placements";
+import { useI18n } from "../i18n";
+const { t } = useI18n();
+interface Props { move: LeagueMove | null; small?: boolean }
+const { move, small = false } = Astro.props;
+---
+{move && (
+  <span class:list={["hl-badge", move === "up" ? "hl-badge--accent" : "hl-badge--outline", { "move--small": small }]}>
+    <span aria-hidden="true">{move === "up" ? "↑" : "↓"}</span>{t.summary.move[move]}
+  </span>
+)}
+<style>
+  .move--small { height: 20px; font-size: 11px; padding: 0 6px; gap: 4px; vertical-align: 1px; }
+</style>

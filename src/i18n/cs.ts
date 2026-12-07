@@ -139,6 +139,7 @@ export const cs = {
     srcPage: "stránka",
     srcClubArchive: "archiv klubu (předseda)",
     notPlayed: "neodehráno (covid-19)",
+    move: { up: "postup", down: "sestup" },
   },
   chart: {
     caption: "Umístění HC Lány (A tým) v tabulce",

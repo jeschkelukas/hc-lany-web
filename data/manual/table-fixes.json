@@ -7,6 +7,11 @@
       "replaceRow": { "team": "HC Sýkořice", "gf": 94, "ga": 128 },
       "expect": { "gp": 21, "w": 8, "d": 2, "l": 11, "gf": 93, "ga": 121, "pts": 18 },
       "note": "Řádek HC Lány je dopočten z rozpisu zápasů; tabulka na starém webu obsahovala chybu (HC Sýkořice dvakrát)."
+    },
+    {
+      "seasonId": "2021-22",
+      "competitionId": "bnb-cup",
+      "note": "Konečná tabulka – 2. liga"
     }
   ]
 }

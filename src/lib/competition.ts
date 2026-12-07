@@ -3,9 +3,9 @@
 // separately ("BNB Cup 2. liga", not "2. liga 2026/27").
 
 // The old website calls every BNB Cup season just "BNB Cup Rakovník"; the level is known from the
-// club: 1. liga 2021/22–2024/25, 2. liga since 2025/26.
+// club: 2. liga 2021/22 (won it, promoted), 1. liga 2022/23–2024/25 (relegated), 2. liga since 2025/26.
 const BNB_LEVEL: Record<string, string> = {
-  "2021-22": "BNB Cup 1. liga", "2022-23": "BNB Cup 1. liga", "2023-24": "BNB Cup 1. liga", "2024-25": "BNB Cup 1. liga",
+  "2021-22": "BNB Cup 2. liga", "2022-23": "BNB Cup 1. liga", "2023-24": "BNB Cup 1. liga", "2024-25": "BNB Cup 1. liga",
   "2025-26": "BNB Cup 2. liga", "2026-27": "BNB Cup 2. liga",
 };
 
