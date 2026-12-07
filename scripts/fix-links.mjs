@@ -24,7 +24,8 @@ const isOld = (url) => /^https?:\/\/(www\.)?hclany\.estranky\.cz/i.test(url);
 const fix = (url) => {
   if (!isOld(url)) return fixUrl(url);
   const key = oldKey(url);
-  return oldSite.get(key) ?? oldMap[key] ?? oldMap[key.replace(/\/[^/]+\.html$/, "")] ?? null;
+  const album = /\/fotoalbum\/.+\.html$/.test(key) ? oldMap[key.replace(/\/[^/]+\.html$/, "")] : undefined;
+  return oldSite.get(key) ?? oldMap[key] ?? album ?? null;
 };
 
 // Markdown bodies: [text](url) and <a href="url">; the frontmatter (sourceUrl) is left alone.

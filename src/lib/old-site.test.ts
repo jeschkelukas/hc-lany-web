@@ -43,6 +43,9 @@ describe("localHref", () => {
 
   it("returns null for old pages without a replacement", () => {
     expect(localHref("http://hclany.estranky.cz/neexistuje/nic.html")).toBeNull();
+    // Not the home page: only photo pages fall back to the folder they are in.
+    expect(localHref("http://hclany.estranky.cz/clanek-ktery-uz-neni.html")).toBeNull();
+    expect(noteParts("Report (http://hclany.estranky.cz/clanek-ktery-uz-neni.html) byl smazán")).toEqual(["Report byl smazán"]);
   });
 });
 

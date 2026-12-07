@@ -13,8 +13,10 @@ export const localHref = (url: string | null | undefined): string | null => {
   if (!url) return null;
   if (!isOldSite(url)) return url;
   const key = oldKey(url);
-  // A single photo page (…/album/photo.html) leads to its album.
-  return MAP[key] ?? MAP[key.replace(/\/[^/]+\.html$/, "")] ?? null;
+  // A single photo page (…/fotoalbum/<album>/<photo>.html) leads to its album; any other page
+  // without a copy has none (cutting its file name off could land on the home page).
+  const album = /\/fotoalbum\/.+\.html$/.test(key) ? MAP[key.replace(/\/[^/]+\.html$/, "")] : undefined;
+  return MAP[key] ?? album ?? null;
 };
 
 const OLD_URL = /https?:\/\/(?:www\.)?hclany\.estranky\.cz\/[^\s,)]+/g;
