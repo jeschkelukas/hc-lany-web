@@ -5,7 +5,7 @@ import { formatDate } from "../lib/format";
 import Crest from "./Crest.astro";
 import { RESULT_LETTER, RESULT_WORD } from "../lib/model";
 import { formTip, type StandingRow } from "../lib/current";
-import { useI18n, tx } from "../i18n";
+import { useI18n } from "../i18n";
 const { t } = useI18n();
 interface Props { rows: StandingRow[]; caption: string; compact?: boolean; sortable?: boolean; showForm?: boolean; showOt?: boolean; formLegend?: boolean }
 const { rows, caption, compact = false, sortable = true, showForm = true, showOt = true, formLegend = true } = Astro.props;

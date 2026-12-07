@@ -6,7 +6,7 @@ import PlayerFace from "./PlayerFace.astro";
 import { playerHref } from "../lib/players";
 import { currentPlayers, playerGamestatsUrl } from "../lib/current";
 import type { MatchView } from "../lib/model";
-import { useI18n, tx } from "../i18n";
+import { useI18n } from "../i18n";
 const { t } = useI18n();
 interface Props { match: MatchView }
 const { match: m } = Astro.props;

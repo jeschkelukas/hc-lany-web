@@ -3,7 +3,7 @@
 // table and 2020/21 (not played, covid-19) are gaps in the line. A plain list of the same data
 // follows for screen readers.
 import { seasons, mainPlace } from "../lib/archive";
-import { useI18n, tx } from "../i18n";
+import { useI18n } from "../i18n";
 const { t } = useI18n();
 const points = seasons.map((s) => ({ s, x: mainPlace(s) }));
 const maxTeams = Math.max(4, ...points.map((p) => p.x?.teams ?? p.x?.place ?? 0));

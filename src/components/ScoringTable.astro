@@ -3,7 +3,7 @@
 // goals; players without a game are left out. A 21×28 duotone portrait (silhouette without a photo).
 import PlayerFace from "./PlayerFace.astro";
 import type { ScoringRow } from "../lib/stats";
-import { useI18n, tx } from "../i18n";
+import { useI18n } from "../i18n";
 const { t } = useI18n();
 interface Props { rows: ScoringRow[]; caption: string; showLeague?: boolean; showPim?: boolean }
 const { rows, caption, showLeague = rows.some((r) => r.leagueRank), showPim = rows.some((r) => r.pim) } = Astro.props;

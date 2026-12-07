@@ -5,7 +5,7 @@
 import { decimal } from "../lib/format";
 import PlayerFace from "./PlayerFace.astro";
 import type { GoalieRow } from "../lib/stats";
-import { useI18n, tx } from "../i18n";
+import { useI18n } from "../i18n";
 const { t } = useI18n();
 interface Props { rows: GoalieRow[]; caption: string; fromClub?: boolean }
 const { rows, caption, fromClub = false } = Astro.props;

@@ -8,7 +8,7 @@ import type { Lineup } from "../lib/model";
 import Crest from "./Crest.astro";
 import PlayerFace from "./PlayerFace.astro";
 import { goalieLine, photoFileOf, playerGamestatsUrl } from "../lib/current";
-import { useI18n, tx } from "../i18n";
+import { useI18n } from "../i18n";
 const { t } = useI18n();
 interface Props { lineup: Lineup }
 const { lineup } = Astro.props;

@@ -1,6 +1,7 @@
 // Content collections: news articles (migrated from the old website, new ones written by hand).
 // Frontmatter follows NewsFrontmatter in src/lib/schema.ts.
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
 const pair = z.tuple([z.number(), z.number()]);
