@@ -78,6 +78,16 @@ describe("leanSchedule (the /api/live fast path)", () => {
     expect(leanSchedule(live, TEAM)).toEqual(parseSchedule(live, TEAM));
   });
 
+  it("resolves and checks links like the full parser", () => {
+    const odd = fixture("schedule")
+      .replaceAll('href="/i/bnb-cup/matches/1a18cf2aeec5ccec8bb8f"', 'href="http://evil.test/x"')
+      .replaceAll('href="/i/bnb-cup/matches/1a18cf2aeec8863652935"', 'href="matches/relative"')
+      .replaceAll('href="/i/bnb-cup/matches/1a18cf2aeeccffbdb737f"', 'href="https://evil.test/matches/y"');
+    const lean = leanSchedule(odd, TEAM);
+    expect(lean).toEqual(parseSchedule(odd, TEAM));
+    expect(lean?.matches.slice(2, 5).map((m) => m.url)).toEqual(["https://evil.test/matches/y", "https://mini.gamestats.cz/i/matches/relative", null]);
+  });
+
   it("returns null when the page does not look as expected", () => {
     expect(leanSchedule("<html></html>", TEAM)).toBeNull();
     expect(leanSchedule(fixture("schedule"), "HC Neexistuje")).toBeNull();

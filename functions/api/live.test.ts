@@ -68,6 +68,14 @@ describe("/api/live", () => {
     expect(fetchMock).toHaveBeenCalledWith(RYNHOLEC, expect.anything());
   });
 
+  it("never fetches a match page outside GameStats", async () => {
+    at("2026-12-04T22:30:00Z");
+    schedule = schedule.replaceAll('href="/i/bnb-cup/matches/1a18cf2aeec5ccec8bb8f"', 'href="https://evil.test/matches/1"');
+    const data = await body(await call());
+    expect(data.match).toMatchObject({ slug: "2026-12-04-rynholec", url: "https://evil.test/matches/1", periods: null, goals: [] });
+    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual(["https://mini.gamestats.cz/i/bnb-cup/schedule"]);
+  });
+
   it("prefers a live game and reports its period", async () => {
     at("2026-12-07T12:00:00Z");
     schedule = scheduleWithLive("26. 11. 2026 22:05", "3. třetina");

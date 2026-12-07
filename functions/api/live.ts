@@ -52,6 +52,9 @@ const TTL_S = 30;
 
 const pragueToday = () => pragueDay(new Date());
 
+/** Only GameStats' own match pages are fetched, whatever a link on the schedule says. */
+const sameOrigin = (url: string, base: string) => URL.canParse(url) && URL.canParse(base) && new URL(url).origin === new URL(base).origin;
+
 const get = async (url: string): Promise<string> => {
   const res = await fetch(url, { headers: { "User-Agent": "hc-lany-web live" }, cf: { cacheTtl: TTL_S, cacheEverything: true } });
   if (!res.ok) throw new Error(`${url} returned ${res.status}`);
@@ -76,7 +79,7 @@ const build = async (env: Env, wanted: string | null): Promise<LiveResponse> => 
   // The match page (goals, periods) only for a game that is live or today: other games are in the
   // static pages already, and skipping the parse keeps a cold request well inside 10 ms CPU.
   const current = match.live || match.kickoff.startsWith(today);
-  if (match.url && match.score && current) detail = parseGame(await get(match.url));
+  if (match.url && match.score && current && sameOrigin(match.url, base)) detail = parseGame(await get(match.url));
   const goals = (detail?.events ?? []).filter((e) => e.type === "goal").map((e) => ({
     period: e.period, time: timeInPeriod(e.time, e.period), clock: e.time, team: e.team, score: e.score, scorer: e.scorer, assists: e.assists,
   }));

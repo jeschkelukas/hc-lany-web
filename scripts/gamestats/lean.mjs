@@ -8,12 +8,13 @@ import { cellsOf, decode, parseScore, stripTags, toKey, GAMESTATS } from "./util
 
 /** @import { Schedule, ScheduleMatch } from "./schedule.mjs" */
 
+// Resolved and checked as in parseSchedule(): relative to the league page, https only.
 /** @param {string | undefined} cell @returns {string | null} */
 const linkIn = (cell) => {
   const i = cell ? cell.indexOf('href="') : -1;
   if (!cell || i < 0) return null;
-  const href = decode(cell.slice(i + 6, cell.indexOf('"', i + 6)));
-  return href.startsWith("http") ? href : `https://mini.gamestats.cz${href.startsWith("/") ? "" : "/"}${href}`;
+  const url = new URL(decode(cell.slice(i + 6, cell.indexOf('"', i + 6))), GAMESTATS);
+  return url.protocol === "https:" ? url.href : null;
 };
 
 /**
