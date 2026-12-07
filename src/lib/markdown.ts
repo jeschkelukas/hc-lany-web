@@ -20,8 +20,8 @@ export const marked = (md: string | null | undefined): string => {
   if (!md) return "";
   return md.trim().split(/\n{2,}/).map((block) => {
     const lines = block.split("\n");
-    const h = /^(#{2,4})\s+(.*)$/.exec(block);
-    if (h && lines.length === 1) return `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`;
+    const [, hashes, heading] = /^(#{2,4})\s+(.*)$/.exec(block) ?? [];
+    if (hashes && heading !== undefined && lines.length === 1) return `<h${hashes.length}>${inline(heading)}</h${hashes.length}>`;
     if (lines.every((l) => /^\s*[-*]\s+/.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*[-*]\s+/, ""))}</li>`).join("")}</ul>`;
     if (lines.every((l) => /^\s*\d+\.\s+/.test(l))) return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\s*\d+\.\s+/, ""))}</li>`).join("")}</ol>`;
     return `<p>${lines.map(inline).join("<br>")}</p>`;

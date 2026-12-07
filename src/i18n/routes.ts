@@ -29,29 +29,33 @@ const SEGMENTS_CS = invert(SEGMENTS);
 /** Paths that are files or data, the same in both languages. */
 const SHARED = /^\/(_astro|dokumenty|api|data|favicon|apple-touch-icon|live\.js|build\.json|sitemap|robots)/;
 
+/** "/a/b/?x#y" → ["/a/b/", "?x#y"]: the path and its query string / fragment. */
+export const splitPath = (path: string): [string, string] => {
+  const i = path.search(/[?#]/);
+  return i === -1 ? [path, ""] : [path.slice(0, i), path.slice(i)];
+};
+
 /** "/zapasy/2022-23/?x#y" → "/en/games/2022-23/?x#y". Non-page paths are returned unchanged. */
 export function toEn(path: string): string {
   if (!path.startsWith("/") || path.startsWith("//") || path.startsWith("/en/") || path === "/en" || SHARED.test(path)) return path;
-  const m = /^([^?#]*)(.*)$/.exec(path)!;
-  const parts = m[1].split("/").filter(Boolean);
-  if (parts.length === 0) return `/en/${m[2]}`;
-  const [first, ...rest] = parts;
+  const [pathname, suffix] = splitPath(path);
+  const [first, ...rest] = pathname.split("/").filter(Boolean);
+  if (first === undefined) return `/en/${suffix}`;
   if (!(first in SECTIONS) && first !== "404") return path;
   const sec = first === "404" ? "404" : SECTIONS[first];
   const mapped = first === "aktuality" ? rest.map((s, i) => (i <= 1 && s in SEGMENTS ? SEGMENTS[s] : s)) : rest;
-  return `/en/${[sec, ...mapped].join("/")}${m[1].endsWith("/") ? "/" : ""}${m[2]}`;
+  return `/en/${[sec, ...mapped].join("/")}${pathname.endsWith("/") ? "/" : ""}${suffix}`;
 }
 
 /** "/en/games/2022-23/" → "/zapasy/2022-23/". */
 export function toCs(path: string): string {
   if (!path.startsWith("/en/") && path !== "/en") return path;
-  const m = /^([^?#]*)(.*)$/.exec(path)!;
-  const parts = m[1].split("/").filter(Boolean).slice(1);
-  if (parts.length === 0) return `/${m[2]}`;
-  const [first, ...rest] = parts;
+  const [pathname, suffix] = splitPath(path);
+  const [first, ...rest] = pathname.split("/").filter(Boolean).slice(1);
+  if (first === undefined) return `/${suffix}`;
   const sec = SECTIONS_CS[first] ?? first;
   const mapped = sec === "aktuality" ? rest.map((s, i) => (i <= 1 && s in SEGMENTS_CS ? SEGMENTS_CS[s] : s)) : rest;
-  return `/${[sec, ...mapped].join("/")}${m[1].endsWith("/") ? "/" : ""}${m[2]}`;
+  return `/${[sec, ...mapped].join("/")}${pathname.endsWith("/") ? "/" : ""}${suffix}`;
 }
 
 export const localeOf = (pathname: string): Locale => (pathname === "/en" || pathname.startsWith("/en/") ? "en" : "cs");

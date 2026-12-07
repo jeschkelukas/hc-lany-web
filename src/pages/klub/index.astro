@@ -27,7 +27,7 @@ const decades = rest.map((chunk, i) => {
   let text = body.join("\n").trim();
   const note = i === rest.length - 1 ? footnote.exec(text)?.[1] : undefined;
   if (note) text = text.replace(footnote, "").trim();
-  return { id: `historie-${i + 1}`, title: title.trim(), text, note };
+  return { id: `historie-${i + 1}`, title: (title ?? "").trim(), text, note };
 });
 const historyNote = decades.at(-1)?.note;
 
