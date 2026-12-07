@@ -5,7 +5,7 @@ import type { Album, ExternalAlbum, VideoItem } from "./schema";
 import { isHiddenMedia } from "./news";
 import { assetOrNull } from "./images";
 import { fixUrl } from "./external-links.mjs";
-import { byDate, isProfile, newestFirst, sortDate } from "./gallery-sort";
+import { byDate, isProfile, newestFirst, sortDate, videoGames } from "./gallery-sort";
 
 const files = import.meta.glob<{ default: unknown }>("../../data/gallery/*.json", { eager: true });
 const read = <T>(name: string, fallback: T): T => (files[`../../data/gallery/${name}.json`]?.default as T) ?? fallback;
@@ -44,7 +44,7 @@ const rajceSorted = external.filter((e) => e.kind === "rajce").sort(byDate);
 export const rajceProfile = rajceSorted.find((e) => isProfile(e.url)) ?? null;
 /** Rajče albums, newest first. */
 export const rajceAlbums = rajceSorted.filter((e) => !isProfile(e.url));
-export const youtubeLists = external.filter((e) => e.kind === "youtube").sort(byDate);
+const allYoutubeLists = external.filter((e) => e.kind === "youtube").sort(byDate);
 
 /** Newest local album that also has an album on Rajče (same slug in the Rajče address, e.g.
  *  winter-classic-2026): shown at the top of the gallery as one block with links to both. */
@@ -88,11 +88,21 @@ export const albumSections = [
 /** Number of albums and photos listed in the sections. */
 export const listedAlbums = albumSections.flatMap((s) => s.albums);
 
-/** Latest single videos from the channel feed, newest first. */
-export interface VideoView extends VideoItem { image: ImageMetadata | null }
-export const latestVideos: VideoView[] = read<VideoItem[]>("videos", []).filter((v) => !isHiddenMedia(v.url))
-  .map((v) => ({ ...v, image: assetOrNull(v.thumbnail ? `gallery/external/${v.thumbnail}` : null) }))
-  .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "")).slice(0, 8);
+/** Latest games on video (the channel feed, data/gallery/videos.json): one card per game, never one
+ *  per part, linking to the game's playlist when the club has made one, else to its first part. */
+export interface VideoGameView { title: string; date: string | null; url: string; count: number; image: ImageMetadata | null }
+const games = videoGames(read<VideoItem[]>("videos", []).filter((v) => !isHiddenMedia(v.url)), allYoutubeLists, 4);
+export const latestVideoGames: VideoGameView[] = games.map((g) => {
+  const first = g.parts[0]!;
+  return {
+    title: g.title, date: g.date, url: g.playlist?.url ?? first.url,
+    count: Math.max(g.parts.length, g.playlist?.count ?? 0),
+    image: assetOrNull(first.thumbnail ? `gallery/external/${first.thumbnail}` : null) ?? g.playlist?.image ?? null,
+  };
+});
+/** YouTube playlists, newest first; those already shown as a latest game are left out. */
+const shown = new Set(games.map((g) => g.playlist?.url).filter(Boolean));
+export const youtubeLists = allYoutubeLists.filter((e) => !shown.has(e.url));
 
 /** Album about a given topic (e.g. "winter-classic-2026") for links from other pages. */
 export const albumHref = (needle: string): string | null => {

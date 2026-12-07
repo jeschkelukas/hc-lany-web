@@ -99,7 +99,10 @@ of the YouTube channel (`https://www.youtube.com/feeds/videos.xml?user=lomberaci
 requests plus a thumbnail per new item. A new album goes to `data/gallery/external.json`, a new video
 to `data/gallery/videos.json`; each gets a news item in Czech (`src/content/news/`) and English
 (`src/content/news-en/`): „Nové fotky: <album>“, „Nové video: <title>“ (videos uploaded on one day
-form one item, as the club uploads matches in parts). Topic "Akce".
+form one item, as the club uploads matches in parts). Topic "Akce". The gallery groups the parts the
+same way: „Nejnovější zápasy na videu“ shows one card per game (the part title without its number,
+`videoGames()` in `src/lib/gallery-sort.ts`), at most four games, linking to the game's playlist when
+`external.json` has one (that playlist then leaves the playlist list below), else to the first part.
 
 - **Idempotent**: handled items are listed in `data/gallery/feeds.json`; the first run only records
   what is there. Delete an entry to process it again.

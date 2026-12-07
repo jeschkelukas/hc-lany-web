@@ -365,7 +365,7 @@ export const cs = {
     rajceName: "Rajčeti",
     games: "Videa ze zápasů",
     channel: "Kanál na YouTube",
-    latest: "Nejnovější videa",
+    latest: "Nejnovější zápasy na videu",
     playlists: "Playlisty",
     video: "Video",
     ytEmpty: "Videa najdete na",

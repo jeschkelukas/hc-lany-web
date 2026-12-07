@@ -6,7 +6,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Card from "../../components/Card.astro";
 import Icon from "../../components/Icon.astro";
-import { albumSections, featuredAlbum, latestVideos, listedAlbums, rajceAlbums, rajceProfile, youtubeLists } from "../../lib/gallery";
+import { albumSections, featuredAlbum, latestVideoGames, listedAlbums, rajceAlbums, rajceProfile, youtubeLists } from "../../lib/gallery";
 import { LINKS } from "../../lib/nav";
 import { formatDate, count } from "../../lib/format";
 
@@ -83,11 +83,11 @@ const featHref = feat ? `/galerie/${feat.album.slug}/` : "";
         <h2 class="hl-h2" id="h-videa">{G.games}</h2>
         <a class="hl-btn hl-btn--ghost" href={LINKS.youtube} target="_blank" rel="noopener">{G.channel}<Icon name="external" size={16} label={t.site.newTab} /></a>
       </div>
-      {latestVideos.length > 0 && (
+      {latestVideoGames.length > 0 && (
         <Fragment>
           <h3 class="hl-h3">{G.latest}</h3>
           <div class="hl-grid" style="--min: 240px">
-            {latestVideos.map((v) => <Card href={v.url} titleLang={ext} title={v.title} eyebrow={v.date ? formatDate(v.date, { weekday: false }) : G.video} image={v.image} kind="video" source="YouTube" />)}
+            {latestVideoGames.map((v) => <Card href={v.url} titleLang={ext} title={v.title} eyebrow={[v.date ? formatDate(v.date, { weekday: false }) : null, v.count > 1 ? videos(v.count) : G.video].filter(Boolean).join(" · ")} image={v.image} kind="video" source="YouTube" />)}
           </div>
           <h3 class="hl-h3">{G.playlists}</h3>
         </Fragment>

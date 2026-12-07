@@ -369,7 +369,7 @@ export const en: Dict = {
     rajceName: "Rajče",
     games: "Game videos",
     channel: "YouTube channel",
-    latest: "Latest videos",
+    latest: "Latest games on video",
     playlists: "Playlists",
     video: "Video",
     ytEmpty: "The videos are on",
