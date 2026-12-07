@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupOf, isOurs, isOursIn, reportFits, squadOf, stems, summarize, toStandings } from "./archive-rules";
+import { groupOf, isOurs, isOursIn, mergeTables, reportFits, sameTable, squadOf, stems, summarize, toStandings } from "./archive-rules";
 import type { MatchView } from "./model";
 import type { StandingRow } from "./current";
 
@@ -112,5 +112,24 @@ describe("summarize", () => {
   it("falls back to the games when our row has no record", () => {
     const s = summarize({ id: "c", label: "MOP", team: "HC Lány", standings: [standing("HC Lány", { ours: true, w: null })], matches: [match({})] }, true);
     expect(s).toMatchObject({ place: 1, w: 1, games: 1, gf: 5, ga: 2, hasTable: true });
+  });
+});
+
+describe("tables shared by A and B", () => {
+  const row = (team: string, pts: number, ours = false): StandingRow => ({
+    rank: null, team, gp: 12, w: 1, otw: null, d: 0, otl: null, l: 1, gf: pts, ga: 1, pts, scoreText: "", form: [], logo: null, ours,
+  });
+  const a = [row("HC Ovce", 19), row("HC Lány", 12, true), row("HC Lány B", 4)];
+  const b = [row("HC Ovce", 19), row("HC Lány A", 12), row("HC Lány B", 4, true)];
+
+  it("recognises one table seen from both teams and merges it", () => {
+    expect(sameTable(a, b)).toBe(true);
+    expect(mergeTables([a, b]).map((r) => [r.team, r.ours])).toEqual([["HC Ovce", false], ["HC Lány A", true], ["HC Lány B", true]]);
+  });
+
+  it("keeps different tables apart", () => {
+    expect(sameTable(a, [row("HC Ovce", 19), row("HC Lány A", 13), row("HC Lány B", 4, true)])).toBe(false);
+    expect(sameTable(a, [row("HC Rowing", 19), row("HC Lány A", 12), row("HC Lány B", 4, true)])).toBe(false);
+    expect(sameTable([], [])).toBe(false);
   });
 });

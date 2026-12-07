@@ -7,7 +7,7 @@ import { allNews, type NewsEntry } from "./news";
 import { currentMatches, currentPlayers, currentStandings, CURRENT_SEASON_ID, CURRENT_SEASON_LABEL, LEAGUE_LABEL, type StandingRow } from "./current";
 import { currentGoalies, currentScoring, rankRows, type GoalieRow, type ScoringRow } from "./stats";
 import { TEAM, seasonLabel, seasonOfDate, slugify } from "./format";
-import { groupOf, isOurs, reportFits, squadOf, summarize, toStandings, type CompetitionSummary, type RosterGroup } from "./archive-rules";
+import { groupOf, isOurs, mergeTables, reportFits, sameTable, squadOf, summarize, toStandings, type CompetitionSummary, type RosterGroup } from "./archive-rules";
 import { orient, resultOf, type MatchView, type Score, type Side } from "./model";
 import type { ArchiveCompetition, ArchiveMatch, ArchiveSeason, ArchiveStanding, ArchiveTraining, RawTable, SeasonIndexEntry, StaffMember } from "./schema";
 import { playerHref } from "./players";
@@ -305,6 +305,30 @@ for (const m of archiveCompetitions.flatMap((c) => c.matches)) {
 }
 
 export const seasons: SeasonView[] = seasonViews;
+const tablesOf = (c: CompetitionView) => (c.stages?.length ? c.stages.map((s) => s.standings) : [c.standings]);
+export interface TableGroup { c: CompetitionView; members: CompetitionView[] }
+/** Competitions of a season with a table; when A and B played one league, its table shows once
+ *  (on the first of them) with both our rows marked. */
+export const sharedTables = (comps: CompetitionView[]): TableGroup[] => {
+  const groups: CompetitionView[][] = [];
+  for (const c of comps.filter((x) => x.standings.length)) {
+    const group = groups.find(([first]) => {
+      const a = tablesOf(first!);
+      const b = tablesOf(c);
+      return a.length === b.length && a.every((t, i) => sameTable(t, b[i]!));
+    });
+    if (group) group.push(c);
+    else groups.push([c]);
+  }
+  return groups.map((members) => {
+    const first = members[0]!;
+    if (members.length === 1) return { c: first, members };
+    const merged = (i: number) => mergeTables(members.map((m) => tablesOf(m)[i]!));
+    const stages = first.stages?.length ? first.stages.map((s, i) => ({ ...s, standings: merged(i) })) : undefined;
+    return { c: { ...first, stages, standings: stages ? stages.at(-1)!.standings : merged(0) }, members };
+  });
+};
+
 export const playedSeasons = seasons.filter((s) => s.status === "archived" || s.status === "current");
 export const seasonById = (id: string) => seasons.find((s) => s.id === id);
 export const archiveMatches: MatchView[] = archiveCompetitions.flatMap((c) => c.matches);

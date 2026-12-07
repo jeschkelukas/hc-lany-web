@@ -49,6 +49,16 @@ export const toStandings = (c: Pick<ArchiveCompetition, "standings" | "team">): 
   }));
 };
 
+const rowKey = (r: StandingRow) => [r.rank, r.gp, r.w, r.otw, r.d, r.otl, r.l, r.gf, r.ga, r.pts].join("/");
+/** Tables of two of our teams in one league: the same table, each marking its own row under the club name. */
+export const sameTable = (a: StandingRow[], b: StandingRow[]) => a.length > 0 && a.length === b.length
+  && a.every((r, i) => { const o = b[i]!; return rowKey(r) === rowKey(o) && (r.ours || o.ours || r.team === o.team); });
+/** One table of several of our teams: every one of our rows marked, each under its own name (A, B…). */
+export const mergeTables = (tables: StandingRow[][]): StandingRow[] => (tables[0] ?? []).map((r, i) => {
+  const rows = tables.map((t) => t[i] ?? r);
+  return { ...r, team: (rows.find((x) => !x.ours) ?? r).team, ours: rows.some((x) => x.ours) };
+});
+
 export type RosterGroup = "goalies" | "defense" | "forwards" | "other";
 export const groupOf = (pos: string | null | undefined): RosterGroup => {
   const p = (pos ?? "").toLowerCase();

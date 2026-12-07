@@ -3,7 +3,7 @@
 import StandingsTable from "../StandingsTable.astro";
 import CompetitionStandings from "../CompetitionStandings.astro";
 import SeasonSwitcher from "../SeasonSwitcher.astro";
-import { playedSeasons, type SeasonView, seasonOptionLabel } from "../../lib/archive";
+import { playedSeasons, sharedTables, type SeasonView, seasonOptionLabel } from "../../lib/archive";
 import { useI18n, tx } from "../../i18n";
 import { GAMESTATS_URL } from "../../lib/current";
 const { t } = useI18n();
@@ -17,9 +17,9 @@ const comps = season.competitions.filter((c) => c.standings.length);
   <SeasonSwitcher base="/tabulka/" current={season.id} seasons={switcher} />
 </div>
 {comps.length === 0 && <p class="hl-empty">{t.table.noTable}</p>}
-{comps.map((c) => (
+{sharedTables(comps).map(({ c, members }) => (
   <section class="table-block" aria-labelledby={`t-${c.id}`}>
-    <h2 class="hl-h3" id={`t-${c.id}`}>{tx(c.label)}</h2>
+    <h2 class="hl-h3" id={`t-${c.id}`}>{t.table.teams(members.map((m) => tx(m.label)))}</h2>
     {season.status === "current" ? <StandingsTable rows={c.standings} caption={t.table.caption(tx(c.label), season.label)} formLegend={false} /> : <CompetitionStandings c={c} season={season.label} />}
   </section>
 ))}
