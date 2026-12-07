@@ -99,6 +99,7 @@ npm run cf:dev           # dist/ + the /api/live function via wrangler (no accou
 | `npm run i18n:routes` | Regenerates the English route twins in `src/pages/en/` after a page was added or renamed. |
 | `I18N_MISSES=1 npm run build` | Lists data strings without an English translation in `notes/i18n-misses.txt`. |
 | `npm run players` | Lists player names that might be the same person (decisions go to `data/players/identities.json`). |
+| `npm run news:duplicates` | Lists news articles copied twice (same day and title, the same game, or the same text); how to merge them is in `scripts/news-duplicates.mjs`. |
 
 ## Tests
 

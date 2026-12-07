@@ -11,3 +11,21 @@
 /tym/*                /soupiska/:splat         301
 /archiv               /sezony/                 301
 /archiv/*             /sezony/:splat           301
+# Duplicate articles from the old-site migration merged into one (December 2026), with the duplicate
+# games they had created on their own.
+/aktuality/hc-lany-b-hc-lany-b-hc-ski-cnes-7-2       /aktuality/hc-lany-b-hc-ski-cnes-7-2/       301
+/aktuality/hc-lany-b-hc-lany-b-hc-ski-cnes-7-2/      /aktuality/hc-lany-b-hc-ski-cnes-7-2/       301
+/en/news/hc-lany-b-hc-lany-b-hc-ski-cnes-7-2         /en/news/hc-lany-b-hc-ski-cnes-7-2/         301
+/en/news/hc-lany-b-hc-lany-b-hc-ski-cnes-7-2/        /en/news/hc-lany-b-hc-ski-cnes-7-2/         301
+/aktuality/hc-lany-b-hc-lany-b-hc-triss-kladno-4-5   /aktuality/hc-lany-b-hc-triss-kladno-4-5/   301
+/aktuality/hc-lany-b-hc-lany-b-hc-triss-kladno-4-5/  /aktuality/hc-lany-b-hc-triss-kladno-4-5/   301
+/en/news/hc-lany-b-hc-lany-b-hc-triss-kladno-4-5     /en/news/hc-lany-b-hc-triss-kladno-4-5/     301
+/en/news/hc-lany-b-hc-lany-b-hc-triss-kladno-4-5/    /en/news/hc-lany-b-hc-triss-kladno-4-5/     301
+/zapas/2011-04-03-hc-ski-cnes-2                      /zapas/2011-04-03-hc-ski-cnes/              301
+/zapas/2011-04-03-hc-ski-cnes-2/                     /zapas/2011-04-03-hc-ski-cnes/              301
+/en/game/2011-04-03-hc-ski-cnes-2                    /en/game/2011-04-03-hc-ski-cnes/            301
+/en/game/2011-04-03-hc-ski-cnes-2/                   /en/game/2011-04-03-hc-ski-cnes/            301
+/zapas/2010-11-hc-triss-kladno-hc-lany-b-hc-lany-b-hc-triss-kladno-4-5      /zapas/2011-04-10-hc-triss-kladno/      301
+/zapas/2010-11-hc-triss-kladno-hc-lany-b-hc-lany-b-hc-triss-kladno-4-5/     /zapas/2011-04-10-hc-triss-kladno/      301
+/en/game/2010-11-hc-triss-kladno-hc-lany-b-hc-lany-b-hc-triss-kladno-4-5    /en/game/2011-04-10-hc-triss-kladno/    301
+/en/game/2010-11-hc-triss-kladno-hc-lany-b-hc-lany-b-hc-triss-kladno-4-5/   /en/game/2011-04-10-hc-triss-kladno/    301

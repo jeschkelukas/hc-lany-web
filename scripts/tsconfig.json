@@ -29,6 +29,7 @@
     "lib/**/*.mjs",
     "*.test.mjs",
     "sitemap.mjs",
+    "news-duplicates.mjs",
     "check-links.mjs",
     "players.mjs",
     "i18n-routes.mjs",
