@@ -5,6 +5,7 @@
 import { Image } from "astro:assets";
 import PlayerFace from "../../components/PlayerFace.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { portraitPath } from "../../lib/share-card";
 import ResultBadge from "../../components/ResultBadge.astro";
 import Icon from "../../components/Icon.astro";
 import SourceLinks from "../../components/SourceLinks.astro";
@@ -69,7 +70,7 @@ const lastOfSeason = (i: number) => i === careerRows.length - 1 || careerRows[i 
 const shortLine = (e: (typeof person.external)[number]) => [e.gp != null ? `${e.gp} ${P.gpShort}` : null, e.g != null || e.a != null ? `${e.g ?? 0}+${e.a ?? 0}` : null].filter(Boolean).join(" · ");
 const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.localeCompare(a.season)), (e) => e.season);
 ---
-<BaseLayout title={person.name} description={P.description(person.name, tx(position), !!cur)}>
+<BaseLayout title={person.name} description={P.description(person.name, tx(position), !!cur)} image={portraitPath(person) ? `/og/hrac/${person.slug}.jpg` : undefined}>
   <div class="hl-container player">
     <nav aria-label={t.article.crumbs}><ol class="hl-crumbs"><li><a href="/soupiska/">{t.roster.title}</a></li><li aria-current="page">{person.name}</li></ol></nav>
     <header class="hl-profile">
