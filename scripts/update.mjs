@@ -13,7 +13,7 @@
 // the script fails and the committed data stays as it is.
 
 import { readFileSync } from "node:fs";
-import { TEAM, download, hasKickoff, matchSlug } from "./gamestats/util.mjs";
+import { TEAM, download, errorMessage, hasKickoff, isOutage, matchSlug } from "./gamestats/util.mjs";
 import { GOALIE, SOURCE, parseTeamScoring, playerUrl } from "./gamestats/scoring.mjs";
 import { STANDINGS_SOURCE, parseStandings } from "./gamestats/standings.mjs";
 import { SCHEDULE_SOURCE, parseLeagueMatches, parseSchedule } from "./gamestats/schedule.mjs";
@@ -187,7 +187,13 @@ const main = async () => {
     + `${roster.length} players (${pages.size} pages read), ${fetchedGames.size} game pages read, ${imageDownloads()} images downloaded`);
 };
 
+// An outage keeps the committed data and lets the rest of the workflow run; the next run (in 15 min)
+// tries again. Anything else (a changed page, a bug) still fails the job.
 main().catch((error) => {
+  if (isOutage(error)) {
+    console.log(`::warning::GameStats unreachable, data kept as they are: ${errorMessage(error)}`);
+    return;
+  }
   console.error(error);
   process.exit(1);
 });

@@ -78,11 +78,44 @@ export const inBatches = async (items, size, job, pauseMs = 300) => {
   return out;
 };
 
+/** A failed page download; `status` 0 means no HTTP response at all (DNS, connect timeout, reset). */
+export class DownloadError extends Error {
+  /** @param {string} url @param {number} status @param {unknown} [cause] */
+  constructor(url, status, cause) {
+    super(status ? `${url} returned ${status}` : `${url} unreachable (${errorMessage(cause)})`, { cause });
+    this.status = status;
+  }
+}
+
+/**
+ * GameStats unreachable or failing on its side (no response or 5xx), as opposed to a bad page or a bug.
+ * @param {unknown} error
+ */
+export const isOutage = (error) => error instanceof DownloadError && (error.status === 0 || error.status >= 500);
+
 /** @param {string} url */
-export const download = async (url) => {
-  const res = await fetch(url, { headers: { "User-Agent": "hc-lany-web data update" } });
-  if (!res.ok) throw new Error(`${url} returned ${res.status}`);
+const fetchText = async (url) => {
+  const res = await fetch(url, { headers: { "User-Agent": "hc-lany-web data update" } })
+    .catch((/** @type {unknown} */ error) => { throw new DownloadError(url, 0, error); });
+  if (!res.ok) throw new DownloadError(url, res.status);
   return res.text();
+};
+
+/**
+ * GameStats now and then drops connections for a moment, so an outage is retried with a growing pause.
+ * @param {string} url
+ * @param {number} [retries]
+ * @param {number} [waitMs]
+ * @returns {Promise<string>}
+ */
+export const download = async (url, retries = 2, waitMs = 5000) => {
+  try {
+    return await fetchText(url);
+  } catch (error) {
+    if (retries <= 0 || !isOutage(error)) throw error;
+    await new Promise((r) => setTimeout(r, waitMs));
+    return download(url, retries - 1, waitMs * 2);
+  }
 };
 
 /**

@@ -1,6 +1,6 @@
 // @ts-check
 import { describe, expect, it, vi } from "vitest";
-import { cellsOf, decode, download, errorMessage, hasKickoff, inBatches, matchSlug, parseScore, rowsOf, slug, stripTags, toKey } from "./util.mjs";
+import { cellsOf, decode, download, errorMessage, hasKickoff, inBatches, isOutage, matchSlug, parseScore, rowsOf, slug, stripTags, toKey } from "./util.mjs";
 import { PERIOD_MINUTES, periodOfClock, timeInPeriod } from "./clock.mjs";
 
 describe("text helpers", () => {
@@ -83,8 +83,31 @@ describe("network helpers", () => {
     const fetchMock = vi.fn(async (/** @type {string} */ url, /** @type {RequestInit} */ _init) => new Response(url.endsWith("/ok") ? "<html>" : "no", { status: url.endsWith("/ok") ? 200 : 503 }));
     vi.stubGlobal("fetch", fetchMock);
     await expect(download("https://x.test/ok")).resolves.toBe("<html>");
-    await expect(download("https://x.test/down")).rejects.toThrow("https://x.test/down returned 503");
+    await expect(download("https://x.test/down", 0)).rejects.toThrow("https://x.test/down returned 503");
     expect(fetchMock.mock.calls[0]?.[1]).toMatchObject({ headers: { "User-Agent": "hc-lany-web data update" } });
+  });
+
+  it("retries an outage and gives up on other errors at once", async () => {
+    let calls = 0;
+    vi.stubGlobal("fetch", vi.fn(async () => {
+      calls += 1;
+      if (calls === 1) throw new TypeError("fetch failed");
+      return new Response("<html>", { status: calls === 2 ? 502 : 200 });
+    }));
+    await expect(download("https://x.test/flaky", 2, 1)).resolves.toBe("<html>");
+    expect(calls).toBe(3);
+
+    calls = 0;
+    vi.stubGlobal("fetch", vi.fn(async () => { calls += 1; return new Response("gone", { status: 404 }); }));
+    const notFound = await download("https://x.test/gone", 2, 1).catch((/** @type {unknown} */ e) => e);
+    expect(calls).toBe(1);
+    expect(isOutage(notFound)).toBe(false);
+
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("fetch failed"); }));
+    const down = await download("https://x.test/down", 1, 1).catch((/** @type {unknown} */ e) => e);
+    expect(isOutage(down)).toBe(true);
+    expect(errorMessage(down)).toBe("https://x.test/down unreachable (fetch failed)");
+    expect(isOutage(new TypeError("x is undefined"))).toBe(false);
   });
 
   it("runs jobs in batches and keeps the order", async () => {
