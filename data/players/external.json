@@ -4280,5 +4280,116 @@
       "https://rytirikladno.cz/rosters/4?season=2023"
     ],
     "checkedAt": "2026-12-06"
+  },
+  "karel-prusa": {
+    "name": "Karel Průša",
+    "born": 1985,
+    "hand": "L",
+    "handType": "catches",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/karel-prusa/5572/career",
+      "https://www.eliteprospects.com/player/240145/karel-prusa"
+    ],
+    "entries": [
+      {
+        "season": "2000/01",
+        "club": "PZ Kladno – dorost",
+        "league": "Liga dorostu – o postup",
+        "gp": 1,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": 0,
+        "gaa": 7.27,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/karel-prusa/5572/career",
+          "https://www.eliteprospects.com/player/240145/karel-prusa"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "PZ Kladno – dorost",
+        "league": "Liga dorostu – sk. A",
+        "gp": 19,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": 4,
+        "gaa": 3.12,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/karel-prusa/5572/career",
+          "https://www.eliteprospects.com/player/240145/karel-prusa"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "PZ Kladno – dorost",
+        "league": "Liga dorostu – o postup",
+        "gp": 8,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": 0,
+        "gaa": 4.24,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/karel-prusa/5572/career",
+          "https://www.eliteprospects.com/player/240145/karel-prusa"
+        ]
+      },
+      {
+        "season": "2001/02",
+        "club": "PZ Kladno – junioři",
+        "league": "Liga juniorů – o postup",
+        "gp": 1,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": 0,
+        "gaa": 13.71,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/karel-prusa/5572/career",
+          "https://www.eliteprospects.com/player/240145/karel-prusa"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/karel-prusa/5572/career",
+      "https://www.eliteprospects.com/player/240145/karel-prusa"
+    ],
+    "checkedAt": "2026-12-07"
+  },
+  "lukas-petrus": {
+    "name": "Lukáš Petrus",
+    "born": 1986,
+    "hand": "L",
+    "handType": "catches",
+    "bioSources": [
+      "https://www.hokej.cz/hrac/lukas-petrus/7763/career"
+    ],
+    "entries": [
+      {
+        "season": "2001/02",
+        "club": "PZ Kladno – dorost",
+        "league": "Liga dorostu – o postup",
+        "gp": 4,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": 0,
+        "gaa": 3.84,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/lukas-petrus/7763/career"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/lukas-petrus/7763/career"
+    ],
+    "checkedAt": "2026-12-07"
   }
 }
