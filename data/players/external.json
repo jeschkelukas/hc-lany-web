@@ -406,7 +406,7 @@
       {
         "season": "2020/21",
         "club": "HC Zlonice",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Krajská soutěž mužů Středočeského kraje",
         "gp": 3,
         "g": 2,
         "a": 1,
@@ -415,22 +415,26 @@
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://stredocesky.ceskyhokej.cz/player/detail/5233",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=5&playerCompetitionStatsWidget-filter%5Bclub%5D=1457&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=575"
         ]
       },
       {
         "season": "2021/22",
         "club": "HC Zlonice",
-        "league": "nižší soutěž (EP: Czechia5)",
-        "gp": null,
-        "g": null,
-        "a": null,
-        "pts": null,
-        "pim": null,
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 5,
+        "g": 3,
+        "a": 1,
+        "pts": 4,
+        "pim": 4,
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://stredocesky.ceskyhokej.cz/player/detail/5233",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=4&playerCompetitionStatsWidget-filter%5Bclub%5D=1457&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=692"
         ]
       },
       {
@@ -466,7 +470,7 @@
       {
         "season": "2022/23",
         "club": "SK Žižkov Praha",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Krajská soutěž mužů Středočeského kraje",
         "gp": 16,
         "g": 7,
         "a": 7,
@@ -475,7 +479,9 @@
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://stredocesky.ceskyhokej.cz/player/detail/5233",
+          "https://stredocesky.ceskyhokej.cz/competition/games/4?seasonId=3"
         ]
       },
       {
@@ -496,16 +502,18 @@
       {
         "season": "2023/24",
         "club": "HC Rakovník B",
-        "league": "nižší soutěž (EP: Czechia5)",
-        "gp": 13,
-        "g": 4,
-        "a": 6,
-        "pts": 10,
-        "pim": 16,
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 9,
+        "g": 1,
+        "a": 4,
+        "pts": 5,
+        "pim": 10,
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/174064/lukas-jeschke"
+          "https://www.eliteprospects.com/player/174064/lukas-jeschke",
+          "https://stredocesky.ceskyhokej.cz/player/detail/5233",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=1&playerCompetitionStatsWidget-filter%5Bclub%5D=34&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=5"
         ]
       },
       {
@@ -521,6 +529,22 @@
         "svp": null,
         "sources": [
           "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=99F690D0-3AA2-11EE-9067-516582FB8D54&groupId=ACBD3CA0-3AA2-11EE-9067-516582FB8D54&phaseId=B675CAF0-3AA2-11EE-9067-516582FB8D54"
+        ]
+      },
+      {
+        "season": "2023/24",
+        "club": "SK Žižkov Praha",
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 4,
+        "g": 3,
+        "a": 2,
+        "pts": 5,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://stredocesky.ceskyhokej.cz/player/detail/5233",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=1&playerCompetitionStatsWidget-filter%5Bclub%5D=49&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=5"
         ]
       },
       {
@@ -551,6 +575,22 @@
         "svp": null,
         "sources": [
           "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&groupId=2C43C2F0-2332-11EF-8F5E-CBDA648901A6&phaseId=B7A95020-F830-11EF-89DD-F36742965964"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "club": "SK Žižkov Praha",
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 2,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://stredocesky.ceskyhokej.cz/player/detail/5233",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=2&playerCompetitionStatsWidget-filter%5Bclub%5D=49&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=435"
         ]
       },
       {
@@ -616,9 +656,10 @@
       "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&groupId=32039020-47D0-11F1-A223-BFDFBDD3A64B&phaseId=6FDC59F0-869F-11F1-BDD5-8958B510B6A2",
       "https://cs.wikipedia.org/wiki/HK_Lev_Slan%C3%BD",
       "https://cs.wikipedia.org/wiki/2._%C4%8Desk%C3%A1_hokejov%C3%A1_liga_2011/2012",
-      "https://www.eliteprospects.com/league/czechia4/standings/2011-2012"
+      "https://www.eliteprospects.com/league/czechia4/standings/2011-2012",
+      "https://stredocesky.ceskyhokej.cz/player/detail/5233"
     ],
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-07"
   },
   "marek-hoffmann": {
     "name": "Marek Hoffmann",
@@ -1397,23 +1438,26 @@
       {
         "season": "2021/22",
         "club": "SK Žilina",
-        "league": "nižší soutěž (EP: Czechia5)",
-        "gp": null,
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 2,
         "g": null,
         "a": null,
         "pts": null,
         "pim": null,
-        "gaa": null,
+        "gaa": 7.66,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/739466/ota-machacek"
+          "https://www.eliteprospects.com/player/739466/ota-machacek",
+          "https://stredocesky.ceskyhokej.cz/player/detail/44059",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=4&playerCompetitionStatsWidget-filter%5Bclub%5D=1471&playerCompetitionStatsWidget-filter%5Btype%5D=goalie&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=692"
         ]
       }
     ],
     "sources": [
-      "https://www.eliteprospects.com/player/739466/ota-machacek"
+      "https://www.eliteprospects.com/player/739466/ota-machacek",
+      "https://stredocesky.ceskyhokej.cz/player/detail/44059"
     ],
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-07"
   },
   "jiri-pavlat": {
     "name": "Jiří Pavlát",
@@ -1486,7 +1530,7 @@
       {
         "season": "2020/21",
         "club": "SK Žilina",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Krajská soutěž mužů Středočeského kraje",
         "gp": 4,
         "g": 1,
         "a": 1,
@@ -1495,28 +1539,32 @@
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/314488/jiri-pavlat"
+          "https://www.eliteprospects.com/player/314488/jiri-pavlat",
+          "https://stredocesky.ceskyhokej.cz/player/detail/42289",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=5&playerCompetitionStatsWidget-filter%5Bclub%5D=1471&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=575"
         ]
       },
       {
         "season": "2021/22",
         "club": "SK Žilina",
-        "league": "nižší soutěž (EP: Czechia5)",
-        "gp": null,
-        "g": null,
-        "a": null,
-        "pts": null,
-        "pim": null,
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 18,
+        "g": 7,
+        "a": 6,
+        "pts": 13,
+        "pim": 6,
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/314488/jiri-pavlat"
+          "https://www.eliteprospects.com/player/314488/jiri-pavlat",
+          "https://stredocesky.ceskyhokej.cz/player/detail/42289",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=4&playerCompetitionStatsWidget-filter%5Bclub%5D=1471&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=692"
         ]
       },
       {
         "season": "2022/23",
         "club": "HC Rakovník B",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Krajská soutěž mužů Středočeského kraje",
         "gp": 20,
         "g": 7,
         "a": 7,
@@ -1525,14 +1573,17 @@
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/314488/jiri-pavlat"
+          "https://www.eliteprospects.com/player/314488/jiri-pavlat",
+          "https://stredocesky.ceskyhokej.cz/player/detail/42289",
+          "https://stredocesky.ceskyhokej.cz/competition/games/4?seasonId=3"
         ]
       }
     ],
     "sources": [
-      "https://www.eliteprospects.com/player/314488/jiri-pavlat"
+      "https://www.eliteprospects.com/player/314488/jiri-pavlat",
+      "https://stredocesky.ceskyhokej.cz/player/detail/42289"
     ],
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-07"
   },
   "radim-volf": {
     "name": "Radim Volf",
@@ -1559,7 +1610,7 @@
       {
         "season": "2020/21",
         "club": "SK Žilina",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Krajská soutěž mužů Středočeského kraje",
         "gp": 4,
         "g": 0,
         "a": 2,
@@ -1568,28 +1619,32 @@
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/739471/radim-volf"
+          "https://www.eliteprospects.com/player/739471/radim-volf",
+          "https://stredocesky.ceskyhokej.cz/player/detail/42291",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=5&playerCompetitionStatsWidget-filter%5Bclub%5D=1471&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=575"
         ]
       },
       {
         "season": "2021/22",
         "club": "SK Žilina",
-        "league": "nižší soutěž (EP: Czechia5)",
-        "gp": null,
-        "g": null,
-        "a": null,
-        "pts": null,
-        "pim": null,
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 13,
+        "g": 2,
+        "a": 2,
+        "pts": 4,
+        "pim": 35,
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/739471/radim-volf"
+          "https://www.eliteprospects.com/player/739471/radim-volf",
+          "https://stredocesky.ceskyhokej.cz/player/detail/42291",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=4&playerCompetitionStatsWidget-filter%5Bclub%5D=1471&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=692"
         ]
       },
       {
         "season": "2022/23",
         "club": "HC Rakovník B",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Krajská soutěž mužů Středočeského kraje",
         "gp": 6,
         "g": 1,
         "a": 2,
@@ -1598,14 +1653,17 @@
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/739471/radim-volf"
+          "https://www.eliteprospects.com/player/739471/radim-volf",
+          "https://stredocesky.ceskyhokej.cz/player/detail/42291",
+          "https://stredocesky.ceskyhokej.cz/competition/games/4?seasonId=3"
         ]
       }
     ],
     "sources": [
-      "https://www.eliteprospects.com/player/739471/radim-volf"
+      "https://www.eliteprospects.com/player/739471/radim-volf",
+      "https://stredocesky.ceskyhokej.cz/player/detail/42291"
     ],
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-07"
   },
   "martin-karas": {
     "name": "Martin Karas",
@@ -1650,7 +1708,7 @@
       {
         "season": "2020/21",
         "club": "HC Rakovník B",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Krajská soutěž mužů Středočeského kraje",
         "gp": 3,
         "g": 2,
         "a": 1,
@@ -1659,28 +1717,32 @@
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/314486/martin-karas"
+          "https://www.eliteprospects.com/player/314486/martin-karas",
+          "https://stredocesky.ceskyhokej.cz/player/detail/42290",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=5&playerCompetitionStatsWidget-filter%5Bclub%5D=34&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=575"
         ]
       },
       {
         "season": "2021/22",
         "club": "HC Rakovník B",
-        "league": "nižší soutěž (EP: Czechia5)",
-        "gp": null,
-        "g": null,
-        "a": null,
-        "pts": null,
-        "pim": null,
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 17,
+        "g": 12,
+        "a": 10,
+        "pts": 22,
+        "pim": 2,
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/314486/martin-karas"
+          "https://www.eliteprospects.com/player/314486/martin-karas",
+          "https://stredocesky.ceskyhokej.cz/player/detail/42290",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=4&playerCompetitionStatsWidget-filter%5Bclub%5D=34&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=692"
         ]
       },
       {
         "season": "2022/23",
         "club": "HC Rakovník B",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Krajská soutěž mužů Středočeského kraje",
         "gp": 20,
         "g": 8,
         "a": 5,
@@ -1689,14 +1751,17 @@
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/314486/martin-karas"
+          "https://www.eliteprospects.com/player/314486/martin-karas",
+          "https://stredocesky.ceskyhokej.cz/player/detail/42290",
+          "https://stredocesky.ceskyhokej.cz/competition/games/4?seasonId=3"
         ]
       }
     ],
     "sources": [
-      "https://www.eliteprospects.com/player/314486/martin-karas"
+      "https://www.eliteprospects.com/player/314486/martin-karas",
+      "https://stredocesky.ceskyhokej.cz/player/detail/42290"
     ],
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-07"
   },
   "michal-karas": {
     "name": "Michal Karas",
@@ -1723,7 +1788,7 @@
       {
         "season": "2020/21",
         "club": "HC Rakovník B",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Krajská soutěž mužů Středočeského kraje",
         "gp": 3,
         "g": 0,
         "a": 2,
@@ -1732,28 +1797,32 @@
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/739499/michal-karas"
+          "https://www.eliteprospects.com/player/739499/michal-karas",
+          "https://stredocesky.ceskyhokej.cz/player/detail/42315",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=5&playerCompetitionStatsWidget-filter%5Bclub%5D=34&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=575"
         ]
       },
       {
         "season": "2021/22",
         "club": "HC Rakovník B",
-        "league": "nižší soutěž (EP: Czechia5)",
-        "gp": null,
-        "g": null,
-        "a": null,
-        "pts": null,
-        "pim": null,
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 17,
+        "g": 0,
+        "a": 7,
+        "pts": 7,
+        "pim": 2,
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/739499/michal-karas"
+          "https://www.eliteprospects.com/player/739499/michal-karas",
+          "https://stredocesky.ceskyhokej.cz/player/detail/42315",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=4&playerCompetitionStatsWidget-filter%5Bclub%5D=34&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=692"
         ]
       },
       {
         "season": "2022/23",
         "club": "HC Rakovník B",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Krajská soutěž mužů Středočeského kraje",
         "gp": 10,
         "g": 0,
         "a": 0,
@@ -1762,14 +1831,17 @@
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/739499/michal-karas"
+          "https://www.eliteprospects.com/player/739499/michal-karas",
+          "https://stredocesky.ceskyhokej.cz/player/detail/42315",
+          "https://stredocesky.ceskyhokej.cz/competition/games/4?seasonId=3"
         ]
       }
     ],
     "sources": [
-      "https://www.eliteprospects.com/player/739499/michal-karas"
+      "https://www.eliteprospects.com/player/739499/michal-karas",
+      "https://stredocesky.ceskyhokej.cz/player/detail/42315"
     ],
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-07"
   },
   "roman-omrai": {
     "name": "Roman Omrai",
@@ -1867,7 +1939,7 @@
       {
         "season": "2020/21",
         "club": "SK Žilina",
-        "league": "nižší soutěž (EP: Czechia5)",
+        "league": "Krajská soutěž mužů Středočeského kraje",
         "gp": 2,
         "g": 0,
         "a": 1,
@@ -1876,31 +1948,36 @@
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/233983/roman-omrai"
+          "https://www.eliteprospects.com/player/233983/roman-omrai",
+          "https://stredocesky.ceskyhokej.cz/player/detail/44058",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=5&playerCompetitionStatsWidget-filter%5Bclub%5D=1471&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=575"
         ]
       },
       {
         "season": "2021/22",
         "club": "SK Žilina",
-        "league": "nižší soutěž (EP: Czechia5)",
-        "gp": null,
-        "g": null,
-        "a": null,
-        "pts": null,
-        "pim": null,
+        "league": "Krajská soutěž mužů Středočeského kraje",
+        "gp": 11,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 4,
         "gaa": null,
         "svp": null,
         "sources": [
-          "https://www.eliteprospects.com/player/233983/roman-omrai"
+          "https://www.eliteprospects.com/player/233983/roman-omrai",
+          "https://stredocesky.ceskyhokej.cz/player/detail/44058",
+          "https://stredocesky.ceskyhokej.cz/competition/player-stats/4?seasonId=4&playerCompetitionStatsWidget-filter%5Bclub%5D=1471&playerCompetitionStatsWidget-filter%5Btype%5D=field&playerCompetitionStatsWidget-filter%5BcompetitionPart%5D=692"
         ]
       }
     ],
     "sources": [
       "https://www.hokej.cz/hrac/roman-omrai/7760/career",
       "https://www.eliteprospects.com/player/233983/roman-omrai",
-      "https://www.eurohockey.com/player/87006-roman-omrai.html"
+      "https://www.eurohockey.com/player/87006-roman-omrai.html",
+      "https://stredocesky.ceskyhokej.cz/player/detail/44058"
     ],
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-07"
   },
   "ondrej-michl": {
     "name": "Ondřej Michl",
