@@ -1,7 +1,7 @@
 ---
 // Language switch CS / EN: flag + code, leads to the same page in the other language and remembers
-// the choice (localStorage "hl-lang"; BaseLayout sends a returning visitor of the home page to their
-// language). In the header from 900 px, in the menu below that.
+// the choice (localStorage "hl-lang"; BaseLayout sends a visitor who chose English from the bare
+// home page to /en/, nothing else – see src/lib/lang-redirect.ts). In the header from 900 px, in the menu below that.
 import { useI18n, pathIn, toCs } from "../i18n";
 import { dict } from "../i18n";
 interface Props { class?: string }

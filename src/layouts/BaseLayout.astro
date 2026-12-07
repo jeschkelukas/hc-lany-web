@@ -15,6 +15,7 @@ import PartnerWall from "../components/PartnerWall.astro";
 import { getImage } from "astro:assets";
 import shareImage from "../assets/photos/winter-classic/hero-tym-na-lede.jpg";
 import { BUILD_TODAY } from "../lib/site";
+import { langRedirect } from "../lib/lang-redirect";
 import { useI18n, dict } from "../i18n";
 import { seoPaths } from "../i18n/routes";
 
@@ -71,16 +72,15 @@ const ogImage = abs(image ?? defaultShare.src);
     <link rel="alternate" type="application/rss+xml" title={t.site.rssTitle} href="/aktuality/rss.xml" />
     <!-- Theme before first paint: an explicit choice (light/dark) sets data-theme; "system" leaves it
          to prefers-color-scheme. Inline on purpose, so the page never flashes the wrong colours. -->
+    <script is:inline set:html={langRedirect.toString()} />
     <script is:inline>
       (function () {
         try {
           var t = localStorage.getItem("hl-theme");
           if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
-          // A visitor who chose English (language switch) and opens the Czech home page directly
-          // (not from a link on this site) goes to the English one, and vice versa.
-          var l = localStorage.getItem("hl-lang"), p = location.pathname, own = document.referrer.indexOf(location.origin) === 0;
-          if (!own && l === "en" && p === "/") location.replace("/en/");
-          else if (!own && l === "cs" && p === "/en/") location.replace("/");
+          // Language preference: only the bare home page, only from outside (src/lib/lang-redirect.ts).
+          var to = langRedirect(location.pathname, localStorage.getItem("hl-lang"), document.referrer, location.origin);
+          if (to) location.replace(to);
         } catch (e) {}
         // Images fade in once loaded (on a neutral surface, no coloured skeletons). Without JS they
         // simply show; load/error events are caught from the start, finished images marked later.

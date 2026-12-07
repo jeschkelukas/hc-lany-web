@@ -290,8 +290,10 @@ articles, seasons) are the same in both languages.
   `data/seasons/en.json`. Documents and meeting minutes themselves stay Czech („in Czech“).
   The media update writes new album and video news items in both languages.
 - **Switch**: the CS/EN control in the header (in the menu below 900 px) links to the same page in
-  the other language and remembers the choice in `localStorage` (`hl-lang`); only the home page
-  follows the remembered choice when the visitor comes from outside the site.
+  the other language and remembers the choice in `localStorage` (`hl-lang`). An explicit URL always
+  wins: the only redirect is from the bare Czech home page `/` to `/en/`, for a visitor who chose
+  English with the switch and arrives from outside the site (`src/lib/lang-redirect.ts`). `/en/` and
+  every deep link stay as opened.
 - **SEO**: `<html lang>`, canonical, `hreflang` cs/en/x-default on every translated page, `og:locale`;
   `scripts/sitemap.mjs` writes `dist/sitemap.xml` (with the language alternates, without pages
   canonical at another URL) and

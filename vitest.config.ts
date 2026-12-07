@@ -32,6 +32,7 @@ export default defineConfig({
         "src/lib/archive-rules.ts",
         "src/lib/gallery-sort.ts",
         "src/lib/report-description.ts",
+        "src/lib/lang-redirect.ts",
         "src/i18n/routes.ts",
         "scripts/gamestats/**/*.mjs",
         "scripts/media/feeds.mjs",
