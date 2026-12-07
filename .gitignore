@@ -1,5 +1,6 @@
 node_modules/
 dist/
+coverage/
 .astro/
 .cache/
 .DS_Store

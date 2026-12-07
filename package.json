@@ -10,7 +10,10 @@
     "build": "astro build && node scripts/sitemap.mjs && node scripts/check-links.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "typecheck": "astro check && tsc --noEmit -p scripts && tsc --noEmit -p functions",
+    "typecheck": "astro check && tsc --noEmit -p scripts && tsc --noEmit -p functions && tsc --noEmit -p functions/tsconfig.test.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "data:update": "node scripts/update.mjs",
     "data:gate": "node scripts/gate.mjs",
     "migrate": "node scripts/migrate/run.mjs && node scripts/old-site-map.mjs && node scripts/fix-links.mjs && node scripts/archive-check.mjs && node scripts/report-archive.mjs",
@@ -39,7 +42,9 @@
     "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20261203.1",
     "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^5.1.2",
     "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
     "wrangler": "^4.171.0"
   }
 }

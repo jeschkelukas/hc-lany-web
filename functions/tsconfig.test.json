@@ -1,0 +1,10 @@
+{
+  // The unit tests of the Pages Functions (vitest, in Node): the Workers types of the function under
+  // test plus Node's for the test runner. Kept apart from tsconfig.json, which must stay Node-free.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["@cloudflare/workers-types", "node"]
+  },
+  "include": ["**/*.test.ts"],
+  "exclude": []
+}

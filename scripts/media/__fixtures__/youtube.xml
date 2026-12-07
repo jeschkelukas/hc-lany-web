@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?user=lomberaci"/>
+ <id>yt:channel:6SRzagzGakYOxOLZXdbEsg</id>
+ <yt:channelId>6SRzagzGakYOxOLZXdbEsg</yt:channelId>
+ <title>Hokejvový klub Lány</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UC6SRzagzGakYOxOLZXdbEsg"/>
+ <author>
+  <name>Hokejvový klub Lány</name>
+  <uri>https://www.youtube.com/channel/UC6SRzagzGakYOxOLZXdbEsg</uri>
+ </author>
+ <published>2007-09-30T17:14:25+00:00</published>
+ <entry>
+  <id>yt:video:8wOdUg9-NOk</id>
+  <yt:videoId>8wOdUg9-NOk</yt:videoId>
+  <yt:channelId>UC6SRzagzGakYOxOLZXdbEsg</yt:channelId>
+  <title>2022 03 29   HC Lány   HC Mladotice 09</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=8wOdUg9-NOk"/>
+  <author>
+   <name>Hokejvový klub Lány</name>
+   <uri>https://www.youtube.com/channel/UC6SRzagzGakYOxOLZXdbEsg</uri>
+  </author>
+  <published>2022-04-01T06:00:57+00:00</published>
+  <updated>2026-11-30T17:18:18+00:00</updated>
+  <media:group>
+   <media:title>2022 03 29   HC Lány   HC Mladotice 09</media:title>
+   <media:content url="https://www.youtube.com/v/8wOdUg9-NOk?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/8wOdUg9-NOk/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="22"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:Dhr9wbHOVrk</id>
+  <yt:videoId>Dhr9wbHOVrk</yt:videoId>
+  <yt:channelId>UC6SRzagzGakYOxOLZXdbEsg</yt:channelId>
+  <title>2022 03 29   HC Lány   HC Mladotice 17</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=Dhr9wbHOVrk"/>
+  <author>
+   <name>Hokejvový klub Lány</name>
+   <uri>https://www.youtube.com/channel/UC6SRzagzGakYOxOLZXdbEsg</uri>
+  </author>
+  <published>2022-04-01T06:00:53+00:00</published>
+  <updated>2026-11-29T23:22:41+00:00</updated>
+  <media:group>
+   <media:title>2022 03 29   HC Lány   HC Mladotice 17</media:title>
+   <media:content url="https://www.youtube.com/v/Dhr9wbHOVrk?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/Dhr9wbHOVrk/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="17"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:uzKAn9pVCzk</id>
+  <yt:videoId>uzKAn9pVCzk</yt:videoId>
+  <yt:channelId>UC6SRzagzGakYOxOLZXdbEsg</yt:channelId>
+  <title>2022 03 29   HC Lány   HC Mladotice 14</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=uzKAn9pVCzk"/>
+  <author>
+   <name>Hokejvový klub Lány</name>
+   <uri>https://www.youtube.com/channel/UC6SRzagzGakYOxOLZXdbEsg</uri>
+  </author>
+  <published>2022-04-01T06:00:53+00:00</published>
+  <updated>2026-11-24T23:32:57+00:00</updated>
+  <media:group>
+   <media:title>2022 03 29   HC Lány   HC Mladotice 14</media:title>
+   <media:content url="https://www.youtube.com/v/uzKAn9pVCzk?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/uzKAn9pVCzk/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="27"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:aGFBGv__R6s</id>
+  <yt:videoId>aGFBGv__R6s</yt:videoId>
+  <yt:channelId>UC6SRzagzGakYOxOLZXdbEsg</yt:channelId>
+  <title>2022 03 29   HC Lány   HC Mladotice 11</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=aGFBGv__R6s"/>
+  <author>
+   <name>Hokejvový klub Lány</name>
+   <uri>https://www.youtube.com/channel/UC6SRzagzGakYOxOLZXdbEsg</uri>
+  </author>
+  <published>2022-04-01T06:00:45+00:00</published>
+  <updated>2026-11-24T21:18:56+00:00</updated>
+  <media:group>
+   <media:title>2022 03 29   HC Lány   HC Mladotice 11</media:title>
+   <media:content url="https://www.youtube.com/v/aGFBGv__R6s?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/aGFBGv__R6s/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="64"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>

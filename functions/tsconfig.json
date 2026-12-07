@@ -1,7 +1,8 @@
 {
   // Cloudflare Pages Functions: bundled by wrangler (esbuild), run in workerd, so only the Workers
   // runtime types apply (no DOM, no Node). The GameStats parsers they import from scripts/gamestats/
-  // are type-checked here too, which also proves they use nothing Node-only.
+  // are type-checked here too, which also proves they use nothing Node-only. The unit tests run in
+  // Node and are checked by tsconfig.test.json instead.
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2024"],
@@ -17,5 +18,6 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
   },
-  "include": ["**/*.ts"]
+  "include": ["**/*.ts"],
+  "exclude": ["**/*.test.ts"]
 }

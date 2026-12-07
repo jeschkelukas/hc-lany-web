@@ -1,7 +1,8 @@
 {
   // Node scripts stay plain .mjs with JSDoc types (docs/architecture.md → "TypeScript"): the data
   // workflow runs them on bare Node 22 before `npm ci`, so they cannot depend on a TypeScript loader.
-  // scripts/migrate/ and the migration's archive tools are one-off code and are not checked.
+  // scripts/migrate/ and the migration's archive tools are one-off code and are not checked. The unit
+  // tests of the scripts (*.test.mjs, vitest) are JavaScript too and are checked here with them.
   "compilerOptions": {
     "target": "ES2024",
     "lib": ["ES2024"],
@@ -26,6 +27,7 @@
     "gate.mjs",
     "data-changed.mjs",
     "lib/**/*.mjs",
+    "*.test.mjs",
     "sitemap.mjs",
     "check-links.mjs",
     "players.mjs",
