@@ -21,6 +21,7 @@ export default defineConfig({
         "src/lib/markdown.ts",
         "src/lib/old-site.ts",
         "src/lib/club-logos.ts",
+        "src/lib/source-label.ts",
         "src/lib/external-links.mjs",
         "src/lib/identity.mjs",
         "src/lib/model.ts",

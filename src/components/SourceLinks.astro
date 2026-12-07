@@ -4,14 +4,16 @@
 // ("zdroj tabulky"); several: "zdroje tabulky: hokej.cz, eliteprospects.com, článek".
 // `bare`: just the comma-separated links, labelled by site (table cells).
 // `stack`: one line per site; further links to the same site follow as "2", "3" (narrow table cells).
+// Sites are named by host, the regional ČSLH stats sites by region (src/lib/source-label.ts).
 import { isExternal, localHref } from "../lib/old-site";
+import { externalSiteLabel } from "../lib/source-label";
 import { useI18n } from "../i18n";
-const { t } = useI18n();
+const { t, locale } = useI18n();
 interface Props { urls: (string | null | undefined)[]; label?: string; labelMany?: string; bare?: boolean; stack?: boolean }
 const { urls, label, labelMany, bare = false, stack = false } = Astro.props;
 const hrefs = [...new Set(urls.map(localHref).filter((u): u is string => !!u))];
 const siteLabel = (href: string) =>
-  isExternal(href) ? new URL(href).hostname.replace(/^www\./, "")
+  isExternal(href) ? externalSiteLabel(href, locale)
   : href.startsWith("/aktuality/") ? t.summary.srcArticle
   : /\.pdf$/i.test(href) ? "PDF"
   : t.summary.srcPage;
