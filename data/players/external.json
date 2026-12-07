@@ -4480,6 +4480,36 @@
     ],
     "entries": [
       {
+        "season": "2022/23",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 14,
+        "g": 21,
+        "a": 14,
+        "pts": 35,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/kohler-michael/"
+        ]
+      },
+      {
+        "season": "2023/24",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 18,
+        "g": 19,
+        "a": 10,
+        "pts": 29,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/kohler-michael/"
+        ]
+      },
+      {
         "season": "2024/25",
         "club": "Flyers Hockey team (Kladno)",
         "league": "Krajská liga mužů Středočeského kraje",
@@ -4507,6 +4537,21 @@
         "svp": null,
         "sources": [
           "https://stredocesky.ceskyhokej.cz/player/detail/49683"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 16,
+        "g": 19,
+        "a": 9,
+        "pts": 28,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/kohler-michael/"
         ]
       },
       {
@@ -4552,6 +4597,21 @@
         "svp": null,
         "sources": [
           "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=A85DB200-066D-11F0-B72E-0B0A1745243B&groupId=28B1DE40-066E-11F0-B72E-0B0A1745243B&phaseId=81EE66B0-4235-11F0-AC6B-B1F8CB1DBB0B"
+        ]
+      },
+      {
+        "season": "2026/27",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 11,
+        "g": 22,
+        "a": 8,
+        "pts": 30,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/kohler-michael/"
         ]
       }
     ]
