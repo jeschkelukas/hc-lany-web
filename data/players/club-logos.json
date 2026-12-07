@@ -224,6 +224,10 @@
     "AB Neratovice": {
       "file": "ab-neratovice.png",
       "source": "https://rhml.cz/wp-content/uploads/2022/08/NERATOVICE.png"
+    },
+    "Danzas Hockey Team": {
+      "file": "danzas-hockey-team.png",
+      "source": "https://rhml.cz/team/danzas/"
     }
   }
 }

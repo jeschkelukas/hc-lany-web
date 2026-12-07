@@ -1097,6 +1097,21 @@
         ]
       },
       {
+        "season": "2024/25",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 3,
+        "g": 1,
+        "a": 2,
+        "pts": 3,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/pokorny-radek/"
+        ]
+      },
+      {
         "season": "2026/27",
         "club": "Biturbostav",
         "league": "PHM Cup – Hobby Fire divize",
@@ -1124,9 +1139,10 @@
       "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
       "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D",
       "https://prod.hms.wootera.net/embed/game?lang=cs&gameId=C3997076-2289-4AF0-9EB1-83204BDDBC47",
-      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8B3A05BF-AC2D-4D59-BC77-1C68FED0F0F2"
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8B3A05BF-AC2D-4D59-BC77-1C68FED0F0F2",
+      "https://rhml.cz/player/pokorny-radek/"
     ],
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-07"
   },
   "radek-soukup": {
     "name": "Radek Soukup",
@@ -1306,6 +1322,99 @@
             ]
           }
         ]
+      },
+      {
+        "season": "2022/23",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 14,
+        "g": 9,
+        "a": 10,
+        "pts": 19,
+        "pim": 12,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/chysky-vaclav/"
+        ],
+        "honours": [
+          {
+            "cs": "3. místo v play-off (zápas o 3. místo 5:2 s HC Senior Mělník)",
+            "en": "3rd place in the play-offs (3rd-place game 5–2 vs HC Senior Mělník)",
+            "sources": [
+              "https://rhml.cz/calendar/rhml-play-off-2023/"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2023/24",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 15,
+        "g": 8,
+        "a": 5,
+        "pts": 13,
+        "pim": 18,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/chysky-vaclav/"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 16,
+        "g": 12,
+        "a": 10,
+        "pts": 22,
+        "pim": 10,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/chysky-vaclav/"
+        ]
+      },
+      {
+        "season": "2025/26",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 11,
+        "g": 8,
+        "a": 0,
+        "pts": 8,
+        "pim": 12,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/chysky-vaclav/"
+        ],
+        "honours": [
+          {
+            "cs": "3. místo v play-off (zápas o 3. místo 5:2 s Konstrukt Mělník)",
+            "en": "3rd place in the play-offs (3rd-place game 5–2 vs Konstrukt Mělník)",
+            "sources": [
+              "https://rhml.cz/calendar/rhml-play-off-2025-2/"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2026/27",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 3,
+        "g": 4,
+        "a": 3,
+        "pts": 7,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/chysky-vaclav/"
+        ]
       }
     ],
     "sources": [
@@ -1313,9 +1422,12 @@
       "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C",
       "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C",
       "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&groupId=632E570F-4A3E-48EE-B092-74982AA1A2FB&phaseId=50139B51-629A-4918-8CCA-B5E6770CFC95",
-      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D"
+      "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8E5B0D36-C185-4794-8F5A-3869527BD95D",
+      "https://rhml.cz/player/chysky-vaclav/",
+      "https://rhml.cz/calendar/rhml-play-off-2023/",
+      "https://rhml.cz/calendar/rhml-play-off-2025-2/"
     ],
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-07"
   },
   "jan-braun": {
     "name": "Jan Braun",
@@ -4245,6 +4357,36 @@
         "sources": [
           "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=2CA38BA0-2331-11EF-8F5E-CBDA648901A6&teamId=19449BC0-2413-11EF-A273-133473940692"
         ]
+      },
+      {
+        "season": "2024/25",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/event/2526/"
+        ]
+      },
+      {
+        "season": "2026/27",
+        "club": "Danzas Hockey Team",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 8,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 10,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/bretislav-mairych/"
+        ]
       }
     ],
     "sources": [
@@ -4262,9 +4404,11 @@
       "https://prod.hms.wootera.net/embed/standings?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&groupId=8CFD9C18-6F3D-4ABA-AAFF-0EFDCD328A06&phaseId=8B3A05BF-AC2D-4D59-BC77-1C68FED0F0F2",
       "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=93F2D543-6369-4318-A5B6-26AA33687A59&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C",
       "https://prod.hms.wootera.net/embed/game?lang=cs&gameId=AC419578-23DD-475D-AB08-828AB5A61F34",
-      "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C"
+      "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=175A755E-312D-4B69-89F7-5AA34AAE5D72&teamId=AC0B5139-74D1-462E-9B04-0D5301A4165C",
+      "https://rhml.cz/event/2526/",
+      "https://rhml.cz/player/bretislav-mairych/"
     ],
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-07"
   },
   "jan-skripko": {
     "name": "Jan Škripko",
@@ -4615,5 +4759,198 @@
         ]
       }
     ]
+  },
+  "jiri-suk": {
+    "name": "Jiří Suk",
+    "entries": [
+      {
+        "season": "2022/23",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 12,
+        "g": 5,
+        "a": 3,
+        "pts": 8,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/suk-jiri/"
+        ],
+        "honours": [
+          {
+            "cs": "3. místo v play-off (zápas o 3. místo 5:2 s HC Senior Mělník)",
+            "en": "3rd place in the play-offs (3rd-place game 5–2 vs HC Senior Mělník)",
+            "sources": [
+              "https://rhml.cz/calendar/rhml-play-off-2023/"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2023/24",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 16,
+        "g": 5,
+        "a": 8,
+        "pts": 13,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/suk-jiri/"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 12,
+        "g": 5,
+        "a": 2,
+        "pts": 7,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/suk-jiri/"
+        ]
+      },
+      {
+        "season": "2025/26",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 2,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/suk-jiri/"
+        ],
+        "honours": [
+          {
+            "cs": "3. místo v play-off (zápas o 3. místo 5:2 s Konstrukt Mělník)",
+            "en": "3rd place in the play-offs (3rd-place game 5–2 vs Konstrukt Mělník)",
+            "sources": [
+              "https://rhml.cz/calendar/rhml-play-off-2025-2/"
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://rhml.cz/player/suk-jiri/",
+      "https://rhml.cz/calendar/rhml-play-off-2023/",
+      "https://rhml.cz/calendar/rhml-play-off-2025-2/"
+    ],
+    "checkedAt": "2026-12-07"
+  },
+  "jan-stastny": {
+    "name": "Jan Šťastný",
+    "entries": [
+      {
+        "season": "2022/23",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 13,
+        "g": 9,
+        "a": 20,
+        "pts": 29,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/stastny-jan/"
+        ],
+        "honours": [
+          {
+            "cs": "3. místo v play-off (zápas o 3. místo 5:2 s HC Senior Mělník)",
+            "en": "3rd place in the play-offs (3rd-place game 5–2 vs HC Senior Mělník)",
+            "sources": [
+              "https://rhml.cz/calendar/rhml-play-off-2023/"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2023/24",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 6,
+        "g": 7,
+        "a": 3,
+        "pts": 10,
+        "pim": 8,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/stastny-jan/"
+        ]
+      },
+      {
+        "season": "2024/25",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 15,
+        "g": 13,
+        "a": 16,
+        "pts": 29,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/stastny-jan/"
+        ]
+      },
+      {
+        "season": "2025/26",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 18,
+        "g": 11,
+        "a": 16,
+        "pts": 27,
+        "pim": 14,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/stastny-jan/"
+        ],
+        "honours": [
+          {
+            "cs": "3. místo v play-off (zápas o 3. místo 5:2 s Konstrukt Mělník)",
+            "en": "3rd place in the play-offs (3rd-place game 5–2 vs Konstrukt Mělník)",
+            "sources": [
+              "https://rhml.cz/calendar/rhml-play-off-2025-2/"
+            ]
+          }
+        ]
+      },
+      {
+        "season": "2026/27",
+        "club": "AB Neratovice",
+        "league": "RHML – Regionální hokejová mělnická liga",
+        "gp": 8,
+        "g": 8,
+        "a": 12,
+        "pts": 20,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://rhml.cz/player/stastny-jan/"
+        ]
+      }
+    ],
+    "sources": [
+      "https://rhml.cz/player/stastny-jan/",
+      "https://rhml.cz/calendar/rhml-play-off-2023/",
+      "https://rhml.cz/calendar/rhml-play-off-2025-2/"
+    ],
+    "checkedAt": "2026-12-07"
   }
 }
