@@ -19,11 +19,11 @@ Martin Procházka is supposed to drop the ceremonial puck this year. For now, th
 
 You can also find the event in the [game schedule](/zapasy/).
 
-### Map
+## Map
 
 [Map](https://maps.google.com/maps?q=Zimn%C3%AD%20stadion%20Dob%C5%99%C3%AD%C5%A1%2C%20%C5%A0koln%C3%AD%2C%20263%2001%20Dob%C5%99%C3%AD%C5%A1&z=15)
 
-### Last year's edition
+## Last year's edition
 
 ![Game in Dobříš from above, Winter Classic 2026](../../assets/news/winter-classic-2027/01.jpg)![HC Lány team, Winter Classic 2026](../../assets/news/winter-classic-2027/02.jpg)![Joint photo of HC Lány and Nové Strašecí, Winter Classic 2026](../../assets/news/winter-classic-2027/03.jpg)
 

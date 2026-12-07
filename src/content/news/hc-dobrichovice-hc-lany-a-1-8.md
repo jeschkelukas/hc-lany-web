@@ -8,10 +8,10 @@ report: {"matchDate":null,"opponent":"HC Dobřichovice","score":[8,1],"periods":
 team: "HC Lány A"
 season: "2012-13"
 ---
-### HC Dobřichovice – HC Lány A 1:8
+## HC Dobřichovice – HC Lány A 1:8
 
 **Branky: Kuna (Suchánek), Slánička (Fišer), Slánička (Švácha), Hamouz (Kuna), Štross M. (Suchánek), Slapnička (Štross M.), Kuna (Štross M.), Kestner (Suchánek, Slapnička)**
 
-### Třetiny: 1:2, 0:4, 0:2
+## Třetiny: 1:2, 0:4, 0:2
 
-### Vyloučení: 4:2
+## Vyloučení: 4:2

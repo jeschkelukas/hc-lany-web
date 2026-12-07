@@ -35,11 +35,11 @@ const EN_CLUB: Record<string, string> = locale === "en" ? clubEn : {};
             <li><Icon name="mail" size={18} /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
             {(contact.other ?? []).map((o) => <li><Icon name="info" size={18} /><span>{o}</span></li>)}
           </ul>
-          <h3 class="hl-h3">{t.site.followUs}</h3>
+          <h2 class="hl-h3">{t.site.followUs}</h2>
           <SocialLinks />
         </div>
         <div class="hl-panel card">
-          <h3 class="hl-h3">{C.findUs}</h3>
+          <h2 class="hl-h3">{C.findUs}</h2>
           <ul class="ways">
             {Object.values(VENUES).map((v) => <li><Icon name="pin" size={18} /><a href={v.map} target="_blank" rel="noopener">{tx(v.name)}<Icon name="external" size={14} label={C.mapNewTab} /></a></li>)}
           </ul>

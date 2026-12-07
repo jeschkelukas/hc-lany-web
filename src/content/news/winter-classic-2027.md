@@ -21,11 +21,11 @@ Zajímavost: s Novým Strašecím se potkáme už v pátek 18. 12. 2026 ve 20:15
 
 Akci najdete i v [rozpisu utkání](/zapasy/).
 
-### Mapa
+## Mapa
 
 [Mapa](https://maps.google.com/maps?q=Zimn%C3%AD%20stadion%20Dob%C5%99%C3%AD%C5%A1%2C%20%C5%A0koln%C3%AD%2C%20263%2001%20Dob%C5%99%C3%AD%C5%A1&z=15)
 
-### Loňský ročník
+## Loňský ročník
 
 ![Utkání na Dobříši z výšky, Winter Classic 2026](../../assets/news/winter-classic-2027/01.jpg)![Tým HC Lány, Winter Classic 2026](../../assets/news/winter-classic-2027/02.jpg)![Společné foto HC Lány a Nového Strašecí, Winter Classic 2026](../../assets/news/winter-classic-2027/03.jpg)
 
