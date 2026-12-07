@@ -9,34 +9,70 @@
 import { SCHEDULE_SOURCE, parseSchedule } from "../../scripts/gamestats/schedule.mjs";
 import { leanSchedule, pragueDay } from "../../scripts/gamestats/lean.mjs";
 import { parseGame } from "../../scripts/gamestats/game.mjs";
-import { TEAM, matchSlug } from "../../scripts/gamestats/util.mjs";
+import { TEAM, errorMessage, hasKickoff, matchSlug } from "../../scripts/gamestats/util.mjs";
 import { timeInPeriod } from "../../scripts/gamestats/clock.mjs";
+import type { Score } from "../../scripts/gamestats/util.mjs";
+import type { Game } from "../../scripts/gamestats/game.mjs";
+
+/** Bindings from wrangler.toml ([vars]). */
+export interface Env {
+  GAMESTATS_URL?: string;
+}
+
+export interface LiveGoal {
+  period: number | null;
+  time: string;
+  clock: string;
+  team: string;
+  score: Score | null;
+  scorer: string | null;
+  assists: string[];
+}
+
+export interface LiveMatch {
+  slug: string;
+  kickoff: string;
+  home: string;
+  away: string;
+  score: Score | null;
+  live: boolean;
+  period: string | null;
+  url: string | null;
+  periods: Score[] | null;
+  goals: LiveGoal[];
+}
+
+export interface LiveResponse {
+  updatedAt: string;
+  league: string;
+  match: LiveMatch | null;
+}
 
 const TTL_S = 30;
 
 const pragueToday = () => pragueDay(new Date());
 
-const get = async (url) => {
+const get = async (url: string): Promise<string> => {
   const res = await fetch(url, { headers: { "User-Agent": "hc-lany-web live" }, cf: { cacheTtl: TTL_S, cacheEverything: true } });
   if (!res.ok) throw new Error(`${url} returned ${res.status}`);
   return res.text();
 };
 
-const build = async (env, wanted) => {
+const build = async (env: Env, wanted: string | null): Promise<LiveResponse> => {
   const base = env.GAMESTATS_URL ?? SCHEDULE_SOURCE.replace(/\/schedule$/, "");
   // Lean read of our rows only (see scripts/gamestats/lean.mjs); full parser as the fallback.
   const html = await get(`${base}/schedule`);
   const schedule = leanSchedule(html, TEAM) ?? parseSchedule(html, TEAM);
   if (!schedule) throw new Error("schedule not parsed");
   const today = pragueToday();
-  const matches = schedule.matches.filter((m) => m.kickoff);
+  const matches = schedule.matches.filter(hasKickoff);
   const match = wanted
     ? matches.find((m) => matchSlug(m) === wanted)
     : matches.find((m) => m.live)
       ?? matches.find((m) => m.kickoff.startsWith(today))
       ?? matches.filter((m) => !m.score).sort((a, b) => a.kickoff.localeCompare(b.kickoff))[0];
   if (!match) return { updatedAt: new Date().toISOString(), league: schedule.league, match: null };
-  let detail = null;
+  let detail: Game | null = null;
   // The match page (goals, periods) only for a game that is live or today: other games are in the
   // static pages already, and skipping the parse keeps a cold request well inside 10 ms CPU.
   const current = match.live || match.kickoff.startsWith(today);
@@ -55,7 +91,7 @@ const build = async (env, wanted) => {
   };
 };
 
-export const onRequestGet = async ({ request, env, waitUntil }) => {
+export const onRequestGet: PagesFunction<Env> = async ({ request, env, waitUntil }) => {
   const url = new URL(request.url);
   const wanted = url.searchParams.get("slug");
   const cacheKey = new Request(`${url.origin}/api/live?slug=${wanted ?? ""}`);
@@ -68,6 +104,6 @@ export const onRequestGet = async ({ request, env, waitUntil }) => {
     waitUntil(cache.put(cacheKey, res.clone()));
     return res;
   } catch (error) {
-    return Response.json({ error: "GameStats je teď nedostupný.", detail: error.message }, { status: 502, headers: { "Cache-Control": "no-store" } });
+    return Response.json({ error: "GameStats je teď nedostupný.", detail: errorMessage(error) }, { status: 502, headers: { "Cache-Control": "no-store" } });
   }
 };

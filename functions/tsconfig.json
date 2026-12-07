@@ -1,0 +1,21 @@
+{
+  // Cloudflare Pages Functions: bundled by wrangler (esbuild), run in workerd, so only the Workers
+  // runtime types apply (no DOM, no Node). The GameStats parsers they import from scripts/gamestats/
+  // are type-checked here too, which also proves they use nothing Node-only.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2024"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["@cloudflare/workers-types"],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true
+  },
+  "include": ["**/*.ts"]
+}
