@@ -302,7 +302,7 @@ pages), or when forced. Any error in the gate means "update".
 Commit only on real change (scripts/data-changed.mjs): if nothing but updatedAt changed,
 restore the committed snapshot so nothing is pushed and nothing is built.
 
-Live: a Cloudflare Pages Function functions/api/live.js returns the live game (score,
+Live: a Cloudflare Pages Function functions/api/live.ts returns the live game (score,
 periods, goals) and is cached 30 s at the edge. The game page and home page poll it only on
 match day (30 s while live, 2 min otherwise) and reload once the game is final. Free plan
 budget is 10 ms CPU per request: no DOM parser, an indexOf-based lean schedule reader, no Intl

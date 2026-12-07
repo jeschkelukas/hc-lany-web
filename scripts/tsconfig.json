@@ -21,7 +21,7 @@
     "gamestats/**/*.mjs",
     "media/**/*.mjs",
     "phm/**/*.mjs",
-    "bench/**/*.mjs",
+    "bench/*.mjs",
     "update.mjs",
     "gate.mjs",
     "data-changed.mjs",
