@@ -74,7 +74,6 @@ const venue = tx(m.exhibition ? m.exhibition.venue : m.venue);
   .hl-match--exhibition .hl-eyebrow, .hl-match--exhibition .hl-match__meta { color: var(--on-band-muted); border-color: color-mix(in srgb, var(--on-band) 20%, transparent); }
   .hl-match--exhibition .hl-goals--dim { color: var(--on-band-muted); }
   .hl-match--exhibition :global(.hl-crest) { --crest-fill: color-mix(in srgb, var(--on-band) 18%, var(--surface-band)); --crest-ink: var(--on-band); --crest-ring: var(--on-band-muted); }
-  .hl-match--exhibition:focus-visible { outline-color: var(--accent); }
   :global(.hl-badge--xs) { height: 20px; font-size: 11px; padding: 0 6px; }
   /* Last result: quieter. */
   .hl-match--past { background: var(--surface-sunken); box-shadow: none; border: 1px solid var(--line); }
@@ -88,7 +87,6 @@ const venue = tx(m.exhibition ? m.exhibition.venue : m.venue);
   .hl-match--featured .hl-kickoff { font-size: 30px; }
   @media (min-width: 900px) { .hl-match--featured .hl-team { font-size: 24px; } .hl-match--featured .hl-kickoff { font-size: 34px; } }
   .hl-match--featured :global(.hl-crest) { --crest-fill: color-mix(in srgb, var(--on-band) 18%, var(--surface-band)); --crest-ink: var(--on-band); --crest-ring: var(--on-band-muted); }
-  .hl-match--featured:focus-visible { outline-color: var(--accent); }
   .hl-match__cta { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
   .hl-match__count { font-family: var(--font-display); font-weight: 800; font-size: 22px; text-transform: uppercase; }
   .hl-match--featured:hover .hl-match__btn { filter: brightness(1.05); }

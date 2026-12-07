@@ -128,4 +128,19 @@ const context: Record<string, string> = {
     if (e.key === "Escape" && btn?.getAttribute("aria-expanded") === "true") { set(false); btn.focus(); }
   });
   matchMedia("(min-width: 1120px)").addEventListener("change", (e) => { if (e.matches) set(false); });
+  // The open menu covers the page under the sticky header: tabbing out of it closes it, so the
+  // focused element is never hidden behind it (WCAG 2.4.11).
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  header?.addEventListener("focusout", (e) => {
+    const next = (e as FocusEvent).relatedTarget;
+    if (btn?.getAttribute("aria-expanded") === "true" && next instanceof Node && !header.contains(next)) set(false);
+  });
+  // Anchors and keyboard focus scroll clear of the sticky header (its height differs with the ticker).
+  const padTop = () => {
+    if (!header) return;
+    const h = header.offsetHeight - (drawer && !drawer.hidden ? drawer.offsetHeight : 0);
+    document.documentElement.style.scrollPaddingTop = `${h + 16}px`;
+  };
+  padTop();
+  if (header) new ResizeObserver(padTop).observe(header);
 </script>
