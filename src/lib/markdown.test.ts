@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { marked } from "./markdown";
+import { firstImageAlt, marked } from "./markdown";
 
 describe("marked", () => {
   it("returns nothing for empty input", () => {
@@ -12,11 +12,16 @@ describe("marked", () => {
     expect(marked("První řádek\ndruhý řádek\n\nDalší odstavec")).toBe("<p>První řádek<br>druhý řádek</p>\n<p>Další odstavec</p>");
   });
 
-  it("renders headings of level 2 to 4 only as a block of their own", () => {
+  it("renders headings of level 2 to 4", () => {
     expect(marked("## Historie")).toBe("<h2>Historie</h2>");
     expect(marked("#### Malý nadpis")).toBe("<h4>Malý nadpis</h4>");
     expect(marked("# Velký")).toBe("<p># Velký</p>");
-    expect(marked("## Nadpis\ntext pod ním")).toBe("<p>## Nadpis<br>text pod ním</p>");
+    expect(marked("text\n## není nadpis")).toBe("<p>text<br>## není nadpis</p>");
+  });
+
+  it("renders a heading followed directly by text as a heading and a paragraph", () => {
+    expect(marked("### Nadpis\ntext pod ním\ndalší řádek")).toBe("<h3>Nadpis</h3>\n<p>text pod ním<br>další řádek</p>");
+    expect(marked("## Seznam\n- jedna\n- dvě")).toBe("<h2>Seznam</h2>\n<ul><li>jedna</li><li>dvě</li></ul>");
   });
 
   it("renders bullet and numbered lists", () => {
@@ -52,5 +57,20 @@ describe("marked", () => {
 
   it("applies the external link fixes (data/manual/external-links.json)", () => {
     expect(marked("[Destro](http://destro.cz/)")).toBe('<p><a href="https://www.destro.cz/" target="_blank" rel="noopener">Destro</a></p>');
+  });
+});
+
+describe("firstImageAlt", () => {
+  it("returns the alt text of the first image, whitespace collapsed", () => {
+    expect(firstImageAlt("![Plakát:  sběr\nšrotu](../a.jpg)\n\n![Druhý](b.jpg)")).toBe("Plakát: sběr šrotu");
+  });
+
+  it("shortens long alt texts at a word boundary", () => {
+    expect(firstImageAlt("![jedna dva tři čtyři](a.jpg)", 12)).toBe("jedna dva…");
+  });
+
+  it("returns an empty string without an image", () => {
+    expect(firstImageAlt("Jen text, [odkaz](/x/).")).toBe("");
+    expect(firstImageAlt(undefined)).toBe("");
   });
 });

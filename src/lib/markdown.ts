@@ -16,14 +16,30 @@ const inline = (s: string) => esc(s)
   .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
   .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
 
+const block = (text: string): string => {
+  const lines = text.split("\n");
+  // A heading is the first line of a block; the lines right under it (no blank line between, as in
+  // data/club/soukromi.md) are a block of their own.
+  const [, hashes, heading] = /^(#{2,4})\s+(.*)$/.exec(lines[0] ?? "") ?? [];
+  if (hashes && heading !== undefined) {
+    const h = `<h${hashes.length}>${inline(heading)}</h${hashes.length}>`;
+    return lines.length === 1 ? h : `${h}\n${block(lines.slice(1).join("\n"))}`;
+  }
+  if (lines.every((l) => /^\s*[-*]\s+/.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*[-*]\s+/, ""))}</li>`).join("")}</ul>`;
+  if (lines.every((l) => /^\s*\d+\.\s+/.test(l))) return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\s*\d+\.\s+/, ""))}</li>`).join("")}</ol>`;
+  return `<p>${lines.map(inline).join("<br>")}</p>`;
+};
+
 export const marked = (md: string | null | undefined): string => {
   if (!md) return "";
-  return md.trim().split(/\n{2,}/).map((block) => {
-    const lines = block.split("\n");
-    const [, hashes, heading] = /^(#{2,4})\s+(.*)$/.exec(block) ?? [];
-    if (hashes && heading !== undefined && lines.length === 1) return `<h${hashes.length}>${inline(heading)}</h${hashes.length}>`;
-    if (lines.every((l) => /^\s*[-*]\s+/.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*[-*]\s+/, ""))}</li>`).join("")}</ul>`;
-    if (lines.every((l) => /^\s*\d+\.\s+/.test(l))) return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\s*\d+\.\s+/, ""))}</li>`).join("")}</ol>`;
-    return `<p>${lines.map(inline).join("<br>")}</p>`;
-  }).join("\n");
+  return md.trim().split(/\n{2,}/).map(block).join("\n");
+};
+
+/**
+ * The alt text of the first image in a markdown body, shortened to `max` characters. A description
+ * for articles that are only a poster (e.g. „Sběr železného šrotu“), whose text lives in the alt.
+ */
+export const firstImageAlt = (body: string | null | undefined, max = 160): string => {
+  const alt = /!\[([^\]]+)\]\([^)]*\)/.exec(body ?? "")?.[1]?.replace(/\s+/g, " ").trim() ?? "";
+  return alt.length > max ? `${alt.slice(0, max).replace(/\s+\S*$/, "")}…` : alt;
 };
