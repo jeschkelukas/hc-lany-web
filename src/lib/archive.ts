@@ -7,6 +7,7 @@ import { allNews, type NewsEntry } from "./news";
 import { currentMatches, currentPlayers, currentStandings, CURRENT_SEASON_ID, CURRENT_SEASON_LABEL, LEAGUE_LABEL, type StandingRow } from "./current";
 import { currentGoalies, currentScoring, rankRows, type GoalieRow, type ScoringRow } from "./stats";
 import { TEAM, seasonLabel, seasonOfDate, slugify } from "./format";
+import { groupOf, isOurs, reportFits, squadOf, summarize, toStandings, type CompetitionSummary, type RosterGroup } from "./archive-rules";
 import { orient, resultOf, type MatchView, type Score, type Side } from "./model";
 import type { ArchiveCompetition, ArchiveMatch, ArchiveSeason, ArchiveStanding, ArchiveTraining, RawTable, SeasonIndexEntry, StaffMember } from "./schema";
 import { playerHref } from "./players";
@@ -44,7 +45,7 @@ export interface CompetitionView {
 }
 
 export interface RosterRow {
-  name: string; href: string | null; number: string | null; group: "goalies" | "defense" | "forwards" | "other"; photo: string | null;
+  name: string; href: string | null; number: string | null; group: RosterGroup; photo: string | null;
   gp: number | null; g: number | null; a: number | null; pts: number | null; gaa: number | null;
 }
 
@@ -69,20 +70,11 @@ export interface TournamentView {
   extraTables: RawTable[];
 }
 
-const isOurs = (team: string) => team === TEAM || /^HC Lány\b/i.test(team) || /^Lány\b/i.test(team);
-// Which of our teams a table row is: "HC LÁNY", "Lány A", "HC Lány B", "HC Lány dorost"…
-const squadOf = (team: string) => (/\bB\b/.test(team) ? "B" : /dorost/i.test(team) ? "dorost" : /žác|žák/i.test(team) ? "žáci" : "A");
-/** Our row in a table of the competition played by `compTeam` (A, B, juniors are told apart). */
-const isOursIn = (rowTeam: string, compTeam: string) => isOurs(rowTeam) && squadOf(rowTeam) === squadOf(compTeam);
-
 // ------------------------------------------------------------------ reports
 
 const reportsBySource = new Map<string, NewsEntry>();
 for (const n of allNews) if (n.data.sourceUrl) reportsBySource.set(n.data.sourceUrl, n);
 const usedReports = new Set<string>();
-
-const stems = (name: string) => slugify(name).split("-").filter((w) => w.length >= 4 && !/^\d+$/.test(w)).map((w) => w.slice(0, 5));
-const DAY = 86_400_000;
 
 const attachReport = (m: MatchView, entry: NewsEntry) => {
   const r = entry.data.report;
@@ -93,21 +85,6 @@ const attachReport = (m: MatchView, entry: NewsEntry) => {
   m.report = { goals: r.goals, periods, penalties: r.penalties ? orient(r.penalties as Score, m.ours) : null, raw: r.raw };
   if (!m.periods && periods?.length) m.periods = periods;
   if (!m.penalties && r.penalties) m.penalties = orient(r.penalties as Score, m.ours);
-};
-
-// Pairs a report with a game by score (Lány-first), opponent name and date (the stated match date,
-// or a publish date up to 30 days after the game) — the rule of the old widgets.
-const reportFits = (entry: NewsEntry, m: MatchView): boolean => {
-  const r = entry.data.report;
-  if (!r || !m.score || !m.ours || !m.date) return false;
-  const ours = m.ours === "home" ? m.score : [m.score[1], m.score[0]];
-  if (ours[0] !== r.score[0] || ours[1] !== r.score[1]) return false;
-  const want = stems(m.opponent);
-  if (!stems(r.opponent).some((s) => want.includes(s))) return false;
-  if (r.matchDate) return r.matchDate === m.date;
-  const game = Date.parse(m.date);
-  const published = Date.parse(entry.data.date);
-  return published >= game - DAY && published <= game + 30 * DAY;
 };
 
 // ------------------------------------------------------------------ archive conversion
@@ -146,20 +123,6 @@ const toMatch = (season: ArchiveSeason, c: ArchiveCompetition, a: ArchiveMatch &
   } as MatchView;
 };
 
-const toStandings = (c: ArchiveCompetition): StandingRow[] => {
-  const rows = c.standings ?? [];
-  // One row of ours in the table is ours whatever its name ("HC Lány" in the B team's league);
-  // with more of our teams in one table, A / B / juniors are told apart by the name.
-  const ourRows = rows.filter((s) => isOurs(s.team));
-  const mine = (team: string) => (ourRows.length === 1 ? isOurs(team) : isOursIn(team, c.team));
-  return rows.map((s, i) => ({
-  rank: s.rank ?? i + 1, team: mine(s.team) ? c.team.replace(/ A$/, "") : s.team, gp: s.gp, w: s.w, otw: s.otw ?? null, d: s.d, otl: s.otl ?? null, l: s.l,
-  gf: s.gf, ga: s.ga, pts: s.pts,
-  scoreText: s.gf != null && s.ga != null ? `${s.gf}:${s.ga}` : "–",
-  form: [], logo: null, ours: mine(s.team),
-  }));
-};
-
 // Archive rows get the GameStats photo of the same person (matched through the player identity,
 // so name variants from old tables still find it); everyone else gets the silhouette.
 const photoByHref = new Map(currentPlayers.filter((p) => p.photo).map((p) => [playerHref(p.name), p.photo] as const));
@@ -178,10 +141,6 @@ const toGoalies = (c: ArchiveCompetition): GoalieRow[] => (c.goalies ?? []).map(
   gaa: g.gaa ?? (g.ga != null && g.gp ? g.ga / g.gp : null), so: g.so, svp: g.svp ?? null, photo: photoOfName(g.name),
 }));
 
-const groupOf = (pos: string | null | undefined): RosterRow["group"] => {
-  const p = (pos ?? "").toLowerCase();
-  return /gólman|golman|brank/.test(p) ? "goalies" : /obr/.test(p) ? "defense" : /útoč|utoc/.test(p) ? "forwards" : "other";
-};
 /** Everyone on the season's roster table or in its scoring / goalie stats, merged by name. */
 const toRoster = (c: ArchiveCompetition): RosterRow[] => {
   const byName = new Map<string, RosterRow>();
@@ -362,46 +321,10 @@ interface Placement { seasonId: string; competitionId: string; competition?: str
 const placementsFile = import.meta.glob<{ default: { placements: Placement[] } }>("../../data/manual/placements.json", { eager: true });
 const placements: Placement[] = Object.values(placementsFile)[0]?.default.placements ?? [];
 
-export interface CompetitionSummary {
-  competitionId: string;
-  label: string;
-  team: string;
-  final: boolean; // false while the season is running
-  place: number | null;
-  teams: number | null;
-  w: number; d: number; l: number; games: number;
-  gf: number | null; ga: number | null; pts: number | null;
-  hasTable: boolean;
-  approx: boolean;
-  stage: string | null; // stage of the final place ("nadstavba, skupina A")
-  earlier: { stage: string | null; place: number | null; teams: number | null }[]; // earlier stages
-  note: string | null;
-  sources: string[];
-}
+export type { CompetitionSummary };
 
 /** Our place and record in one competition: from the table when there is one, else from the games. */
-export const summaryOf = (c: CompetitionView, final = c.seasonId !== CURRENT_SEASON_ID): CompetitionSummary => {
-  const row = c.standings.find((t) => t.ours);
-  const played = c.matches.filter((m) => m.result && m.ours);
-  const fromGames = {
-    w: played.filter((m) => m.result === "w").length, d: played.filter((m) => m.result === "d").length, l: played.filter((m) => m.result === "l").length,
-    gf: played.reduce((a, m) => a + (m.ours === "home" ? m.score![0] : m.score![1]), 0), ga: played.reduce((a, m) => a + (m.ours === "home" ? m.score![1] : m.score![0]), 0),
-  };
-  const useRow = !!row && row.w != null;
-  return {
-    competitionId: c.id, label: c.label, team: c.team, final,
-    place: row?.rank ?? null, teams: c.standings.length || null,
-    w: useRow ? (row!.w ?? 0) + (row!.otw ?? 0) : fromGames.w,
-    d: useRow ? row!.d ?? 0 : fromGames.d,
-    l: useRow ? (row!.l ?? 0) + (row!.otl ?? 0) : fromGames.l,
-    games: useRow ? row!.gp ?? played.length : played.length,
-    gf: useRow ? row!.gf : played.length ? fromGames.gf : null,
-    ga: useRow ? row!.ga : played.length ? fromGames.ga : null,
-    pts: row?.pts ?? null,
-    hasTable: !!row,
-    approx: false, stage: null, earlier: [], note: null, sources: [],
-  };
-};
+export const summaryOf = (c: CompetitionView, final = c.seasonId !== CURRENT_SEASON_ID): CompetitionSummary => summarize(c, final);
 
 /** summaryOf, completed by data/manual/placements.json where the archive table is missing or wrong. */
 const withPlacement = (x: CompetitionSummary, seasonId: string): CompetitionSummary => {

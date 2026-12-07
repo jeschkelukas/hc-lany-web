@@ -25,6 +25,7 @@
     "update.mjs",
     "gate.mjs",
     "data-changed.mjs",
+    "lib/**/*.mjs",
     "sitemap.mjs",
     "check-links.mjs",
     "players.mjs",

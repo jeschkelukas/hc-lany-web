@@ -37,7 +37,7 @@ const sideOf = (home: string, away: string): Side | null => (home === TEAM ? "ho
 
 // Every goal with its side (from the running score) and period: GameStats gives the period; without
 // it the hand-entered periods (goals taken in order) or else the 15-minute clock.
-const goalsFrom = (events: any[] | undefined, ours: Side | null, handPeriods: Score[] | null): Goal[] | null => {
+export const goalsFrom = (events: any[] | undefined, ours: Side | null, handPeriods: Score[] | null): Goal[] | null => {
   if (!events?.length) return null;
   let before: Score = [0, 0];
   const raw = events.filter((e) => e.type === "goal" && e.score).map((e) => {
@@ -67,12 +67,13 @@ const goalsFrom = (events: any[] | undefined, ours: Side | null, handPeriods: Sc
   }));
 };
 
-const tally = (goals: Goal[]): Score[] =>
+/** Goals per period (0..2) as home:away pairs. */
+export const tally = (goals: Goal[]): Score[] =>
   [0, 1, 2].map((p) => [goals.filter((g) => g.period === p && g.side === "home").length, goals.filter((g) => g.period === p && g.side === "away").length] as Score);
 
 // --------------------------------------------------------------------------- matches
 
-interface RawMatch { kickoff: string | null; home: string; away: string; score: Score | null; live: boolean; note: string; url: string | null }
+export interface RawMatch { kickoff: string | null; home: string; away: string; score: Score | null; live: boolean; note: string; url: string | null }
 const gsMatches: RawMatch[] = snapshot.schedule?.matches ?? [];
 const games: Record<string, any> = snapshot.matchGames ?? {};
 const matchScorers: Record<string, { name: string; g: number; a: number; pts: number }[]> = snapshot.matchScorers ?? {};
@@ -213,8 +214,8 @@ export interface FormItem {
   date: string | null;
   href: string | null; // match detail page (our games only)
 }
-/** A team's last five results across the league, NEWEST FIRST (rendered left to right). */
-export const formOf = (team: string, n = 5): FormItem[] => leagueMatches
+/** A team's last `n` results among `matches`, NEWEST FIRST (rendered left to right). */
+export const formFrom = (matches: Pick<RawMatch, "kickoff" | "home" | "away" | "score">[], team: string, n = 5): FormItem[] => matches
   .filter((m) => m.score && m.kickoff && (m.home === team || m.away === team))
   .sort((a, b) => (b.kickoff ?? "").localeCompare(a.kickoff ?? ""))
   .slice(0, n)
@@ -230,6 +231,8 @@ export const formOf = (team: string, n = 5): FormItem[] => leagueMatches
       href: ours ? `/zapas/${kickoffSlug(m.kickoff!, m.home, m.away)}/` : null,
     };
   });
+/** A team's last five results across the league, NEWEST FIRST (rendered left to right). */
+export const formOf = (team: string, n = 5): FormItem[] => formFrom(leagueMatches, team, n);
 
 export const currentStandings: StandingRow[] = (snapshot.standings?.teams ?? []).map((t: any) => {
   const [gf, ga] = String(t.score).split(":").map((x: string) => Number.parseInt(x, 10));

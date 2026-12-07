@@ -69,3 +69,14 @@ export const gateReason = ({ fresh, snapshot, now, force = false }) => {
   if (isDailyWindow(now)) return "daily refresh";
   return null;
 };
+
+/**
+ * The gate's step outputs: `full` runs the update, `daily` also reads every player page (daily
+ * refresh, forced run, first snapshot or a new season).
+ * @param {{ reason: string | null, force: boolean, now: Date }} input
+ * @returns {{ full: boolean, daily: boolean }}
+ */
+export const gateOutputs = ({ reason, force, now }) => ({
+  full: Boolean(reason),
+  daily: force || isDailyWindow(now) || (reason ?? "").startsWith("no snapshot") || (reason ?? "").startsWith("new season"),
+});

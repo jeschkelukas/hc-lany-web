@@ -3,23 +3,22 @@
 // updatedAt on every run; when nothing else changed, the committed snapshot is restored so no
 // commit (and no Cloudflare build) happens. New or changed photos and logos count as a change, and
 // so do new albums, videos and the articles about them (scripts/media/update.mjs).
-// Writes changed=true|false to the step outputs; exit code 0 either way.
+// Writes changed=true|false to the step outputs; exit code 0 either way. The rules are in
+// scripts/lib/changes.mjs.
 import { execFileSync } from "node:child_process";
 import { appendFileSync, readFileSync } from "node:fs";
+import { changedFiles, snapshotChanged as differs } from "./lib/changes.mjs";
 
 /** @param {string[]} args */
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" });
 const SNAPSHOT = "data/gamestats/snapshot.json";
-const status = git("status", "--porcelain", "--untracked-files=all", "--", "data/", "src/assets/gamestats/", "src/assets/gallery/external/", "src/content/news/", "src/content/news-en/").split("\n").filter(Boolean);
-const files = status.map((l) => l.slice(3).trim());
-/** @param {unknown} json */
-const strip = (json) => JSON.stringify(json, (k, v) => (k === "updatedAt" ? undefined : v));
+const files = changedFiles(git("status", "--porcelain", "--untracked-files=all", "--", "data/", "src/assets/gamestats/", "src/assets/gallery/external/", "src/content/news/", "src/content/news-en/"));
 
 let snapshotChanged = false;
 if (files.includes(SNAPSHOT)) {
   let before = null;
   try { before = JSON.parse(git("show", `HEAD:${SNAPSHOT}`)); } catch { before = null; }
-  snapshotChanged = !before || strip(before) !== strip(JSON.parse(readFileSync(SNAPSHOT, "utf8")));
+  snapshotChanged = differs(before, JSON.parse(readFileSync(SNAPSHOT, "utf8")));
   if (!snapshotChanged) git("checkout", "--", SNAPSHOT);
 }
 const others = files.filter((f) => f !== SNAPSHOT);

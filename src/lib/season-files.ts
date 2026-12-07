@@ -7,8 +7,8 @@ import type { ArchiveCompetition, ArchiveMatch, ArchiveSeason, SeasonIndexEntry 
 /** Source token of data from the club archive; rendered as text, never as a link. */
 export const CLUB_ARCHIVE = "archiv-klubu";
 
-interface MatchPatch { find: Partial<ArchiveMatch>; set: Partial<ArchiveMatch> }
-interface CompetitionPatch {
+export interface MatchPatch { find: Partial<ArchiveMatch>; set: Partial<ArchiveMatch> }
+export interface CompetitionPatch {
   seasonId: string;
   competitionId: string;
   matches?: MatchPatch[];
@@ -28,8 +28,9 @@ const fits = (m: ArchiveMatch, find: Partial<ArchiveMatch>) =>
 
 const withSource = (c: ArchiveCompetition): ArchiveCompetition => ({ ...c, sources: [...new Set([...(c.sources ?? []), CLUB_ARCHIVE])] });
 
-const patched = (season: ArchiveSeason): ArchiveSeason => {
-  const mine = (club.patches ?? []).filter((p) => p.seasonId === season.id);
+/** A season with the club archive's corrections of its competitions applied. */
+export const applyPatches = (season: ArchiveSeason, patches: CompetitionPatch[]): ArchiveSeason => {
+  const mine = patches.filter((p) => p.seasonId === season.id);
   if (!mine.length) return season;
   return {
     ...season,
@@ -51,6 +52,8 @@ const patched = (season: ArchiveSeason): ArchiveSeason => {
     }),
   };
 };
+
+const patched = (season: ArchiveSeason) => applyPatches(season, club.patches ?? []);
 
 const migrated = Object.entries(files)
   .filter(([path]) => /\/\d{4}-\d{2}\.json$/.test(path))

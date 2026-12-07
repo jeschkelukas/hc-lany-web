@@ -7,7 +7,7 @@ import { appendFileSync } from "node:fs";
 import { TEAM, download, errorMessage } from "./gamestats/util.mjs";
 import { SCHEDULE_SOURCE, parseSchedule } from "./gamestats/schedule.mjs";
 import { leanSchedule } from "./gamestats/lean.mjs";
-import { gateReason, isDailyWindow } from "./gamestats/plan.mjs";
+import { gateOutputs, gateReason } from "./gamestats/plan.mjs";
 import { loadSnapshot } from "./gamestats/snapshot.mjs";
 
 const now = new Date();
@@ -19,6 +19,6 @@ const reason = await (async () => {
   return gateReason({ fresh, snapshot: loadSnapshot(), now, force });
 })().catch((error) => `check failed (${errorMessage(error)})`);
 
-const daily = force || isDailyWindow(now) || (reason ?? "").startsWith("no snapshot") || (reason ?? "").startsWith("new season");
+const { full, daily } = gateOutputs({ reason, force, now });
 console.log(reason ? `gate: update (${reason})` : "gate: nothing new, skipping");
-if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `full=${reason ? "true" : "false"}\ndaily=${daily ? "true" : "false"}\n`);
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `full=${full ? "true" : "false"}\ndaily=${daily ? "true" : "false"}\n`);

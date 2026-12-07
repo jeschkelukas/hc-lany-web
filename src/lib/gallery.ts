@@ -5,6 +5,7 @@ import type { Album, ExternalAlbum, VideoItem } from "./schema";
 import { isHiddenMedia } from "./news";
 import { assetOrNull } from "./images";
 import { fixUrl } from "./external-links.mjs";
+import { byDate, isProfile, newestFirst, sortDate } from "./gallery-sort";
 
 const files = import.meta.glob<{ default: unknown }>("../../data/gallery/*.json", { eager: true });
 const read = <T>(name: string, fallback: T): T => (files[`../../data/gallery/${name}.json`]?.default as T) ?? fallback;
@@ -34,25 +35,12 @@ export const historyAlbum: AlbumView | null = (() => {
   return view && view.images.length > 0 ? view : null;
 })();
 
-/** Sort key: the date in the title ("Trénink 24.11.2007", "… 27.12.06") when there is one (the old
- *  website's album date is often the upload day), otherwise the album date. */
-const pad = (n: string) => n.padStart(2, "0");
-const sortDate = (a: Album): string => {
-  const m = /(?:^|\D)(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4}|\d{2})(?!\d)/.exec(a.title);
-  if (m && Number(m[2]) <= 12 && Number(m[1]) <= 31) return `${m[3]!.length === 2 ? `20${m[3]}` : m[3]}-${pad(m[2]!)}-${pad(m[1]!)}`;
-  return a.date ?? "";
-};
-const newestFirst = (a: Album, b: Album) => sortDate(b).localeCompare(sortDate(a)) || a.title.localeCompare(b.title, "cs");
-
 export const albums: AlbumView[] = allAlbums.filter((a) => a.slug !== HISTORY_ALBUM).map(toView)
   .filter((a) => a.images.length > 0).sort(newestFirst);
 
 export interface ExternalView extends ExternalAlbum { image: ImageMetadata | null }
 const external: ExternalView[] = read<ExternalAlbum[]>("external", []).filter((e) => !isHiddenMedia(e.url)).map((e) => ({ ...e, url: fixUrl(e.url), image: assetOrNull(e.thumbnail ? `gallery/external/${e.thumbnail}` : null) }));
-const byDate = (a: ExternalView, b: ExternalView) => (b.date ?? "").localeCompare(a.date ?? "") || b.title.localeCompare(a.title, "cs");
 const rajceSorted = external.filter((e) => e.kind === "rajce").sort(byDate);
-/** Link to the club's Rajče profile (the address without an album path). */
-const isProfile = (url: string) => { try { return new URL(url).pathname.replace(/\/$/, "") === ""; } catch { return false; } };
 export const rajceProfile = rajceSorted.find((e) => isProfile(e.url)) ?? null;
 /** Rajče albums, newest first. */
 export const rajceAlbums = rajceSorted.filter((e) => !isProfile(e.url));

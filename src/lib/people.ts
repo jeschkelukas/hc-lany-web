@@ -64,7 +64,7 @@ for (const p of identities) for (const a of p.aliases) aliasIndex.set(fold(a), p
 const slugOfName = (name: string) => aliasIndex.get(fold(name.replace(/\s+/g, " ").trim()));
 
 /** The most frequent stick in the old rosters ("L" / "P" = pravá → "R"). */
-const archiveHand = (sticks: string[]): "L" | "R" | null => {
+export const archiveHand = (sticks: string[]): "L" | "R" | null => {
   const norm = sticks.map((s) => (/^p|^r/i.test(s) ? "R" : /^l/i.test(s) ? "L" : null)).filter((s): s is "L" | "R" => !!s);
   if (!norm.length) return null;
   return norm.filter((s) => s === "L").length >= norm.filter((s) => s === "R").length ? "L" : "R";
