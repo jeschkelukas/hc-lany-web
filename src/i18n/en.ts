@@ -77,6 +77,7 @@ export const en: Dict = {
     missingGoals: (n: number) => `${n === 1 ? "1 goal is" : `${n} goals are`} still missing from the timeline.`,
     fact: "★ Did you know",
     fromReport: "From the club's report",
+    fromSite: (site: string) => `According to ${site}`,
     goalsOf: (team: string) => `${team} goals`,
     pim: "Penalty minutes",
     fullArticle: "Full article",

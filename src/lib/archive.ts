@@ -116,7 +116,7 @@ const toMatch = (season: ArchiveSeason, c: ArchiveCompetition, a: ArchiveMatch &
     venue: a.venue,
     periods: a.report?.periods ?? null, periodsEstimated: false, penalties: a.report?.penalties ?? null, notes: [], goals: null, lineups: null, scorers: [],
     gamestatsUrl: null, reportSlug: null,
-    report: a.report ? { goals: a.report.goals, periods: a.report.periods, penalties: a.report.penalties, raw: [] } : null,
+    report: a.report ? { goals: a.report.goals, periods: a.report.periods, penalties: a.report.penalties, raw: [], source: a.report.source ?? null } : null,
     note: a.note ?? null,
     source: "archive",
     ...(a.reportSourceUrl ? { _reportSource: a.reportSourceUrl } : {}),

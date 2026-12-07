@@ -117,4 +117,6 @@ export interface ReportView {
   periods: Score[] | null; // home:away
   penalties: Score | null; // home:away
   raw: string[];
+  /** Results site the goals and periods come from (archive games), instead of a club report. */
+  source?: string | null;
 }

@@ -4,7 +4,8 @@
 // Names link to player profiles when exactly one player of that season fits.
 import type { MatchView } from "../lib/model";
 import { useI18n } from "../i18n";
-const { t } = useI18n();
+import { externalSiteLabel } from "../lib/source-label";
+const { t, locale } = useI18n();
 import { reportPlayerHref } from "../lib/players";
 import Icon from "./Icon.astro";
 interface Props { match: MatchView; headingLevel?: 2 | 3; showLink?: boolean }
@@ -14,10 +15,11 @@ const H: "h2" | "h3" = headingLevel === 2 ? "h2" : "h3";
 const person = (name: string) => ({ name, href: reportPlayerHref(name, m.seasonId) });
 const goals = (r?.goals ?? []).map((g) => ({ scorer: person(g.scorer), assists: g.assists.map(person) }));
 const showPeriods = !!r?.periods?.length && !m.goals?.length;
+const site = r?.source ? externalSiteLabel(r.source, locale) : null;
 ---
 {(m.reportSlug || r) && (
   <section class="report hl-panel" aria-labelledby={`report-${m.key}`}>
-    <H class="hl-h3" id={`report-${m.key}`}>{t.match.fromReport}</H>
+    <H class="hl-h3" id={`report-${m.key}`}>{site ? t.match.fromSite(site) : t.match.fromReport}</H>
     {goals.length > 0 && (
       <div>
         <h4 class="hl-eyebrow">{t.match.goalsOf(m.team)}</h4>
@@ -38,6 +40,7 @@ const showPeriods = !!r?.periods?.length && !m.goals?.length;
       </dl>
     )}
     {showLink && m.reportSlug && <a class="hl-btn hl-btn--secondary more" href={`/aktuality/${m.reportSlug}/`}>{t.match.fullArticle}<Icon name="arrow" /></a>}
+    {showLink && !m.reportSlug && r?.source && <p class="hl-table-note">{t.table.srcBy} <a href={r.source} target="_blank" rel="noopener">{site}<Icon name="external" size={14} label={t.site.newTab} /></a></p>}
   </section>
 )}
 <style>

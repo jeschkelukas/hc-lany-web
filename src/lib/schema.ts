@@ -74,9 +74,10 @@ export interface ArchiveMatch {
   rawResult: string;
   /** Free note ("víkend 28.–29. 10. 2006"). */
   note?: string | null;
-  /** Our goals, periods and penalties from the club archive (data/manual/club-archive.json);
-   *  periods and penalties home:away. */
-  report?: { goals: { scorer: string; assists: string[] }[]; periods: Score[] | null; penalties: Score | null } | null;
+  /** Our goals, periods and penalties from the club archive (data/manual/club-archive.json) or a
+   *  results site; periods and penalties home:away. `source`: the results site's page (e.g.
+   *  vysledky.com), absent for the club archive. */
+  report?: { goals: { scorer: string; assists: string[] }[]; periods: Score[] | null; penalties: Score | null; source?: string | null } | null;
 }
 
 /** Coach, team manager… of one team in one season (club archive). */

@@ -1,17 +1,20 @@
 ---
 // Tables of one archive competition: a single table, or one per stage (base season, play-off group)
-// when they come from LeagueRepublic (data/manual/league-tables.json), each with its note and source.
+// when they come from data/manual/league-tables.json (LeagueRepublic, competition websites, results
+// sites), each with its note and a source link labelled by its site.
 import StandingsTable from "./StandingsTable.astro";
 import Icon from "./Icon.astro";
 import type { CompetitionView } from "../lib/archive";
 import { CLUB_ARCHIVE } from "../lib/season-files";
 import { useI18n, tx, czechIfUntranslated } from "../i18n";
-const { t } = useI18n();
+import { externalSiteLabel } from "../lib/source-label";
+const { t, locale } = useI18n();
 interface Props { c: CompetitionView; season: string; showForm?: boolean }
 const { c, season, showForm = false } = Astro.props;
 const tables = c.stages?.length
   ? c.stages.map((s) => ({ title: c.stages!.length > 1 ? tx(s.stage) : null, rows: s.standings, note: s.note, source: s.source }))
   : [{ title: null, rows: c.standings, note: c.standingsNote ?? null, source: null }];
+const sourceLabel = (href: string) => (/leaguerepublic\.com/.test(href) ? t.table.source : `${t.table.srcBy} ${externalSiteLabel(href, locale)}`);
 ---
 {tables.map((x) => (
   <div class="cs">
@@ -20,7 +23,7 @@ const tables = c.stages?.length
     {(x.note || x.source) && (
       <p class="hl-table-note"><span lang={czechIfUntranslated(x.note)}>{tx(x.note)}</span>{x.note && x.source && " "}{x.source === CLUB_ARCHIVE
         ? <span>{t.summary.tableSource.charAt(0).toUpperCase() + t.summary.tableSource.slice(1)}: {t.summary.srcClubArchive}</span>
-        : x.source && <a href={x.source} target="_blank" rel="noopener">{t.table.source}<Icon name="external" size={14} label={t.site.newTab} /></a>}</p>
+        : x.source && <a href={x.source} target="_blank" rel="noopener">{sourceLabel(x.source)}<Icon name="external" size={14} label={t.site.newTab} /></a>}</p>
     )}
   </div>
 ))}

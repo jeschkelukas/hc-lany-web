@@ -73,6 +73,7 @@ export const cs = {
     missingGoals: (n: number) => `V průběhu zatím ${n === 1 ? "chybí 1 gól" : `chybí ${n} ${n < 5 ? "góly" : "gólů"}`}.`,
     fact: "★ Zajímavost",
     fromReport: "Z reportu klubu",
+    fromSite: (site: string) => `Podle ${site}`,
     goalsOf: (team: string) => `Branky ${team}`,
     pim: "Trestné minuty",
     fullArticle: "Celý článek",
