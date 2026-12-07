@@ -1,8 +1,8 @@
 // @ts-check
-// When the data update runs. The GitHub Actions schedule starts the "Update data" workflow every 15
-// minutes (:02, :17, :32, :47; workflow_dispatch for manual runs). Each run first does a quick check
-// (scripts/gate.mjs: only the public GameStats schedule against the snapshot committed in git) and
-// runs the full update (npm run data:update) only when
+// When the data update runs. cron-job.org starts the "Update data" workflow every 15 minutes (:00,
+// :15, :30, :45 via workflow_dispatch; an hourly GitHub schedule is the backup). Each run first
+// does a quick check (scripts/gate.mjs: only the public GameStats schedule against the snapshot
+// committed in git) and runs the full update (npm run data:update) only when
 //   - a result is new or changed (also a game that was live in the snapshot and is final now),
 //   - a game of ours was added, moved or removed, or a new season started,
 //   - it is the daily refresh (first run after 04:00 Prague time: late corrections, rosters,
@@ -33,7 +33,7 @@ export const GAME_REFRESH_DAYS = 14;
  */
 export const gameDue = (m, entry, now) => !entry || now.getTime() - kickoffDate(m).getTime() <= GAME_REFRESH_DAYS * DAY;
 
-/** Daily refresh window: the run that starts between 04:00 and 04:14 Prague time (runs at :02). */
+/** Daily refresh window: the run that starts between 04:00 and 04:14 Prague time (the :00 run). */
 export const DAILY_HOUR = 4;
 /** @param {Date} now */
 export const isDailyWindow = (now) => {

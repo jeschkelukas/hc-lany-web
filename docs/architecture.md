@@ -170,9 +170,44 @@ The `functions/` program also type-checks the GameStats parsers it imports, whic
 nothing Node-only. `npm run bench:cpu` transpiles `live.ts` with the project's TypeScript (types
 erased only, as wrangler's esbuild does) before measuring it.
 
+The unit tests are type-checked too: those of `src/` by `astro check`, those of `scripts/` (JavaScript with JSDoc, like
+the scripts) by `tsc -p scripts`, and those of the function by `tsc -p functions/tsconfig.test.json`, which adds Node's
+types for the test runner while `functions/tsconfig.json` stays Node-free.
+
 Left as JavaScript without type checking: `public/*.js` (served to browsers as they are),
 `scripts/migrate/` and the archive tools that belong to the one-off migration (`archive-check`,
 `report-archive`, `old-site-map`, `fix-links`, `check-external`), and the config files.
+
+## Tests
+
+Unit tests run on [Vitest](https://vitest.dev) in Node (`npm test`; `npm run test:coverage` adds V8 coverage and fails
+below the thresholds in `vitest.config.ts`). They sit next to the code they test, in its language: `src/**/*.test.ts`,
+`functions/**/*.test.ts`, `scripts/**/*.test.mjs`.
+
+| Area | What the tests pin down |
+| --- | --- |
+| `src/lib`, `src/i18n` | Formatting (dates, numbers, plurals, cs/en), the markdown renderer (HTML escaped, only safe link targets), old-website URL mapping, cs↔en routes, link fixes, club logos, player identities (never merging ml./st., typos only for review), form, goals and periods of the current season, archive rules (`archive-rules.ts`), gallery order (`gallery-sort.ts`), club-archive patches, ranking. Invariants of the committed snapshot and archive (unique slugs, results that match scores). |
+| `scripts/gamestats` | Every parser on saved real pages (schedule, standings, scoring, match page, player page), the lean schedule giving exactly what the full parser gives, the clock, the guards (numbers never go down within a season, thinner data is rejected) and the gate (results, moved games, daily window across DST). |
+| `scripts/media`, `scripts/phm`, `scripts/lib` | Rajče/YouTube feed parsing and the news items, PHM Cup rows and season merge, what counts as a data change. |
+| `functions/api/live.ts` | The response for a live, today's, next or named game, the edge cache and the 502 path, with a mocked `fetch`. |
+
+- **Fixtures**: trimmed copies of real GameStats pages (`scripts/gamestats/__fixtures__/`, read through its
+  `index.mjs`) and of the two feeds (`scripts/media/__fixtures__/`), saved on 7 Dec 2026. When GameStats changes its
+  markup, save the new page there and adjust the parser and the expected values together.
+- **What is not unit-tested**: Astro pages and components (the build renders all of them and `check-links.mjs` checks
+  every internal link), modules that need `astro:content`/`astro:assets` at import time (`news.ts`, `archive.ts`,
+  `gallery.ts` – their pure rules are in `archive-rules.ts` and `gallery-sort.ts`), the one-off migration, and the
+  network/git entry scripts (`update.mjs`, `gate.mjs`, `data-changed.mjs`, `media/update.mjs`), which are thin wrappers
+  around tested modules.
+- **No devDependencies in the workflow**: nothing outside the tests imports them, and `scripts/workflow.test.mjs`
+  walks the imports of the scripts the "Update data" workflow runs without `npm ci` and fails if any reaches a package.
+- **CI** (`.github/workflows/ci.yml`): `npm run typecheck`, `npm run test:coverage` and `npm run build` on pushes to
+  `main` and on pull requests, read-only token, older runs of the same ref cancelled. Pure data paths (`data/gamestats`,
+  `data/players`, `data/gallery`, `src/assets/gamestats`, `src/assets/gallery/external`, `src/content/news*`) are
+  ignored, so the 15-minute data commits do not start it; Cloudflare still builds them.
+
+Coverage on 7 Dec 2026: 236 tests, 94.6 % lines, 95.2 % functions, 80.7 % branches of the covered set
+(`src/lib` 99.8 % lines, GameStats parsers 99.1 %, `/api/live` 100 %; `phm/update.mjs` 63 %, its `main()` is not run).
 
 ## Secrets and environment variables
 

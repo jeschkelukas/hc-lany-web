@@ -89,6 +89,24 @@ npm run cf:dev           # dist/ + the /api/live function via wrangler (no accou
 | `I18N_MISSES=1 npm run build` | Lists data strings without an English translation in `notes/i18n-misses.txt`. |
 | `npm run players` | Lists player names that might be the same person (decisions go to `data/players/identities.json`). |
 
+## Tests
+
+```sh
+npm test                 # unit tests (Vitest), about a second
+npm run test:watch       # re-run on every change
+npm run test:coverage    # with coverage; fails below the thresholds in vitest.config.ts
+```
+
+- **What is tested**: the logic where a bug would hurt – Czech/English formatting, the markdown renderer (escaping, safe
+  links), old-website and cs↔en URL mapping, player identities, form, goals and periods of the current season, archive
+  and gallery rules; the GameStats parsers on saved real pages (schedule, standings, scoring, match and player pages,
+  the lean schedule of `/api/live`), the snapshot guards and the gate; the Rajče/YouTube feeds, the PHM Cup helpers and
+  the `/api/live` function with a mocked network. Astro pages and components are checked by `npm run build` instead.
+- **Where**: next to the code (`src/**/*.test.ts`, `scripts/**/*.test.mjs`, `functions/**/*.test.ts`); saved pages in
+  `scripts/gamestats/__fixtures__/` and `scripts/media/__fixtures__/`. Details: [docs/architecture.md](docs/architecture.md#tests).
+- **CI**: the workflow **"CI"** (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm run test:coverage` and
+  `npm run build` on every push to `main` and every pull request, except pure data commits of the "Update data" workflow.
+
 ## Repository layout
 
 ```
@@ -110,7 +128,7 @@ data/
   club/  gallery/     club section and photo albums
 scripts/              data update, GameStats parsers, migration, checks
 functions/api/live.ts Pages Function for live scores
-.github/workflows/    the scheduled data update ("Update data")
+.github/workflows/    the scheduled data update ("Update data") and the checks of every code change ("CI")
 design-system/        brand book, tokens, components, assets
 public/               files served as they are (documents, redirects of old URLs)
 ```
@@ -127,7 +145,7 @@ public/               files served as they are (documents, redirects of old URLs
 - **Player identities**: `data/players/identities.json` (`merge` / `separate`); careers in other clubs, birth year, stick hand and height: `data/players/external.json` (hockey data with a public source only); club logos for those careers: `data/players/club-logos.json` (files in `src/assets/clubs/`); PHM Cup players: `data/players/phm.json`.
 - **Privacy page**: `data/club/soukromi.md` and `data/club/soukromi.en.md`.
 
-`npm run build` must pass after every change.
+`npm run build` must pass after every change (code changes: `npm run typecheck` and `npm test` too).
 
 ## Data sources and credits
 
