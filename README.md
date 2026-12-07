@@ -45,7 +45,7 @@ The website of **HC Lány**, an amateur ice hockey club from Lány near Rakovní
 - **Type-checked everywhere, strict** (`noUncheckedIndexedAccess`): the site and the Pages Function are TypeScript; the Node scripts stay `.mjs` with `// @ts-check` and JSDoc types, because the data workflow runs some of them on plain Node without `npm ci`. `npm run typecheck` checks all three programs ([why and how](docs/architecture.md#typescript)).
 - **Unit tests** with [Vitest](https://vitest.dev) – 240 tests of the logic and of the GameStats parsers on saved real pages, V8 coverage with thresholds (about 95 % of lines of the covered set); see [Tests](#tests).
 - **[Cloudflare Pages](https://pages.cloudflare.com)** (project `hc-lany`) – connected to this repository through the Git integration: builds every push to `main` (`npm run build` → `dist/`) and serves the site on **[hclany.cz](https://hclany.cz)** (`www` and `http://` redirect there); one Pages Function (`/api/live`) for live scores; response headers in `public/_headers` (the `hc-lany.pages.dev` addresses stay reachable but `noindex`), old URLs in `public/_redirects`. Visitor statistics with **Cloudflare Web Analytics**, which uses no cookies.
-- **[GitHub Actions](https://docs.github.com/actions)** – the workflow **"CI"** (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm run test:coverage` and `npm run build` for every code change; the workflow **"Update data"** (`.github/workflows/update.yml`) runs every 15 minutes (at :00, :15, :30 and :45, started by [cron-job.org](https://cron-job.org); an hourly GitHub schedule at :40 is the backup) and commits only real changes, so every state of the data is in git history:
+- **[GitHub Actions](https://docs.github.com/actions)** – the workflow **"CI"** (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm run test:coverage`, `npm run build` and the accessibility check `npm run test:a11y` for every code change; the workflow **"Update data"** (`.github/workflows/update.yml`) runs every 15 minutes (at :00, :15, :30 and :45, started by [cron-job.org](https://cron-job.org); an hourly GitHub schedule at :40 is the backup) and commits only real changes, so every state of the data is in git history:
   - **GameStats**, current season: a quick check of the public schedule, the full update only when something changed (and once a day for late corrections, rosters and player pages);
   - **Rajče and YouTube** feeds: once an hour;
   - **PHM Cup** stats of HC Lány players who also play there: once a day.
@@ -107,6 +107,7 @@ npm run cf:dev           # dist/ + the /api/live function via wrangler (no accou
 npm test                 # unit tests (Vitest), about a second
 npm run test:watch       # re-run on every change
 npm run test:coverage    # with coverage; fails below the thresholds in vitest.config.ts
+npm run test:a11y        # accessibility of the built site (after npm run build), about 35 s
 ```
 
 - **What is tested**: the logic where a bug would hurt – Czech/English formatting, the markdown renderer (escaping, safe
@@ -114,10 +115,17 @@ npm run test:coverage    # with coverage; fails below the thresholds in vitest.c
   and gallery rules; the GameStats parsers on saved real pages (schedule, standings, scoring, match and player pages,
   the lean schedule of `/api/live`), the snapshot guards and the gate; the Rajče/YouTube feeds, the PHM Cup helpers and
   the `/api/live` function with a mocked network. Astro pages and components are checked by `npm run build` instead.
+- **Accessibility**: `npm run test:a11y` (`scripts/a11y.mjs`) serves `dist/` locally and runs
+  [axe-core](https://github.com/dequelabs/axe-core) in headless Chromium ([Playwright](https://playwright.dev)) on 17
+  representative pages (home, games, standings, stats, roster, a player, a game, news, an article, gallery, an album,
+  club, contact, privacy, past seasons, one past season, 404) in Czech and English, in light, dark (system) and dark
+  (chosen in the theme switch) mode, with the WCAG 2.1 A and AA rules. Any violation fails it with the rule, the page
+  and the elements. `npm run test:a11y -- /zapasy/ /en/` checks only the given paths. Once:
+  `npx playwright install chromium`.
 - **Where**: next to the code (`src/**/*.test.ts`, `scripts/**/*.test.mjs`, `functions/**/*.test.ts`); saved pages in
   `scripts/gamestats/__fixtures__/` and `scripts/media/__fixtures__/`. Details: [docs/architecture.md](docs/architecture.md#tests).
-- **CI**: the workflow **"CI"** (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm run test:coverage` and
-  `npm run build` on every push to `main` and every pull request, except pure data commits of the "Update data" workflow.
+- **CI**: the workflow **"CI"** (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm run test:coverage`,
+  `npm run build` and `npm run test:a11y` on every push to `main` and every pull request, except pure data commits of the "Update data" workflow.
 
 ## Repository layout
 

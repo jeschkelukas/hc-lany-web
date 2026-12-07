@@ -207,8 +207,18 @@ below the thresholds in `vitest.config.ts`). They sit next to the code they test
   around tested modules.
 - **No devDependencies in the workflow**: nothing outside the tests imports them, and `scripts/workflow.test.mjs`
   walks the imports of the scripts the "Update data" workflow runs without `npm ci` and fails if any reaches a package.
-- **CI** (`.github/workflows/ci.yml`): `npm run typecheck`, `npm run test:coverage` and `npm run build` on pushes to
-  `main` and on pull requests, read-only token, older runs of the same ref cancelled. Pure data paths (`data/gamestats`,
+- **Accessibility** (`npm run test:a11y`, `scripts/a11y.mjs`): after the build, a tiny static server serves `dist/`
+  the way Cloudflare Pages does (directory → `index.html`, a missing URL → the nearest `404.html`) and
+  `@axe-core/playwright` checks 17 pages × Czech and English × three modes (light, dark from `prefers-color-scheme`,
+  dark chosen in the theme switch, i.e. `localStorage` `hl-theme` → `data-theme`) against the WCAG 2.1 A/AA rules
+  (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`). The single-item pages (a player, a game, an article, an album, a past
+  season) are the first ones linked from their list page, in each language from its own list (not every article has
+  an English version), so the set follows the data without fixed slugs. It waits for entry animations to finish, fails on any
+  violation and prints rule, page, mode and element selectors. axe leaves out what it cannot measure ("needs review"):
+  contrast of one-letter badges (V/R/P) and of text over images or overlapping layers – those are checked by hand.
+- **CI** (`.github/workflows/ci.yml`): `npm run typecheck`, `npm run test:coverage`, `npm run build` and
+  `npm run test:a11y` (Chromium headless shell only, cached per Playwright version; its system libraries come from apt)
+  on pushes to `main` and on pull requests, read-only token, older runs of the same ref cancelled. Pure data paths (`data/gamestats`,
   `data/players`, `data/gallery`, `src/assets/gamestats`, `src/assets/gallery/external`, `src/content/news*`) are
   ignored, so the 15-minute data commits do not start it; Cloudflare still builds them.
 
