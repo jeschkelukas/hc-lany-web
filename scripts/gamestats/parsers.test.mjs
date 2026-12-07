@@ -126,6 +126,15 @@ describe("parseStandings", () => {
   it("returns null when the team is in no table", () => {
     expect(parseStandings(fixture("overview"), "HC Neexistuje")).toBeNull();
   });
+
+  it("finds every column by its header when GameStats adds one", () => {
+    // A new "Forma" column after the team name shifts all the others to the right.
+    const html = fixture("overview")
+      .replaceAll("<th>Tým</th>", '<th>Tým</th><th class="text-end">Forma</th>')
+      .replace(/(<tr>\s*<td class="text-end text-secondary">\d+\.<\/td>\s*<td>[\s\S]*?<\/td>)/g, '$1<td class="text-end">VVP</td>');
+    const lany = parseStandings(html, TEAM)?.teams.find((t) => t.name === TEAM);
+    expect(lany).toMatchObject({ gp: 5, w: 3, otw: 0, d: 0, otl: 0, l: 2, score: "34:19", pts: 6 });
+  });
 });
 
 describe("parseTeamScoring", () => {
