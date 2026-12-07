@@ -37,5 +37,7 @@ const ext = (h: string) => (isExternal(h) ? { target: "_blank", rel: "noopener" 
 <style>
   .src-stack { list-style: none; margin: 0; padding: 0; }
   .src-stack li { white-space: nowrap; }
-  .src-stack__n { font-size: 12px; font-variant-numeric: tabular-nums; }
+  /* Every link is a 24×24 px target at least (WCAG 2.5.8), the numbered extra links too. */
+  .src-stack a { display: inline-block; min-height: 24px; line-height: 24px; }
+  .src-stack__n { min-width: 24px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
 </style>

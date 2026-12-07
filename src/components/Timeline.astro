@@ -64,10 +64,12 @@ const link = (name: string, ours: boolean) => (ours ? playerHref(name) : playerG
      hover; opponents have no photo and their names keep the same fixed indent, so the columns line up. */
   .hl-ev__who :global(.hl-ev__face) { border-radius: var(--radius-sm, 4px); flex: none; }
   .hl-ev:not(.hl-ev--ours) .hl-ev__who { padding-left: calc(45px + var(--space-3)); }
-  .hl-ev__name { font-weight: 700; display: block; }
+  .hl-ev__name { font-weight: 700; display: block; line-height: 24px; }
   .hl-ev a { color: inherit; text-decoration: none; }
   .hl-ev a:hover { color: var(--link); text-decoration: underline; }
-  .hl-ev__assist { display: block; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+  .hl-ev__assist { display: block; font-size: 14px; line-height: 24px; color: var(--ink-muted); }
+  /* Name links are at least 24 px tall (WCAG 2.5.8 target size). */
+  .hl-ev__name a, .hl-ev__assist a { display: inline-block; min-height: 24px; }
   .hl-ev__team { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
   .hl-ev__score { font-family: var(--font-display); font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
   .hl-timeline__note { margin: 0; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 14px; }
