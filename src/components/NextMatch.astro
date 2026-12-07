@@ -19,9 +19,8 @@ const time = m.time ?? m.exhibition?.ice ?? "–:–";
 const top = [HM.nextGame, m.exhibition ? tx(m.exhibition.label) : tx(m.round)].filter(Boolean).join(" · ");
 const venue = tx(m.exhibition ? m.exhibition.venue : m.venue);
 const forms = m.exhibition ? null : { home: formOf(m.home), away: formOf(m.away) };
-const label = `${HM.nextGame}: ${m.home} – ${m.away}${m.date ? `, ${formatDate(m.date)}` : ""}${m.time ? ` ${m.time}` : ""}`;
 ---
-<Tag href={href ?? undefined} class:list={["nm", { "nm--link": href }]} aria-label={href ? label : undefined}>
+<Tag href={href ?? undefined} class:list={["nm", { "nm--link": href }]}>
   <div class="nm__top">
     <span class="hl-eyebrow">{top}</span>
     {m.date && <span class="hl-badge hl-badge--accent" data-countdown={m.date}>{countdown(m.date, BUILD_TODAY)}</span>}

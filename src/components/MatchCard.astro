@@ -24,9 +24,8 @@ const top = eyebrow ?? [tx(m.exhibition ? m.exhibition.label : m.round), shortDa
 const time = m.time ?? m.exhibition?.ice?.split(/[–-]/)[0]?.trim() ?? null;
 const kickoff = time ?? "–:–";
 const venue = tx(m.exhibition ? m.exhibition.venue : m.venue);
-const label = `${m.home} – ${m.away}${played ? ` ${m.score![0]}:${m.score![1]}` : ""}${m.date ? `, ${formatDate(m.date)}` : ""}`;
 ---
-<Tag href={href ?? undefined} class:list={["hl-match", `hl-match--${variant}`, { "hl-match--live": m.status === "live", "hl-match--exhibition": m.exhibition, "hl-match--link": href }]} aria-label={href ? label : undefined} data-match={m.slug ?? undefined} data-status={m.status}>
+<Tag href={href ?? undefined} class:list={["hl-match", `hl-match--${variant}`, { "hl-match--live": m.status === "live", "hl-match--exhibition": m.exhibition, "hl-match--link": href }]} data-match={m.slug ?? undefined} data-status={m.status}>
   <div class="hl-match__top">
     <span class="hl-eyebrow">{top}</span>
     {m.status === "live" && <span class="hl-badge hl-badge--live">{t.match.live}</span>}
@@ -36,7 +35,7 @@ const label = `${m.home} – ${m.away}${played ? ` ${m.score![0]}:${m.score![1]}
   </div>
   <div class="hl-match__teams">
     <span class:list={["hl-team", { "hl-team--ours": m.ours === "home" }]}><Crest team={m.home} /><span class="hl-team__name">{m.home}</span></span>
-    {played ? <span class:list={["hl-goals", { "hl-goals--dim": dimHome }]} data-live-score="home">{m.score![0]}</span> : <span class="hl-kickoff" aria-label={t.match.kickoff(kickoff)}>{time ?? ""}</span>}
+    {played ? <span class:list={["hl-goals", { "hl-goals--dim": dimHome }]} data-live-score="home">{m.score![0]}</span> : <span class="hl-kickoff"><span aria-hidden="true">{time ?? ""}</span><span class="visually-hidden">{t.match.kickoff(kickoff)}</span></span>}
     <span class:list={["hl-team", { "hl-team--ours": m.ours === "away" }]}><Crest team={m.away} /><span class="hl-team__name">{m.away}</span></span>
     {played ? <span class:list={["hl-goals", { "hl-goals--dim": dimAway }]} data-live-score="away">{m.score![1]}</span> : null}
   </div>

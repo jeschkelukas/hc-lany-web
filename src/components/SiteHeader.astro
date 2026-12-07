@@ -29,9 +29,9 @@ const context: Record<string, string> = {
 ---
 <header class="hl-header" data-header>
   <div class="hl-header__bar hl-container">
-    <a class="hl-header__brand" href="/" aria-label={t.site.homeLabel} aria-current={path === "/" ? "page" : undefined}>
+    <a class="hl-header__brand" href="/" aria-current={path === "/" ? "page" : undefined}>
       <span class="hl-header__logo"><Image src={logo} alt="" width={80} height={91} loading="eager" /></span>
-      <span class="hl-header__name">HC LÁNY<small>{t.site.since}</small><span class="hl-tricolor hl-header__tri" aria-hidden="true"></span></span>
+      <span class="hl-header__name">HC Lány<small>{t.site.since}</small><span class="visually-hidden">, {t.site.homeSuffix}</span><span class="hl-tricolor hl-header__tri" aria-hidden="true"></span></span>
     </a>
     <nav class="hl-nav" aria-label={t.site.mainNav}>
       {NAV.map((item) => <a href={item.href} aria-current={isActive(item.href, item.also) ? "page" : undefined}>{item.label}</a>)}
@@ -67,7 +67,7 @@ const context: Record<string, string> = {
   /* Dark theme: the crest sits straight on the dark band with its own white rim, as on the dark jersey. */
   :global([data-theme="dark"]) .hl-header__logo { background: none; padding: 0; }
   @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .hl-header__logo { background: none; padding: 0; } }
-  .hl-header__name { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: .02em; line-height: 1; }
+  .hl-header__name { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: .02em; line-height: 1; text-transform: uppercase; }
   .hl-header__name small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--on-band-muted); margin-top: 2px; }
   .hl-nav { display: none; gap: 2px; margin-left: auto; }
   .hl-nav a { color: var(--on-band); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: .05em; text-transform: uppercase; padding: 6px 9px; border-radius: var(--radius-pill); white-space: nowrap; }
