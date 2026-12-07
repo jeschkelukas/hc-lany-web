@@ -12,6 +12,7 @@ import { useI18n } from "../../i18n";
 import { matchOfReport } from "../../lib/archive";
 import { allMatches } from "../../lib/matches";
 import { formatDate, formatDateLong, seasonLabel } from "../../lib/format";
+import { firstImageAlt } from "../../lib/markdown";
 
 export const getStaticPaths = () => allNews.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, newer: allNews[i - 1] ?? null, older: allNews[i + 1] ?? null } }));
 interface Props { entry: NewsEntry; newer: NewsEntry | null; older: NewsEntry | null }
@@ -30,7 +31,7 @@ const match = matchOfReport(entry.id) ?? (d.match ? allMatches.find((m) => m.slu
 // The body often repeats the title as its first line ("HC Lány - Team Kladno 4 : 5"); it stays,
 // the original text is kept verbatim.
 ---
-<BaseLayout title={title} description={excerptOf(entry, 160)} image={cover?.src} type="article">
+<BaseLayout title={title} description={excerptOf(entry, 160) || firstImageAlt((en ?? entry).body) || title} image={cover?.src} type="article">
   <article class="hl-container article">
     <nav aria-label={L.crumbs}><ol class="hl-crumbs"><li><a href="/aktuality/">{t.news.title}</a></li><li aria-current="page">{title}</li></ol></nav>
     <header class="head">
