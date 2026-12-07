@@ -29,3 +29,9 @@
 /zapas/2010-11-hc-triss-kladno-hc-lany-b-hc-lany-b-hc-triss-kladno-4-5/     /zapas/2011-04-10-hc-triss-kladno/      301
 /en/game/2010-11-hc-triss-kladno-hc-lany-b-hc-lany-b-hc-triss-kladno-4-5    /en/game/2011-04-10-hc-triss-kladno/    301
 /en/game/2010-11-hc-triss-kladno-hc-lany-b-hc-lany-b-hc-triss-kladno-4-5/   /en/game/2011-04-10-hc-triss-kladno/    301
+
+# Michal Köhler and Michael Köhler are one player (owner, 2026-12-07)
+/hrac/michal-kohler/ /hrac/michael-kohler/ 301
+/hrac/michal-kohler /hrac/michael-kohler/ 301
+/en/player/michal-kohler/ /en/player/michael-kohler/ 301
+/en/player/michal-kohler /en/player/michael-kohler/ 301
