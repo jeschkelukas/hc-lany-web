@@ -59,7 +59,7 @@ const { t } = useI18n();
       {m.gamestatsUrl && <a class="hl-btn hl-btn--ghost" href={m.gamestatsUrl} target="_blank" rel="noopener">{t.game.onGamestats}<Icon name="external" size={16} /></a>}
     </p>
   </div>
-  {followLive && <script is:inline src="/live.js" defer data-live-follow={m.slug} data-date={m.date} data-status={m.status} data-ours={m.ours}></script>}
+  {followLive && <script is:inline src="/live.js" defer data-live-follow={m.slug} data-date={m.date} data-status={m.status} data-ours={m.ours} data-labels={JSON.stringify({ playing: t.match.playingNow, periods: t.match.periodNames, note: t.game.liveNote, score: t.game.liveScore, goal: t.game.liveGoal })}></script>}
 </BaseLayout>
 <style>
   .detail { display: flex; flex-direction: column; gap: var(--space-5); padding-top: var(--space-4); }

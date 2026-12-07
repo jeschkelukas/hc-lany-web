@@ -24,7 +24,7 @@ const periodLabels = t.match.periodShort;
   <div class="hl-scoreboard__row">
     <div class:list={["hl-scoreboard__team", { ours: m.ours === "home" }]}><Crest team={m.home} size={64} /><span>{m.home}</span></div>
     {played
-      ? <div class="hl-scoreboard__score" data-live-score aria-live="polite">{m.score![0]}:{m.score![1]}</div>
+      ? <div class="hl-scoreboard__score" data-live-score>{m.score![0]}:{m.score![1]}</div>
       : <div class="hl-scoreboard__kickoff"><span>{m.time ?? (m.exhibition?.ice ? m.exhibition.ice : "–:–")}</span>{m.date && <small data-countdown={m.date}>{countdown(m.date, BUILD_TODAY)}</small>}</div>}
     <div class:list={["hl-scoreboard__team", { ours: m.ours === "away" }]}><Crest team={m.away} size={64} /><span>{m.away}</span></div>
   </div>

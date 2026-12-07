@@ -34,7 +34,7 @@ const large = await Promise.all(images.map((p) => getImage({ src: p.image, width
   <dialog class="viewer" aria-label={A.viewer(title)} data-viewer>
     <figure>
       <img alt="" data-viewer-img />
-      <figcaption data-viewer-caption></figcaption>
+      <figcaption data-viewer-caption aria-live="polite"></figcaption>
     </figure>
     <button type="button" class="vbtn vbtn--close" data-viewer-close aria-label={A.close}><span aria-hidden="true">✕</span></button>
     <button type="button" class="vbtn vbtn--prev" data-viewer-prev aria-label={A.prev}><Icon name="back" /></button>

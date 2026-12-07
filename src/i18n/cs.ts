@@ -153,6 +153,7 @@ export const cs = {
     none: "Pro tuto sezónu nemáme rozpis zápasů.",
     fromReports: "Rozpis této sezóny se na starém webu nedochoval; zápasy jsou z reportů v článcích.",
     noMatch: "Žádný zápas neodpovídá filtru.",
+    shown: (n: number) => `Zobrazeno: ${n} ${n === 1 ? "zápas" : n >= 2 && n <= 4 ? "zápasy" : "zápasů"}`,
     tableHead: { date: "Datum", round: "Kolo", game: "Zápas", result: "Výsledek", venue: "Místo" },
   },
   season: { label: "Sezóna", past: "Minulé sezóny", cancelled: "neodehrála se (covid-19)" },
@@ -268,6 +269,9 @@ export const cs = {
     lineups: "Sestavy",
     allGames: "Všechny zápasy",
     onGamestats: "Zápas na GameStats",
+    liveNote: "Obnovuje se automaticky · zdroj GameStats",
+    liveScore: "Skóre",
+    liveGoal: "Gól",
   },
   roster: {
     title: "Soupiska",

@@ -157,6 +157,7 @@ export const en: Dict = {
     none: "There is no schedule for this season.",
     fromReports: "The schedule of this season has not survived on the old website; the games come from the reports in the articles.",
     noMatch: "No game matches the filter.",
+    shown: (n: number) => `Showing ${n} ${n === 1 ? "game" : "games"}`,
     tableHead: { date: "Date", round: "Round", game: "Game", result: "Result", venue: "Venue" },
   },
   season: { label: "Season", past: "Past seasons", cancelled: "not played (COVID-19)" },
@@ -272,6 +273,9 @@ export const en: Dict = {
     lineups: "Line-ups",
     allGames: "All games",
     onGamestats: "Game on GameStats",
+    liveNote: "Updates automatically · source GameStats",
+    liveScore: "Score",
+    liveGoal: "Goal",
   },
   roster: {
     title: "Roster",
