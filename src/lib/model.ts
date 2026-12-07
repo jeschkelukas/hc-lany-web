@@ -41,6 +41,9 @@ export interface MatchNote {
   player: string | null; // "First Last"
   number: string | null;
   text: string;
+  /** The player's goal the note is about, running score HC Lány first ("9:1"), and its timeline label. */
+  goal?: string | null;
+  badge?: string | null;
 }
 
 export interface Exhibition {

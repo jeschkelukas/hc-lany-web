@@ -109,6 +109,8 @@ const buildMatches = (): MatchView[] => {
       player: n.player ? flipName(n.player) : null,
       number: n.player ? ourLineup?.players.find((p: any) => p.name === n.player)?.number ?? null : null,
       text: n.text.trim(),
+      goal: n.goal ?? null,
+      badge: n.badge ?? null,
     }));
     const status = m.live ? "live" : m.score ? "played" : "upcoming";
     return {

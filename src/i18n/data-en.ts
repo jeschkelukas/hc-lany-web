@@ -120,6 +120,7 @@ export const DATA_EN: Record<string, string> = {
   "I. ročník turnaje o putovní pohár Antonína Bechyně": "1st Antonín Bechyně Challenge Cup",
   "II. ročník turnaje o putovní pohár Antonína Bechyně": "2nd Antonín Bechyně Challenge Cup",
   "zrušeno": "cancelled",
+  "1. gól v BNB Cupu": "1st BNB Cup goal",
   "vstřelil svůj první gól v BNB Cupu. Skóroval ve 2. třetině v čase 8:46 a zvýšil na 9:1 pro Lány.": "scored his first goal in the BNB Cup. He scored in the 2nd period at 8:46 to make it 9:1 for Lány.",
   "útočník / obránce": "forward / defenseman",
   "Trenér": "Coach",
