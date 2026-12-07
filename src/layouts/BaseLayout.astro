@@ -12,6 +12,8 @@ import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import Tooltip from "../components/Tooltip.astro";
 import PartnerWall from "../components/PartnerWall.astro";
+import { getImage } from "astro:assets";
+import shareImage from "../assets/photos/winter-classic/hero-tym-na-lede.jpg";
 import { BUILD_TODAY } from "../lib/site";
 import { useI18n, pathIn, toCs, dict } from "../i18n";
 
@@ -32,6 +34,10 @@ const canonical = Astro.site ? abs(Astro.url.pathname) : undefined;
 const csPath = toCs(Astro.url.pathname);
 const is404 = /\/404(\.html|\/)?$/.test(Astro.url.pathname);
 const alternates = is404 ? [] : (["cs", "en"] as const).map((l) => ({ l, href: abs(pathIn(l, csPath)) }));
+// Link previews (Facebook, WhatsApp, Messenger…) need an absolute image URL; pages without a photo of
+// their own share the team photo from the home page, 1200 px wide.
+const defaultShare = await getImage({ src: shareImage, width: 1200, format: "jpg" });
+const ogImage = abs(image ?? defaultShare.src);
 ---
 <!doctype html>
 <html lang={t.lang.htmlLang}>
@@ -41,6 +47,7 @@ const alternates = is404 ? [] : (["cs", "en"] as const).map((l) => ({ l, href: a
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
+    {is404 && <meta name="robots" content="noindex" />}
     {alternates.map((a) => <link data-keep-path rel="alternate" hreflang={a.l} href={a.href} />)}
     {alternates.length > 0 && <link data-keep-path rel="alternate" hreflang="x-default" href={alternates[0]!.href} />}
     <meta property="og:title" content={fullTitle} />
@@ -48,7 +55,10 @@ const alternates = is404 ? [] : (["cs", "en"] as const).map((l) => ({ l, href: a
     <meta property="og:locale" content={t.lang.ogLocale} />
     <meta property="og:locale:alternate" content={dict(locale === "en" ? "cs" : "en").lang.ogLocale} />
     <meta property="og:type" content={type} />
-    {image && <meta property="og:image" content={image} />}
+    <meta property="og:site_name" content="HC Lány" />
+    {canonical && !is404 && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#2e2d6e" />
     <link rel="icon" href="/favicon.png" type="image/png" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)" />
