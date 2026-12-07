@@ -122,7 +122,7 @@ const wcArticle = allNews.find((n) => n.id.startsWith("winter-classic"));
 
     <section class="hl-section" aria-labelledby="media-title">
       <div class="hl-section-head"><h2 class="hl-h2" id="media-title">{H.media}</h2><a class="hl-btn hl-btn--ghost" href="/galerie/">{H.gallery}<Icon name="arrow" size={18} /></a></div>
-      <div class="hl-grid">
+      <div class="hl-grid home__media">
         <Card href={LINKS.rajce} title={H.rajceTitle} eyebrow={H.photoGallery} text={H.rajceText} image={rajceImage} imageAlt={H.rajceAlt} kind="album" source="Rajče" />
         <Card href={LINKS.youtube} title={H.ytTitle} eyebrow="YouTube" text={H.ytText} image={ytImage} imageAlt={H.ytAlt} kind="video" source="YouTube" />
         <Card href="/sezony/" title={H.pastTitle} eyebrow={H.pastEyebrow} text={H.pastText} kind="link" />
@@ -136,6 +136,8 @@ const wcArticle = allNews.find((n) => n.id.startsWith("winter-classic"));
   .home__two { display: grid; gap: var(--space-7); grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 900px) { .home__two { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-6); } }
   .home__news { --min: 260px; }
+  /* Three fixed cards: auto-fit stretches them over the row instead of leaving an empty 4th track. */
+  .home__media { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
   /* Next game (highlighted, on the left) and the games after it. */
   .mc { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
   @media (min-width: 900px) { .mc { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-5); } }
