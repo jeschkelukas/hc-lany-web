@@ -106,6 +106,7 @@ export const DATA_EN: Record<string, string> = {
   "Krajská liga mužů Středočeského kraje – play-down": "Central Bohemian Regional League (men) – play-down",
   "Krajská soutěž mužů Středočeského kraje": "Central Bohemian Regional Division (men)",
   "Krajská soutěž mužů Středočeského kraje – play-off": "Central Bohemian Regional Division (men) – play-offs",
+  "RHML – Regionální hokejová mělnická liga": "RHML – Mělník Regional Hockey League",
   "junioři (EP: Czechia U20)": "juniors (EP: Czechia U20)",
   "žáci – 7. třída (U13)": "youth – 7th grade (U13)",
   "žáci – 8. třída (U14)": "youth – 8th grade (U14)",

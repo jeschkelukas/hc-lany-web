@@ -1,6 +1,7 @@
 // Site label of an external source link (SourceLinks.astro): the host name without "www.", except
 // for the regional ČSLH stats sites (<region>.ceskyhokej.cz), whose host names are hard to read
-// ("stredocesky.ceskyhokej.cz"), so they get the association's name and the region instead.
+// ("stredocesky.ceskyhokej.cz"), so they get the association's name and the region instead, and
+// for league sites better known by the league's abbreviation (rhml.cz → "RHML").
 import type { Locale } from "../i18n/routes";
 
 const REGIONS: Record<string, { cs: string; en: string }> = {
@@ -20,9 +21,15 @@ const REGIONS: Record<string, { cs: string; en: string }> = {
   zlinsky: { cs: "Zlínský kraj", en: "Zlín Region" },
 };
 
+const LEAGUE_SITES: Record<string, string> = {
+  "rhml.cz": "RHML",
+};
+
 /** Label of an absolute external URL in the given language. */
 export const externalSiteLabel = (href: string, locale: Locale): string => {
   const host = new URL(href).hostname.replace(/^www\./, "");
+  const league = LEAGUE_SITES[host];
+  if (league) return league;
   const region = /^([a-z]+)\.ceskyhokej\.cz$/.exec(host)?.[1];
   const name = region ? REGIONS[region] : undefined;
   return name ? `ČSLH – ${name[locale]}` : host;

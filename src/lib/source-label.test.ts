@@ -14,6 +14,11 @@ describe("externalSiteLabel", () => {
     expect(externalSiteLabel("https://prazsky.ceskyhokej.cz/", "en")).toBe("ČSLH – Prague");
   });
 
+  it("names league sites by the league's abbreviation", () => {
+    expect(externalSiteLabel("https://rhml.cz/player/chysky-vaclav/", "cs")).toBe("RHML");
+    expect(externalSiteLabel("https://www.rhml.cz/event/2526/", "en")).toBe("RHML");
+  });
+
   it("keeps the host of the national site and of unknown subdomains", () => {
     expect(externalSiteLabel("https://www.ceskyhokej.cz/novinky", "cs")).toBe("ceskyhokej.cz");
     expect(externalSiteLabel("https://archiv.ceskyhokej.cz/", "cs")).toBe("archiv.ceskyhokej.cz");
