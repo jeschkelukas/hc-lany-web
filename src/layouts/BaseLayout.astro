@@ -8,6 +8,8 @@ import "@fontsource/barlow/500.css";
 import "@fontsource/barlow/600.css";
 import "@fontsource/barlow/700.css";
 import "../styles/global.css";
+// Same file (and so the same hashed URL) as in the @font-face of barlow-condensed/800.css above.
+import headingFont from "@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import Tooltip from "../components/Tooltip.astro";
@@ -50,6 +52,9 @@ const ogImage = abs(image ?? defaultShare.src);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Headings use Barlow Condensed 800: fetch its Latin subset before the CSS asks for it. Font
+         preloads need crossorigin even on the same origin, or the browser downloads the file twice. -->
+    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
