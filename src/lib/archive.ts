@@ -10,7 +10,7 @@ import { TEAM, seasonLabel, seasonOfDate, slugify } from "./format";
 import { groupOf, isOurs, mergeTables, reportFits, sameTable, squadOf, summarize, toStandings, type CompetitionSummary, type RosterGroup } from "./archive-rules";
 import { orient, resultOf, type MatchView, type Score, type Side } from "./model";
 import type { ArchiveCompetition, ArchiveMatch, ArchiveSeason, ArchiveStanding, ArchiveTraining, RawTable, SeasonIndexEntry, StaffMember } from "./schema";
-import { playerHref } from "./players";
+import { playerHref, playerName } from "./players";
 import { dict } from "../i18n";
 import { competitionLabel as labelOf, competitionName } from "./competition";
 
@@ -130,14 +130,14 @@ const photoOfName = (name: string) => { const h = playerHref(name); return h ? p
 
 const toScoring = (c: ArchiveCompetition): ScoringRow[] => {
   const rows = (c.scoring ?? []).filter((p) => p.gp !== 0 || (p.pts ?? 0) > 0).map((p) => ({
-    rank: null, name: p.name, href: playerHref(p.name), number: p.number, position: p.position,
+    rank: null, name: playerName(p.name), href: playerHref(p.name), number: p.number, position: p.position,
     gp: p.gp, g: p.g, a: p.a, pts: p.pts ?? ((p.g ?? 0) + (p.a ?? 0)), pim: p.pim, leagueRank: null, photo: photoOfName(p.name),
   }));
   return rankRows(rows);
 };
 
 const toGoalies = (c: ArchiveCompetition): GoalieRow[] => (c.goalies ?? []).map((g) => ({
-  name: g.name, href: playerHref(g.name), number: null, gp: g.gp, w: null, d: null, l: null, ga: g.ga,
+  name: playerName(g.name), href: playerHref(g.name), number: null, gp: g.gp, w: null, d: null, l: null, ga: g.ga,
   gaa: g.gaa ?? (g.ga != null && g.gp ? g.ga / g.gp : null), so: g.so, svp: g.svp ?? null, photo: photoOfName(g.name),
 }));
 
@@ -146,7 +146,7 @@ const toRoster = (c: ArchiveCompetition): RosterRow[] => {
   const byName = new Map<string, RosterRow>();
   const get = (name: string) => {
     const key = name.trim().toLowerCase();
-    if (!byName.has(key)) byName.set(key, { name, href: playerHref(name), number: null, group: "other", photo: photoOfName(name), gp: null, g: null, a: null, pts: null, gaa: null });
+    if (!byName.has(key)) byName.set(key, { name: playerName(name), href: playerHref(name), number: null, group: "other", photo: photoOfName(name), gp: null, g: null, a: null, pts: null, gaa: null });
     return byName.get(key)!;
   };
   for (const r of c.roster ?? []) { const x = get(r.name); x.number ??= r.number; if (r.position) x.group = groupOf(r.position); }

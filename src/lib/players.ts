@@ -15,6 +15,12 @@ export const playerHref = (name: string | null | undefined): string | null => {
   return slug ? `/hrac/${slug}/` : null;
 };
 
+/** The confirmed spelling of a player's name (old tables have typos and variants), or the name as written. */
+export const playerName = (name: string): string => {
+  const slug = byName.get(name.trim().toLowerCase());
+  return (slug && people.find((p) => p.slug === slug)?.name) || name;
+};
+
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+(ml|st)\.$/, "");
 
 /**

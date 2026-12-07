@@ -79,8 +79,9 @@ describe("buildIdentities", () => {
       separate: [["Jiří Švácha", "Jiří Švácha ml."]],
     });
     expect(review).toEqual([]);
-    expect(people.map((p) => p.name)).toEqual(["Jan Mayrich", "Jiří Švácha", "Jiří Švácha ml."]);
-    expect(people[0]?.aliases).toEqual(["Jan Mayrich", "Jan Mairych"]);
+    // The first name of a merge decision is the confirmed spelling, even when an older one.
+    expect(people.map((p) => p.name)).toEqual(["Jan Mairych", "Jiří Švácha", "Jiří Švácha ml."]);
+    expect(people[0]?.aliases).toEqual(["Jan Mairych", "Jan Mayrich"]);
   });
 
   it("skips single words and overlong strings, and keeps slugs unique", () => {

@@ -10,7 +10,7 @@ import MatchReport from "../../components/MatchReport.astro";
 import Icon from "../../components/Icon.astro";
 import { detailMatches } from "../../lib/matches";
 import { formatDate, seasonLabel } from "../../lib/format";
-import { playerHref } from "../../lib/players";
+import { playerHref, playerName } from "../../lib/players";
 import { GAMESTATS_URL } from "../../lib/current";
 import type { MatchView } from "../../lib/model";
 
@@ -38,7 +38,7 @@ const { t } = useI18n();
             : m.scorers.length ? (
               <div class="hl-table-wrap"><table class="hl-table"><caption class="visually-hidden">{t.game.pointsCaption}</caption>
                 <thead><tr><th class="hl-l" scope="col">{t.lineup.player}</th><th scope="col">G</th><th scope="col">A</th><th scope="col">{t.table.pts[0]}</th></tr></thead>
-                <tbody>{m.scorers.map((s) => <tr><td class="hl-l">{playerHref(s.name) ? <a href={playerHref(s.name)!}>{s.name}</a> : s.name}</td><td>{s.g}</td><td>{s.a}</td><td class="hl-strong">{s.pts}</td></tr>)}</tbody>
+                <tbody>{m.scorers.map((s) => <tr><td class="hl-l">{playerHref(s.name) ? <a href={playerHref(s.name)!}>{playerName(s.name)}</a> : s.name}</td><td>{s.g}</td><td>{s.a}</td><td class="hl-strong">{s.pts}</td></tr>)}</tbody>
               </table></div>
             )
             : <p class="hl-empty">{m.status === "upcoming" ? t.game.notYet : t.game.noProgress}</p>}

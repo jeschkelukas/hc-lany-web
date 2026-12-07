@@ -11,7 +11,8 @@
 // - First and last name swapped ("Ondřej Jakub" / "Jakub Ondřej") → review, not merged.
 // - Probable typos (one letter off in the surname or first name) → review, not merged.
 // - data/players/identities.json holds the user's decisions: { merge: [[a, b]], separate: [[a, b]] };
-//   a merge decision joins the names, a separate decision removes the pair from review.
+//   a merge decision joins the names (its first name is the spelling shown everywhere), a separate
+//   decision removes the pair from review.
 
 /** @typedef {{ name: string, seasonId: string, competitionId: string, source: string }} Appearance */
 /** @typedef {{ merge?: string[][], separate?: string[][] }} Decisions */
@@ -142,9 +143,14 @@ export const buildIdentities = (appearances, decisions = {}) => {
   }
   /** @type {Set<string>} */
   const used = new Set();
-  const out = [...people.values()].map((p) => {
+  // A merge decision's first name is the confirmed spelling.
+  const chosen = new Map((decisions.merge ?? []).flatMap(([first]) => {
+    const key = first ? fold(cleanName(first)) : "";
+    return first && groups.has(key) ? [[find(key), cleanName(first)]] : [];
+  }));
+  const out = [...people.entries()].map(([root, p]) => {
     const latest = [...p.appearances].sort((a, b) => Number(b.source === "gamestats") - Number(a.source === "gamestats") || b.seasonId.localeCompare(a.seasonId))[0];
-    const name = latest?.name ?? "";
+    const name = chosen.get(root) ?? latest?.name ?? "";
     const spellings = [...p.spellings.keys()];
     const variants = spellings.filter((s) => s !== name && s.toLowerCase() !== name.toLowerCase());
     if (variants.length) autoMerged.push({ name, variants, seasons: [...new Set(p.appearances.map((a) => a.seasonId))].sort() });

@@ -6,13 +6,13 @@ import type { MatchView } from "../lib/model";
 import { useI18n } from "../i18n";
 import { externalSiteLabel } from "../lib/source-label";
 const { t, locale } = useI18n();
-import { reportPlayerHref } from "../lib/players";
+import { playerName, reportPlayerHref } from "../lib/players";
 import Icon from "./Icon.astro";
 interface Props { match: MatchView; headingLevel?: 2 | 3; showLink?: boolean }
 const { match: m, headingLevel = 2, showLink = true } = Astro.props;
 const r = m.report;
 const H: "h2" | "h3" = headingLevel === 2 ? "h2" : "h3";
-const person = (name: string) => ({ name, href: reportPlayerHref(name, m.seasonId) });
+const person = (name: string) => ({ name: playerName(name), href: reportPlayerHref(name, m.seasonId) });
 const goals = (r?.goals ?? []).map((g) => ({ scorer: person(g.scorer), assists: g.assists.map(person) }));
 const showPeriods = !!r?.periods?.length && !m.goals?.length;
 const site = r?.source ? externalSiteLabel(r.source, locale) : null;
