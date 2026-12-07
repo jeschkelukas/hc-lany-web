@@ -1,5 +1,5 @@
 {
- "_comment": "Data from the club archive kept by the chairman (Google Drive folder 'HC Lány', not public; downloaded 2026-12-06, see notes/migration-report.md 'Archiv klubu (předseda)'). Read by src/lib/season-files.ts and applied on top of data/seasons/<id>.json, so it survives re-running the migration. `seasons`: seasons the old website never had (whole ArchiveSeason objects). `patches`: per competition of a migrated season; `matches[].find` picks a game by equal fields and `set` overwrites them; `goalies`/`roster` replace the lists, `staff` adds coaches etc., `dropStandings` hides the old table so the stages from data/manual/league-tables.json show instead. `report` of a game: our goals (names as written), periods and penalties home:away. `players`: birth year only (never the full date). Source token: \"archiv-klubu\" (rendered as text, no link).",
+ "_comment": "Data from the club archive kept by the chairman (Google Drive folder 'HC Lány', not public; downloaded 2026-12-06, see notes/migration-report.md 'Archiv klubu (předseda)'). Read by src/lib/season-files.ts and applied on top of data/seasons/<id>.json, so it survives re-running the migration. `seasons`: seasons the old website never had (whole ArchiveSeason objects). `patches`: per competition of a migrated season; `matches[].find` picks a game by equal fields and `set` overwrites them; `goalies`/`roster` replace the lists, `staff` adds coaches etc., `dropStandings` hides the old table so the stages from data/manual/league-tables.json show instead. `report` of a game: our goals (names as written), periods and penalties home:away. `players`: birth year only (never the full date). Source token: \"archiv-klubu\" (rendered as text, no link). Batch 2 (downloaded 2026-12-07, seasons up to 2025/26; patches marked _batch): `addMatches` inserts games the old website lacks (before the first game fitting `before`, else at the end), `scoring` merges lines by name (fields overwrite, new names are appended), `extraTables` adds raw tables, `standingsNote` replaces the note under the table.",
  "source": "archiv-klubu",
  "seasons": [
   {
@@ -3702,11 +3702,5867 @@
      "name": "František Kuna st."
     }
    ]
+  },
+  {
+   "seasonId": "2010-11",
+   "competitionId": "dorost",
+   "addMatches": [
+    {
+     "round": "2. turnaj",
+     "date": "2010-12-18",
+     "time": "09:10",
+     "home": "Kralovice",
+     "away": "HC Lány",
+     "score": [
+      2,
+      4
+     ],
+     "scoreNote": null,
+     "venue": null,
+     "rawResult": "2:4",
+     "note": null,
+     "before": {
+      "round": "3. turnaj"
+     }
+    },
+    {
+     "round": "2. turnaj",
+     "date": "2010-12-18",
+     "time": "10:20",
+     "home": "Hořovice",
+     "away": "HC Lány",
+     "score": [
+      1,
+      4
+     ],
+     "scoreNote": null,
+     "venue": null,
+     "rawResult": "1:4",
+     "note": null,
+     "before": {
+      "round": "3. turnaj"
+     }
+    },
+    {
+     "round": "2. turnaj",
+     "date": null,
+     "time": null,
+     "home": "HC Lány",
+     "away": "Žebrák",
+     "score": [
+      0,
+      3
+     ],
+     "scoreNote": null,
+     "venue": null,
+     "rawResult": "0:3",
+     "note": "Zápas 2. turnaje (18. 12. 2010) byl odložen; výsledek 0:3 podle prezentace sezóny (archiv klubu), datum dohrávky neznámé.",
+     "before": {
+      "round": "3. turnaj"
+     }
+    },
+    {
+     "round": "4. turnaj",
+     "date": "2011-02-12",
+     "time": null,
+     "home": "HC Lány",
+     "away": "Kralovice",
+     "score": [
+      8,
+      4
+     ],
+     "scoreNote": null,
+     "venue": null,
+     "rawResult": "8:4",
+     "note": null
+    },
+    {
+     "round": "4. turnaj",
+     "date": "2011-02-12",
+     "time": null,
+     "home": "HC Lány",
+     "away": "Žebrák",
+     "score": [
+      4,
+      1
+     ],
+     "scoreNote": null,
+     "venue": null,
+     "rawResult": "4:1",
+     "note": null
+    },
+    {
+     "round": "4. turnaj",
+     "date": "2011-02-12",
+     "time": null,
+     "home": "Hořovice",
+     "away": "HC Lány",
+     "score": [
+      2,
+      1
+     ],
+     "scoreNote": null,
+     "venue": null,
+     "rawResult": "2:1",
+     "note": null
+    }
+   ],
+   "dropStandings": true,
+   "roster": [
+    {
+     "name": "David Balog",
+     "nameRaw": "Balog David",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Lukáš Calta",
+     "nameRaw": "Calta Lukáš",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "David Čerman",
+     "nameRaw": "Čerman David",
+     "number": null,
+     "position": "Obránce",
+     "stick": null
+    },
+    {
+     "name": "Tomáš Flégl",
+     "nameRaw": "Flégl Tomáš",
+     "number": null,
+     "position": "Obránce",
+     "stick": null
+    },
+    {
+     "name": "Petr Havlíček",
+     "nameRaw": "Havlíček Petr",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Miloš Jelínek",
+     "nameRaw": "Jelínek Miloš",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Stanislav Jirásek",
+     "nameRaw": "Jirásek Stanislav",
+     "number": null,
+     "position": "Obránce",
+     "stick": null
+    },
+    {
+     "name": "Daniel Jirkovský",
+     "nameRaw": "Jirkovský Daniel",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Michal Jun",
+     "nameRaw": "Jun Michal",
+     "number": null,
+     "position": "Brankář",
+     "stick": null
+    },
+    {
+     "name": "Petr Kalivoda",
+     "nameRaw": "Kalivoda Petr",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Josef Křivonoska",
+     "nameRaw": "Křivonoska Josef",
+     "number": null,
+     "position": "Obránce",
+     "stick": null
+    },
+    {
+     "name": "Jakub Loskot",
+     "nameRaw": "Loskot Jakub",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Jiří Matějka",
+     "nameRaw": "Matějka Jiří",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Pavel Pallas",
+     "nameRaw": "Pallas Pavel",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Ondřej Pilař",
+     "nameRaw": "Pilař Ondřej",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Dominik Poch",
+     "nameRaw": "Poch Dominik",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Jan Sedláček",
+     "nameRaw": "Sedláček Jan",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Jan Simandl",
+     "nameRaw": "Simandl Jan",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Tomáš Veselý",
+     "nameRaw": "Veselý Tomáš",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Patrik Zuzjak",
+     "nameRaw": "Zuzjak Patrik",
+     "number": null,
+     "position": "Brankář",
+     "stick": null
+    }
+   ],
+   "staff": [
+    {
+     "role": "coach",
+     "name": "Ivan Kotál"
+    },
+    {
+     "role": "coach",
+     "name": "Radek Jirkovský"
+    },
+    {
+     "role": "manager",
+     "name": "Ludvík Čerman"
+    }
+   ],
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2011-12",
+   "competitionId": "dorost",
+   "matches": [
+    {
+     "find": {
+      "date": "2011-12-10",
+      "home": "Žebrák",
+      "away": "HC Lány"
+     },
+     "set": {
+      "score": [
+       4,
+       5
+      ],
+      "time": null,
+      "rawResult": "4:5"
+     }
+    },
+    {
+     "find": {
+      "date": "2011-12-10",
+      "home": "HC Lány",
+      "away": "Kralovice"
+     },
+     "set": {
+      "score": [
+       13,
+       1
+      ],
+      "time": null,
+      "rawResult": "13:1"
+     }
+    },
+    {
+     "find": {
+      "date": "2012-01-07",
+      "home": "HC Lány",
+      "away": "Žebrák"
+     },
+     "set": {
+      "score": [
+       8,
+       4
+      ],
+      "time": null,
+      "rawResult": "8:4"
+     }
+    },
+    {
+     "find": {
+      "date": "2012-01-07",
+      "home": "Kralovice",
+      "away": "HC Lány"
+     },
+     "set": {
+      "score": [
+       1,
+       11
+      ],
+      "time": null,
+      "rawResult": "1:11"
+     }
+    },
+    {
+     "find": {
+      "date": "2012-01-21",
+      "home": "HC Lány",
+      "away": "Kralovice"
+     },
+     "set": {
+      "score": [
+       6,
+       1
+      ],
+      "time": null,
+      "rawResult": "6:1"
+     }
+    },
+    {
+     "find": {
+      "date": "2012-01-21",
+      "home": "HC Lány",
+      "away": "Žebrák"
+     },
+     "set": {
+      "score": [
+       17,
+       1
+      ],
+      "time": null,
+      "rawResult": "17:1"
+     }
+    },
+    {
+     "find": {
+      "date": "2012-02-18",
+      "home": "Žebrák",
+      "away": "HC Lány"
+     },
+     "set": {
+      "score": [
+       2,
+       4
+      ],
+      "time": null,
+      "rawResult": "2:4"
+     }
+    },
+    {
+     "find": {
+      "date": "2012-02-18",
+      "home": "HC Lány",
+      "away": "Kralovice"
+     },
+     "set": {
+      "score": [
+       12,
+       2
+      ],
+      "time": null,
+      "rawResult": "12:2"
+     }
+    }
+   ],
+   "roster": [
+    {
+     "name": "David Balog",
+     "nameRaw": "Balog David",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "David Čerman",
+     "nameRaw": "Čerman David",
+     "number": null,
+     "position": "Obránce",
+     "stick": null
+    },
+    {
+     "name": "Tomáš Flégl",
+     "nameRaw": "Flégl Tomáš",
+     "number": null,
+     "position": "Obránce",
+     "stick": null
+    },
+    {
+     "name": "Petr Havlíček",
+     "nameRaw": "Havlíček Petr",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Miloš Jelínek",
+     "nameRaw": "Jelínek Miloš",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Daniel Jirkovský",
+     "nameRaw": "Jirkovský Daniel",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Michal Jun",
+     "nameRaw": "Jun Michal",
+     "number": null,
+     "position": "Brankář",
+     "stick": null
+    },
+    {
+     "name": "Milan Krpelán",
+     "nameRaw": "Krpelán Milan",
+     "number": null,
+     "position": "Brankář",
+     "stick": null
+    },
+    {
+     "name": "Josef Křivonoska",
+     "nameRaw": "Křivonoska Josef",
+     "number": null,
+     "position": "Obránce",
+     "stick": null
+    },
+    {
+     "name": "Štěpán Lev",
+     "nameRaw": "Lev Štěpán",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Pavel Pallas",
+     "nameRaw": "Pallas Pavel",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Ondřej Pilař",
+     "nameRaw": "Pilař Ondřej",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Matouš Soukup",
+     "nameRaw": "Soukup Matouš",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Jakub Šíma",
+     "nameRaw": "Šíma Jakub",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Jan Šťastný",
+     "nameRaw": "Šťastný Jan",
+     "number": null,
+     "position": "Obránce",
+     "stick": null
+    }
+   ],
+   "staff": [
+    {
+     "role": "coach",
+     "name": "Ivan Kotál"
+    },
+    {
+     "role": "coach",
+     "name": "Radek Jirkovský"
+    },
+    {
+     "role": "manager",
+     "name": "Ludvík Čerman"
+    }
+   ],
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2012-13",
+   "competitionId": "dorost",
+   "addMatches": [
+    {
+     "round": "4. turnaj",
+     "date": "2013-03-09",
+     "time": null,
+     "home": "Kralovice",
+     "away": "HC Lány",
+     "score": [
+      0,
+      5
+     ],
+     "scoreNote": "kont.",
+     "venue": null,
+     "rawResult": "0:5 kont.",
+     "note": null
+    },
+    {
+     "round": "4. turnaj",
+     "date": "2013-03-09",
+     "time": null,
+     "home": "HC Lány",
+     "away": "Žebrák",
+     "score": [
+      14,
+      1
+     ],
+     "scoreNote": null,
+     "venue": null,
+     "rawResult": "14:1",
+     "note": null
+    }
+   ],
+   "roster": [
+    {
+     "name": "David Balog",
+     "nameRaw": "Balog David",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Lukáš Calta",
+     "nameRaw": "Calta Lukáš",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "David Čerman",
+     "nameRaw": "Čerman David",
+     "number": null,
+     "position": "Obránce",
+     "stick": null
+    },
+    {
+     "name": "Petr Havlíček",
+     "nameRaw": "Havlíček Petr",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Daniel Jirkovský",
+     "nameRaw": "Jirkovský Daniel",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Lukáš Judl",
+     "nameRaw": "Judl Lukáš",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Michal Jun",
+     "nameRaw": "Jun Michal",
+     "number": null,
+     "position": "Brankář",
+     "stick": null
+    },
+    {
+     "name": "Lukáš Knobloch",
+     "nameRaw": "Knobloch Lukáš",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Milan Krpelán",
+     "nameRaw": "Krpelán Milan",
+     "number": null,
+     "position": "Brankář",
+     "stick": null
+    },
+    {
+     "name": "Štěpán Lev",
+     "nameRaw": "Lev Štěpán",
+     "number": null,
+     "position": "Obránce",
+     "stick": null
+    },
+    {
+     "name": "Pavel Pallas",
+     "nameRaw": "Pallas Pavel",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Stanislav Rubeš",
+     "nameRaw": "Rubeš Stanislav",
+     "number": null,
+     "position": "Obránce",
+     "stick": null
+    },
+    {
+     "name": "Matouš Soukup",
+     "nameRaw": "Soukup Matouš",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Jakub Šíma",
+     "nameRaw": "Šíma Jakub",
+     "number": null,
+     "position": "Útočník",
+     "stick": null
+    },
+    {
+     "name": "Jan Šťastný",
+     "nameRaw": "Šťastný Jan",
+     "number": null,
+     "position": "Obránce",
+     "stick": null
+    }
+   ],
+   "staff": [
+    {
+     "role": "coach",
+     "name": "Ivan Kotál"
+    },
+    {
+     "role": "coach",
+     "name": "Radek Jirkovský"
+    },
+    {
+     "role": "manager",
+     "name": "Ludvík Čerman"
+    }
+   ],
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2012-13",
+   "competitionId": "b",
+   "matches": [
+    {
+     "find": {
+      "date": null,
+      "home": "Atraps Kladno"
+     },
+     "set": {
+      "time": null
+     }
+    }
+   ],
+   "scoring": [
+    {
+     "name": "David Čerman",
+     "pim": 31
+    }
+   ],
+   "roster": [
+    {
+     "name": "Tomáš Bratrů",
+     "nameRaw": "Bratrů Tomáš",
+     "number": "18",
+     "position": "Obránce",
+     "stick": "P"
+    },
+    {
+     "name": "David Čerman",
+     "nameRaw": "Čerman David",
+     "number": "15",
+     "position": "Obránce",
+     "stick": "L"
+    },
+    {
+     "name": "Josef Černý",
+     "nameRaw": "Černý Josef",
+     "number": "17",
+     "position": "Útočník",
+     "stick": "L"
+    },
+    {
+     "name": "Milan Hořejší",
+     "nameRaw": "Hořejší Milan",
+     "number": "6",
+     "position": "Útočník",
+     "stick": "L"
+    },
+    {
+     "name": "Daniel Jirkovský",
+     "nameRaw": "Jirkovský Daniel",
+     "number": null,
+     "position": "Útočník",
+     "stick": "P"
+    },
+    {
+     "name": "David Jirkovský",
+     "nameRaw": "Jirkovský David",
+     "number": "21",
+     "position": "Útočník",
+     "stick": "L"
+    },
+    {
+     "name": "Radek Jirkovský",
+     "nameRaw": "Jirkovský Radek",
+     "number": "12",
+     "position": "Útočník",
+     "stick": "L"
+    },
+    {
+     "name": "Michal Jun",
+     "nameRaw": "Jun Michal",
+     "number": "2",
+     "position": "Brankář",
+     "stick": "L"
+    },
+    {
+     "name": "Milan Kos",
+     "nameRaw": "Kos Milan",
+     "number": "9",
+     "position": "Obránce",
+     "stick": "L"
+    },
+    {
+     "name": "Milan Krpelán",
+     "nameRaw": "Krpelán Milan",
+     "number": null,
+     "position": "Brankář",
+     "stick": "L"
+    },
+    {
+     "name": "František Kuna",
+     "nameRaw": "Kuna František",
+     "number": "19",
+     "position": "Útočník",
+     "stick": "L"
+    },
+    {
+     "name": "Petr Linc",
+     "nameRaw": "Linc Petr",
+     "number": "20",
+     "position": "Brankář",
+     "stick": "L"
+    },
+    {
+     "name": "Aleš Lomberský",
+     "nameRaw": "Lomberský Aleš",
+     "number": "8",
+     "position": "Obránce",
+     "stick": "P"
+    },
+    {
+     "name": "Tomáš Lomberský",
+     "nameRaw": "Lomberský Tomáš",
+     "number": "13",
+     "position": "Útočník",
+     "stick": "L"
+    },
+    {
+     "name": "Ondřej Máslo",
+     "nameRaw": "Máslo Ondřej",
+     "number": "23",
+     "position": "Útočník",
+     "stick": "L"
+    },
+    {
+     "name": "Milan Melen",
+     "nameRaw": "Melen Milan",
+     "number": "10",
+     "position": "Útočník",
+     "stick": "P"
+    },
+    {
+     "name": "Martin Náprstek",
+     "nameRaw": "Náprstek Martin",
+     "number": "11",
+     "position": "Útočník",
+     "stick": "L"
+    },
+    {
+     "name": "Ondřej Pilař",
+     "nameRaw": "Pilař Ondřej",
+     "number": "25",
+     "position": "Útočník",
+     "stick": "L"
+    },
+    {
+     "name": "Michal Prokop",
+     "nameRaw": "Prokop Michal",
+     "number": "24",
+     "position": "Obránce",
+     "stick": "L"
+    },
+    {
+     "name": "Miloslav Prokop",
+     "nameRaw": "Prokop Miloslav",
+     "number": "22",
+     "position": "Útočník",
+     "stick": "L"
+    },
+    {
+     "name": "Otto Rudovský",
+     "nameRaw": "Rudovský Otto",
+     "number": "14",
+     "position": "Útočník",
+     "stick": "L"
+    },
+    {
+     "name": "Jan Simandl",
+     "nameRaw": "Simandl Jan",
+     "number": "4",
+     "position": "Útočník",
+     "stick": "L"
+    },
+    {
+     "name": "Václav Soukup",
+     "nameRaw": "Soukup Václav",
+     "number": "7",
+     "position": "Obránce",
+     "stick": "L"
+    },
+    {
+     "name": "Jakub Šíma",
+     "nameRaw": "Šíma Jakub",
+     "number": null,
+     "position": "Útočník",
+     "stick": "P"
+    },
+    {
+     "name": "Jan Šťastný",
+     "nameRaw": "Šťastný Jan",
+     "number": null,
+     "position": "Útočník",
+     "stick": "L"
+    },
+    {
+     "name": "Jiří Švácha",
+     "nameRaw": "Švácha Jiří",
+     "number": "5",
+     "position": "Útočník",
+     "stick": "L"
+    },
+    {
+     "name": "Martin Taraba",
+     "nameRaw": "Taraba Martin",
+     "number": "3",
+     "position": "Obránce",
+     "stick": "L"
+    },
+    {
+     "name": "Jiří Toman",
+     "nameRaw": "Toman Jiří",
+     "number": "16",
+     "position": "Obránce",
+     "stick": "L"
+    },
+    {
+     "name": "Petr Wostl",
+     "nameRaw": "Wostl Petr",
+     "number": "1",
+     "position": "Brankář",
+     "stick": "L"
+    }
+   ],
+   "goalies": [
+    {
+     "name": "Petr Wostl",
+     "nameRaw": "Wostl Petr",
+     "gp": 13,
+     "ga": 51,
+     "gaa": 3.92,
+     "so": null,
+     "raw": {
+      "zásahy": "264",
+      "úspěšnost": "83,8 %",
+      "minuty": "585"
+     },
+     "svp": 83.8
+    },
+    {
+     "name": "Petr Linc",
+     "nameRaw": "Linc Petr",
+     "gp": 2,
+     "ga": 7,
+     "gaa": 3.5,
+     "so": null,
+     "raw": {
+      "zásahy": "65",
+      "úspěšnost": "90,3 %",
+      "minuty": "88"
+     },
+     "svp": 90.3
+    },
+    {
+     "name": "Milan Krpelán",
+     "nameRaw": "Krpelán Milan",
+     "gp": 1,
+     "ga": 3,
+     "gaa": 3.0,
+     "so": null,
+     "raw": {
+      "zásahy": "27",
+      "úspěšnost": "90,0 %",
+      "minuty": "45"
+     },
+     "svp": 90.0
+    },
+    {
+     "name": "Michal Jun",
+     "nameRaw": "Jun Michal",
+     "gp": 1,
+     "ga": 4,
+     "gaa": 4.0,
+     "so": null,
+     "raw": {
+      "zásahy": "27",
+      "úspěšnost": "87,1 %",
+      "minuty": "45"
+     },
+     "svp": 87.1
+    }
+   ],
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2014-15",
+   "competitionId": "b",
+   "matches": [
+    {
+     "find": {
+      "date": "2014-11-09"
+     },
+     "set": {
+      "score": [
+       4,
+       9
+      ],
+      "rawResult": "4:9",
+      "note": "Skóre podle rozpisu AMHL a křížové tabulky v archivu klubu (starý web klubu: 9:4)."
+     }
+    },
+    {
+     "find": {
+      "date": "2015-02-01"
+     },
+     "set": {
+      "score": [
+       4,
+       3
+      ],
+      "rawResult": "4:3",
+      "note": "Skóre podle rozpisu AMHL a křížové tabulky v archivu klubu (starý web klubu: 3:4)."
+     }
+    }
+   ],
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2015-16",
+   "competitionId": "a",
+   "matches": [
+    {
+     "find": {
+      "date": "2015-10-25",
+      "home": "HC Lány",
+      "away": "Cerhovice"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Jan Brunner",
+         "assists": []
+        },
+        {
+         "scorer": "Zbyněk Dvořák",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Luděk Slapnička",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2015-10-31",
+      "home": "Solopisky",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Luděk Slapnička",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Šafránek",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Štross",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2015-11-07",
+      "home": "N. Strašecí",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Zbyněk Dvořák",
+         "assists": []
+        },
+        {
+         "scorer": "Jan Jirásek",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Štross",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Štross",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2015-11-15",
+      "home": "HC Lány",
+      "away": "Obecnice"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Jan Kestner",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Michl",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Michl",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Michl",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2015-11-21",
+      "home": "Žebrák",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2015-11-29",
+      "home": "HC Lány",
+      "away": "Mníšek p.Brdy"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Michl",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Michl",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Michl",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Šafránek",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Šafránek",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2015-12-13",
+      "home": "HC Lány",
+      "away": "Černošice B"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Jan Brunner",
+         "assists": []
+        },
+        {
+         "scorer": "Jan Brunner",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Michl",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Michl",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Šafránek",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Štross",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2015-12-19",
+      "home": "Příbram",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Luděk Slapnička",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Štross",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2015-01-09",
+      "home": "Cerhovice",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Jan Brunner",
+         "assists": []
+        },
+        {
+         "scorer": "Zbyněk Dvořák",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Miroslav Kožíšek",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Šafránek",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      },
+      "date": "2016-01-09"
+     }
+    },
+    {
+     "find": {
+      "date": "2015-01-17",
+      "home": "HC Lány",
+      "away": "Solopisky"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Michl",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Michl",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Šafránek",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Štross",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      },
+      "date": "2016-01-17"
+     }
+    },
+    {
+     "find": {
+      "date": "2016-01-24",
+      "home": "HC Lány",
+      "away": "N. Strašecí"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Jan Brunner",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Michl",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Šafránek",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Štross",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2016-01-30",
+      "home": "Obecnice",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Vladislav Husák",
+         "assists": []
+        },
+        {
+         "scorer": "Jan Luksch",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Suchánek",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2016-02-07",
+      "home": "HC Lány",
+      "away": "Žebrák"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Jan Brunner",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Michl",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Michl",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Michl",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2016-02-13",
+      "home": "Mníšek p.Brdy",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Vladislav Husák",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Suchánek",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Suchánek",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2016-02-27",
+      "home": "Černošice B",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Jan Brunner",
+         "assists": []
+        },
+        {
+         "scorer": "Jan Brunner",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Gregorec",
+         "assists": []
+        },
+        {
+         "scorer": "Jan Jirásek",
+         "assists": []
+        },
+        {
+         "scorer": "Luděk Slapnička",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2016-03-06",
+      "home": "HC Lány",
+      "away": "Příbram"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Karas",
+         "assists": []
+        },
+        {
+         "scorer": "Luděk Slapnička",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    }
+   ],
+   "scoring": [
+    {
+     "name": "Martin Karas",
+     "nameRaw": "Karas Martin",
+     "gp": 11,
+     "g": 18,
+     "a": 3,
+     "pts": 21,
+     "pim": 2
+    },
+    {
+     "name": "Ondřej Michl",
+     "nameRaw": "Michl Ondřej",
+     "gp": 10,
+     "g": 14,
+     "a": 5,
+     "pts": 19,
+     "pim": 8
+    },
+    {
+     "name": "Jan Brunner",
+     "nameRaw": "Brunner Jan",
+     "gp": 15,
+     "g": 8,
+     "a": 11,
+     "pts": 19,
+     "pim": 16
+    },
+    {
+     "name": "Petr Šafránek",
+     "nameRaw": "Šafránek Petr",
+     "gp": 15,
+     "g": 7,
+     "a": 12,
+     "pts": 19,
+     "pim": 2
+    },
+    {
+     "name": "Zbyněk Dvořák",
+     "nameRaw": "Dvořák Zbyněk",
+     "gp": 12,
+     "g": 3,
+     "a": 14,
+     "pts": 17,
+     "pim": 2
+    },
+    {
+     "name": "Martin Štross",
+     "nameRaw": "Štross Martin",
+     "gp": 15,
+     "g": 7,
+     "a": 8,
+     "pts": 15,
+     "pim": 49
+    },
+    {
+     "name": "Václav Chýský",
+     "nameRaw": "Chýský Václav",
+     "gp": 11,
+     "g": 7,
+     "a": 5,
+     "pts": 12,
+     "pim": 4
+    },
+    {
+     "name": "Luděk Slapnička",
+     "nameRaw": "Slapnička Luděk",
+     "gp": 13,
+     "g": 5,
+     "a": 1,
+     "pts": 6,
+     "pim": 14
+    },
+    {
+     "name": "Miroslav Kožíšek",
+     "nameRaw": "Kožíšek Miroslav",
+     "gp": 13,
+     "g": 1,
+     "a": 5,
+     "pts": 6,
+     "pim": 55
+    },
+    {
+     "name": "Jan Kestner",
+     "nameRaw": "Kestner Jan",
+     "gp": 14,
+     "g": 1,
+     "a": 5,
+     "pts": 6,
+     "pim": 20
+    },
+    {
+     "name": "Václav Suchánek",
+     "nameRaw": "Suchánek Václav",
+     "gp": 14,
+     "g": 3,
+     "a": 2,
+     "pts": 5,
+     "pim": 0
+    },
+    {
+     "name": "Jiří Švácha",
+     "nameRaw": "Švácha Jiří",
+     "gp": 5,
+     "g": 2,
+     "a": 3,
+     "pts": 5,
+     "pim": 6
+    },
+    {
+     "name": "Jan Jirásek",
+     "nameRaw": "Jirásek Jan",
+     "gp": 10,
+     "g": 2,
+     "a": 3,
+     "pts": 5,
+     "pim": 26
+    },
+    {
+     "name": "Vladislav Husák",
+     "nameRaw": "Husák Vladislav",
+     "gp": 15,
+     "g": 2,
+     "a": 2,
+     "pts": 4,
+     "pim": 2
+    },
+    {
+     "name": "Lukáš Gregorec",
+     "nameRaw": "Gregorec Lukáš",
+     "gp": 4,
+     "g": 1,
+     "a": 0,
+     "pts": 1,
+     "pim": 6
+    },
+    {
+     "name": "Jan Luksch",
+     "nameRaw": "Luksch Jan",
+     "gp": 6,
+     "g": 1,
+     "a": 0,
+     "pts": 1,
+     "pim": 4
+    },
+    {
+     "name": "Michal Karas",
+     "nameRaw": "Karas Michal",
+     "gp": 3,
+     "g": 0,
+     "a": 1,
+     "pts": 1,
+     "pim": 4
+    },
+    {
+     "name": "Jan Škripko",
+     "nameRaw": "Škripko Jan",
+     "gp": 6,
+     "g": 0,
+     "a": 1,
+     "pts": 1,
+     "pim": 0
+    },
+    {
+     "name": "Jaroslav Fišer",
+     "nameRaw": "Fišer Jaroslav",
+     "gp": 14,
+     "g": 0,
+     "a": 1,
+     "pts": 1,
+     "pim": 4
+    },
+    {
+     "name": "Jan Slánička",
+     "nameRaw": "Slánička Jan",
+     "gp": 15,
+     "g": 0,
+     "a": 1,
+     "pts": 1,
+     "pim": 0
+    },
+    {
+     "name": "František Kuna",
+     "nameRaw": "Kuna František",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "pts": 0,
+     "pim": 0
+    },
+    {
+     "name": "Aleš Lomberský",
+     "nameRaw": "Lomberský Aleš",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "pts": 0,
+     "pim": 0
+    },
+    {
+     "name": "Otto Macháček",
+     "nameRaw": "Macháček Otto",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "pts": 0,
+     "pim": 0
+    },
+    {
+     "name": "Tomáš Cepák",
+     "nameRaw": "Cepák Tomáš",
+     "gp": 5,
+     "g": 0,
+     "a": 0,
+     "pts": 0,
+     "pim": 0
+    },
+    {
+     "name": "Petr Linc",
+     "nameRaw": "Linc Petr",
+     "gp": 8,
+     "g": 0,
+     "a": 0,
+     "pts": 0,
+     "pim": 0
+    },
+    {
+     "name": "David Čerman",
+     "nameRaw": "Čerman David",
+     "gp": 9,
+     "g": 0,
+     "a": 0,
+     "pts": 0,
+     "pim": 10
+    },
+    {
+     "name": "Michal Mareš",
+     "nameRaw": "Mareš Michal",
+     "gp": 11,
+     "g": 0,
+     "a": 0,
+     "pts": 0,
+     "pim": 0
+    }
+   ],
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2015-16",
+   "competitionId": "b",
+   "matches": [
+    {
+     "find": {
+      "date": "2015-10-17"
+     },
+     "set": {
+      "score": [
+       3,
+       5
+      ],
+      "rawResult": "3:5",
+      "note": "Skóre podle rozpisu v archivu klubu a tabulky AMHL (starý web klubu: 5:3)."
+     }
+    },
+    {
+     "find": {
+      "date": "2015-12-05"
+     },
+     "set": {
+      "note": "Skóre 3:6 potvrzuje rozpis v archivu klubu (web AMHL uvádí 3:5)."
+     }
+    }
+   ],
+   "scoring": [
+    {
+     "name": "Tomáš Lomberský",
+     "pts": 4
+    },
+    {
+     "name": "Martin Náprstek",
+     "pim": 20
+    }
+   ],
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2016-17",
+   "competitionId": "a",
+   "matches": [
+    {
+     "find": {
+      "date": "2016-11-06"
+     },
+     "set": {
+      "scoreNote": "kont.",
+      "rawResult": "0:5 kont.",
+      "note": "Kontumační prohra (rozpis v archivu klubu)."
+     }
+    },
+    {
+     "find": {
+      "date": "2016-11-26"
+     },
+     "set": {
+      "scoreNote": "kont.",
+      "rawResult": "5:0 kont.",
+      "note": "Kontumační prohra (rozpis v archivu klubu)."
+     }
+    },
+    {
+     "find": {
+      "date": "2017-01-21"
+     },
+     "set": {
+      "score": [
+       5,
+       1
+      ],
+      "rawResult": "5:1",
+      "note": "Skóre podle rozpisu v archivu klubu a tabulky soutěže (starý web klubu: 1:5)."
+     }
+    },
+    {
+     "find": {
+      "date": "2017-01-29"
+     },
+     "set": {
+      "score": [
+       1,
+       5
+      ],
+      "rawResult": "1:5",
+      "note": "Skóre podle rozpisu v archivu klubu a tabulky soutěže (starý web klubu: 5:1)."
+     }
+    }
+   ],
+   "scoring": [
+    {
+     "name": "Michal Karas",
+     "gp": 5
+    },
+    {
+     "name": "Miloslav Prokop",
+     "pts": 0
+    }
+   ],
+   "standingsNote": "Meziokresní přebor mužů 2016/17, konečná tabulka podle vysledky.com (http://vysledky.com/soutez2.php?id_soutez=11189); shodně eliteprospects.com. Rozpis A-mužstva v archivu klubu (2 kontumační prohry 0:5, prohry 1:5 se Solopisky a Obecnicí) s tabulkou souhlasí: 2 výhry, 2 remízy, 10 proher, 48:93.",
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2016-17",
+   "competitionId": "b",
+   "matches": [
+    {
+     "find": {
+      "date": "2017-03-12"
+     },
+     "set": {
+      "note": "Výsledek potvrzuje rozpis v archivu klubu i tabulka AMHL (rozpis na webu AMHL uvádí 13:4)."
+     }
+    },
+    {
+     "find": {
+      "date": "2017-03-18"
+     },
+     "set": {
+      "note": "Výsledek potvrzuje rozpis v archivu klubu i tabulka AMHL (rozpis na webu AMHL uvádí Rowing – Lány 5:1)."
+     }
+    }
+   ],
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2017-18",
+   "competitionId": "a",
+   "extraTables": [
+    {
+     "title": "Kanadské bodování po 3. kole (archiv klubu, neúplné)",
+     "columns": [
+      "Hráč",
+      "Z",
+      "G",
+      "A",
+      "B",
+      "TM"
+     ],
+     "rows": [
+      [
+       "Martin Karas",
+       "2",
+       "4",
+       "1",
+       "5",
+       "0"
+      ],
+      [
+       "Miroslav Kožíšek",
+       "3",
+       "4",
+       "1",
+       "5",
+       "8"
+      ],
+      [
+       "Jiří Švácha",
+       "3",
+       "1",
+       "2",
+       "3",
+       "2"
+      ],
+      [
+       "Jan Bruner",
+       "1",
+       "0",
+       "2",
+       "2",
+       "0"
+      ],
+      [
+       "Václav Chýský",
+       "3",
+       "1",
+       "1",
+       "2",
+       "4"
+      ],
+      [
+       "Luděk Slapnička",
+       "3",
+       "0",
+       "2",
+       "2",
+       "0"
+      ],
+      [
+       "Radek Štolc",
+       "1",
+       "1",
+       "1",
+       "2",
+       "0"
+      ],
+      [
+       "David Čerman",
+       "3",
+       "0",
+       "1",
+       "1",
+       "0"
+      ],
+      [
+       "Lukáš Gregorec",
+       "3",
+       "0",
+       "1",
+       "1",
+       "2"
+      ],
+      [
+       "František Kuna",
+       "2",
+       "1",
+       "0",
+       "1",
+       "0"
+      ],
+      [
+       "Martin Štross",
+       "3",
+       "0",
+       "0",
+       "0",
+       "4"
+      ],
+      [
+       "Vladislav Husák",
+       "2",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "Michal Karas",
+       "2",
+       "0",
+       "0",
+       "0",
+       "2"
+      ],
+      [
+       "Jan Kestner",
+       "2",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "Václav Suchánek",
+       "2",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "Jan Škripko",
+       "2",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "Petr Ungrman",
+       "2",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "Jaroslav Fišer",
+       "1",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      [
+       "Ota Macháček",
+       "1",
+       "0",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
+    }
+   ],
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2019-20",
+   "competitionId": "muzi",
+   "matches": [
+    {
+     "find": {
+      "date": "2020-01-05"
+     },
+     "set": {
+      "note": "Skóre 6:2 potvrzuje rozpis i křížová tabulka v archivu klubu (web AMHL uvádí 6:1)."
+     }
+    }
+   ],
+   "roster": [
+    {
+     "name": "Martin Bergmann",
+     "nameRaw": "Bergman Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Tomáš Bratrů",
+     "nameRaw": "Bratrů Tomáš",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Bruner",
+     "nameRaw": "Bruner Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Tomáš Cepák",
+     "nameRaw": "Cepák Tomáš",
+     "number": null,
+     "position": "Brankář",
+     "stick": null
+    },
+    {
+     "name": "David Čerman",
+     "nameRaw": "Čerman David",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Josef Černý",
+     "nameRaw": "Černý Josef",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Milan Hořejší",
+     "nameRaw": "Hořejší Milan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Vladislav Husák",
+     "nameRaw": "Husák Vladislav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Miroslav Jelínek",
+     "nameRaw": "Jelínek Miloslav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Jirásek",
+     "nameRaw": "Jirásek Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Daniel Jirkovský",
+     "nameRaw": "Jirkovský Daniel",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "David Jirkovský",
+     "nameRaw": "Jirkovský David",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Radek Jirkovský",
+     "nameRaw": "Jirkovský Radek",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Kestner",
+     "nameRaw": "Kestner Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Michael Köhler",
+     "nameRaw": "Köhler Michael",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Aleš Lomberský",
+     "nameRaw": "Lomberský Aleš",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Tomáš Lomberský",
+     "nameRaw": "Lomberský Tomáš",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Martin Náprstek",
+     "nameRaw": "Náprstek Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Pavel Paluba",
+     "nameRaw": "Paluba Pavel",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Michal Prokop",
+     "nameRaw": "Prokop Michal",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Miloslav Prokop",
+     "nameRaw": "Prokop Miloslav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Otto Rudovský",
+     "nameRaw": "Rudovský Otto",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Slánička",
+     "nameRaw": "Slánička Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Luděk Slapnička",
+     "nameRaw": "Slapnička Luděk",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Václav Suchánek",
+     "nameRaw": "Suchánek Václav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Martin Štross",
+     "nameRaw": "Štross Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jiří Švácha",
+     "nameRaw": "Švácha Jiří",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Martin Taraba",
+     "nameRaw": "Taraba Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jiří Toman",
+     "nameRaw": "Toman Jiří",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Gustav Weiss",
+     "nameRaw": "Weiss Gustav",
+     "number": null,
+     "position": null,
+     "stick": null
+    }
+   ],
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2021-22",
+   "competitionId": "amhl-slany",
+   "matches": [
+    {
+     "find": {
+      "date": "2021-10-24"
+     },
+     "set": {
+      "away": "Důl Kladno",
+      "note": "Soupeř podle rozpisu a reportu AMHL a tabulky v archivu klubu (starý web klubu: Středokluky)."
+     }
+    },
+    {
+     "find": {
+      "date": "2022-02-06"
+     },
+     "set": {
+      "score": [
+       9,
+       4
+      ],
+      "rawResult": "9:4",
+      "note": "Skóre podle rozpisu AMHL a křížové tabulky v archivu klubu (starý web klubu: 4:9)."
+     }
+    }
+   ],
+   "roster": [
+    {
+     "name": "Martin Bergmann",
+     "nameRaw": "Bergman Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Tomáš Bratrů",
+     "nameRaw": "Bratrů Tomáš",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Bruner",
+     "nameRaw": "Bruner Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Tomáš Cepák",
+     "nameRaw": "Cepák Tomáš",
+     "number": null,
+     "position": "Brankář",
+     "stick": null
+    },
+    {
+     "name": "David Čerman",
+     "nameRaw": "Čerman David",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Josef Černý",
+     "nameRaw": "Černý Josef",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Milan Hořejší",
+     "nameRaw": "Hořejší Milan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Vladislav Husák",
+     "nameRaw": "Husák Vladislav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Miroslav Jelínek",
+     "nameRaw": "Jelínek Miloslav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Jirásek",
+     "nameRaw": "Jirásek Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Daniel Jirkovský",
+     "nameRaw": "Jirkovský Daniel",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Radek Jirkovský",
+     "nameRaw": "Jirkovský Radek",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Kestner",
+     "nameRaw": "Kestner Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Miroslav Kožíšek",
+     "nameRaw": "Kožíšek Miroslav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Michal Köhler",
+     "nameRaw": "Köhler Michael",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Aleš Lomberský",
+     "nameRaw": "Lomberský Aleš",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Tomáš Lomberský",
+     "nameRaw": "Lomberský Tomáš",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Martin Náprstek",
+     "nameRaw": "Náprstek Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Zdeněk Nedvěd",
+     "nameRaw": "Nedvěd Zdeněk",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Pavel Paluba",
+     "nameRaw": "Paluba Pavel",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Michal Prokop",
+     "nameRaw": "Prokop Michal",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Miloslav Prokop",
+     "nameRaw": "Prokop Miloslav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Luděk Slapnička",
+     "nameRaw": "Slapnička Luděk",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Václav Suchánek",
+     "nameRaw": "Suchánek Václav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jiří Suk",
+     "nameRaw": "Suk Jiří",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Martin Štross",
+     "nameRaw": "Štross Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jiří Švácha",
+     "nameRaw": "Švácha Jiří",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Martin Taraba",
+     "nameRaw": "Taraba Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jiří Toman",
+     "nameRaw": "Toman Jiří",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Gustav Weiss",
+     "nameRaw": "Weiss Gustav",
+     "number": null,
+     "position": null,
+     "stick": null
+    }
+   ],
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2022-23",
+   "competitionId": "bnb-cup",
+   "matches": [
+    {
+     "find": {
+      "date": "2022-10-18",
+      "home": "HC Lány",
+      "away": "Průhon"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Daniel Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2022-10-27",
+      "home": "HC Lány",
+      "away": "Lodenice"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Jan Jirásek",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2022-11-03",
+      "home": "HC Ovce",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Daniel Jirkovský",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2022-11-10",
+      "home": "HC Lány",
+      "away": "Team Kladno"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Jan Jirásek",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2022-11-15",
+      "home": "Sýkořice",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Daniel Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Daniel Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Daniel Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Daniel Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2022-11-24",
+      "home": "HT 99",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2022-11-30",
+      "home": "HC Lány",
+      "away": "BNB"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Jan Jirásek",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Jan Šťastný",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2022-12-15",
+      "home": "HC Lány",
+      "away": "Lodenice"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "David Čerman",
+         "assists": []
+        },
+        {
+         "scorer": "Josef Černý",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Jan Kestner",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Tomáš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Zdeněk Nedvěd",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-01-03",
+      "home": "HC Lány",
+      "away": "HC Ovce"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Daniel Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-01-12",
+      "home": "Team Kladno",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Jiří Suk",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Suk",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-01-17",
+      "home": "HC Lány",
+      "away": "Sýkořice"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Jan Jirásek",
+         "assists": []
+        },
+        {
+         "scorer": "Daniel Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Jan Šťastný",
+         "assists": []
+        },
+        {
+         "scorer": "Jan Šťastný",
+         "assists": []
+        },
+        {
+         "scorer": "Jan Šťastný",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-01-24",
+      "home": "HC Lány",
+      "away": "HT 99"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-02-01",
+      "home": "BNB",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-02-23",
+      "home": "HC Lány",
+      "away": "Lodenice"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Daniel Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Zdeněk Nedvěd",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-03-09",
+      "home": "HC Lány",
+      "away": "Team Kladno"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Tomáš Lomberský",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    }
+   ],
+   "scoring": [
+    {
+     "name": "Aleš Lomberský",
+     "gp": 20
+    }
+   ],
+   "roster": [
+    {
+     "name": "Tomáš Cepák",
+     "nameRaw": "Cepák Tomáš",
+     "number": null,
+     "position": "Brankář",
+     "stick": null
+    },
+    {
+     "name": "Martin Bergmann",
+     "nameRaw": "Bergmann Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Braun",
+     "nameRaw": "Braun Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "David Čerman",
+     "nameRaw": "Čerman David",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Josef Černý",
+     "nameRaw": "Černý Josef",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Václav Hamouz",
+     "nameRaw": "Hamouz Václav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Milan Hořejší",
+     "nameRaw": "Hořejší Milan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Václav Chýský",
+     "nameRaw": "Chýský Václav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Jirásek",
+     "nameRaw": "Jirásek Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Daniel Jirkovský",
+     "nameRaw": "Jirkovský Daniel",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Radek Jirkovský",
+     "nameRaw": "Jirkovský Radek",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Kestner",
+     "nameRaw": "Kestner Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Miroslav Kožíšek",
+     "nameRaw": "Kožíšek Miroslav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Michael Köhler",
+     "nameRaw": "Köhler Michael",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Aleš Lomberský",
+     "nameRaw": "Lomberský Aleš",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Tomáš Lomberský",
+     "nameRaw": "Lomberský Tomáš",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Martin Náprstek",
+     "nameRaw": "Náprstek Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Zdeněk Nedvěd",
+     "nameRaw": "Nedvěd Zdeněk",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jiří Suk",
+     "nameRaw": "Suk Jiří",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Šťastný",
+     "nameRaw": "Šťastný Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jiří Švácha",
+     "nameRaw": "Švácha Jiří",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Martin Taraba",
+     "nameRaw": "Taraba Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    }
+   ],
+   "staff": [
+    {
+     "role": "captain",
+     "name": "Martin Náprstek"
+    },
+    {
+     "role": "manager",
+     "name": "Aleš Lomberský"
+    }
+   ],
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2023-24",
+   "competitionId": "bnb-cup",
+   "matches": [
+    {
+     "find": {
+      "date": "2023-10-05",
+      "home": "HC Lány",
+      "away": "Team Kladno"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Marek Hoffmann",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Náprstek",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-10-10",
+      "home": "HC Ovce",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Martin Náprstek",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-10-19",
+      "home": "HC Lány",
+      "away": "HT 99"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-10-25",
+      "home": "BNB",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Martin Náprstek",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-10-31",
+      "home": "HC Lány",
+      "away": "Piváti Průhon"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Marek Hoffmann",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-11-07",
+      "home": "Kaňouři Vraný",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Zdeněk Nedvěd",
+         "assists": []
+        },
+        {
+         "scorer": "Zdeněk Nedvěd",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Suk",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-11-16",
+      "home": "HC Lány",
+      "away": "HC Sýkořice"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Tomáš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Taraba",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-11-23",
+      "home": "Team Kladno",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-11-28",
+      "home": "HC Lány",
+      "away": "HC Ovce"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Míka",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Míka",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Míka",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-12-07",
+      "home": "HT 99",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Ondřej Míka",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-12-19",
+      "home": "Piváti Průhon",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "David Čerman",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Suk",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2023-01-09",
+      "home": "HC Lány",
+      "away": "Kaňouři Vraný"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      },
+      "date": "2024-01-09"
+     }
+    },
+    {
+     "find": {
+      "date": "2024-01-23",
+      "home": "HC Lány",
+      "away": "Team Kladno"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-01-30",
+      "home": "HC Ovce",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Josef Černý",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-02-08",
+      "home": "HC Lány",
+      "away": "HT 99"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Tomáš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-02-14",
+      "home": "BNB",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Milan Hořejší",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-02-29",
+      "home": "HC Lány",
+      "away": "Piváti Průhon"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Soukup",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-03-05",
+      "home": "Kaňouři Vraný",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Tomáš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Taraba",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Taraba",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-03-14",
+      "home": "HC Lány",
+      "away": "HC Sýkořice"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Náprstek",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Taraba",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Taraba",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Taraba",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    }
+   ],
+   "scoring": [
+    {
+     "name": "Radek Pokorný",
+     "pim": 2
+    },
+    {
+     "name": "Miloslav Jelínek",
+     "nameRaw": "Jelínek Miloslav",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "pts": 0,
+     "pim": 0
+    },
+    {
+     "name": "Miloslav Prokop",
+     "nameRaw": "Prokop Miloslav",
+     "gp": 2,
+     "g": 0,
+     "a": 1,
+     "pts": 1,
+     "pim": 0
+    }
+   ],
+   "roster": [
+    {
+     "name": "Tomáš Cepák",
+     "nameRaw": "Cepák Tomáš",
+     "number": null,
+     "position": "Brankář",
+     "stick": null
+    },
+    {
+     "name": "Jan Braun",
+     "nameRaw": "Braun Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "David Čerman",
+     "nameRaw": "Čerman David",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Josef Černý",
+     "nameRaw": "Černý Josef",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Václav Hamouz",
+     "nameRaw": "Hamouz Václav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Marek Hoffmann",
+     "nameRaw": "Hoffmann Marek",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Milan Hořejší",
+     "nameRaw": "Hořejší Milan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Václav Chýský",
+     "nameRaw": "Chýský Václav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Jirásek",
+     "nameRaw": "Jirásek Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Daniel Jirkovský",
+     "nameRaw": "Jirkovský Daniel",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Radek Jirkovský",
+     "nameRaw": "Jirkovský Radek",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Kestner",
+     "nameRaw": "Kestner Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Michael Köhler",
+     "nameRaw": "Köhler Michael",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Aleš Lomberský",
+     "nameRaw": "Lomberský Aleš",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Tomáš Lomberský",
+     "nameRaw": "Lomberský Tomáš",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Martin Náprstek",
+     "nameRaw": "Náprstek Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Zdeněk Nedvěd",
+     "nameRaw": "Nedvěd Zdeněk",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Radek Pokorný",
+     "nameRaw": "Pokorný Radek",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jiří Suk",
+     "nameRaw": "Suk Jiří",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Šťastný",
+     "nameRaw": "Šťastný Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jaroslav Štechmiler",
+     "nameRaw": "Štechmiler Jaroslav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jiří Švácha",
+     "nameRaw": "Švácha Jiří",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Martin Taraba",
+     "nameRaw": "Taraba Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jiří Toman",
+     "nameRaw": "Toman Jiří",
+     "number": null,
+     "position": null,
+     "stick": null
+    }
+   ],
+   "staff": [
+    {
+     "role": "captain",
+     "name": "Martin Náprstek"
+    },
+    {
+     "role": "manager",
+     "name": "Aleš Lomberský"
+    }
+   ],
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2024-25",
+   "competitionId": "bnb-cup",
+   "matches": [
+    {
+     "find": {
+      "date": "2024-10-01",
+      "home": "HC Lány",
+      "away": "Team Kladno"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Marek Hoffmann",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-10-08",
+      "home": "Velc Žilina",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Radek Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Taraba",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-10-17",
+      "home": "HC Lány",
+      "away": "HT 99"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-10-23",
+      "home": "BNB",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Zdeněk Nedvěd",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-10-29",
+      "home": "HC Lány",
+      "away": "Kaňouři Vraný"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Marek Hoffmann",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-11-05",
+      "home": "Průhon",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-11-14",
+      "home": "HC Lány",
+      "away": "Loděnice"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-11-19",
+      "home": "Team Kladno",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Náprstek",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-11-26",
+      "home": "HC Lány",
+      "away": "Velc Žilina"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-12-05",
+      "home": "HT 99",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Martin Náprstek",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-12-11",
+      "home": "HC Lány",
+      "away": "BNB"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Nedvěd",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2024-12-19",
+      "home": "Kaňouři Vraný",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Michael Köhler",
+         "assists": []
+        },
+        {
+         "scorer": "Jan Šťastný",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-01-07",
+      "home": "HC Lány",
+      "away": "Průhon"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-01-16",
+      "home": "Lodenice",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Radek Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Břetislav Mairych",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Náprstek",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-01-21",
+      "home": "HC Lány",
+      "away": "Team Kladno"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-02-06",
+      "home": "HC Lány",
+      "away": "HT 99"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-02-12",
+      "home": "BNB",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-02-18",
+      "home": "HC Lány",
+      "away": "Kaňouři Vraný"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Václav Chýský",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-03-04",
+      "home": "Průhon",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Soukup",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-03-13",
+      "home": "HC Lány",
+      "away": "Lodenice"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    }
+   ],
+   "scoring": [
+    {
+     "name": "Martin Náprstek",
+     "pts": 3,
+     "pim": 12
+    },
+    {
+     "name": "Martin Nedvěd",
+     "pim": 2
+    },
+    {
+     "name": "Miloslav Jelínek",
+     "nameRaw": "Jelínek Miloslav",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "pts": 0,
+     "pim": 0
+    }
+   ],
+   "roster": [
+    {
+     "name": "Tomáš Cepák",
+     "nameRaw": "Cepák Tomáš",
+     "number": null,
+     "position": "Brankář",
+     "stick": null
+    },
+    {
+     "name": "Jan Braun",
+     "nameRaw": "Braun Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "David Čerman",
+     "nameRaw": "Čerman David",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Josef Černý",
+     "nameRaw": "Černý Josef",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Marek Hoffmann",
+     "nameRaw": "Hoffmann Marek",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Milan Hořejší",
+     "nameRaw": "Hořejší Milan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Václav Chýský",
+     "nameRaw": "Chýský Václav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Jirásek",
+     "nameRaw": "Jirásek Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Radek Jirkovský",
+     "nameRaw": "Jirkovský Radek",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Kestner",
+     "nameRaw": "Kestner Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Michael Köhler",
+     "nameRaw": "Köhler Michael",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Aleš Lomberský",
+     "nameRaw": "Lomberský Aleš",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Tomáš Lomberský",
+     "nameRaw": "Lomberský Tomáš",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Břetislav Mairych",
+     "nameRaw": "Mairych Břetislav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Martin Náprstek",
+     "nameRaw": "Náprstek Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Zdeněk Nedvěd",
+     "nameRaw": "Nedvěd Zdeněk",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Radek Pokorný",
+     "nameRaw": "Pokorný Radek",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Radek Soukup",
+     "nameRaw": "Soukup Radek",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jiří Suk",
+     "nameRaw": "Suk Jiří",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jan Šťastný",
+     "nameRaw": "Šťastný Jan",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jaroslav Štechmiler",
+     "nameRaw": "Štechmiler Jaroslav",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Jiří Švácha",
+     "nameRaw": "Švácha Jiří",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Martin Taraba",
+     "nameRaw": "Taraba Martin",
+     "number": null,
+     "position": null,
+     "stick": null
+    },
+    {
+     "name": "Petr Ungrman",
+     "nameRaw": "Ungrman Petr",
+     "number": null,
+     "position": null,
+     "stick": null
+    }
+   ],
+   "staff": [
+    {
+     "role": "captain",
+     "name": "Martin Náprstek"
+    },
+    {
+     "role": "manager",
+     "name": "Aleš Lomberský"
+    }
+   ],
+   "_batch": "2026-12-07"
+  },
+  {
+   "seasonId": "2025-26",
+   "competitionId": "bnb-cup",
+   "matches": [
+    {
+     "find": {
+      "date": "2025-09-29",
+      "home": "Lokomotiva",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Náprstek",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Náprstek",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-10-08",
+      "home": "HC Lány",
+      "away": "HC Sýkořice"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Josef Černý",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Tomáš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Taraba",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Taraba",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-10-13",
+      "home": "Kralovice 1944",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Martin Náprstek",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-10-21",
+      "home": "HC Lány",
+      "away": "Mladotice"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-10-31",
+      "home": "HC Gladiátors",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-11-07",
+      "home": "HC Lány",
+      "away": "Old Stars"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Josef Černý",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-11-12",
+      "home": "Rynholec",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Josef Černý",
+         "assists": []
+        },
+        {
+         "scorer": "Marek Hoffmann",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Břetislav Mairych",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Náprstek",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-11-18",
+      "home": "Nové Strašecí",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Marek Hoffmann",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Soukup",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Soukup",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-11-24",
+      "home": "HC Lány",
+      "away": "Delfins Zátiší"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Tomáš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Břetislav Mairych",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Náprstek",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Pokorný",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-12-01",
+      "home": "HC Lány",
+      "away": "Lokomotiva"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Soukup",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2025-12-17",
+      "home": "HC Lány",
+      "away": "Kralovice 1944"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Soukup",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Taraba",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2026-01-06",
+      "home": "Mladotice",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Taraba",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Taraba",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2026-01-16",
+      "home": "HC Lány",
+      "away": "HC Gladiátors"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Marek Hoffmann",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Soukup",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2026-01-21",
+      "home": "Old Stars",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Taraba",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2026-01-30",
+      "home": "HC Lány",
+      "away": "Rynholec"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Ivan Hauf",
+         "assists": []
+        },
+        {
+         "scorer": "Milan Hořejší",
+         "assists": []
+        },
+        {
+         "scorer": "Milan Hořejší",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Náprstek",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Soukup",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2026-02-06",
+      "home": "HC Lány",
+      "away": "Nové Strašecí"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Ivan Hauf",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Soukup",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2026-02-13",
+      "home": "Delfins Zátiší",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Marek Hoffmann",
+         "assists": []
+        },
+        {
+         "scorer": "Marek Hoffmann",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2026-02-20",
+      "home": "HC Lány",
+      "away": "Old Stars"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Tomáš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Jiří Švácha",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2026-02-25",
+      "home": "HC Lány",
+      "away": "Kralovice 1944"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Milan Hořejší",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Aleš Lomberský",
+         "assists": []
+        },
+        {
+         "scorer": "Martin Náprstek",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2026-03-06",
+      "home": "HC Gladiators",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Marek Hoffmann",
+         "assists": []
+        },
+        {
+         "scorer": "Marek Hoffmann",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        },
+        {
+         "scorer": "Petr Ungrman",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    },
+    {
+     "find": {
+      "date": "2026-03-18",
+      "home": "Nové Strašecí",
+      "away": "HC Lány"
+     },
+     "set": {
+      "report": {
+       "goals": [
+        {
+         "scorer": "Milan Hořejší",
+         "assists": []
+        },
+        {
+         "scorer": "Lukáš Jeschke",
+         "assists": []
+        },
+        {
+         "scorer": "Radek Jirkovský",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        },
+        {
+         "scorer": "Jaroslav Štechmiler",
+         "assists": []
+        }
+       ],
+       "periods": null,
+       "penalties": null
+      }
+     }
+    }
+   ],
+   "scoring": [
+    {
+     "name": "Josef Černý",
+     "g": 3
+    },
+    {
+     "name": "Milan Hořejší",
+     "pim": 4
+    },
+    {
+     "name": "Miloslav Jelínek",
+     "nameRaw": "Jelínek Miloslav",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "pts": 0,
+     "pim": 0
+    }
+   ],
+   "_batch": "2026-12-07"
   }
  ],
  "players": {
   "Aleš Lomberský": {
    "born": 1983
+  },
+  "Břetislav Mairych": {
+   "born": 1974
+  },
+  "Daniel Jirkovský": {
+   "born": 1995
+  },
+  "David Balog": {
+   "born": 1993
   },
   "David Jirkovský": {
    "born": 1990
@@ -3714,14 +9570,35 @@
   "David Kotek": {
    "born": 1977
   },
+  "David Čerman": {
+   "born": 1993
+  },
+  "Dominik Poch": {
+   "born": 1995
+  },
   "František Kuna": {
    "born": 1985
+  },
+  "Gustav Weiss": {
+   "born": 1993
   },
   "Ivan Bergmann": {
    "born": 1978
   },
   "Ivo Rybář": {
    "born": 1980
+  },
+  "Jakub Loskot": {
+   "born": 1991
+  },
+  "Jakub Šíma": {
+   "born": 1993
+  },
+  "Jan Braun": {
+   "born": 1978
+  },
+  "Jan Bruner": {
+   "born": 1991
   },
   "Jan Jirásek": {
    "born": 1982
@@ -3732,14 +9609,23 @@
   "Jan Kindl": {
    "born": 1975
   },
+  "Jan Sedláček": {
+   "born": 1993
+  },
   "Jan Simandl": {
    "born": 1991
   },
   "Jan Slánička": {
    "born": 1976
   },
+  "Jan Šťastný": {
+   "born": 1993
+  },
   "Jaroslav Fišer": {
    "born": 1981
+  },
+  "Jaroslav Štechmiler": {
+   "born": 1978
   },
   "Jiří Hamouz": {
    "born": 1973
@@ -3747,17 +9633,44 @@
   "Jiří Juházs": {
    "born": 1971
   },
+  "Jiří Matějka": {
+   "born": 1991
+  },
+  "Jiří Suk": {
+   "born": 1975
+  },
+  "Jiří Toman": {
+   "born": 1975
+  },
   "Jiří Švácha": {
    "born": 1986
   },
   "Jiří Švácha ml.": {
    "born": 1986
   },
+  "Josef Křivonoska": {
+   "born": 1992
+  },
   "Josef Černý": {
    "born": 1982
   },
   "Karel Akrmann": {
    "born": 1988
+  },
+  "Luděk Slapnička": {
+   "born": 1966
+  },
+  "Lukáš Calta": {
+   "born": 1993
+  },
+  "Lukáš Judl": {
+   "born": 1993
+  },
+  "Lukáš Knobloch": {
+   "born": 1996
+  },
+  "Marek Hoffmann": {
+   "born": 1976
   },
   "Martin Bergmann": {
    "born": 1967
@@ -3771,8 +9684,20 @@
   "Martin Štross": {
    "born": 1973
   },
+  "Matouš Soukup": {
+   "born": 1995
+  },
+  "Michael Köhler": {
+   "born": 1990
+  },
+  "Michal Jun": {
+   "born": 1992
+  },
   "Michal Kolísek": {
    "born": 1985
+  },
+  "Michal Köhler": {
+   "born": 1990
   },
   "Michal Prokop": {
    "born": 1981
@@ -3783,11 +9708,20 @@
   "Milan Kos": {
    "born": 1984
   },
+  "Milan Krpelán": {
+   "born": 1996
+  },
   "Milan Melen": {
    "born": 1983
   },
   "Miloslav Prokop": {
    "born": 1979
+  },
+  "Miloš Jelínek": {
+   "born": 1994
+  },
+  "Miroslav Jelínek": {
+   "born": 1987
   },
   "Miroslav Kožíšek": {
    "born": 1972
@@ -3798,14 +9732,35 @@
   "Ondřej Máslo": {
    "born": 1982
   },
+  "Ondřej Pilař": {
+   "born": 1992
+  },
   "Otto Rudovský": {
    "born": 1971
+  },
+  "Patrik Zuzjak": {
+   "born": 1993
+  },
+  "Pavel Pallas": {
+   "born": 1996
+  },
+  "Pavel Paluba": {
+   "born": 1974
   },
   "Petr Hamouz": {
    "born": 1972
   },
+  "Petr Havlíček": {
+   "born": 1993
+  },
+  "Petr Kalivoda": {
+   "born": 1992
+  },
   "Petr Linc": {
    "born": 1987
+  },
+  "Petr Ungrman": {
+   "born": 1986
   },
   "Petr Wostl": {
    "born": 1986
@@ -3819,8 +9774,17 @@
   "Radek Jirkovský": {
    "born": 1967
   },
+  "Radek Pokorný": {
+   "born": 1975
+  },
   "Radek Rebeka": {
    "born": 1982
+  },
+  "Radek Soukup": {
+   "born": 1991
+  },
+  "Stanislav Jirásek": {
+   "born": 1992
   },
   "Tomáš Bratrů": {
    "born": 1984
@@ -3834,8 +9798,17 @@
   "Tomáš Lomberský": {
    "born": 1981
   },
+  "Tomáš Veselý": {
+   "born": 1992
+  },
   "Vladislav Husák": {
    "born": 1965
+  },
+  "Václav Chýský": {
+   "born": 1976
+  },
+  "Václav Hamouz": {
+   "born": 1976
   },
   "Václav Soukup": {
    "born": 1986
@@ -3845,6 +9818,12 @@
   },
   "Vít Rybář": {
    "born": 1979
+  },
+  "Zdeněk Nedvěd": {
+   "born": 1975
+  },
+  "Štěpán Lev": {
+   "born": 1993
   }
  }
 }

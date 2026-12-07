@@ -2,19 +2,26 @@
 // (data/manual/club-archive.json, kept by the chairman) applied on top, so hand-entered data
 // survives a re-migration. Seasons the old website never had come whole from the club archive.
 // Read by src/lib/archive.ts and src/lib/people.ts.
-import type { ArchiveCompetition, ArchiveMatch, ArchiveSeason, SeasonIndexEntry } from "./schema";
+import type { ArchiveCompetition, ArchiveMatch, ArchiveScoringLine, ArchiveSeason, RawTable, SeasonIndexEntry } from "./schema";
 
 /** Source token of data from the club archive; rendered as text, never as a link. */
 export const CLUB_ARCHIVE = "archiv-klubu";
 
 export interface MatchPatch { find: Partial<ArchiveMatch>; set: Partial<ArchiveMatch> }
+/** A game the old website does not have; inserted before the first game that fits `before`, else appended. */
+export type AddedMatch = ArchiveMatch & { before?: Partial<ArchiveMatch> };
 export interface CompetitionPatch {
   seasonId: string;
   competitionId: string;
   matches?: MatchPatch[];
+  addMatches?: AddedMatch[];
+  /** Scoring lines merged by name: fields of an existing line are overwritten, new names are appended. */
+  scoring?: (Partial<ArchiveScoringLine> & { name: string })[];
   goalies?: ArchiveCompetition["goalies"];
   roster?: ArchiveCompetition["roster"];
   staff?: ArchiveCompetition["staff"];
+  extraTables?: RawTable[];
+  standingsNote?: string;
   dropStandings?: boolean;
 }
 interface ClubArchive { seasons?: ArchiveSeason[]; patches?: CompetitionPatch[]; players?: Record<string, { born?: number }> }
@@ -28,6 +35,24 @@ const fits = (m: ArchiveMatch, find: Partial<ArchiveMatch>) =>
 
 const withSource = (c: ArchiveCompetition): ArchiveCompetition => ({ ...c, sources: [...new Set([...(c.sources ?? []), CLUB_ARCHIVE])] });
 
+const withAdded = (matches: ArchiveMatch[], added: AddedMatch[] = []): ArchiveMatch[] => {
+  const out = [...matches];
+  for (const { before, ...m } of added) {
+    const i = before ? out.findIndex((x) => fits(x, before)) : -1;
+    if (i >= 0) out.splice(i, 0, m);
+    else out.push(m);
+  }
+  return out;
+};
+
+const mergeScoring = (lines: ArchiveCompetition["scoring"], fixes: CompetitionPatch["scoring"]): ArchiveCompetition["scoring"] => {
+  if (!fixes?.length) return lines;
+  const out = (lines ?? []).map((l) => ({ ...l, ...fixes.find((f) => f.name === l.name) }));
+  const added = fixes.filter((f) => !out.some((l) => l.name === f.name))
+    .map((f) => ({ rank: null, nameRaw: f.name, number: null, position: null, gp: null, g: null, a: null, pts: null, pim: null, ...f }));
+  return [...out, ...added];
+};
+
 /** A season with the club archive's corrections of its competitions applied. */
 export const applyPatches = (season: ArchiveSeason, patches: CompetitionPatch[]): ArchiveSeason => {
   const mine = patches.filter((p) => p.seasonId === season.id);
@@ -37,17 +62,20 @@ export const applyPatches = (season: ArchiveSeason, patches: CompetitionPatch[])
     competitions: season.competitions.map((c) => {
       const p = mine.find((x) => x.competitionId === c.id);
       if (!p) return c;
-      const matches = c.matches.map((m) => {
+      const matches = withAdded(c.matches.map((m) => {
         const fix = p.matches?.find((x) => fits(m, x.find));
         return fix ? { ...m, ...fix.set } : m;
-      });
+      }), p.addMatches);
       return withSource({
         ...c,
         matches,
         standings: p.dropStandings ? null : c.standings,
+        standingsNote: p.standingsNote ?? c.standingsNote,
+        scoring: mergeScoring(c.scoring, p.scoring),
         goalies: p.goalies ?? c.goalies,
         roster: p.roster ?? c.roster,
         staff: [...(c.staff ?? []), ...(p.staff ?? [])],
+        extraTables: [...(c.extraTables ?? []), ...(p.extraTables ?? [])],
       });
     }),
   };

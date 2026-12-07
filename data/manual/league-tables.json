@@ -994,7 +994,7 @@
       "stage": "základní část (průběžně 13. 3. 2013)",
       "title": "AMHL Slaný 2012/13 – základní část, průběžná tabulka",
       "source": "https://web.archive.org/web/20130313093327/http://amhl.info:80/amhl.php?idsezony=13",
-      "note": "Průběžná tabulka AMHL Slaný 2013 z webu soutěže amhl.info (archiv web.archive.org z 13. 3. 2013), před posledními zápasy základní části (16.–24. 3. 2013). Lány B pak 17. 3. prohrály se Super-Bazarem 1:3 a základní část dohrály s bilancí 18 z., 12-1-5, 106:60, 25 b. na 2. místě (přímý postup do semifinále). Konečná tabulka základní části v archivu není.",
+      "note": "Průběžná tabulka AMHL Slaný 2013 z webu soutěže amhl.info (archiv web.archive.org z 13. 3. 2013), před posledními zápasy základní části (16.–24. 3. 2013). Lány B pak 17. 3. prohrály se Super-Bazarem 1:3 a základní část dohrály s bilancí 18 z., 12-1-5, 106:60, 25 b. na 2. místě (přímý postup do semifinále). Konečná tabulka základní části je níže (archiv klubu).",
       "rows": [
         {
           "rank": 1,
@@ -1071,6 +1071,93 @@
           "l": 14,
           "gf": 46,
           "ga": 141,
+          "pts": 4
+        }
+      ]
+    },
+    {
+      "seasonId": "2012-13",
+      "competitionId": "b",
+      "stage": "základní část",
+      "title": "AMHL Slaný 2012/13 – základní část",
+      "source": "archiv-klubu",
+      "note": "Tabulka AMHL Slaný po základní části podle prezentace sezóny HC Lány B (archiv klubu). Týmy neodehrály stejný počet zápasů. Lány B na 2. místě postoupily přímo do semifinále.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Blue-Středokluky",
+          "gp": 17,
+          "w": 12,
+          "d": 2,
+          "l": 3,
+          "gf": 109,
+          "ga": 62,
+          "pts": 26
+        },
+        {
+          "rank": 2,
+          "team": "HC Lány B",
+          "gp": 18,
+          "w": 12,
+          "d": 1,
+          "l": 5,
+          "gf": 106,
+          "ga": 60,
+          "pts": 25
+        },
+        {
+          "rank": 3,
+          "team": "HC Super-Bazar",
+          "gp": 18,
+          "w": 12,
+          "d": 1,
+          "l": 5,
+          "gf": 99,
+          "ga": 62,
+          "pts": 25
+        },
+        {
+          "rank": 4,
+          "team": "HC SKI Čnes",
+          "gp": 16,
+          "w": 9,
+          "d": 2,
+          "l": 5,
+          "gf": 78,
+          "ga": 57,
+          "pts": 20
+        },
+        {
+          "rank": 5,
+          "team": "HC Nové Strašecí",
+          "gp": 18,
+          "w": 9,
+          "d": 0,
+          "l": 9,
+          "gf": 86,
+          "ga": 60,
+          "pts": 18
+        },
+        {
+          "rank": 6,
+          "team": "HC Atraps Kladno",
+          "gp": 18,
+          "w": 2,
+          "d": 0,
+          "l": 16,
+          "gf": 23,
+          "ga": 93,
+          "pts": 4
+        },
+        {
+          "rank": 7,
+          "team": "HC Rowing Kladno",
+          "gp": 17,
+          "w": 2,
+          "d": 0,
+          "l": 15,
+          "gf": 46,
+          "ga": 152,
           "pts": 4
         }
       ]
@@ -1712,7 +1799,7 @@
       "stage": null,
       "title": "Meziokresní přebor mužů 2016/17",
       "source": "http://vysledky.com/soutez2.php?id_soutez=11189",
-      "note": "Meziokresní přebor mužů 2016/17, konečná tabulka podle vysledky.com (http://vysledky.com/soutez2.php?id_soutez=11189); shodně eliteprospects.com. Rozpis A-mužstva na starém webu má 4 výhry a skóre 56:85 – rozdíl zdroj nevysvětluje.",
+      "note": "Meziokresní přebor mužů 2016/17, konečná tabulka podle vysledky.com (http://vysledky.com/soutez2.php?id_soutez=11189); shodně eliteprospects.com. Rozpis A-mužstva v archivu klubu (2 kontumační prohry 0:5, prohry 1:5 se Solopisky a Obecnicí) s tabulkou souhlasí: 2 výhry, 2 remízy, 10 proher, 48:93.",
       "rows": [
         {
           "rank": 1,
@@ -3083,6 +3170,146 @@
           "gf": 41,
           "ga": 74,
           "pts": 7
+        }
+      ]
+    },
+    {
+      "seasonId": "2010-11",
+      "competitionId": "dorost",
+      "stage": null,
+      "title": "Meziokresní přebor dorostu 2010/11",
+      "source": "archiv-klubu",
+      "note": "Konečná tabulka po 4 turnajích podle prezentace sezóny HC Lány dorost (archiv klubu).",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "Hořovice",
+          "gp": 12,
+          "w": 10,
+          "d": 0,
+          "l": 2,
+          "gf": 76,
+          "ga": 26,
+          "pts": 20
+        },
+        {
+          "rank": 2,
+          "team": "Žebrák",
+          "gp": 12,
+          "w": 6,
+          "d": 1,
+          "l": 5,
+          "gf": 38,
+          "ga": 40,
+          "pts": 13
+        },
+        {
+          "rank": 3,
+          "team": "HC Lány",
+          "gp": 12,
+          "w": 6,
+          "d": 0,
+          "l": 6,
+          "gf": 38,
+          "ga": 35,
+          "pts": 12
+        },
+        {
+          "rank": 4,
+          "team": "Kralovice",
+          "gp": 12,
+          "w": 1,
+          "d": 1,
+          "l": 10,
+          "gf": 24,
+          "ga": 75,
+          "pts": 3
+        }
+      ]
+    },
+    {
+      "seasonId": "2011-12",
+      "competitionId": "dorost",
+      "stage": null,
+      "title": "Meziokresní přebor dorostu 2011/12",
+      "source": "archiv-klubu",
+      "note": "Konečná tabulka po 4 turnajích podle prezentace sezóny HC Lány dorost (archiv klubu).",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Lány",
+          "gp": 8,
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 76,
+          "ga": 16,
+          "pts": 16
+        },
+        {
+          "rank": 2,
+          "team": "Žebrák",
+          "gp": 8,
+          "w": 4,
+          "d": 0,
+          "l": 4,
+          "gf": 47,
+          "ga": 46,
+          "pts": 8
+        },
+        {
+          "rank": 3,
+          "team": "Kralovice",
+          "gp": 8,
+          "w": 0,
+          "d": 0,
+          "l": 8,
+          "gf": 17,
+          "ga": 78,
+          "pts": 0
+        }
+      ]
+    },
+    {
+      "seasonId": "2012-13",
+      "competitionId": "dorost",
+      "stage": null,
+      "title": "Meziokresní přebor dorostu 2012/13",
+      "source": "archiv-klubu",
+      "note": "Konečná tabulka po 6 turnajích podle prezentace sezóny HC Lány dorost (archiv klubu); zápasy Kralovic na posledních dvou turnajích skončily kontumací.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "HC Lány",
+          "gp": 12,
+          "w": 12,
+          "d": 0,
+          "l": 0,
+          "gf": 103,
+          "ga": 19,
+          "pts": 24
+        },
+        {
+          "rank": 2,
+          "team": "Žebrák",
+          "gp": 12,
+          "w": 6,
+          "d": 0,
+          "l": 6,
+          "gf": 45,
+          "ga": 61,
+          "pts": 12
+        },
+        {
+          "rank": 3,
+          "team": "Kralovice",
+          "gp": 12,
+          "w": 0,
+          "d": 0,
+          "l": 12,
+          "gf": 12,
+          "ga": 70,
+          "pts": 0
         }
       ]
     }

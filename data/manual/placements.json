@@ -77,7 +77,7 @@
             "https://amhl.estranky.cz/clanky/tabulka-2021-2022.html",
             "https://amhl.estranky.cz/clanky/zapasy/hc-lany---hc-dul-kladno--3-7--24.10.2021-.html"
           ],
-          "note": "Soutěž se nedohrála (rozpis končí 26. 2. 2022). Lány prohrály všech 6 odehraných zápasů (podle rozpisu AMHL: SKI Čnes 5:7, Důl Kladno 3:7, Eternal 3:17, SKI Čnes 4:13, Eternal 4:9, SKI Čnes 3:5) a jsou poslední ze 4 týmů. Poslední zveřejněná tabulka (nesoučtová, skóre Lán 22:58) je má také 4. bez bodu. Pozor: rozpis na starém webu klubu má u 24. 10. 2021 soupeře Středokluky (AMHL: Důl Kladno) a zápas s Eternalem 6. 2. 2022 jako výhru 9:4 (AMHL: prohra 4:9)."
+          "note": "Soutěž se nedohrála (rozpis končí 26. 2. 2022). Lány prohrály všech 6 odehraných zápasů (podle rozpisu AMHL: SKI Čnes 5:7, Důl Kladno 3:7, Eternal 3:17, SKI Čnes 4:13, Eternal 4:9, SKI Čnes 3:5) a jsou poslední ze 4 týmů. Poslední zveřejněná tabulka (nesoučtová, skóre Lán 22:58) je má také 4. bez bodu. Starý web klubu měl u 24. 10. 2021 soupeře Středokluky a zápas s Eternalem 6. 2. 2022 jako výhru 9:4; křížová tabulka v archivu klubu potvrzuje verzi AMHL, opraveno."
         }
       ]
     },
@@ -101,7 +101,7 @@
             "https://amhl.estranky.cz/clanky/tabulka-2019-2020.html",
             "https://amhl.estranky.cz/clanky/rozpis-zapasu-2019-2020.html"
           ],
-          "note": "Tabulka 2019/2020 na webu AMHL Slaný. Soutěž skončila předčasně kvůli covidu-19, poslední dvě kola (15. a 22. 3. 2020) byla zrušena. Podle rozpisu soutěže je skóre Lán 26:72 (tabulka uvádí 27:72)."
+          "note": "Tabulka 2019/2020 na webu AMHL Slaný. Soutěž skončila předčasně kvůli covidu-19, poslední dvě kola (15. a 22. 3. 2020) byla zrušena. Rozpis na webu AMHL má zápas se SKI Čnes 5. 1. 2020 jako 6:1 (skóre Lán 26:72); rozpis i křížová tabulka v archivu klubu mají 6:2 a 27:72 jako tabulka."
         }
       ]
     },
@@ -223,7 +223,7 @@
             "https://www.eliteprospects.com/league/czechia5/standings/2016-2017",
             "https://www.eliteprospects.com/team/18142/hc-lany"
           ],
-          "note": "Konečná tabulka Meziokresního přeboru 2016/17 na vysledky.com (shodně eliteprospects.com): Lány poslední, stejně bodů jako 7. Cerhovice. Rozpis A-mužstva na starém webu má 4 výhry a skóre 56:85; rozdíl (zřejmě kontumace) zdroje nevysvětlují."
+          "note": "Konečná tabulka Meziokresního přeboru 2016/17 na vysledky.com (shodně eliteprospects.com): Lány poslední, stejně bodů jako 7. Cerhovice. Rozpis A-mužstva v archivu klubu tabulku vysvětluje: dva zápasy (Příbram 6. 11. a Obecnice 26. 11. 2016) skončily kontumační prohrou 0:5 a zápasy se Solopisky 21. 1. a s Obecnicí 29. 1. 2017 Lány prohrály 1:5 (starý web je měl jako výhry 5:1)."
         }
       ]
     },
@@ -296,7 +296,7 @@
           "sources": [
             "https://amhl.estranky.cz/clanky/tabulka-2015-2016.html"
           ],
-          "note": "Tabulka 2015/2016 na webu AMHL Slaný. Rozpis B-mužstva na starém webu dává 5 výher a 49:88."
+          "note": "Tabulka 2015/2016 na webu AMHL Slaný. Zápas se Žilinou 17. 10. 2015 opraven na 3:5 podle rozpisu v archivu klubu (starý web: 5:3); rozpis pak dává 4 výhry a 47:90."
         }
       ]
     },
@@ -346,7 +346,7 @@
             "https://amhl.estranky.cz/clanky/tabulka-2015.html",
             "https://web.archive.org/web/20210518050712/https://amhl.estranky.cz/clanky/tabulka-2015.html"
           ],
-          "note": "Tabulka „TABULKA 2015“ ze stránky sezóny 2014/2015 na webu AMHL Slaný. Rozpis B-mužstva na starém webu dává 68:80."
+          "note": "Tabulka „TABULKA 2015“ ze stránky sezóny 2014/2015 na webu AMHL Slaný. Rozpis na starém webu klubu měl u zápasů se Středokluky 9. 11. 2014 a 1. 2. 2015 skóre obráceně; podle rozpisu AMHL a křížové tabulky v archivu klubu opraveno a rozpis s tabulkou souhlasí (72:76)."
         }
       ]
     },
@@ -453,7 +453,6 @@
           "stage": "základní část",
           "place": 2,
           "teams": 7,
-          "approx": true,
           "gp": 18,
           "w": 12,
           "d": 1,
@@ -464,9 +463,10 @@
           "source": "https://hclany.estranky.cz/clanky/hc-lany-b/hc-lany-b---hc-super-bazar--1-3.html",
           "sources": [
             "https://web.archive.org/web/20130728052405/http://amhl.info/amhl.php?idsezony=13",
-            "https://web.archive.org/web/20130313093327/http://amhl.info:80/amhl.php?idsezony=13"
+            "https://web.archive.org/web/20130313093327/http://amhl.info:80/amhl.php?idsezony=13",
+            "archiv-klubu"
           ],
-          "note": "Z textu po posledním utkání základní části (17. 3. 2013, prohra 1:3 se Super-Bazarem): „Nevydařené utkání znamená druhou příčku.“ Počet týmů (7) podle rozpisu; tabulka na webu není. Potvrzuje to strom play-off na webu soutěže amhl.info (archiv web.archive.org z 28. 7. 2013): Blue-Středokluky a Lány B postoupili z prvních dvou míst přímo do semifinále. Bilance základní části: průběžná tabulka na amhl.info z 13. 3. 2013 (Lány B 1. místo, 17 z., 12-1-4, 105:57, 25 b.) plus poslední zápas 17. 3. 2013 (1:3 se Super-Bazarem); shodně konečná tabulka amhl.info po odečtení semifinále (4:6)."
+          "note": "Tabulka po základní části je v prezentaci sezóny HC Lány B (archiv klubu): Lány B 2. ze 7 (18 z., 12-1-5, 106:60, 25 b.), stejně bodů jako 3. Super-Bazar. Shodně text po posledním utkání základní části (17. 3. 2013, prohra 1:3 se Super-Bazarem): „Nevydařené utkání znamená druhou příčku.“ Blue-Středokluky a Lány B postoupily z prvních dvou míst přímo do semifinále (strom play-off na amhl.info, archiv web.archive.org z 28. 7. 2013)."
         },
         {
           "stage": "play-off",
@@ -490,9 +490,18 @@
           "stage": null,
           "place": 1,
           "teams": 3,
-          "approx": true,
           "source": "https://hclany.estranky.cz/clanky/dorostenci/iv.-turnaj-mop-dorostu-v-sezone-2012-2013.html",
-          "note": "Z textu: „Lánský dorost obhájil mistra MOP a vyhrál i pohár A. Bechyně.“ (poslední turnaj 9. 3. 2013, výhra 14:1 nad Žebrákem, Kralovice nedorazily). Potvrzuje to tabulka v PDF z turnaje 2. 3. 2013 (https://hclany.estranky.cz/file/158/6.turnaj-2.3.13-kralovice.pdf, nadepsaná „po 5. turnaji“): Lány 10 z., 10 v., 0 r., 0 p., skóre 84:18, 20 b., Žebrák 10 b., Kralovice 0 b. Konečná tabulka po posledním turnaji na webu není. Zápis výborové schůze 11. 3. 2013 (https://hclany.estranky.cz/file/160/zapis-c.17_12.pdf): „I v tomto posledním turnaji zvítězili suverénním způsobem naši dorostenci.“"
+          "note": "Konečná tabulka je v prezentaci sezóny HC Lány dorost (archiv klubu): Lány 12 zápasů, 12 výher, 103:19, 24 b., Žebrák 12 b., Kralovice 0 b. Z článku o posledním turnaji: „Lánský dorost obhájil mistra MOP a vyhrál i pohár A. Bechyně.“ (9. 3. 2013, výhra 14:1 nad Žebrákem, Kralovice nedorazily).",
+          "gp": 12,
+          "w": 12,
+          "d": 0,
+          "l": 0,
+          "gf": 103,
+          "ga": 19,
+          "pts": 24,
+          "sources": [
+            "archiv-klubu"
+          ]
         }
       ]
     },
@@ -591,9 +600,18 @@
           "stage": null,
           "place": 1,
           "teams": 3,
-          "approx": true,
           "source": "https://hclany.estranky.cz/clanky/dorostenci/iv.-turnaj-mop-dorostu.html",
-          "note": "Z textu článku o posledním (IV.) turnaji 18. 2. 2012: „…všem hráčům, kteří se podíleli na získání prvního místa v této dorostenecké soutěži“. Soupeři Spartak Žebrák a 1. LHC Kralovice; konečná tabulka na webu není. Zápis výborové schůze 20. 2. 2012 (https://hclany.estranky.cz/file/120/zapis-c.12_11.pdf): „Tímto vítězstvím jsme se stali meziokresním přeborníkem.“"
+          "note": "Konečná tabulka je v prezentaci sezóny HC Lány dorost (archiv klubu): Lány 8 zápasů, 8 výher, 76:16, 16 b., před Žebrákem a Kralovicemi. Shodně článek o posledním (IV.) turnaji 18. 2. 2012 a zápis výborové schůze 20. 2. 2012 (https://hclany.estranky.cz/file/120/zapis-c.12_11.pdf): „Tímto vítězstvím jsme se stali meziokresním přeborníkem.“",
+          "gp": 8,
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 76,
+          "ga": 16,
+          "pts": 16,
+          "sources": [
+            "archiv-klubu"
+          ]
         }
       ]
     },
