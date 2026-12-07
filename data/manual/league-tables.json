@@ -986,6 +986,9 @@
           "ga": 175,
           "pts": 0
         }
+      ],
+      "sources": [
+        "https://vysledky.com/soutez2.php?id_soutez=6639"
       ]
     },
     {
@@ -1334,6 +1337,9 @@
           "ga": 75,
           "pts": 2
         }
+      ],
+      "sources": [
+        "https://vysledky.com/soutez2.php?id_soutez=8240"
       ]
     },
     {
@@ -1417,7 +1423,7 @@
       "competitionId": "a",
       "stage": null,
       "title": "Meziokresní přebor mužů 2014/15",
-      "source": "http://vysledky.com/soutez2.php?id_soutez=9429",
+      "source": "https://vysledky.com/soutez2.php?id_soutez=9429",
       "note": "Meziokresní přebor mužů 2014/15, konečná tabulka podle vysledky.lidovky.cz / vysledky.com (http://vysledky.com/soutez2.php?id_soutez=9429); shodně eliteprospects.com.",
       "rows": [
         {
@@ -1613,7 +1619,7 @@
       "competitionId": "a",
       "stage": null,
       "title": "Meziokresní přebor mužů 2015/16",
-      "source": "http://vysledky.com/soutez2.php?id_soutez=10639",
+      "source": "https://vysledky.com/soutez2.php?id_soutez=10639",
       "note": "Meziokresní přebor mužů 2015/16, konečná tabulka podle vysledky.lidovky.cz / vysledky.com (http://vysledky.com/soutez2.php?id_soutez=10639); shodně eliteprospects.com. HC Důl Kladno ze soutěže odstoupil (ve zdroji 10. bez zápasů, zde vynechán).",
       "rows": [
         {
@@ -1798,7 +1804,7 @@
       "competitionId": "a",
       "stage": null,
       "title": "Meziokresní přebor mužů 2016/17",
-      "source": "http://vysledky.com/soutez2.php?id_soutez=11189",
+      "source": "https://vysledky.com/soutez2.php?id_soutez=11189",
       "note": "Meziokresní přebor mužů 2016/17, konečná tabulka podle vysledky.com (http://vysledky.com/soutez2.php?id_soutez=11189); shodně eliteprospects.com. Rozpis A-mužstva v archivu klubu (2 kontumační prohry 0:5, prohry 1:5 se Solopisky a Obecnicí) s tabulkou souhlasí: 2 výhry, 2 remízy, 10 proher, 48:93.",
       "rows": [
         {
@@ -1976,12 +1982,12 @@
       "competitionId": "a",
       "stage": null,
       "title": "Meziokresní přebor mužů 2017/18",
-      "source": "http://vysledky.com/soutez2.php?id_soutez=12608",
+      "source": "https://vysledky.com/soutez2.php?id_soutez=12608",
       "sources": [
-        "http://vysledky.com/soutez2.php?id_soutez=12608",
+        "https://vysledky.com/soutez2.php?id_soutez=12608",
         "https://www.eliteprospects.com/league/czechia5/standings/2017-2018"
       ],
-      "note": "Meziokresní přebor mužů 2017/18, konečná tabulka podle vysledky.com (http://vysledky.com/soutez2.php?id_soutez=12608); hrálo se na 3 body za výhru, výhry a prohry po prodloužení / nájezdech rozepsány podle eliteprospects.com (https://www.eliteprospects.com/league/czechia5/standings/2017-2018). Rozpis A-mužstva na starém webu má 4 výhry, 1 remízu a skóre 100:166 – rozdíl zdroj nevysvětluje.",
+      "note": "Meziokresní přebor mužů 2017/18, konečná tabulka podle vysledky.com (https://vysledky.com/soutez2.php?id_soutez=12608); hrálo se na 3 body za výhru, výhry a prohry po prodloužení / nájezdech rozepsány podle eliteprospects.com (https://www.eliteprospects.com/league/czechia5/standings/2017-2018). Bilance souhlasí s rozpisem (rozpis na starém webu měl zápas 11. 3. 2018 se Solopisky obráceně a zápas 4. 3. 2018 s Černošicemi B, kontumovaný 0:5, jako remízu 5:5).",
       "rows": [
         {
           "rank": 1,
@@ -3005,7 +3011,7 @@
       "stage": "základní část, skupina A",
       "title": "Meziokresní přebor mužů 2011/12",
       "source": "archiv-klubu",
-      "note": "Tabulka skupiny A po základní části podle prezentace sezóny HC Lány A (archiv klubu); stejná je na vysledky.lidovky.cz a eliteprospects.com. Pozor: bilance Lán (6-1-5, 62:47) odpovídá výhře 11:1 nad Žilinou, rozpis klubu ale uvádí 1:11 (prohru), a s ní počítá i tabulka finálové skupiny.",
+      "note": "Tabulka skupiny A po základní části podle prezentace sezóny HC Lány A (archiv klubu); stejná je na vysledky.com (dříve vysledky.lidovky.cz) a eliteprospects.com. Bilance Lán (6-1-5, 62:47) souhlasí s rozpisem po opravě 8. kola (Dobřichovice – Lány 3:13 podle vysledky.com a reportu klubu).",
       "rows": [
         {
           "rank": 1,
@@ -3083,6 +3089,107 @@
           "gf": 35,
           "ga": 142,
           "pts": 2
+        }
+      ],
+      "sources": [
+        "https://vysledky.com/soutez2.php?id_soutez=4680"
+      ]
+    },
+    {
+      "seasonId": "2011-12",
+      "competitionId": "a",
+      "stage": "finálová skupina",
+      "title": "Meziokresní přebor mužů 2011/12 – finálová skupina",
+      "source": "https://vysledky.com/soutez2.php?id_soutez=4753",
+      "note": "Tabulka „MOP – finále“ na vysledky.com: první čtyři z obou skupin, započítané jsou i vzájemné zápasy ze základní části. Lány 4. z 8 se stejným počtem bodů jako 5. Žilina.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "TJ Slavoj Obecnice",
+          "gp": 14,
+          "w": 8,
+          "d": 3,
+          "l": 3,
+          "gf": 64,
+          "ga": 49,
+          "pts": 19
+        },
+        {
+          "rank": 2,
+          "team": "SK Černošice B",
+          "gp": 14,
+          "w": 8,
+          "d": 3,
+          "l": 3,
+          "gf": 66,
+          "ga": 37,
+          "pts": 19
+        },
+        {
+          "rank": 3,
+          "team": "SK Černošice J",
+          "gp": 14,
+          "w": 8,
+          "d": 2,
+          "l": 4,
+          "gf": 79,
+          "ga": 62,
+          "pts": 18
+        },
+        {
+          "rank": 4,
+          "team": "HC Lány",
+          "gp": 14,
+          "w": 5,
+          "d": 3,
+          "l": 6,
+          "gf": 63,
+          "ga": 66,
+          "pts": 13
+        },
+        {
+          "rank": 5,
+          "team": "SK Velc Žilina",
+          "gp": 14,
+          "w": 6,
+          "d": 1,
+          "l": 7,
+          "gf": 78,
+          "ga": 62,
+          "pts": 13
+        },
+        {
+          "rank": 6,
+          "team": "HC Cvočkaři Hořovice B",
+          "gp": 14,
+          "w": 5,
+          "d": 1,
+          "l": 8,
+          "gf": 55,
+          "ga": 91,
+          "pts": 11
+        },
+        {
+          "rank": 7,
+          "team": "HC Důl Kladno",
+          "gp": 14,
+          "w": 5,
+          "d": 0,
+          "l": 9,
+          "gf": 61,
+          "ga": 74,
+          "pts": 10
+        },
+        {
+          "rank": 8,
+          "team": "HC Spartak Žebrák",
+          "gp": 14,
+          "w": 4,
+          "d": 1,
+          "l": 9,
+          "gf": 60,
+          "ga": 85,
+          "pts": 9
         }
       ]
     },

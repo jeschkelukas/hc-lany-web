@@ -65,7 +65,47 @@
           ],
           "scoreNote": null,
           "venue": "Kladno",
-          "rawResult": "2 : 5"
+          "rawResult": "2 : 5",
+          "report": {
+            "goals": [
+              {
+                "scorer": "Ondřej Michl",
+                "assists": []
+              },
+              {
+                "scorer": "Ondřej Michl",
+                "assists": []
+              },
+              {
+                "scorer": "Ondřej Michl",
+                "assists": []
+              },
+              {
+                "scorer": "Jiří Toman",
+                "assists": []
+              },
+              {
+                "scorer": "Petr Šafránek",
+                "assists": []
+              }
+            ],
+            "periods": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "penalties": null,
+            "source": "https://vysledky.com/soutez2.php?id_soutez=6639"
+          }
         },
         {
           "round": "5. kolo",
@@ -109,7 +149,8 @@
           ],
           "scoreNote": null,
           "venue": "Kladno",
-          "rawResult": "3 : 5"
+          "rawResult": "3 : 5",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-dul-kadno---hc-lany-a---3-5.html"
         },
         {
           "round": "9. kolo",
@@ -162,22 +203,123 @@
           "time": "19:00",
           "home": "Mníšek",
           "away": "HC Lány",
-          "score": null,
+          "score": [
+            3,
+            5
+          ],
           "scoreNote": null,
           "venue": "Černošice",
-          "rawResult": ""
+          "rawResult": "3:5",
+          "note": "Výsledek z vysledky.com.",
+          "report": {
+            "goals": [
+              {
+                "scorer": "Michl",
+                "assists": []
+              },
+              {
+                "scorer": "Michl",
+                "assists": []
+              },
+              {
+                "scorer": "Husák",
+                "assists": []
+              },
+              {
+                "scorer": "Fišer",
+                "assists": []
+              },
+              {
+                "scorer": "Jirkovský",
+                "assists": []
+              }
+            ],
+            "periods": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "penalties": null,
+            "source": "https://vysledky.com/soutez2.php?id_soutez=6639"
+          }
         },
         {
           "round": "13. kolo",
-          "date": null,
-          "time": null,
+          "date": "2013-02-02",
+          "time": "12:45",
           "home": "HC Lány",
           "away": "Černošice B",
-          "score": null,
+          "score": [
+            4,
+            6
+          ],
           "scoreNote": null,
           "venue": "Kladno",
-          "rawResult": "",
-          "note": "1. - 3. 2. 2013"
+          "rawResult": "4:6",
+          "note": "Výsledek z vysledky.com."
+        },
+        {
+          "round": "čtvrtfinále",
+          "date": "2013-02-17",
+          "time": "09:45",
+          "home": "HC Lány",
+          "away": "Obecnice",
+          "score": [
+            4,
+            7
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "4:7",
+          "note": "Výsledek z vysledky.com."
+        },
+        {
+          "round": "čtvrtfinále",
+          "date": "2013-02-23",
+          "time": "17:00",
+          "home": "Obecnice",
+          "away": "HC Lány",
+          "score": [
+            2,
+            1
+          ],
+          "scoreNote": null,
+          "venue": null,
+          "rawResult": "2:1",
+          "note": "Výsledek z vysledky.com.",
+          "report": {
+            "goals": [
+              {
+                "scorer": "Fišer",
+                "assists": []
+              }
+            ],
+            "periods": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "penalties": null,
+            "source": "https://vysledky.com/soutez2.php?id_soutez=6742"
+          }
         }
       ],
       "standings": [
@@ -757,7 +899,7 @@
       ],
       "trainings": null,
       "extraTables": [],
-      "standingsNote": "Meziokresní přebor mužů – skupina A, konečná tabulka základní části podle vysledky.lidovky.cz (archiv web.archive.org: https://web.archive.org/web/20170201151114/http://vysledky.lidovky.cz/soutez.php?id_soutez=6639); shodně eliteprospects.com. Pak play-off (viz umístění)."
+      "standingsNote": "Meziokresní přebor mužů – skupina A, konečná tabulka základní části podle vysledky.com (https://vysledky.com/soutez2.php?id_soutez=6639, dříve vysledky.lidovky.cz); shodně eliteprospects.com. Pak play-off (viz umístění)."
     },
     {
       "id": "b",

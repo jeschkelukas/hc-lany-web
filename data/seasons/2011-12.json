@@ -18,10 +18,11 @@
             5,
             0
           ],
-          "scoreNote": null,
+          "scoreNote": "kont.",
           "venue": "ZS Kladno",
-          "rawResult": "5:0",
-          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---hc-dobrichovice---5-0.html"
+          "rawResult": "5:0 kont.",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---hc-dobrichovice---5-0.html",
+          "note": "Utkání bylo v 1. třetině za stavu 3:0 ukončeno (zranění brankáře soupeře) a kontumováno 5:0 (report klubu, vysledky.com)."
         },
         {
           "round": "2. kolo",
@@ -48,10 +49,11 @@
             5,
             0
           ],
-          "scoreNote": null,
+          "scoreNote": "kont.",
           "venue": "ZS Kladno",
-          "rawResult": "5:0",
-          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---hc-mnisek-pod-brdy---5-0.html"
+          "rawResult": "5:0 kont.",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---hc-mnisek-pod-brdy---5-0.html",
+          "note": "Kontumační výhra (report klubu, vysledky.com)."
         },
         {
           "round": "5. kolo",
@@ -105,13 +107,13 @@
           "home": "HC Dobřichovice",
           "away": "HC Lány",
           "score": [
-            13,
-            3
+            3,
+            13
           ],
           "scoreNote": null,
           "venue": "17.12 od 18:00 hod.",
-          "rawResult": "13:3",
-          "note": "16.12. - 18.12.2011",
+          "rawResult": "3:13",
+          "note": "Výhra Lán 13:3 podle reportu klubu a vysledky.com; rozpis na starém webu měl skóre obráceně (13:3 pro Dobřichovice).",
           "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-dobrichovice---hc-lany-a---3-13.html"
         },
         {

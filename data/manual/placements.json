@@ -170,11 +170,11 @@
           "ga": 171,
           "pts": 9,
           "sources": [
-            "http://vysledky.com/soutez2.php?id_soutez=12608",
+            "https://vysledky.com/soutez2.php?id_soutez=12608",
             "https://www.eliteprospects.com/league/czechia5/standings/2017-2018",
             "https://www.eliteprospects.com/team/18142/hc-lany"
           ],
-          "note": "Konečná tabulka Meziokresního přeboru 2017/18 na vysledky.com (shodně eliteprospects.com), hrálo se na 3 body za výhru. Rozpis A-mužstva na starém webu má 4 výhry, 1 remízu a skóre 100:166; rozdíl zdroje nevysvětlují."
+          "note": "Konečná tabulka Meziokresního přeboru 2017/18 na vysledky.com (shodně eliteprospects.com), hrálo se na 3 body za výhru. Bilance souhlasí s rozpisem: starý web měl zápas 11. 3. 2018 se Solopisky obráceně (prohra 4:9) a zápas 4. 3. 2018 s Černošicemi B jako remízu 5:5, ten byl kontumován 0:5."
         }
       ]
     },
@@ -219,7 +219,7 @@
           "ga": 93,
           "pts": 6,
           "sources": [
-            "http://vysledky.com/soutez2.php?id_soutez=11189",
+            "https://vysledky.com/soutez2.php?id_soutez=11189",
             "https://www.eliteprospects.com/league/czechia5/standings/2016-2017",
             "https://www.eliteprospects.com/team/18142/hc-lany"
           ],
@@ -268,7 +268,7 @@
           "ga": 124,
           "pts": 7,
           "sources": [
-            "http://vysledky.com/soutez2.php?id_soutez=10639",
+            "https://vysledky.com/soutez2.php?id_soutez=10639",
             "https://web.archive.org/web/20160820114008/http://vysledky.lidovky.cz/soutez.php?id_soutez=10639",
             "https://www.eliteprospects.com/league/czechia5/standings/2015-2016",
             "https://www.eliteprospects.com/team/18142/hc-lany"
@@ -317,7 +317,7 @@
           "ga": 116,
           "pts": 10,
           "sources": [
-            "http://vysledky.com/soutez2.php?id_soutez=9429",
+            "https://vysledky.com/soutez2.php?id_soutez=9429",
             "https://web.archive.org/web/20170503233120/http://vysledky.lidovky.cz/soutez.php?id_soutez=9429",
             "https://www.eliteprospects.com/league/czechia5/standings/2014-2015",
             "https://www.eliteprospects.com/team/18142/hc-lany"
@@ -369,9 +369,10 @@
           "sources": [
             "https://web.archive.org/web/20160820054720/http://vysledky.lidovky.cz/soutez.php?id_soutez=8240",
             "https://www.eliteprospects.com/league/czechia5/standings/2013-2014",
-            "https://www.eliteprospects.com/team/18142/hc-lany"
+            "https://www.eliteprospects.com/team/18142/hc-lany",
+            "https://vysledky.com/soutez2.php?id_soutez=8240"
           ],
-          "note": "Konečná tabulka skupiny A na vysledky.lidovky.cz (archiv web.archive.org), shodně eliteprospects.com. Rozpis A-mužstva na starém webu chybí."
+          "note": "Konečná tabulka skupiny A na vysledky.com (dříve vysledky.lidovky.cz), shodně eliteprospects.com. Rozpis A-mužstva na starém webu chybí, zápasy jsou doplněné z vysledky.com."
         },
         {
           "stage": "o umístění",
@@ -379,7 +380,8 @@
           "teams": 14,
           "sources": [
             "https://web.archive.org/web/20160820054159/http://vysledky.lidovky.cz/soutez.php?id_soutez=8332",
-            "https://hclany.estranky.cz/file/171/zapis-c.10_2014.pdf"
+            "https://hclany.estranky.cz/file/171/zapis-c.10_2014.pdf",
+            "https://vysledky.com/soutez2.php?id_soutez=8332"
           ],
           "note": "Vysledky.lidovky.cz, „o umístění“: „O 13. místo, Dobřichovice – Lány, nehraje se, vítěz Lány“. Zápis výborové schůze 10. 2. 2014 uvádí, že utkání o 13. místo s Dobřichovicemi se neodehrálo; 14 účastníků podle zápisu z 16. 9. 2013."
         }
@@ -427,7 +429,8 @@
           "sources": [
             "https://web.archive.org/web/20170201151114/http://vysledky.lidovky.cz/soutez.php?id_soutez=6639",
             "https://www.eliteprospects.com/league/czechia5/standings/2012-2013",
-            "https://www.eliteprospects.com/team/18142/hc-lany"
+            "https://www.eliteprospects.com/team/18142/hc-lany",
+            "https://vysledky.com/soutez2.php?id_soutez=6639"
           ],
           "note": "Konečná tabulka skupiny A na vysledky.lidovky.cz (archiv web.archive.org), shodně eliteprospects.com. Skupina B měla 6 týmů, v soutěži tedy 13 mužstev."
         },
@@ -438,7 +441,8 @@
           "approx": true,
           "sources": [
             "https://web.archive.org/web/20170201090236/http://vysledky.lidovky.cz/soutez.php?id_soutez=6742",
-            "https://hclany.estranky.cz/file/157/zapis-c.16_12.pdf"
+            "https://hclany.estranky.cz/file/157/zapis-c.16_12.pdf",
+            "https://vysledky.com/soutez2.php?id_soutez=6742"
           ],
           "note": "Ve čtvrtfinále prohra s Obecnicí 4:7 a 1:2 (17. a 23. 2. 2013). Zápas o 5.–8. místo Černošice B – Lány se neodehrál („oba nechtějí hrát“, vysledky.lidovky.cz), konečné pořadí je tedy dělené 5.–8. místo. Zápis výborové schůze 25. 2. 2013: „A-mužstvo vypadlo a ukončilo tím sezonu“."
         }
@@ -526,7 +530,8 @@
           "sources": [
             "https://www.eliteprospects.com/league/czechia5/standings/2011-2012",
             "https://web.archive.org/web/20201031082014/https://vysledky.lidovky.cz/soutez.php?id_soutez=4680",
-            "archiv-klubu"
+            "archiv-klubu",
+            "https://vysledky.com/soutez2.php?id_soutez=4680"
           ]
         },
         {
@@ -541,9 +546,10 @@
           "ga": 66,
           "pts": 13,
           "sources": [
-            "https://web.archive.org/web/20190924083905/http://vysledky.lidovky.cz/soutez.php?id_soutez=4753"
+            "https://web.archive.org/web/20190924083905/http://vysledky.lidovky.cz/soutez.php?id_soutez=4753",
+            "https://vysledky.com/soutez2.php?id_soutez=4753"
           ],
-          "note": "Tabulka „Meziokresní přebor – finále“ na vysledky.lidovky.cz (archiv web.archive.org): první čtyři z obou skupin, Lány 4. z 8 (Obecnice a Černošice B 19 b., Černošice J 18 b., Lány a Žilina 13 b.). Souhlasí se zápisem z 2. 4. 2012 („ve finálové skupině získalo celkově 13 bodů“)."
+          "note": "Tabulka „MOP – finále“ na vysledky.com (dříve vysledky.lidovky.cz): první čtyři z obou skupin, Lány 4. z 8 (Obecnice a Černošice B 19 b., Černošice J 18 b., Lány a Žilina 13 b.). Souhlasí se zápisem z 2. 4. 2012 („ve finálové skupině získalo celkově 13 bodů“)."
         },
         {
           "stage": "konečné pořadí",

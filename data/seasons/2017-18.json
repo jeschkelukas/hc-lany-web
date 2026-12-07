@@ -270,13 +270,14 @@
           "home": "HC Lány",
           "away": "SK Černošice B",
           "score": [
-            5,
+            0,
             5
           ],
-          "scoreNote": null,
+          "scoreNote": "kont.",
           "venue": "Kladno",
-          "rawResult": "5:5",
-          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---sk-cernosice-b--5-5.html"
+          "rawResult": "0:5 kont.",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/hc-lany-a---sk-cernosice-b--5-5.html",
+          "note": "Na ledě 5:5 (report klubu), výsledek kontumován 0:5 (vysledky.com; konečná tabulka počítá prohru)."
         },
         {
           "round": null,
@@ -285,13 +286,14 @@
           "home": "Sokol Solopisky",
           "away": "HC Lány",
           "score": [
-            4,
-            9
+            9,
+            4
           ],
           "scoreNote": null,
           "venue": "Černošice",
-          "rawResult": "4:9",
-          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/tj-sokol-solopisky---hc-lany-a--9-4.html"
+          "rawResult": "9:4",
+          "reportSourceUrl": "https://hclany.estranky.cz/clanky/hc-lany-a/tj-sokol-solopisky---hc-lany-a--9-4.html",
+          "note": "Prohra Lán podle reportu klubu i vysledky.com; rozpis na starém webu měl výsledek obráceně."
         },
         {
           "round": null,
@@ -460,7 +462,7 @@
       "roster": null,
       "trainings": null,
       "extraTables": [],
-      "standingsNote": "Meziokresní přebor mužů 2017/18, konečná tabulka podle vysledky.com (http://vysledky.com/soutez2.php?id_soutez=12608); hrálo se na 3 body za výhru, výhry a prohry po prodloužení / nájezdech rozepsány podle eliteprospects.com (https://www.eliteprospects.com/league/czechia5/standings/2017-2018). Rozpis A-mužstva na starém webu má 4 výhry, 1 remízu a skóre 100:166 – rozdíl zdroj nevysvětluje."
+      "standingsNote": "Meziokresní přebor mužů 2017/18, konečná tabulka podle vysledky.com (https://vysledky.com/soutez2.php?id_soutez=12608); hrálo se na 3 body za výhru, výhry a prohry po prodloužení / nájezdech rozepsány podle eliteprospects.com (https://www.eliteprospects.com/league/czechia5/standings/2017-2018). Bilance souhlasí s rozpisem (rozpis na starém webu měl zápas 11. 3. 2018 se Solopisky obráceně a zápas 4. 3. 2018 s Černošicemi B, kontumovaný 0:5, jako remízu 5:5)."
     },
     {
       "id": "b",
