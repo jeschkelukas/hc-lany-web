@@ -31,7 +31,19 @@ const options: { id: string; label: string; href?: string; disabled?: boolean }[
   .hl-season__links { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: var(--space-2) 0 0; }
 </style>
 <script>
+  // A pick from the open list loads the season at once. On a closed select, arrow and letter keys
+  // change the value right away (with a "change" event in the same keystroke, e.g. on Windows): that
+  // only moves the choice and Enter loads it, so browsing seasons with the keyboard does not load a
+  // page per key press (WCAG 3.2.2). Leaving the select without Enter puts the current season back.
   document.querySelectorAll<HTMLSelectElement>("[data-season-select]").forEach((select) => {
-    select.addEventListener("change", () => { location.href = select.value; });
+    const initial = select.value;
+    let keyAt = -1;
+    const go = () => { if (select.value !== initial) location.href = select.value; };
+    select.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); go(); }
+      else if (e.key.startsWith("Arrow") || e.key.startsWith("Page") || e.key === "Home" || e.key === "End" || e.key.length === 1) keyAt = performance.now();
+    });
+    select.addEventListener("change", () => { if (performance.now() - keyAt > 100) go(); });
+    select.addEventListener("blur", () => { if (select.value !== initial) select.value = initial; });
   });
 </script>

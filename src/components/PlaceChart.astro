@@ -25,7 +25,7 @@ const short = (id: string) => `${id.slice(2, 4)}/${id.slice(5, 7)}`;
 ---
 <figure class="chart">
   <figcaption><span class="hl-eyebrow">{t.chart.caption}</span></figcaption>
-  <div class="chart__scroll">
+  <div class="chart__scroll" data-scroll-label={t.chart.caption}>
     <svg viewBox={`0 0 ${width} ${height}`} style={`min-width:${width}px`} role="img" aria-labelledby="place-chart-desc">
       <desc id="place-chart-desc">{t.chart.desc}</desc>
       {ticks.map((t) => <g><line x1={PAD_L - 6} x2={width - 4} y1={yOf(t)} y2={yOf(t)} class="grid" /><text x={PAD_L - 10} y={yOf(t) + 4} class="tick" text-anchor="end">{t}.</text></g>)}

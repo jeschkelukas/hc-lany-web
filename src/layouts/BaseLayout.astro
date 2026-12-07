@@ -99,6 +99,25 @@ const alternates = is404 ? [] : (["cs", "en"] as const).map((l) => ({ l, href: a
           ? days < 0 ? "" : days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`
           : days < 0 ? "" : days === 0 ? "dnes" : days === 1 ? "zítra" : days < 5 ? `za ${days} dny` : `za ${days} dní`;
       });
+
+      // A table or chart that scrolls sideways and has nothing focusable inside gets a tab stop and a
+      // name (its caption), so keyboard users can scroll it too. Rechecked when the width changes.
+      const scrollers = [...document.querySelectorAll<HTMLElement>(".hl-table-wrap, [data-scroll-label]")];
+      const markScrollers = () => scrollers.forEach((el) => {
+        const label = el.dataset.scrollLabel ?? el.querySelector("caption")?.textContent?.trim();
+        const needsStop = el.scrollWidth > el.clientWidth + 1 && !el.querySelector("a[href], button, select, input, [tabindex]") && !!label;
+        if (needsStop && !el.hasAttribute("tabindex")) {
+          el.tabIndex = 0;
+          el.setAttribute("role", "region");
+          el.setAttribute("aria-label", label!);
+        } else if (!needsStop && el.getAttribute("role") === "region") {
+          el.removeAttribute("tabindex");
+          el.removeAttribute("role");
+          el.removeAttribute("aria-label");
+        }
+      });
+      markScrollers();
+      new ResizeObserver(markScrollers).observe(document.documentElement);
     </script>
   </body>
 </html>

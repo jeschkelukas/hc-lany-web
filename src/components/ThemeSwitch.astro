@@ -14,7 +14,7 @@ const options = [
 ---
 <div class:list={["theme", `theme--${variant}`]} role="radiogroup" aria-label={t.theme.label} data-theme-switch>
   {options.map((o) => (
-    <button type="button" role="radio" aria-checked={o.value === "system" ? "true" : "false"} data-value={o.value} title={o.label}>
+    <button type="button" role="radio" aria-checked={o.value === "system" ? "true" : "false"} tabindex={o.value === "system" ? 0 : -1} data-value={o.value} title={o.label}>
       <Icon name={o.icon} size={18} />
       <span class="theme__text">{o.label}</span>
     </button>
@@ -39,7 +39,11 @@ const options = [
   const apply = (value: string) => {
     if (value === "light" || value === "dark") document.documentElement.dataset.theme = value;
     else delete document.documentElement.dataset.theme;
-    document.querySelectorAll<HTMLButtonElement>("[data-theme-switch] button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.value === value)));
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-switch] button").forEach((b) => {
+      b.setAttribute("aria-checked", String(b.dataset.value === value));
+      // One tab stop per group (the checked option); arrows move between the options.
+      b.tabIndex = b.dataset.value === value ? 0 : -1;
+    });
   };
   let stored = "system";
   try { stored = localStorage.getItem(KEY) ?? "system"; } catch { /* storage blocked */ }
@@ -54,9 +58,10 @@ const options = [
       });
       // Arrow keys move between the options, as in a radio group.
       b.addEventListener("keydown", (e) => {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+        if (!step) return;
         e.preventDefault();
-        const next = buttons[(i + (e.key === "ArrowRight" ? 1 : buttons.length - 1)) % buttons.length]!;
+        const next = buttons[(i + step + buttons.length) % buttons.length]!;
         next.focus();
         next.click();
       });
