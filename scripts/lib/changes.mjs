@@ -3,8 +3,12 @@
 // so the unit tests can import them without running git. Plain Node, no dependencies: the workflow
 // runs data-changed.mjs without `npm ci`.
 
-/** Keys that only record when a run happened, not what the data are. */
-export const STAMP_KEYS = new Set(["updatedAt"]);
+/**
+ * Keys that only record when a run happened, not what the data are: the snapshot's `updatedAt` and
+ * the `checkedAt` that scripts/update.mjs writes on every match page it re-reads (all games of the
+ * last two weeks, on every full update).
+ */
+export const STAMP_KEYS = new Set(["updatedAt", "checkedAt"]);
 
 /**
  * JSON text of a value without its run stamps, for comparing two snapshots.

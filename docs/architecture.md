@@ -55,9 +55,10 @@ Browser on match day ──polls──▶ /api/live (Pages Function, cached 30 s
   result is new or changed, a game of ours was added / moved / removed, a new season started, at the
   daily refresh (first run after 04:00 Prague time: late corrections, rosters, player pages) or when
   forced (workflow inputs `force`, `refresh_games`). Any error in the gate means "update".
-- **Commit only on change** (`scripts/data-changed.mjs`): every update stamps a new `updatedAt`; if
-  nothing else changed the committed snapshot is restored and nothing is pushed. So Cloudflare builds
-  only when the data changed (and on code pushes).
+- **Commit only on change** (`scripts/data-changed.mjs`, rules in `scripts/lib/changes.mjs`): every
+  update stamps a new `updatedAt`, and every re-read match page a new `checkedAt`; if nothing else
+  changed the committed snapshot is restored and nothing is pushed. So Cloudflare builds only when the
+  data changed (and on code pushes).
 - **Live games** never need a build: the match page and the home page poll `/api/live`
   (`public/live.js`: every 30 s while live, every 2 min otherwise, only on match day) and reload once
   the game is final; the final result then comes with the next data commit (within 15 minutes).

@@ -1,6 +1,7 @@
 // @ts-check
 // After the data update (GitHub Actions): did the data really change? The snapshot gets a new
-// updatedAt on every run; when nothing else changed, the committed snapshot is restored so no
+// updatedAt on every run (and a new checkedAt on every re-read match page); when nothing else
+// changed, the committed snapshot is restored so no
 // commit (and no Cloudflare build) happens. New or changed photos and logos count as a change, and
 // so do new albums, videos and the articles about them (scripts/media/update.mjs).
 // Writes changed=true|false to the step outputs; exit code 0 either way. The rules are in
