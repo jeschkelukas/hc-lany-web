@@ -1,6 +1,6 @@
 {
   "league": "2. liga 2026/27",
-  "updatedAt": "2026-12-06T22:07:46.540Z",
+  "updatedAt": "2026-12-09T12:31:15.136Z",
   "scoring": {
     "league": "2. liga 2026/27",
     "players": [
@@ -344,6 +344,15 @@
         "url": null
       },
       {
+        "kickoff": "2026-12-21 21:45",
+        "home": "HC Lány",
+        "away": "Mladotice",
+        "score": null,
+        "live": false,
+        "note": "",
+        "url": null
+      },
+      {
         "kickoff": "2027-01-07 20:30",
         "home": "Delfins Zátiší",
         "away": "HC Lány",
@@ -374,15 +383,6 @@
         "kickoff": "2027-01-28 20:30",
         "home": "Kralovice 1944",
         "away": "HC Lány",
-        "score": null,
-        "live": false,
-        "note": "",
-        "url": null
-      },
-      {
-        "kickoff": "2027-02-11 22:05",
-        "home": "HC Lány",
-        "away": "Mladotice",
         "score": null,
         "live": false,
         "note": "",
@@ -665,6 +665,12 @@
       "score": null
     },
     {
+      "kickoff": "2026-12-21 21:45",
+      "home": "HC Lány",
+      "away": "Mladotice",
+      "score": null
+    },
+    {
       "kickoff": "2026-12-22 20:30",
       "home": "Rynholec",
       "away": "Old Stars",
@@ -779,12 +785,6 @@
       "score": null
     },
     {
-      "kickoff": "2027-02-11 22:05",
-      "home": "HC Lány",
-      "away": "Mladotice",
-      "score": null
-    },
-    {
       "kickoff": "2027-02-18 20:30",
       "home": "Mladotice",
       "away": "Nové Strašecí",
@@ -881,6 +881,12 @@
       "score": null
     },
     {
+      "kickoff": "2027-03-15 21:45",
+      "home": "Mladotice",
+      "away": "Kralovice 1944",
+      "score": null
+    },
+    {
       "kickoff": "2027-03-18 20:30",
       "home": "Rynholec",
       "away": "Lokomotiva",
@@ -896,12 +902,6 @@
       "kickoff": "2027-03-19 20:15",
       "home": "HC Lány",
       "away": "Delfins Zátiší",
-      "score": null
-    },
-    {
-      "kickoff": "2027-03-19 21:50",
-      "home": "Mladotice",
-      "away": "Kralovice 1944",
       "score": null
     },
     {
@@ -3912,7 +3912,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-06T22:07:46.540Z"
+      "checkedAt": "2026-12-09T12:31:15.136Z"
     },
     "2026-12-04-rynholec": {
       "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeec5ccec8bb8f",
@@ -4378,7 +4378,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-06T22:07:46.540Z"
+      "checkedAt": "2026-12-09T12:31:15.136Z"
     }
   },
   "images": {
