@@ -20,7 +20,7 @@ const showVenue = matches.some((m) => m.venue);
     <tbody>
       {matches.map((m) => (
         <tr class:list={{ "hl-row-link": m.slug }} data-href={m.slug ? `/zapas/${m.slug}/` : undefined}>
-          <td class="hl-l">{m.date ? formatDate(m.date) : <span class="hl-dim">{tx(m.note) ?? "–"}</span>}{m.time && <span class="hl-dim"> {m.time}</span>}</td>
+          <td class="hl-l">{m.planned && <><s class="hl-moved-old"><span class="visually-hidden">{t.match.originally} </span>{formatDate(m.planned.date)}{m.planned.time && ` ${m.planned.time}`}</s><br /></>}{m.date ? <span class:list={{ "hl-moved": m.planned }}>{formatDate(m.date)}</span> : <span class="hl-dim">{tx(m.note) ?? "–"}</span>}{m.time && <span class:list={[m.planned ? "hl-moved" : "hl-dim"]}> {m.time}</span>}</td>
           {showRound && <td class="hl-l hl-dim">{tx(m.round) ?? ""}</td>}
           <td class="hl-l mt__teams"><span class:list={{ ours: m.ours === "home" }}>{m.home}</span> – <span class:list={{ ours: m.ours === "away" }}>{m.away}</span></td>
           <td class="hl-c"><span class="mt__res">

@@ -30,6 +30,8 @@
   --on-live: #ffffff;
   --win: #16794a;
   --loss: #b42318;
+  --moved: #b42318; /* new date of a moved game (text) */
+  --moved-on-band: #ffb4a8;
   --draw: #5d6283;
   --on-result: #ffffff;
   --overlay: rgba(20, 22, 58, 0.72);
@@ -111,6 +113,8 @@
   --on-live: #ffffff;
   --win: #1a7f4f;
   --loss: #cc2f24;
+  --moved: #ff8f82;
+  --moved-on-band: #ff8f82;
   --draw: #646a92;
   --on-result: #ffffff;
   --overlay: rgba(8, 9, 22, 0.78);
@@ -140,6 +144,8 @@
     --on-live: #ffffff;
     --win: #1a7f4f;
     --loss: #cc2f24;
+    --moved: #ff8f82;
+    --moved-on-band: #ff8f82;
     --draw: #646a92;
     --on-result: #ffffff;
     --overlay: rgba(8, 9, 22, 0.78);

@@ -70,6 +70,7 @@ export const en: Dict = {
     penaltiesTitle: "Number of penalties, in the order of the teams",
     penalties: "Penalties",
     originally: "originally",
+    moved: "rescheduled",
     periodNames: ["1st period", "2nd period", "3rd period", "Overtime", "Shootout"],
     noGoal: "no goals",
     unknownScorer: "unknown scorer",

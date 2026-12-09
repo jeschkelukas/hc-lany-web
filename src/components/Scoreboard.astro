@@ -18,6 +18,7 @@ const periodLabels = t.match.periodShort;
 <section class="hl-scoreboard" aria-label={t.match.scoreLabel} data-scoreboard data-slug={m.slug} data-status={m.status}>
   <span class="hl-eyebrow" data-live-state>{eyebrow}</span>
   <div class="hl-scoreboard__badges">
+    {m.planned && m.status !== "played" && <span class="hl-badge hl-badge--moved">{t.match.moved}</span>}
     <span class="hl-badge hl-badge--live" data-live-badge hidden={m.status !== "live"}>{t.match.live}</span>
     {m.status === "played" && <ResultBadge result={m.result} note={m.scoreNote} />}
   </div>
@@ -37,9 +38,8 @@ const periodLabels = t.match.periodShort;
   )}
   <div class="hl-tricolor" aria-hidden="true"></div>
   <p class="hl-scoreboard__meta">
-    {m.date && <span>{formatDate(m.date)}{m.time && ` · ${m.time}`}</span>}
+    {m.date && <span>{m.planned && <><s class="hl-moved-old"><span class="visually-hidden">{t.match.originally} </span>{formatDate(m.planned.date)}{m.planned.time && ` · ${m.planned.time}`}</s>{" "}</>}<span class:list={{ "hl-moved": m.planned }}>{formatDate(m.date)}{m.time && ` · ${m.time}`}</span></span>}
     {m.venue && <span>{m.exhibition?.map ? <a href={m.exhibition.map} target="_blank" rel="noopener">{tx(m.venue)}</a> : tx(m.venue)}</span>}
-    {m.planned && <span>{t.match.originally} {formatDate(m.planned.date)}{m.planned.time && ` ${m.planned.time}`}</span>}
   </p>
 </section>
 <style>
@@ -58,5 +58,8 @@ const periodLabels = t.match.periodShort;
   .hl-periods span { padding: 2px var(--space-2); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--on-band) 10%, transparent); }
   .hl-scoreboard__meta { margin: 0; font-size: 14px; color: var(--on-band-muted); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-3); }
   .hl-scoreboard__meta a { color: var(--on-band); }
+  .hl-scoreboard .hl-moved { color: var(--moved-on-band); font-weight: 700; }
+  .hl-scoreboard .hl-moved-old { color: var(--on-band-muted); }
+  .hl-badge--moved { border: 1px solid var(--moved-on-band); color: var(--moved-on-band); }
   .hl-scoreboard__meta a:focus-visible { outline-color: var(--accent); }
 </style>

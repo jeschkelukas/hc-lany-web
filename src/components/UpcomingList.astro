@@ -24,7 +24,7 @@ const { matches, titleId } = Astro.props;
         return (
           <li>
             <Tag class="upl__row" href={m.slug ? `/zapas/${m.slug}/` : undefined}>
-              <span class="upl__when"><span class="upl__date">{m.date ? formatDate(m.date) : "–"}</span><span class="upl__time">{time}</span></span>
+              <span class="upl__when">{m.planned && <s class="hl-moved-old upl__old"><span class="visually-hidden">{t.match.originally} </span>{formatDate(m.planned.date)} {m.planned.time ?? ""}</s>}<span class:list={["upl__date", { "hl-moved": m.planned }]}>{m.date ? formatDate(m.date) : "–"}</span><span class:list={["upl__time", { "hl-moved": m.planned }]}>{time}</span></span>
               <span class="upl__vs"><Crest team={m.opponent} size={24} /><span class="upl__opp">{m.opponent}</span></span>
               {(label || venue) && <span class="upl__where">{label && <span class="upl__label">{label}</span>}{venue && <span class="upl__venue">{venue}</span>}</span>}
             </Tag>
@@ -44,6 +44,9 @@ const { matches, titleId } = Astro.props;
   a.upl__row:hover .upl__opp { text-decoration: underline; text-underline-offset: 3px; }
   .upl__when { grid-area: when; display: flex; gap: var(--space-2); font-size: 14px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
   .upl__time { font-weight: 600; color: var(--ink); }
+  .upl__when { flex-wrap: wrap; column-gap: var(--space-2); row-gap: 0; }
+  .upl__old { flex-basis: 100%; font-size: 13px; }
+  .upl__date.hl-moved, .upl__time.hl-moved { color: var(--moved); font-weight: 600; }
   .upl__vs { grid-area: vs; display: flex; align-items: center; gap: var(--space-2); min-width: 0; font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.15; }
   .upl__venue { font-size: 13px; }
   .upl__opp { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

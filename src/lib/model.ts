@@ -123,3 +123,9 @@ export interface ReportView {
   /** Results site the goals and periods come from (archive games), instead of a club report. */
   source?: string | null;
 }
+
+/** Which parts of a moved game's kick-off changed: the date, the time (both false when not moved). */
+export const movedParts = (m: Pick<MatchView, "planned" | "date" | "time">) => ({
+  date: !!m.planned && m.planned.date !== m.date,
+  time: !!m.planned?.time && m.planned.time !== m.time,
+});

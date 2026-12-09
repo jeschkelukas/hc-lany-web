@@ -7,7 +7,7 @@ import ResultBadge from "./ResultBadge.astro";
 import { countdown, formatDate } from "../lib/format";
 import { formOf, formTip } from "../lib/current";
 import { BUILD_TODAY } from "../lib/site";
-import type { MatchView } from "../lib/model";
+import { movedParts, type MatchView } from "../lib/model";
 import { useI18n, tx } from "../i18n";
 const { t } = useI18n();
 const HM = t.homeMatch;
@@ -16,6 +16,7 @@ const { match: m } = Astro.props;
 const href = m.slug ? `/zapas/${m.slug}/` : null;
 const Tag = href ? "a" : "div";
 const time = m.time ?? m.exhibition?.ice ?? "–:–";
+const moved = movedParts(m);
 const top = [HM.nextGame, m.exhibition ? tx(m.exhibition.label) : tx(m.round)].filter(Boolean).join(" · ");
 const venue = tx(m.exhibition ? m.exhibition.venue : m.venue);
 const forms = m.exhibition ? null : { home: formOf(m.home), away: formOf(m.away) };
@@ -42,8 +43,10 @@ const forms = m.exhibition ? null : { home: formOf(m.home), away: formOf(m.away)
       );
     })}
     <div class="nm__mid">
-      <span class="nm__time">{time}</span>
-      {m.date && <span class="nm__date">{formatDate(m.date)}</span>}
+      {moved.time && <s class="hl-moved-old nm__old"><span class="visually-hidden">{t.match.originally} </span>{m.planned!.time}</s>}
+      <span class:list={["nm__time", { "hl-moved": moved.time }]}>{time}</span>
+      {m.planned && moved.date && <s class="hl-moved-old nm__old"><span class="visually-hidden">{t.match.originally} </span>{formatDate(m.planned.date)}</s>}
+      {m.date && <span class:list={["nm__date", { "hl-moved": moved.date }]}>{formatDate(m.date)}</span>}
     </div>
   </div>
   {venue && <p class="nm__meta">{venue}</p>}
@@ -66,5 +69,8 @@ const forms = m.exhibition ? null : { home: formOf(m.home), away: formOf(m.away)
   .nm__fb { display: inline-flex; cursor: help; }
   .nm__time { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 8.5vw, 40px); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .nm__date { font-size: 14px; color: var(--ink-muted); white-space: nowrap; }
+  .nm__time.hl-moved, .nm__date.hl-moved { color: var(--moved); }
+  .nm__date.hl-moved { font-weight: 700; }
+  .nm__old { font-size: 13px; white-space: nowrap; }
   .nm__meta { margin: 0; text-align: center; font-size: 14px; color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: var(--space-3); }
 </style>

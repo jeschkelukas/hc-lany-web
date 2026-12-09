@@ -66,6 +66,7 @@ export const cs = {
     penaltiesTitle: "Počet vyloučení v pořadí týmů zápasu",
     penalties: "Vyloučení",
     originally: "původně",
+    moved: "přeloženo",
     periodNames: ["1. třetina", "2. třetina", "3. třetina", "Prodloužení", "Nájezdy"],
     noGoal: "bez gólu",
     unknownScorer: "neznámý střelec",
