@@ -377,8 +377,12 @@ export const squadPlace = (s: SeasonView, squad: "A" | "B"): CompetitionSummary 
 /** The A team's place, for season pickers and the chart. */
 export const mainPlace = (s: SeasonView): CompetitionSummary | null => squadPlace(s, "A");
 
-/** Season picker entry: "2025/26 · 3. místo" (A team), plain label without a table. */
+/** Season picker entry: "2025/26 · 3. místo" (A team), "2009/10 · A 3. místo · B 5. místo" when the
+ *  B team played alongside, plain label without a table. */
 export const seasonOptionLabel = (s: SeasonView): string => {
-  const x = mainPlace(s);
-  return x?.place ? `${s.label} · ${dict().header.place(x.place)}` : s.label;
+  const a = mainPlace(s)?.place, b = squadPlace(s, "B")?.place;
+  const h = dict().header;
+  if (a && b) return `${s.label} · ${h.squadPlace("A", a)} · ${h.squadPlace("B", b)}`;
+  const only = a ?? b;
+  return only ? `${s.label} · ${b && !a ? h.squadPlace("B", b) : h.place(only)}` : s.label;
 };

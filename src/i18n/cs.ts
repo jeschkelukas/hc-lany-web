@@ -24,7 +24,7 @@ export const cs = {
     zapasy: "Zápasy", tabulka: "Tabulka", statistiky: "Statistiky", soupiska: "Soupiska", aktuality: "Aktuality",
     galerie: "Galerie", klub: "O klubu", kontakt: "Kontakt", sezony: "Minulé sezóny", home: "Úvod",
   },
-  header: { game: (home: string, away: string) => `${home} – ${away}`, place: (n: number) => `${n}. místo` },
+  header: { game: (home: string, away: string) => `${home} – ${away}`, place: (n: number) => `${n}. místo`, squadPlace: (squad: string, n: number) => `${squad} ${n}. místo` },
   theme: { label: "Režim zobrazení", system: "Systém", light: "Světlý", dark: "Tmavý" },
   social: { videos: "videa ze zápasů", albums: "fotoalba" },
   footer: {

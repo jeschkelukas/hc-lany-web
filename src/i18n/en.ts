@@ -28,7 +28,7 @@ export const en: Dict = {
     zapasy: "Games", tabulka: "Standings", statistiky: "Stats", soupiska: "Roster", aktuality: "News",
     galerie: "Gallery", klub: "About", kontakt: "Contact", sezony: "Past seasons", home: "Home",
   },
-  header: { game: (home: string, away: string) => `${home} – ${away}`, place: (n: number) => `${nth(n)} place` },
+  header: { game: (home: string, away: string) => `${home} – ${away}`, place: (n: number) => `${nth(n)} place`, squadPlace: (squad: string, n: number) => `${squad} ${nth(n)} place` },
   theme: { label: "Colour theme", system: "System", light: "Light", dark: "Dark" },
   social: { videos: "game videos", albums: "photo albums" },
   footer: {
