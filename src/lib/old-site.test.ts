@@ -63,7 +63,9 @@ describe("noteParts", () => {
     expect(noteParts("viz http://hclany.estranky.cz/clanky/neni.html, dále text")).toEqual(["viz dále text"]);
   });
 
-  it("leaves other links in the text", () => {
-    expect(noteParts("Video (https://youtu.be/x)")).toEqual(["Video (https://youtu.be/x)"]);
+  it("turns other addresses into links, leaving sentence punctuation outside", () => {
+    expect(noteParts("Video (https://youtu.be/x)")).toEqual(["Video (", { href: "https://youtu.be/x" }, ")"]);
+    expect(noteParts("Tabulka: https://amhl.info/t.html. Dále")).toEqual(["Tabulka: ", { href: "https://amhl.info/t.html" }, ". Dále"]);
+    expect(noteParts("archiv: https://web.archive.org/web/1/http://www.amhl.info:80/amhl.php?).")).toEqual(["archiv: ", { href: "https://web.archive.org/web/1/http://www.amhl.info:80/amhl.php?" }, ")."]);
   });
 });

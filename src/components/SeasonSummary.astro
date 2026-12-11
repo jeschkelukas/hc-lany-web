@@ -4,7 +4,7 @@
 import type { CompetitionSummary } from "../lib/archive";
 import { count } from "../lib/format";
 import { useI18n, tx, dict, czechIfUntranslated } from "../i18n";
-import { noteParts } from "../lib/old-site";
+import NoteText from "./NoteText.astro";
 import SourceLinks from "./SourceLinks.astro";
 import LeagueMoveBadge from "./LeagueMoveBadge.astro";
 import { CLUB_ARCHIVE } from "../lib/season-files";
@@ -16,7 +16,6 @@ const facts = [
   x.gf != null && x.ga != null ? t.summary.score(x.gf, x.ga) : null,
   x.pts != null ? count(x.pts, dict("cs").units.points, [t.units.points[0], t.units.points[1]]) : null,
 ].filter(Boolean);
-const note = x.note ? noteParts(tx(x.note) ?? "") : [];
 // The club archive has no address: named as text next to the linked sources.
 const fromClub = x.sources.includes(CLUB_ARCHIVE);
 const urls = x.sources.filter((u) => u !== CLUB_ARCHIVE);
@@ -29,7 +28,7 @@ const urls = x.sources.filter((u) => u !== CLUB_ARCHIVE);
   <LeagueMoveBadge move={x.move} />
   {x.earlier.map((e) => e.place && <span class="sum__earlier">{tx(e.stage) ?? t.summary.earlier}: {t.summary.place(e.place)}{e.teams && t.summary.of(e.teams)}</span>)}
   {facts.length > 0 && <span class="sum__facts hl-num">{facts.join(" · ")}</span>}
-  {(x.note || x.sources.length > 0) && <span class="sum__note"><span lang={czechIfUntranslated(x.note)}>{note.map((p) => (typeof p === "string" ? p : <a href={p.href}>PDF</a>))}</span>{x.note && x.sources.length > 0 && " · "}<SourceLinks urls={urls} label={t.summary.tableSource} labelMany={t.summary.tableSources} />{fromClub && <span>{urls.length > 0 ? " · " : `${t.summary.tableSource}: `}{t.summary.srcClubArchive}</span>}</span>}
+  {(x.note || x.sources.length > 0) && <span class="sum__note"><span lang={czechIfUntranslated(x.note)}><NoteText text={tx(x.note)} /></span>{x.note && x.sources.length > 0 && " · "}<SourceLinks urls={urls} label={t.summary.tableSource} labelMany={t.summary.tableSources} />{fromClub && <span>{urls.length > 0 ? " · " : `${t.summary.tableSource}: `}{t.summary.srcClubArchive}</span>}</span>}
 </span>
 <style>
   .sum { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-3); }

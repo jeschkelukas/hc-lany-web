@@ -19,10 +19,11 @@ export const localHref = (url: string | null | undefined): string | null => {
   return MAP[key] ?? album ?? null;
 };
 
-const OLD_URL = /https?:\/\/(?:www\.)?hclany\.estranky\.cz\/[^\s,)]+/g;
+const URL_RE = /https?:\/\/[^\s,)]+/g;
 /**
- * Splits a plain-text note at old-site addresses: those with a local copy become links
- * ({ href }), the others are dropped together with their brackets or trailing comma.
+ * Splits a plain-text note at web addresses so they can be rendered as links ({ href }). Old-site
+ * addresses lead to their local copy; those without one are dropped together with their brackets or
+ * trailing comma. A full stop, colon or semicolon at the end belongs to the sentence, not the address.
  */
 export const noteParts = (text: string): Array<string | { href: string }> => {
   const cleaned = text
@@ -30,11 +31,12 @@ export const noteParts = (text: string): Array<string | { href: string }> => {
     .replace(/(https?:\/\/[^\s,)]+),\s*/g, (m, url: string) => (isOldSite(url) && !localHref(url) ? "" : m));
   const parts: Array<string | { href: string }> = [];
   let last = 0;
-  for (const m of cleaned.matchAll(OLD_URL)) {
-    const href = localHref(m[0]);
+  for (const m of cleaned.matchAll(URL_RE)) {
+    const url = m[0].replace(/[.:;]+$/, "");
+    const href = localHref(url);
     parts.push(cleaned.slice(last, m.index));
     if (href) parts.push({ href });
-    last = m.index + m[0].length;
+    last = m.index + url.length;
   }
   parts.push(cleaned.slice(last));
   return parts.filter((p) => p !== "");

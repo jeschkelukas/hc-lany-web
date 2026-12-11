@@ -5,6 +5,7 @@
 // the season (filters only hide cards); on load the page scrolls to the month of the next game.
 import MatchCard from "../MatchCard.astro";
 import SeasonSwitcher from "../SeasonSwitcher.astro";
+import NoteText from "../NoteText.astro";
 import { monthLabel } from "../../lib/format";
 import { playedSeasons, type SeasonView, seasonOptionLabel } from "../../lib/archive";
 import type { MatchView } from "../../lib/model";
@@ -68,7 +69,7 @@ const shownText = (k: string) => {
                 {g.matches.map((m) => (
                   <div class="match-item" data-friendly={isFriendly(m) ? "1" : undefined} data-state={m.status === "upcoming" ? "upcoming" : m.status === "played" || m.status === "live" ? "played" : "other"}>
                     <MatchCard match={m} />
-                    {m.note && <p class="match-item__note">{tx(m.note)}</p>}
+                    {m.note && <p class="match-item__note"><NoteText text={tx(m.note)} /></p>}
                   </div>
                 ))}
               </div>

@@ -4,6 +4,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SeasonSummary from "../../components/SeasonSummary.astro";
 import PlaceChart from "../../components/PlaceChart.astro";
+import NoteText from "../../components/NoteText.astro";
 import { seasons, seasonSummaries } from "../../lib/archive";
 import { TEAM } from "../../lib/format";
 
@@ -27,8 +28,8 @@ const S = t.seasons;
             : <span class="season__label">{s.label}</span>}
           <div class="season__body">
             {s.status === "current" && <span class="hl-badge hl-badge--accent">{S.current}</span>}
-            {s.status === "cancelled" && <p>{s.note ? tx(s.note) : S.cancelled}</p>}
-            {s.status === "missing" && <p class="hl-muted">{s.note ? tx(s.note) : S.missing}</p>}
+            {s.status === "cancelled" && <p>{s.note ? <NoteText text={tx(s.note)} /> : S.cancelled}</p>}
+            {s.status === "missing" && <p class="hl-muted">{s.note ? <NoteText text={tx(s.note)} /> : S.missing}</p>}
             {comps.length > 0 && (
               <ul class="season__comps">
                 {comps.map((c) => <li><SeasonSummary summary={c} /></li>)}

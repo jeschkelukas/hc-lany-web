@@ -4,6 +4,7 @@
 // sites), each with its note and a source link labelled by its site.
 import StandingsTable from "./StandingsTable.astro";
 import Icon from "./Icon.astro";
+import NoteText from "./NoteText.astro";
 import type { CompetitionView } from "../lib/archive";
 import { CLUB_ARCHIVE } from "../lib/season-files";
 import { useI18n, tx, czechIfUntranslated } from "../i18n";
@@ -21,7 +22,7 @@ const sourceLabel = (href: string) => (/leaguerepublic\.com/.test(href) ? t.tabl
     {x.title && <h4 class="hl-eyebrow cs__stage">{x.title}</h4>}
     <StandingsTable rows={x.rows} caption={t.table.caption(c.label, season, x.title)} showForm={showForm} />
     {(x.note || x.source) && (
-      <p class="hl-table-note"><span lang={czechIfUntranslated(x.note)}>{tx(x.note)}</span>{x.note && x.source && " "}{x.source === CLUB_ARCHIVE
+      <p class="hl-table-note"><span lang={czechIfUntranslated(x.note)}><NoteText text={tx(x.note)} /></span>{x.note && x.source && " "}{x.source === CLUB_ARCHIVE
         ? <span>{t.summary.tableSource.charAt(0).toUpperCase() + t.summary.tableSource.slice(1)}: {t.summary.srcClubArchive}</span>
         : x.source && <a href={x.source} target="_blank" rel="noopener">{sourceLabel(x.source)}<Icon name="external" size={14} label={t.site.newTab} /></a>}</p>
     )}
