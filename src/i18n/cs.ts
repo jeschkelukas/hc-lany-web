@@ -143,8 +143,9 @@ export const cs = {
     move: { up: "postup", down: "sestup" },
   },
   chart: {
-    caption: "Umístění HC Lány (A tým) v tabulce",
-    desc: "Graf konečného umístění HC Lány v jednotlivých sezónách, první místo nahoře.",
+    caption: "Umístění HC Lány v tabulce",
+    desc: "Graf konečného umístění A týmu HC Lány a v sezónách, kdy souběžně hrál, i B týmu, první místo nahoře; šipka nahoru značí postup, dolů sestup.",
+    squad: { A: "A tým", B: "B tým" } as Record<string, string>,
   },
   matches: {
     title: "Rozpis a výsledky",

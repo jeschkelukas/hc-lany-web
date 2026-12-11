@@ -367,11 +367,15 @@ const withPlacement = (x: CompetitionSummary, seasonId: string): CompetitionSumm
 export const seasonSummaries = (s: SeasonView): CompetitionSummary[] =>
   s.competitions.filter((c) => c.id !== "exhibice" && !c.fromReports && (c.standings.length || c.matches.length)).map((c) => withPlacement(summaryOf(c, s.status !== "current"), s.id));
 
-/** The A team's place, for season pickers and the chart. */
-export const mainPlace = (s: SeasonView): CompetitionSummary | null => {
-  const all = seasonSummaries(s).filter((x) => x.place);
-  return all.find((x) => squadOf(x.team) === "A") ?? null;
+/** The place of one squad, for season pickers and the chart: the first competition with a table,
+ *  a finished one before an abandoned one (2021/22: BNB Cup 2. liga, not the unfinished AMHL). */
+export const squadPlace = (s: SeasonView, squad: "A" | "B"): CompetitionSummary | null => {
+  const all = seasonSummaries(s).filter((x) => x.place && squadOf(x.team) === squad);
+  return all.find((x) => !/nedohran/i.test(x.stage ?? "")) ?? all[0] ?? null;
 };
+
+/** The A team's place, for season pickers and the chart. */
+export const mainPlace = (s: SeasonView): CompetitionSummary | null => squadPlace(s, "A");
 
 /** Season picker entry: "2025/26 · 3. místo" (A team), plain label without a table. */
 export const seasonOptionLabel = (s: SeasonView): string => {

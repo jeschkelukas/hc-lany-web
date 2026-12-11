@@ -147,8 +147,9 @@ export const en: Dict = {
     move: { up: "promoted", down: "relegated" },
   },
   chart: {
-    caption: "HC Lány (A team) league placings",
-    desc: "Chart of HC Lány's final league placing in each season, first place at the top.",
+    caption: "HC Lány league placings",
+    desc: "Chart of the final league placing of the HC Lány A team and, in seasons when it played alongside, the B team, first place at the top; an up arrow marks promotion, a down arrow relegation.",
+    squad: { A: "A team", B: "B team" } as Record<string, string>,
   },
   matches: {
     title: "Schedule and results",
