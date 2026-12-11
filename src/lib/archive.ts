@@ -367,6 +367,11 @@ const withPlacement = (x: CompetitionSummary, seasonId: string): CompetitionSumm
 export const seasonSummaries = (s: SeasonView): CompetitionSummary[] =>
   s.competitions.filter((c) => c.id !== "exhibice" && !c.fromReports && (c.standings.length || c.matches.length)).map((c) => withPlacement(summaryOf(c, s.status !== "current"), s.id));
 
+/** The competition of a summary without the team ("HC Lány A · AMHL Slaný" → "AMHL Slaný"); null when
+ *  only the team is known. */
+export const competitionOf = (x: CompetitionSummary): string | null =>
+  x.label.startsWith(`${x.team} · `) ? x.label.slice(x.team.length + 3) : x.label === x.team ? null : x.label;
+
 /** The place of one squad, for season pickers and the chart: the first competition with a table,
  *  a finished one before an abandoned one (2021/22: BNB Cup 2. liga, not the unfinished AMHL). */
 export const squadPlace = (s: SeasonView, squad: "A" | "B"): CompetitionSummary | null => {
