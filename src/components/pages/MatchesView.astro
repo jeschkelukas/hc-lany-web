@@ -29,7 +29,8 @@ const chronological = (matches: MatchView[]) => [...matches].sort((a, b) => (a.d
 const isFriendly = (m: MatchView) => Boolean(m.exhibition) || /p[řr][aá]tel|mimosout/i.test(`${m.competition} ${m.round ?? ""}`);
 const all = comps.flatMap((c) => c.matches);
 const filters = (["all", "played", "upcoming", "friendly"] as const).map((k) => [k, t.matches.filters[k]!] as const)
-  .filter(([k]) => (k !== "upcoming" || all.some((m) => m.status === "upcoming")) && (k !== "friendly" || all.some(isFriendly)));
+  // Played/upcoming only split a running season; when every game is played they would just repeat "Vše".
+  .filter(([k]) => ((k !== "upcoming" && k !== "played") || all.some((m) => m.status === "upcoming")) && (k !== "friendly" || all.some(isFriendly)));
 const stateOf = (m: MatchView) => (m.status === "upcoming" ? "upcoming" : m.status === "played" || m.status === "live" ? "played" : "other");
 // What a screen reader hears after a filter is chosen ("Zobrazeno: 9 zápasů").
 const shownText = (k: string) => {
@@ -44,9 +45,11 @@ const shownText = (k: string) => {
   </div>
   <SeasonSwitcher base="/zapasy/" current={season.id} seasons={switcher} />
 </div>
-<div class="hl-chips" role="group" aria-label={t.matches.filterLabel} data-filters>
-  {filters.map(([key, label]) => <button type="button" class="hl-chip" aria-pressed={key === "all" ? "true" : "false"} data-filter={key} data-status={shownText(key)}>{label}</button>)}
-</div>
+{filters.length > 1 && (
+  <div class="hl-chips" role="group" aria-label={t.matches.filterLabel} data-filters>
+    {filters.map(([key, label]) => <button type="button" class="hl-chip" aria-pressed={key === "all" ? "true" : "false"} data-filter={key} data-status={shownText(key)}>{label}</button>)}
+  </div>
+)}
 <p class="visually-hidden" role="status" data-filter-status></p>
 {comps.length === 0 && <p class="hl-empty">{t.matches.none}</p>}
 {comps.map((c) => (

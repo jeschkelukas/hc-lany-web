@@ -3,7 +3,6 @@
 import StandingsTable from "../StandingsTable.astro";
 import CompetitionStandings from "../CompetitionStandings.astro";
 import SeasonSwitcher from "../SeasonSwitcher.astro";
-import LeagueMoveBadge from "../LeagueMoveBadge.astro";
 import { competitionOf, playedSeasons, seasonSummaries, sharedTables, type SeasonView, seasonOptionLabel } from "../../lib/archive";
 import { useI18n, tx } from "../../i18n";
 import { GAMESTATS_URL } from "../../lib/current";
@@ -12,13 +11,11 @@ interface Props { season: SeasonView }
 const { season } = Astro.props;
 const switcher = playedSeasons.filter((s) => s.competitions.some((c) => c.standings.length)).map((s) => ({ id: s.id, label: seasonOptionLabel(s), href: s.status === "current" ? "/tabulka/" : `/tabulka/${s.id}/` }));
 const comps = season.competitions.filter((c) => c.standings.length);
-// Each table is headed by its team(s) and competition, and by the place the season pickers show
-// (the final one: after play-off or placement games it can differ from the row in the table).
+// Each table is headed by its team(s) and competition ("HC Lány A · Meziokresní přebor mužů").
 const summaries = seasonSummaries(season);
-const headOf = (members: typeof comps) => {
-  const sums = members.map((m) => summaries.find((x) => x.competitionId === m.id)).filter((x) => !!x);
-  const comp = sums.map(competitionOf).find(Boolean) ?? null;
-  return { comp: comp && tx(comp), places: sums.filter((x) => x.place).map((x) => ({ x, squad: members.length > 1 ? tx(x.team) : null })) };
+const compOf = (members: typeof comps) => {
+  const comp = members.map((m) => summaries.find((x) => x.competitionId === m.id)).map((x) => x && competitionOf(x)).find(Boolean);
+  return comp ? tx(comp) : null;
 };
 ---
 <div class="hl-page-head">
@@ -28,23 +25,14 @@ const headOf = (members: typeof comps) => {
 {comps.length === 0 && <p class="hl-empty">{t.table.noTable}</p>}
 {sharedTables(comps).map(({ c, members }) => (
   <section class="table-block" aria-labelledby={`t-${c.id}`}>
-    {(() => { const h = headOf(members); return (
-      <header class="tb-head">
-        <h2 class="hl-h3 tb-head__title" id={`t-${c.id}`}>{t.table.teams(members.map((m) => tx(m.team)))}{h.comp && <span class="tb-head__comp">{h.comp}</span>}</h2>
-        {h.places.map(({ x, squad }) => (
-          <p class="tb-head__place">{squad && <span class="tb-head__squad">{squad}:</span>} <strong>{x.approx ? t.summary.approx : x.final ? t.summary.final : t.summary.running} {t.summary.place(x.place!)}{x.teams && t.summary.of(x.teams)}</strong>{x.stage && <span class="tb-head__stage"> · {tx(x.stage)}</span>} <LeagueMoveBadge move={x.move} small /></p>
-        ))}
-      </header>
+    {(() => { const comp = compOf(members); return (
+      <h2 class="hl-h3 tb-head__title" id={`t-${c.id}`}>{t.table.teams(members.map((m) => tx(m.team)))}{comp && <span class="tb-head__comp">{comp}</span>}</h2>
     ); })()}
     {season.status === "current" ? <StandingsTable rows={c.standings} caption={t.table.caption(tx(c.label), season.label)} formLegend={false} /> : <CompetitionStandings c={c} season={season.label} />}
   </section>
 ))}
 <p class="hl-table-note">{t.table.legend} {season.status === "current" && <span class="form-note">{t.table.formShort} </span>}{season.status === "current" ? <>{t.table.srcBy} <a href={GAMESTATS_URL} target="_blank" rel="noopener">GameStats</a>.</> : comps.some((c) => c.stages) ? t.table.srcLeague : t.table.srcArchive}</p>
-<style>.form-note { display: none; } @media (min-width: 720px) { .form-note { display: inline; } } .tb-head { display: flex; flex-direction: column; gap: var(--space-1); }
-  .tb-head__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); margin: 0; }
+<style>.form-note { display: none; } @media (min-width: 720px) { .form-note { display: inline; } } .tb-head__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); margin: 0; }
   .tb-head__comp { font-family: var(--font-display); font-weight: 600; font-size: 0.8em; color: var(--ink-muted); }
   .tb-head__comp::before { content: "·"; margin-right: var(--space-3); color: var(--line-strong); }
-  .tb-head__place { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
-  .tb-head__place strong { font-family: var(--font-display); font-weight: 700; font-size: 18px; }
-  .tb-head__squad, .tb-head__stage { color: var(--ink-muted); font-weight: 600; }
   .table-block { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-6); }</style>
