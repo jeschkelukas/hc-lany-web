@@ -7341,6 +7341,20 @@
     },
     {
      "find": {
+      "date": "2024-01-18",
+      "home": "HC Sýkořice",
+      "away": "HC Lány"
+     },
+     "set": {
+      "score": [
+       0,
+       5
+      ],
+      "rawResult": "0 : 5 kont."
+     }
+    },
+    {
+     "find": {
       "date": "2024-01-23",
       "home": "HC Lány",
       "away": "Team Kladno"

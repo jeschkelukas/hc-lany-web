@@ -2,6 +2,104 @@
   "_comment": "Final tables and earlier stages (base season, play-off, nadstavba) by competition, read by src/lib/archive.ts. One entry per stage in order, the last is the final one; shown only when the competition in data/seasons/<id>.json has no `standings` of its own, but kept here for every table found so that re-running the migration (scripts/migrate/seasons.mjs rewrites data/seasons) does not lose them. Sources: LeagueRepublic (https://bnbcup.leaguerepublic.com, December 2026; its only season '2024/2025' (seasonID 987213408) holds two seasons: groups 'I. Liga' belong to 2024/25, groups '… 25/26' to 2025/26; adjusted = the site marks the row '* Úprava provedena'), amhl.estranky.cz, amhl.info via web.archive.org, vysledky.lidovky.cz / vysledky.com and eliteprospects.com (see `source`, `sources`, `note` of each table and notes/migration-report.md). Tables with `source: \"archiv-klubu\"` come from the club archive kept by the chairman (not public, shown as text without a link; see data/manual/club-archive.json).",
   "tables": [
     {
+      "seasonId": "2023-24",
+      "competitionId": "bnb-cup",
+      "stage": null,
+      "title": "BNB Cup 1. liga",
+      "source": "archiv-klubu",
+      "note": "Konečná tabulka první skupiny (1. liga) po 21. kole podle vytištěné tabulky z archivu klubu, přepsáno beze změn.",
+      "rows": [
+        {
+          "rank": 1,
+          "team": "BNB",
+          "gp": 21,
+          "w": 17,
+          "d": 0,
+          "l": 4,
+          "gf": 135,
+          "ga": 64,
+          "pts": 34
+        },
+        {
+          "rank": 2,
+          "team": "HT 99",
+          "gp": 21,
+          "w": 17,
+          "d": 0,
+          "l": 4,
+          "gf": 154,
+          "ga": 74,
+          "pts": 34
+        },
+        {
+          "rank": 3,
+          "team": "Team Kladno",
+          "gp": 21,
+          "w": 14,
+          "d": 1,
+          "l": 6,
+          "gf": 124,
+          "ga": 76,
+          "pts": 29
+        },
+        {
+          "rank": 4,
+          "team": "HC Ovce",
+          "gp": 21,
+          "w": 14,
+          "d": 1,
+          "l": 6,
+          "gf": 145,
+          "ga": 75,
+          "pts": 29
+        },
+        {
+          "rank": 5,
+          "team": "Kaňouři Vraný",
+          "gp": 21,
+          "w": 7,
+          "d": 1,
+          "l": 13,
+          "gf": 80,
+          "ga": 149,
+          "pts": 15
+        },
+        {
+          "rank": 6,
+          "team": "HC Lány",
+          "gp": 21,
+          "w": 6,
+          "d": 2,
+          "l": 13,
+          "gf": 100,
+          "ga": 130,
+          "pts": 14
+        },
+        {
+          "rank": 7,
+          "team": "Průhon",
+          "gp": 21,
+          "w": 4,
+          "d": 1,
+          "l": 15,
+          "gf": 69,
+          "ga": 159,
+          "pts": 9
+        },
+        {
+          "rank": 8,
+          "team": "HC Sýkořice",
+          "gp": 21,
+          "w": 2,
+          "d": 2,
+          "l": 17,
+          "gf": 73,
+          "ga": 166,
+          "pts": 6
+        }
+      ]
+    },
+    {
       "seasonId": "2024-25",
       "competitionId": "bnb-cup",
       "stage": null,
