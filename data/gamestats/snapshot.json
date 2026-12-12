@@ -1,6 +1,6 @@
 {
   "league": "2. liga 2026/27",
-  "updatedAt": "2026-12-11T03:01:21.273Z",
+  "updatedAt": "2026-12-12T03:01:12.915Z",
   "scoring": {
     "league": "2. liga 2026/27",
     "players": [
@@ -9,7 +9,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/2855ef0bd525311f936b72d2.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e329c0a2202977231",
         "id": "1a18e329c0a2202977231",
-        "leagueRank": "3",
+        "leagueRank": "4",
         "gp": 4,
         "g": 2,
         "a": 12,
@@ -20,7 +20,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/b64842c7737b36df78c64930.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2da1cda414b97eac",
         "id": "1a18e2da1cda414b97eac",
-        "leagueRank": "5",
+        "leagueRank": "7",
         "gp": 4,
         "g": 5,
         "a": 7,
@@ -31,7 +31,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/f4ba2b9fe6ed1bfd16fb0296.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e38acc0caa306e056",
         "id": "1a18e38acc0caa306e056",
-        "leagueRank": "11",
+        "leagueRank": "12",
         "gp": 1,
         "g": 7,
         "a": 1,
@@ -42,7 +42,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/17381d6d1cc270670bf4be98.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e308224bf7a2f7da3",
         "id": "1a18e308224bf7a2f7da3",
-        "leagueRank": "14",
+        "leagueRank": "16",
         "gp": 4,
         "g": 4,
         "a": 2,
@@ -53,7 +53,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/6c6b332f3b13794126c80bb4.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e4530856333f3b87b",
         "id": "1a18e4530856333f3b87b",
-        "leagueRank": "25",
+        "leagueRank": "29",
         "gp": 3,
         "g": 4,
         "a": 1,
@@ -64,7 +64,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c8b07125db3563c4d4798e0b.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e463366064b8b9938",
         "id": "1a18e463366064b8b9938",
-        "leagueRank": "26",
+        "leagueRank": "30",
         "gp": 4,
         "g": 4,
         "a": 1,
@@ -75,7 +75,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/ab3a1207a00454050aa63511.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e3e611103f3e7de14",
         "id": "1a18e3e611103f3e7de14",
-        "leagueRank": "35",
+        "leagueRank": "41",
         "gp": 2,
         "g": 2,
         "a": 2,
@@ -86,7 +86,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/48ca9a3aee75139a9b33dab7.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e44a97742ece74c5a",
         "id": "1a18e44a97742ece74c5a",
-        "leagueRank": "40",
+        "leagueRank": "44",
         "gp": 4,
         "g": 3,
         "a": 0,
@@ -97,7 +97,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/2c0c50f638593c99f1b28818.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2fbe066719930788",
         "id": "1a18e2fbe066719930788",
-        "leagueRank": "48",
+        "leagueRank": "51",
         "gp": 2,
         "g": 1,
         "a": 2,
@@ -119,7 +119,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/730040eaf3c025a1405a1b68.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18af6b0fa380219ae8e",
         "id": "1a18af6b0fa380219ae8e",
-        "leagueRank": "80",
+        "leagueRank": "83",
         "gp": 5,
         "g": 0,
         "a": 2,
@@ -130,7 +130,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/13e63f41a02ef41f373db406.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e28c22278ef5bbc58",
         "id": "1a18e28c22278ef5bbc58",
-        "leagueRank": "92",
+        "leagueRank": "96",
         "gp": 3,
         "g": 1,
         "a": 0,
@@ -141,7 +141,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c969dc5ece39f11d30eb873e.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e45b6d5a63e6f0d1b",
         "id": "1a18e45b6d5a63e6f0d1b",
-        "leagueRank": "108",
+        "leagueRank": "111",
         "gp": 4,
         "g": 0,
         "a": 1,
@@ -166,34 +166,47 @@
         "pts": 9
       },
       {
-        "logoUrl": "https://mini.gamestats.cz/uploads/teams/88f3942d0efd42267a21157b.webp",
+        "logoUrl": null,
         "rank": "2",
-        "name": "Delfins Zátiší",
-        "gp": 4,
+        "name": "Kralovice 1944",
+        "gp": 6,
         "w": 3,
         "otw": 0,
-        "d": 1,
+        "d": 2,
         "otl": 0,
-        "l": 0,
-        "score": "24:10",
-        "pts": 7
+        "l": 1,
+        "score": "33:22",
+        "pts": 8
       },
       {
-        "logoUrl": null,
+        "logoUrl": "https://mini.gamestats.cz/uploads/teams/88f3942d0efd42267a21157b.webp",
         "rank": "3",
-        "name": "Kralovice 1944",
+        "name": "Delfins Zátiší",
         "gp": 5,
         "w": 3,
         "otw": 0,
         "d": 1,
         "otl": 0,
         "l": 1,
-        "score": "27:16",
+        "score": "25:18",
         "pts": 7
       },
       {
-        "logoUrl": "https://mini.gamestats.cz/uploads/teams/2b6d980b59d6e8eee30fa02b.jpg",
+        "logoUrl": "https://mini.gamestats.cz/uploads/teams/fb4e866d32b1da70b3c31c0d.jpg",
         "rank": "4",
+        "name": "Old Stars",
+        "gp": 5,
+        "w": 3,
+        "otw": 0,
+        "d": 0,
+        "otl": 0,
+        "l": 2,
+        "score": "40:22",
+        "pts": 6
+      },
+      {
+        "logoUrl": "https://mini.gamestats.cz/uploads/teams/2b6d980b59d6e8eee30fa02b.jpg",
+        "rank": "5",
         "name": "HC Lány",
         "gp": 5,
         "w": 3,
@@ -205,30 +218,17 @@
         "pts": 6
       },
       {
-        "logoUrl": "https://mini.gamestats.cz/uploads/teams/fb4e866d32b1da70b3c31c0d.jpg",
-        "rank": "5",
-        "name": "Old Stars",
-        "gp": 4,
-        "w": 2,
-        "otw": 0,
-        "d": 0,
-        "otl": 0,
-        "l": 2,
-        "score": "32:21",
-        "pts": 4
-      },
-      {
         "logoUrl": null,
         "rank": "6",
         "name": "Sýkořice",
-        "gp": 4,
+        "gp": 5,
         "w": 2,
         "otw": 0,
-        "d": 0,
+        "d": 1,
         "otl": 0,
         "l": 2,
-        "score": "15:13",
-        "pts": 4
+        "score": "21:19",
+        "pts": 5
       },
       {
         "logoUrl": null,
@@ -638,13 +638,19 @@
       "kickoff": "2026-12-11 20:15",
       "home": "Delfins Zátiší",
       "away": "Old Stars",
-      "score": null
+      "score": [
+        1,
+        8
+      ]
     },
     {
       "kickoff": "2026-12-11 21:50",
       "home": "Sýkořice",
       "away": "Kralovice 1944",
-      "score": null
+      "score": [
+        6,
+        6
+      ]
     },
     {
       "kickoff": "2026-12-17 20:30",
@@ -4384,7 +4390,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-11T03:01:21.273Z"
+      "checkedAt": "2026-12-12T03:01:12.915Z"
     }
   },
   "images": {
@@ -4421,8 +4427,8 @@
     "logos": {
       "Nové Strašecí": "97713e9bc08ec8e44adf4c59.webp",
       "Delfins Zátiší": "88f3942d0efd42267a21157b.webp",
-      "HC Lány": "2b6d980b59d6e8eee30fa02b.webp",
       "Old Stars": "fb4e866d32b1da70b3c31c0d.webp",
+      "HC Lány": "2b6d980b59d6e8eee30fa02b.webp",
       "Mladotice": "37a4e02825ba79fdca1c8954.webp"
     }
   }
