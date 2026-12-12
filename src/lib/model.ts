@@ -53,6 +53,7 @@ export interface Exhibition {
   place: string;
   map?: string;
   ice?: string;
+  bus?: string; // departure of the club bus from Lány
   article?: string;
 }
 

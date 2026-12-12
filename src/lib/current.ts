@@ -166,7 +166,7 @@ const buildMatches = (): MatchView[] => {
       status: e.score ? "played" : "upcoming",
       result: resultOf(e.score ?? null, b.ours),
       liveNote: null,
-      exhibition: { label: e.label, edition: e.edition, venue: e.venue, place: e.place, map: e.map, ice: e.ice, article: e.article },
+      exhibition: { label: e.label, edition: e.edition, venue: e.venue, place: e.place, map: e.map, ice: e.ice, bus: e.score ? undefined : e.bus, article: e.article },
       competition: e.label,
       venue: e.venue,
       periods: null, periodsEstimated: false, penalties: null, notes: [], goals: null, lineups: null, scorers: [],

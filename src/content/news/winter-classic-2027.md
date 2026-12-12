@@ -4,9 +4,9 @@ date: "2026-11-27"
 category: "hc-lany"
 sourceUrl: "https://hclany.estranky.cz/clanky/hc-lany/winter-classic-2027.html"
 cover: "../../assets/news/winter-classic-2027/01.jpg"
-excerpt: "V sobotu 9. ledna 2027 se na zimním stadionu v Dobříši znovu odehraje Winter Classic, přátelské utkání pod otevřeným nebem mezi HC Lány a SK Viktoria Nové Strašecí. Led je zajištěný od 14 do 16 hodin, další…"
+excerpt: "V sobotu 9. ledna 2027 se na zimním stadionu v Dobříši znovu odehraje Winter Classic, přátelské utkání pod otevřeným nebem mezi HC Lány a SK Viktoria Nové Strašecí. Led je zajištěný od 14 do 16 hodin, autobus z Lán odjíždí ve 12:00."
 ---
-V sobotu 9. ledna 2027 se na zimním stadionu v Dobříši znovu odehraje Winter Classic, přátelské utkání pod otevřeným nebem mezi HC Lány a SK Viktoria Nové Strašecí. Led je zajištěný od 14 do 16 hodin, další podrobnosti se ještě dolaďují.
+V sobotu 9. ledna 2027 se na zimním stadionu v Dobříši znovu odehraje Winter Classic, přátelské utkání pod otevřeným nebem mezi HC Lány a SK Viktoria Nové Strašecí. Led je zajištěný od 14 do 16 hodin, autobus z Lán odjíždí ve 12:00. Do autobusu se není potřeba nikam hlásit, místa bude dost.
 
 Loni v lednu jsme tím založili novou tradici. Nápad Františka Kuny, který má vztah k oběma klubům, se ujal: z Lán jel autobus s fanoušky, další přijeli po vlastní ose a utkání skončilo naší výhrou 10:4. Letos v tradici pokračujeme.
 
@@ -18,6 +18,7 @@ Zajímavost: s Novým Strašecím se potkáme už v pátek 18. 12. 2026 ve 20:15
 | --- | --- |
 | Kdy | sobota 9. 1. 2027, led od 14:00 do 16:00 |
 | Kde | Zimní stadion Dobříš, Školní, 263 01 Dobříš (mapa) |
+| Autobus | odjezd z Lán ve 12:00, není potřeba se hlásit, místa bude dost |
 
 Akci najdete i v [rozpisu utkání](/zapasy/).
 

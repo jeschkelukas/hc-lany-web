@@ -45,7 +45,7 @@ const eyebrow = next
 const heroTitle = next ? `${next.home} – ${next.away}` : H.heroTitle;
 const heroText = next
   ? next.exhibition
-    ? `${H.openAir(next.exhibition.edition ?? null)}, ${tx(next.exhibition.venue)}${next.exhibition.ice ? `, ${H.ice(next.exhibition.ice)}` : ""}.`
+    ? `${H.openAir(next.exhibition.edition ?? null)}, ${tx(next.exhibition.venue)}${next.exhibition.ice ? `, ${H.ice(next.exhibition.ice)}` : ""}${next.exhibition.bus ? `, ${t.match.bus(next.exhibition.bus)}` : ""}.`
     : `${tx(next.venue ?? "Zimní stadion Rakovník")}.`
   : H.seasonOver;
 

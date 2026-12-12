@@ -18,7 +18,7 @@ const Tag = href ? "a" : "div";
 const time = m.time ?? m.exhibition?.ice ?? "–:–";
 const moved = movedParts(m);
 const top = [HM.nextGame, m.exhibition ? tx(m.exhibition.label) : tx(m.round)].filter(Boolean).join(" · ");
-const venue = tx(m.exhibition ? m.exhibition.venue : m.venue);
+const venue = [tx(m.exhibition ? m.exhibition.venue : m.venue), m.exhibition?.bus && t.match.bus(m.exhibition.bus)].filter(Boolean).join(" · ");
 const forms = m.exhibition ? null : { home: formOf(m.home), away: formOf(m.away) };
 ---
 <Tag href={href ?? undefined} class:list={["nm", { "nm--link": href }]}>

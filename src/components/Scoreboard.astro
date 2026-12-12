@@ -40,6 +40,7 @@ const periodLabels = t.match.periodShort;
   <p class="hl-scoreboard__meta">
     {m.date && <span>{m.planned && <><s class="hl-moved-old"><span class="visually-hidden">{t.match.originally} </span>{formatDate(m.planned.date)}{m.planned.time && ` · ${m.planned.time}`}</s>{" "}</>}<span class:list={{ "hl-moved": m.planned }}>{formatDate(m.date)}{m.time && ` · ${m.time}`}</span></span>}
     {m.venue && <span>{m.exhibition?.map ? <a href={m.exhibition.map} target="_blank" rel="noopener">{tx(m.venue)}</a> : tx(m.venue)}</span>}
+    {m.exhibition?.bus && <span>{t.match.bus(m.exhibition.bus)}</span>}
   </p>
 </section>
 <style>
