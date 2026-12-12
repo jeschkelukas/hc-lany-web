@@ -51,7 +51,8 @@ The design must respect that identity and meet everything the HC Lány website m
 - light and dark theme: follows the system setting, can be switched by hand, both themes
   designed (not just inverted), the crest and club colours readable on both backgrounds;
 - accessible: WCAG 2.1 AA contrast in both themes (result badges, LIVE badge and links included),
-  visible focus, motion that stops on its own;
+  visible focus, motion that stops on its own; text drawn over a photo (a jersey number on a
+  player card) stays readable before the photo loads, or waits for it, in both themes;
 - the same building blocks as HC Lány: home page match hub (last / live game, next game, table,
   scorers), schedule, table, statistics, roster, player profile, game detail, past seasons with
   the placement chart, news, gallery, club page.
@@ -114,7 +115,11 @@ placements, players and identities, careers outside the club, second language, a
 
 PHASE 6 – QA AND HANDOVER
 Type check, unit tests, build with internal link check, external link check, accessibility
-check (axe, WCAG 2.1 AA, both themes, both languages), mobile and desktop screenshots.
+check (axe, WCAG 2.1 AA, both themes, both languages; run it only after the network is idle and
+transitions have finished, so lazy photos are measured loaded, and treat a failure that comes and
+goes as a real bug until you know its cause), mobile and desktop screenshots. Content check: no
+article shows the same photo twice (as the cover and again in the text), no raw web address in
+visible text (addresses in notes are links labelled by site).
 Write a missing-data overview for the club (what to look for in drawers and chronicles), a
 README with screenshots, data sources and credits, and a privacy page.
 ✋ Before anything goes public (repository, deployment, DNS, announcements) ask me.

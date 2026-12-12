@@ -138,7 +138,10 @@ try {
       for (let path = queue.shift(); path !== undefined; path = queue.shift()) {
         const page = await context.newPage();
         try {
-          await page.goto(base + path, { waitUntil: "load" });
+          // "networkidle", not "load": lazy photos near the viewport keep loading after the load event,
+          // and a photo that arrives while axe runs is measured mid fade-in, on its placeholder (a false
+          // contrast failure that came and went with the timing of parallel pages).
+          await page.goto(base + path, { waitUntil: "networkidle" });
           // Let entry transitions (image fade-in and the like) finish, so colours are final. A string,
           // because it runs in the page (DOM types) and this file is type-checked for Node.
           await page.evaluate(SETTLE);

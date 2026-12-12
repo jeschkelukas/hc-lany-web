@@ -40,6 +40,9 @@ const cells = goalie
   .hl-player__number { position: absolute; right: var(--space-3); top: var(--space-2); font-family: var(--font-display); font-weight: 800; font-size: 64px; line-height: .85; color: var(--accent); text-shadow: 0 2px 12px rgba(0, 0, 0, .35); font-variant-numeric: tabular-nums; -webkit-text-stroke: 2px var(--dark-jersey); paint-order: stroke fill; }
   /* The navy outline keeps the yellow number readable on the light duotone photo (WCAG 1.4.3, 3:1). */
   /* Dark theme: the photo is tinted jersey yellow, so the number turns jersey blue, as on the jersey. */
+  /* The number is drawn for the photo behind it: until the lazy photo has loaded, the card shows the
+     plain placeholder, on which the dark-theme blue number would be unreadable, so it waits for the photo. */
+  :global(.js) .hl-player__media:not(:has(img.is-loaded)) .hl-player__number { visibility: hidden; }
   :global([data-theme="dark"]) .hl-player__number { color: var(--jersey-blue); text-shadow: 0 1px 8px rgba(255, 255, 255, .35); -webkit-text-stroke: 0; }
   @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .hl-player__number { color: var(--jersey-blue); text-shadow: 0 1px 8px rgba(255, 255, 255, .35); -webkit-text-stroke: 0; } }
   .hl-player__body { padding: var(--space-3) var(--space-4) var(--space-4); display: flex; flex-direction: column; }

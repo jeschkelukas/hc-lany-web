@@ -51,7 +51,8 @@ a splnit všechno, co splňuje web HC Lány:
 - světlý a tmavý režim: řídí se nastavením systému, jde přepnout ručně, oba režimy navržené
   (ne jen invertované), znak a klubové barvy dobře čitelné na obou pozadích;
 - přístupnost: kontrast podle WCAG 2.1 AA v obou režimech (včetně odznaků výsledků, LIVE
-  a odkazů), viditelné zaměření prvků, animace, které se samy zastaví;
+  a odkazů), viditelné zaměření prvků, animace, které se samy zastaví; text přes fotku (číslo
+  dresu na kartě hráče) je čitelný i než se fotka načte, nebo na ni počká, v obou režimech;
 - stejné stavební bloky jako HC Lány: úvodní stránka se zápasy (poslední / právě hraný zápas,
   další zápas, tabulka, střelci), rozpis, tabulka, statistiky, soupiska, profil hráče, detail
   zápasu, minulé sezóny s grafem umístění, aktuality, galerie, stránka o klubu.
@@ -114,8 +115,12 @@ logickém kroku commit.
 
 FÁZE 6 – KONTROLA A PŘEDÁNÍ
 Kontrola typů, unit testy, build s kontrolou interních odkazů, kontrola externích odkazů,
-kontrola přístupnosti (axe, WCAG 2.1 AA, oba režimy, oba jazyky), screenshoty z mobilu
-i počítače. Napiš pro klub přehled chybějících údajů (co hledat v šuplících a kronikách),
+kontrola přístupnosti (axe, WCAG 2.1 AA, oba režimy, oba jazyky; spouštěj ji až po utichnutí
+sítě a doběhnutí přechodů, aby se líně načítané fotky měřily načtené, a chybu, která se jednou
+objeví a podruhé ne, ber jako skutečnou, dokud neznáš příčinu), screenshoty z mobilu
+i počítače. Kontrola obsahu: žádný článek neukazuje stejnou fotku dvakrát (jako úvodní obrázek
+a znovu v textu), ve viditelném textu nejsou holé webové adresy (adresy v poznámkách jsou
+odkazy pojmenované podle webu). Napiš pro klub přehled chybějících údajů (co hledat v šuplících a kronikách),
 README se screenshoty, zdroji dat a poděkováním a stránku o ochraně soukromí.
 ✋ Než cokoliv zveřejníš (repozitář, nasazení, DNS, oznámení), zeptej se mě.
 
