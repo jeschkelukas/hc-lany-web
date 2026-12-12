@@ -32,7 +32,8 @@
     "links:external": "node scripts/check-external.mjs",
     "gallery:check": "node scripts/migrate/verify-gallery.mjs",
     "media:update": "node scripts/media/update.mjs",
-    "phm:update": "node scripts/phm/update.mjs"
+    "phm:update": "node scripts/phm/update.mjs",
+    "rhml:update": "node scripts/rhml/update.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",

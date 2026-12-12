@@ -38,6 +38,7 @@ export default defineConfig({
         "scripts/gamestats/**/*.mjs",
         "scripts/media/feeds.mjs",
         "scripts/phm/**/*.mjs",
+        "scripts/rhml/**/*.mjs",
         "scripts/lib/**/*.mjs",
         "functions/**/*.ts",
       ],
@@ -57,6 +58,8 @@ export default defineConfig({
       // - The network and git entry scripts (update.mjs, gate.mjs, data-changed.mjs, media/update.mjs,
       //   media/due.mjs): thin wrappers around the tested modules, run by the "Update data" workflow
       //   every 15 minutes. phm/update.mjs is in the set for its helpers; its main() is not unit-tested.
+      //   rhml/update.mjs is covered whole: its run() takes the repository root, so the tests run it on a
+      //   temporary copy with a mocked fetch (only the two lines that start it from the command line are left).
       thresholds: {
         lines: 90,
         functions: 90,
@@ -68,6 +71,7 @@ export default defineConfig({
         "scripts/lib/**": { lines: 90, functions: 90, statements: 90, branches: 75 },
         // main() (network + files) is about a third of the file.
         "scripts/phm/**": { lines: 60, functions: 70, statements: 55, branches: 50 },
+        "scripts/rhml/**": { lines: 95, functions: 80, statements: 90, branches: 85 },
         "functions/**": { lines: 95, functions: 95, statements: 95, branches: 90 },
       },
     },

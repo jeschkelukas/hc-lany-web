@@ -13,5 +13,6 @@ coverage/
 **/.dev.vars
 scripts/bench/fixtures/
 /notes
-# last local run of the PHM Cup updater (CI runs it once a day by hour instead)
+# last local run of the PHM Cup and RHML updaters (CI runs them once a day by hour instead)
 data/players/phm-state.json
+data/players/rhml-state.json

@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const SCRIPTS = dirname(fileURLToPath(import.meta.url));
-const ENTRIES = ["gate.mjs", "media/due.mjs", "media/update.mjs", "phm/update.mjs", "data-changed.mjs"];
+const ENTRIES = ["gate.mjs", "media/due.mjs", "media/update.mjs", "phm/update.mjs", "rhml/update.mjs", "data-changed.mjs"];
 
 /** Static and dynamic import specifiers of a module (type-only JSDoc imports are comments and do not count). */
 const importsOf = (/** @type {string} */ file) => {

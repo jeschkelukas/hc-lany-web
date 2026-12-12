@@ -28,7 +28,7 @@ The website of **HC Lány**, an amateur ice hockey club from Lány near Rakovní
 - **Live scores** on match day – the score, periods and goals update in the page while the game is on.
 - **Current season** from GameStats: schedule and results, league table with recent form, scoring and goalie statistics, match details with goal timeline, line-ups and match facts.
 - **Past seasons since 2004/05**: schedules, tables, scoring and placements of every season (A/B teams and juniors separately), a chart of the club's league placements, tournaments. Seasons 2004/05 and 2005/06, goalie stats, rosters and result fixes come from the **club archive kept by the chairman**.
-- **Player profiles** for current and former players: career in HC Lány season by season, game log, goalie stats, birth year, stick hand and height where publicly documented, and the **career outside the club** – club logos (period logos where they exist), highlighted NHL seasons, team honours, every source linked per row, and PHM Cup seasons played at the same time as HC Lány shown as concurrent under the HC Lány season.
+- **Player profiles** for current and former players: career in HC Lány season by season, game log, goalie stats, birth year, stick hand and height where publicly documented, and the **career outside the club** – club logos (period logos where they exist), highlighted NHL seasons, team honours, every source linked per row, and seasons in other leagues played at the same time as HC Lány (PHM Cup, RHML) shown as concurrent under the HC Lány season. The current-season stats in the PHM Cup and the RHML are refreshed once a day; see [Careers outside the club](#careers-outside-the-club).
 - **News** with 460+ articles and match reports (most migrated from the old club website), filters and an RSS feed.
 - **Club**: the club's history since 1934 with old team photos, documents, meeting minutes, partners, links; contact and committee on their own page.
 - **Gallery**, top to bottom: Winter Classic 2026 (photos here, full album on Rajče), the club's Instagram, Rajče albums, YouTube videos, then 50+ photo albums from the old club website and the club archive with a lightbox (team albums last).
@@ -48,7 +48,7 @@ The website of **HC Lány**, an amateur ice hockey club from Lány near Rakovní
 - **[GitHub Actions](https://docs.github.com/actions)** – the workflow **"CI"** (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm run test:coverage`, `npm run build` and the accessibility check `npm run test:a11y` for every code change; the workflow **"Update data"** (`.github/workflows/update.yml`) runs every 15 minutes (at :00, :15, :30 and :45, started by [cron-job.org](https://cron-job.org); an hourly GitHub schedule at :40 is the backup) and commits only real changes, so every state of the data is in git history:
   - **GameStats**, current season: a quick check of the public schedule, the full update only when something changed (and once a day for late corrections, rosters and player pages);
   - **Rajče and YouTube** feeds: once an hour;
-  - **PHM Cup** stats of HC Lány players who also play there: once a day.
+  - **PHM Cup** and **RHML** stats of HC Lány players who also play there: once a day.
 
   The GitHub schedule alone is best effort (runs can start 5–20 minutes late or be skipped at busy times), so the 15-minute runs are started on time from outside: the free [cron-job.org](https://cron-job.org) job **"HC Lány web – update data"** sends a `workflow_dispatch` request to the GitHub API (`POST /repos/jeschkelukas/hc-lany-web/actions/workflows/update.yml/dispatches` with `{"ref":"main"}` and the headers `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`, `Authorization: Bearer <token>`). The token is a fine-grained GitHub token limited to this repository with **Actions: write** only; it lives only in cron-job.org, never in this repository, and expires after a year (then create a new one and paste it into the job's `Authorization` header). Extra runs are harmless: the gate makes them cheap and runs queue instead of overlapping.
 
@@ -56,7 +56,7 @@ The website of **HC Lány**, an amateur ice hockey club from Lány near Rakovní
 - **Data** from the public pages of [GameStats](https://mini.gamestats.cz/i/bnb-cup) (BNB Cup), the club's previous website (`hclany.estranky.cz`), the club archive and public hockey sources for careers outside the club.
 
 ```
-GitHub Actions "Update data" (every 15 min) ── GameStats, Rajče/YouTube (hourly), PHM Cup (daily)
+GitHub Actions "Update data" (every 15 min) ── GameStats, Rajče/YouTube (hourly), PHM Cup + RHML (daily)
         └──▶ commit data/ to main only when it changed
 push to main ──Git integration──▶ Cloudflare Pages: npm run build ──▶ static site + /api/live
 ```
@@ -74,6 +74,36 @@ Both build the site on every push and serve it from a CDN. For this site Cloudfl
 | Extras | DNS, domains, firewall and DDoS protection, cookieless Web Analytics, R2, KV | forms without a backend, user login, deploy previews per branch, build plugins, split testing |
 
 A photo-heavy static site with 460+ articles moves a lot of data, which costs nothing on Cloudflare; the one function (`/api/live`) is small and fits the Workers limits; and the domain's DNS is at Cloudflare too, so DNS, cache and hosting are in one place. Netlify would make sense for a site that needs forms, member login or long-running server jobs and fits its free credits. Prices and limits of both change; check them before choosing.
+
+## Careers outside the club
+
+Many HC Lány players also play in other leagues. Their current-season rows there are refreshed by the "Update data"
+workflow once a day (03 UTC hour) from public APIs – no login, no key – and shown on the player profile like any other
+outside row: in the outside career table with its source link and, when HC Lány plays the same season, under the HC
+Lány season as concurrent. Only the current season of mapped players changes; numbers within a season never go down
+(a lower value or a missing row keeps the stored one); a source that cannot be read only warns.
+
+| Source | Updater | Mapping | Players (current roster in bold) |
+| --- | --- | --- | --- |
+| PHM Cup (Prague amateur league), HMS/Wootera API behind phmcup.cz | `npm run phm:update` (`scripts/phm/`) | `data/players/phm.json` | **Jeschke**, **Pokorný**, **Mairych**, **Ungrman**, **Hoffmann**, Chýský, Škripko |
+| RHML (Regionální hokejová mělnická liga), SportsPress API of rhml.cz | `npm run rhml:update` (`scripts/rhml/`) | `data/players/rhml.json` | **Köhler**, **Mairych**, **Pokorný**, Chýský, Šťastný, Suk |
+
+A player is mapped only when the identity is confirmed (name + club or region + period); uncertain matches stay in the
+git-ignored `notes/`, never in public data. A new source gets its own module under `scripts/<source>/` built on
+`scripts/lib/external-rows.mjs` (season merge, the never-go-down guard), a mapping file in `data/players/`, unit tests
+on a saved response and a line in the workflow step.
+
+Not updated automatically (checked in December 2026), so their rows are added by hand when needed:
+
+- **stredocesky.ceskyhokej.cz** (Central Bohemian regional league, e.g. Michael Köhler's Flyers Kladno seasons) and
+  **eurohockey.com**: their robots.txt (Cloudflare managed) shuts out AI crawlers, and the AI agents that maintain
+  this site respect that, so these pages are not read automatically.
+- **EliteProspects**: blocks plain HTTP requests (Cloudflare); readable only in a browser.
+- **hokej.cz**: readable, but it covers the national and youth competitions only – no current-roster player has a
+  season there now.
+- **AMHL Slaný**: its website (amhl.estranky.cz) has no stats and no news since 2021; amhl.info no longer exists.
+- **PLLH (Pražská liga ledního hokeje)**: no website any more (the association was dissolved in 2016).
+- **hockeyhub.cz**: mirrors the PHM Cup, but its API needs a login; the PHM updater reads the source API instead.
 
 ## Documentation
 
@@ -110,6 +140,7 @@ npm run cf:dev           # dist/ + the /api/live function via wrangler (no accou
 | `npm run migrate` | Re-runs the migration from the old website (slow and polite; not needed for normal work). |
 | `npm run media:update` | Reads the Rajče and YouTube feeds; adds new albums / videos and their news items (once an hour in GitHub Actions). |
 | `npm run phm:update` | Current-season PHM Cup stats of HC Lány players who also play there (`--dry-run` shows the changes; once a day in GitHub Actions). |
+| `npm run rhml:update` | Current-season RHML stats of HC Lány players who also play there (`--dry-run` shows the changes; once a day in GitHub Actions). |
 | `npm run gallery:check` | Compares the local photo albums with the originals on the old website. |
 | `npm run i18n:routes` | Regenerates the English route twins in `src/pages/en/` after a page was added or renamed. |
 | `I18N_MISSES=1 npm run build` | Lists data strings without an English translation in `notes/i18n-misses.txt`. |
@@ -128,7 +159,7 @@ npm run test:a11y        # accessibility of the built site (after npm run build)
 - **What is tested**: the logic where a bug would hurt – Czech/English formatting, the markdown renderer (escaping, safe
   links), old-website and cs↔en URL mapping, player identities, form, goals and periods of the current season, archive
   and gallery rules; the GameStats parsers on saved real pages (schedule, standings, scoring, match and player pages,
-  the lean schedule of `/api/live`), the snapshot guards and the gate; the Rajče/YouTube feeds, the PHM Cup helpers and
+  the lean schedule of `/api/live`), the snapshot guards and the gate; the Rajče/YouTube feeds, the PHM Cup and RHML updaters (RHML on a saved API response) and
   the `/api/live` function with a mocked network. Astro pages and components are checked by `npm run build` instead.
 - **Accessibility**: `npm run test:a11y` (`scripts/a11y.mjs`) serves `dist/` locally and runs
   [axe-core](https://github.com/dequelabs/axe-core) in headless Chromium ([Playwright](https://playwright.dev)) on 17
@@ -138,7 +169,7 @@ npm run test:a11y        # accessibility of the built site (after npm run build)
   and the elements. `npm run test:a11y -- /zapasy/ /en/` checks only the given paths. Once:
   `npx playwright install chromium`.
 - **Where**: next to the code (`src/**/*.test.ts`, `scripts/**/*.test.mjs`, `functions/**/*.test.ts`); saved pages in
-  `scripts/gamestats/__fixtures__/` and `scripts/media/__fixtures__/`. Details: [docs/architecture.md](docs/architecture.md#tests).
+  `scripts/gamestats/__fixtures__/`, `scripts/media/__fixtures__/` and `scripts/rhml/__fixtures__/`. Details: [docs/architecture.md](docs/architecture.md#tests).
 - **CI**: the workflow **"CI"** (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm run test:coverage`,
   `npm run build` and `npm run test:a11y` on every push to `main` and every pull request, except pure data commits of the "Update data" workflow.
 
@@ -159,7 +190,7 @@ data/
   gamestats/          current season from GameStats (written by the update)
   manual/             hand-edited data: fixtures, exhibition games, penalties, table corrections
   seasons/            past seasons, one file per season
-  players/            player identity decisions, careers in other clubs, club logos, PHM Cup mapping
+  players/            player identity decisions, careers in other clubs, club logos, PHM Cup and RHML mappings
   club/  gallery/     club section and photo albums
 scripts/              data update, GameStats parsers, migration, checks
 functions/api/live.ts Pages Function for live scores
@@ -177,7 +208,7 @@ public/               files served as they are (documents, redirects of old URLs
 - **Hide an album or video** that appeared automatically: add its URL (or YouTube id) to `data/manual/media-hidden.json`.
 - **Corrections of past tables**: `data/manual/table-fixes.json` and `data/manual/league-tables.json` (with sources).
 - **Club archive (chairman)**: `data/manual/club-archive.json` holds seasons the old website never had (2004/05, 2005/06) and patches of migrated seasons (game fixes, rosters, goalie stats, team staff, birth years only), applied by `src/lib/season-files.ts` on top of `data/seasons/` so a re-migration keeps them; its photos are in `data/gallery/club-archive.json`. The source is not public and is cited as text (`"archiv-klubu"` → "archiv klubu (předseda)"), never as a link.
-- **Player identities**: `data/players/identities.json` (`merge` / `separate`); careers in other clubs, birth year, stick hand and height: `data/players/external.json` (hockey data with a public source only); club logos for those careers: `data/players/club-logos.json` (files in `src/assets/clubs/`); PHM Cup players: `data/players/phm.json`.
+- **Player identities**: `data/players/identities.json` (`merge` / `separate`); careers in other clubs, birth year, stick hand and height: `data/players/external.json` (hockey data with a public source only); club logos for those careers: `data/players/club-logos.json` (files in `src/assets/clubs/`); PHM Cup and RHML players: `data/players/phm.json`, `data/players/rhml.json` (confirmed identities only).
 - **Privacy page**: `data/club/soukromi.md` and `data/club/soukromi.en.md`.
 
 `npm run build` must pass after every change (code changes: `npm run typecheck` and `npm test` too).
@@ -190,7 +221,7 @@ public/               files served as they are (documents, redirects of old URLs
 - Past tables and placements: vysledky.com (formerly vysledky.lidovky.cz), the AMHL Slaný websites (amhl.info, amhl.estranky.cz), rhml.cz, the Central Bohemian ČSLH statistics and EliteProspects, vanished pages through the [Internet Archive](https://web.archive.org); every table and placement links its sources, and web addresses in notes are links.
 - League tables 2024/25 and 2025/26: BNB Cup on LeagueRepublic (`https://bnbcup.leaguerepublic.com`).
 - Photos: HC Lány club albums (Rajče), Winter Classic 2026.
-- Careers in other clubs: public player pages of hokej.cz, EliteProspects, eurohockey.com, official league sites and the PHM Cup (its public stats API), linked on each row; club logos from the pages listed in `data/players/club-logos.json`.
+- Careers in other clubs: public player pages of hokej.cz, EliteProspects, eurohockey.com, official league sites, the PHM Cup (its public stats API) and the RHML (rhml.cz, its public SportsPress API), linked on each row; club logos from the pages listed in `data/players/club-logos.json`.
 - Fonts: Barlow and Barlow Condensed (SIL Open Font License); icons in the style of Lucide (ISC).
 
 ## License

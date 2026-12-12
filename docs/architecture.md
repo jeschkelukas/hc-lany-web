@@ -26,7 +26,7 @@ cron-job.org (every 15 min) ───workflow_dispatch──▶ GitHub Actions "
    (or a manual run: workflow_dispatch)              1. gate: public GameStats schedule vs. committed snapshot
                                                      2. only when needed: npm run data:update (guards)
                                                      3. first run of each hour: npm run media:update (Rajče, YouTube)
-                                                     4. 03 UTC hour: npm run phm:update (PHM Cup)
+                                                     4. 03 UTC hour: npm run phm:update, rhml:update
                                                      5. only when the data really changed: commit to main
                                                         "chore(data): update …" (github-actions[bot],
                                                         git pull --rebase, push)
@@ -111,15 +111,35 @@ same way: „Nejnovější zápasy na videu“ shows one card per game (the part
 - **Once an hour**: the workflow runs every 15 minutes, `scripts/media/due.mjs` lets the media check
   run only on the first run of each hour (or when forced). A feed error only warns; the next hour tries again.
 
-## PHM Cup careers
+## Careers outside the club (PHM Cup, RHML)
 
-Some HC Lány players also play the PHM Cup (a Prague amateur league). `scripts/phm/update.mjs`
-(`npm run phm:update`) reads their current-season stats from the public HMS/Wootera API behind the
-phmcup.cz embeds – no login, no key – and rewrites only the current PHM season rows of the mapped
-players in `data/players/external.json` (mapping and API settings: `data/players/phm.json`). Older
-rows are never touched. The workflow runs it once a day in the 03 UTC hour (or on a forced run); a
-network problem only warns. On the profile, a PHM season played at the same time as an HC Lány season
-is listed under that HC Lány season and marked as concurrent in the outside career table.
+Some HC Lány players also play in other leagues. Once a day (the 03 UTC hour, or a forced run) the workflow refreshes
+their current-season rows in `data/players/external.json` from public APIs – no login, no key:
+
+| Source | Script | Mapping and settings | Requests per run |
+| --- | --- | --- | --- |
+| PHM Cup (Prague amateur league): the HMS/Wootera API behind the phmcup.cz embeds | `scripts/phm/update.mjs` (`npm run phm:update`) | `data/players/phm.json` (PHM player ids) | 1 + 2 per phase of the current season |
+| RHML (Regionální hokejová mělnická liga): the WordPress/SportsPress REST API of rhml.cz (`/wp-json/sportspress/v2/players?include=…`), the numbers of its player pages | `scripts/rhml/update.mjs` (`npm run rhml:update`) | `data/players/rhml.json` (SportsPress player ids) | 1 |
+
+Common rules (`scripts/lib/external-rows.mjs`):
+
+- Only the **current season** of **mapped players** is rewritten, and only the rows the updater owns (PHM rows from
+  the stats tables, RHML rows sourced from a player page). Rows counted by hand from game reports, older seasons and
+  rows of other sources are never touched; honours on a rewritten row are kept. A row carries its source link.
+- **Numbers never go down within a season** (games, goals, assists, points): a lower value, or a row the source no
+  longer lists, keeps the stored row and the log says why (RHML; PHM rows are rebuilt from the full stats tables).
+- **Guarded parsing**: a response of an unexpected shape (not a list, a count that is not a whole number, a player link
+  outside the source site) stops the updater with a warning and nothing is written; games in a league the mapping
+  does not name are only reported.
+- Each request times out after 15 s; a network or data problem only warns (exit 0) and tomorrow tries again.
+  `--dry-run` prints what would change; locally a run is skipped within 20 h of the last one (`*-state.json`,
+  git-ignored), `--force` runs anyway. The file is written only when a row really changed, so most days give no commit.
+- **Identities**: a player is mapped only when confirmed (name + club or region + period, or the user's word);
+  candidates stay in the git-ignored `notes/`.
+
+On the profile, a season in another league played at the same time as an HC Lány season is listed under that HC
+Lány season and marked as concurrent in the outside career table. Sources that cannot be read automatically (and
+why) are listed in the README, "Careers outside the club".
 
 ## CPU budget (`/api/live`)
 
@@ -161,7 +181,7 @@ to Workers Paid (USD 5 a month, 30 s CPU).
 | Node scripts (`scripts/`) and `src/lib/identity.mjs`, `src/lib/external-links.mjs` | JavaScript with `// @ts-check` and JSDoc types | `tsc -p scripts` (`allowJs` + `checkJs`, `@types/node`) |
 
 **Why the scripts stay `.mjs`.** The "Update data" workflow runs `scripts/gate.mjs`,
-`scripts/media/due.mjs`, `scripts/media/update.mjs`, `scripts/phm/update.mjs` and
+`scripts/media/due.mjs`, `scripts/media/update.mjs`, `scripts/phm/update.mjs`, `scripts/rhml/update.mjs` and
 `scripts/data-changed.mjs` every 15 minutes **before** (or without) `npm ci`, so they must run on
 plain Node 22 with no dependency at all – a TypeScript loader such as `tsx` would force an `npm ci`
 into every run, and Node 22's type stripping is still experimental. JSDoc types give the same compile-
@@ -194,11 +214,12 @@ below the thresholds in `vitest.config.ts`). They sit next to the code they test
 | --- | --- |
 | `src/lib`, `src/i18n` | Formatting (dates, numbers, plurals, cs/en), the markdown renderer (HTML escaped, only safe link targets), old-website URL mapping, cs↔en routes, link fixes, club logos, player identities (never merging ml./st., typos only for review), form, goals and periods of the current season, archive rules (`archive-rules.ts`), gallery order (`gallery-sort.ts`), club-archive patches, ranking. Invariants of the committed snapshot and archive (unique slugs, results that match scores). |
 | `scripts/gamestats` | Every parser on saved real pages (schedule, standings, scoring, match page, player page), the lean schedule giving exactly what the full parser gives, the clock, the guards (numbers never go down within a season, thinner data is rejected) and the gate (results, moved games, daily window across DST). |
-| `scripts/media`, `scripts/phm`, `scripts/lib` | Rajče/YouTube feed parsing and the news items, PHM Cup rows and season merge, what counts as a data change. |
+| `scripts/media`, `scripts/phm`, `scripts/rhml`, `scripts/lib` | Rajče/YouTube feed parsing and the news items, PHM Cup rows and season merge, RHML rows on a saved API response (shape checks, the never-go-down guard, which rows it owns), what counts as a data change. |
 | `functions/api/live.ts` | The response for a live, today's, next or named game, the edge cache and the 502 path, with a mocked `fetch`. |
 
 - **Fixtures**: trimmed copies of real GameStats pages (`scripts/gamestats/__fixtures__/`, read through its
-  `index.mjs`) and of the two feeds (`scripts/media/__fixtures__/`), saved on 7 Dec 2026. When GameStats changes its
+  `index.mjs`) and of the two feeds (`scripts/media/__fixtures__/`), saved on 7 Dec 2026, and an RHML API response
+  (`scripts/rhml/__fixtures__/`, 12 Dec 2026, only the fields the updater reads – no birth dates). When GameStats changes its
   markup, save the new page there and adjust the parser and the expected values together.
 - **What is not unit-tested**: Astro pages and components (the build renders all of them and `check-links.mjs` checks
   every internal link), modules that need `astro:content`/`astro:assets` at import time (`news.ts`, `archive.ts`,

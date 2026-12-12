@@ -1,0 +1,763 @@
+[
+ {
+  "id": 734,
+  "slug": "stastny-jan",
+  "link": "https://rhml.cz/player/stastny-jan/",
+  "title": {
+   "rendered": "Šťastný Jan"
+  },
+  "leagues": [
+   5
+  ],
+  "seasons": [
+   6,
+   26,
+   28,
+   29,
+   30
+  ],
+  "current_teams": [
+   218
+  ],
+  "statistics": {
+   "5": {
+    "28": {
+     "name": "2024/2025",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 18,
+     "pozn": "0",
+     "gp": "15",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "29",
+     "g": 13,
+     "a": 16,
+     "s": 0,
+     "pim": 4,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "26": {
+     "name": "2023/2024",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 0,
+     "pozn": "0",
+     "gp": "6",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "10",
+     "g": 7,
+     "a": 3,
+     "s": 0,
+     "pim": 8,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "30": {
+     "name": "2026/2027",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 0,
+     "pozn": "0",
+     "gp": "8",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "20",
+     "g": 8,
+     "a": 12,
+     "s": 0,
+     "pim": 4,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "6": {
+     "name": "2022/2023",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 5,
+     "pozn": "0",
+     "gp": "13",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "29",
+     "g": 9,
+     "a": 20,
+     "s": 0,
+     "pim": 8,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "29": {
+     "name": "2025/2026",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 0,
+     "pozn": "0",
+     "gp": "18",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "27",
+     "g": 11,
+     "a": 16,
+     "s": 0,
+     "pim": 14,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "-1": {
+     "name": "Celkem",
+     "team": "-",
+     "star": 23,
+     "pozn": 0,
+     "gp": 60,
+     "stopdo": 0,
+     "spercent": 0,
+     "svpercent": 0,
+     "p": 115,
+     "g": 48,
+     "a": 67,
+     "s": 0,
+     "pim": 38,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "0": {
+     "name": "Sezóna",
+     "team": "Tým",
+     "star": "All-Star",
+     "gp": "Z",
+     "g": "G",
+     "a": "A",
+     "pim": "TM",
+     "p": "B"
+    }
+   }
+  }
+ },
+ {
+  "id": 1828,
+  "slug": "kohler-michael",
+  "link": "https://rhml.cz/player/kohler-michael/",
+  "title": {
+   "rendered": "Köhler Michael"
+  },
+  "leagues": [
+   5
+  ],
+  "seasons": [
+   6,
+   26,
+   28,
+   30
+  ],
+  "current_teams": [
+   218
+  ],
+  "statistics": {
+   "5": {
+    "28": {
+     "name": "2024/2025",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 31,
+     "pozn": "0",
+     "gp": "16",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "28",
+     "g": 19,
+     "a": 9,
+     "s": 0,
+     "pim": 0,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "26": {
+     "name": "2023/2024",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 19,
+     "pozn": "0",
+     "gp": "18",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "29",
+     "g": 19,
+     "a": 10,
+     "s": 0,
+     "pim": 8,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "30": {
+     "name": "2026/2027",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 0,
+     "pozn": "0",
+     "gp": "11",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "30",
+     "g": 22,
+     "a": 8,
+     "s": 0,
+     "pim": 6,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "6": {
+     "name": "2022/2023",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 8,
+     "pozn": "0",
+     "gp": "14",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "35",
+     "g": 21,
+     "a": 14,
+     "s": 0,
+     "pim": 8,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "-1": {
+     "name": "Celkem",
+     "team": "-",
+     "star": 58,
+     "pozn": 0,
+     "gp": 59,
+     "stopdo": 0,
+     "spercent": 0,
+     "svpercent": 0,
+     "p": 122,
+     "g": 81,
+     "a": 41,
+     "s": 0,
+     "pim": 22,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "0": {
+     "name": "Sezóna",
+     "team": "Tým",
+     "star": "All-Star",
+     "gp": "Z",
+     "g": "G",
+     "a": "A",
+     "pim": "TM",
+     "p": "B"
+    }
+   }
+  }
+ },
+ {
+  "id": 1831,
+  "slug": "chysky-vaclav",
+  "link": "https://rhml.cz/player/chysky-vaclav/",
+  "title": {
+   "rendered": "Chysky Václav"
+  },
+  "leagues": [
+   5
+  ],
+  "seasons": [
+   6,
+   26,
+   28,
+   29,
+   30
+  ],
+  "current_teams": [
+   218
+  ],
+  "statistics": {
+   "5": {
+    "28": {
+     "name": "2024/2025",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 16,
+     "pozn": "0",
+     "gp": "16",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "22",
+     "g": 12,
+     "a": 10,
+     "s": 0,
+     "pim": 10,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "26": {
+     "name": "2023/2024",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 7,
+     "pozn": "0",
+     "gp": "15",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "13",
+     "g": 8,
+     "a": 5,
+     "s": 0,
+     "pim": 18,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "30": {
+     "name": "2026/2027",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 0,
+     "pozn": "0",
+     "gp": "3",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "7",
+     "g": 4,
+     "a": 3,
+     "s": 0,
+     "pim": 0,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "6": {
+     "name": "2022/2023",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 7,
+     "pozn": "0",
+     "gp": "14",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "19",
+     "g": 9,
+     "a": 10,
+     "s": 0,
+     "pim": 12,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "29": {
+     "name": "2025/2026",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 0,
+     "pozn": "0",
+     "gp": "11",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "8",
+     "g": 8,
+     "a": 0,
+     "s": 0,
+     "pim": 12,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "-1": {
+     "name": "Celkem",
+     "team": "-",
+     "star": 30,
+     "pozn": 0,
+     "gp": 59,
+     "stopdo": 0,
+     "spercent": 0,
+     "svpercent": 0,
+     "p": 69,
+     "g": 41,
+     "a": 28,
+     "s": 0,
+     "pim": 52,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "0": {
+     "name": "Sezóna",
+     "team": "Tým",
+     "star": "All-Star",
+     "gp": "Z",
+     "g": "G",
+     "a": "A",
+     "pim": "TM",
+     "p": "B"
+    }
+   }
+  }
+ },
+ {
+  "id": 732,
+  "slug": "suk-jiri",
+  "link": "https://rhml.cz/player/suk-jiri/",
+  "title": {
+   "rendered": "Suk Jiří"
+  },
+  "leagues": [
+   5
+  ],
+  "seasons": [
+   6,
+   26,
+   28,
+   29,
+   30
+  ],
+  "current_teams": [
+   218
+  ],
+  "statistics": {
+   "5": {
+    "28": {
+     "name": "2024/2025",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 4,
+     "pozn": "0",
+     "gp": "12",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "7",
+     "g": 5,
+     "a": 2,
+     "s": 0,
+     "pim": 4,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "26": {
+     "name": "2023/2024",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 3,
+     "pozn": "0",
+     "gp": "16",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "13",
+     "g": 5,
+     "a": 8,
+     "s": 0,
+     "pim": 8,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "30": {
+     "name": "2026/2027",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 0,
+     "pozn": "0",
+     "gp": "0",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "0",
+     "g": 0,
+     "a": 0,
+     "s": 0,
+     "pim": 0,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "6": {
+     "name": "2022/2023",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 1,
+     "pozn": "0",
+     "gp": "12",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "8",
+     "g": 5,
+     "a": 3,
+     "s": 0,
+     "pim": 2,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "29": {
+     "name": "2025/2026",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 0,
+     "pozn": "0",
+     "gp": "2",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "0",
+     "g": 0,
+     "a": 0,
+     "s": 0,
+     "pim": 0,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "-1": {
+     "name": "Celkem",
+     "team": "-",
+     "star": 8,
+     "pozn": 0,
+     "gp": 42,
+     "stopdo": 0,
+     "spercent": 0,
+     "svpercent": 0,
+     "p": 28,
+     "g": 15,
+     "a": 13,
+     "s": 0,
+     "pim": 14,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "0": {
+     "name": "Sezóna",
+     "team": "Tým",
+     "star": "All-Star",
+     "gp": "Z",
+     "g": "G",
+     "a": "A",
+     "pim": "TM",
+     "p": "B"
+    }
+   }
+  }
+ },
+ {
+  "id": 2558,
+  "slug": "pokorny-radek",
+  "link": "https://rhml.cz/player/pokorny-radek/",
+  "title": {
+   "rendered": "Pokorný Radek"
+  },
+  "leagues": [
+   5
+  ],
+  "seasons": [
+   28,
+   29
+  ],
+  "current_teams": [
+   218
+  ],
+  "statistics": {
+   "5": {
+    "28": {
+     "name": "2024/2025",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 0,
+     "pozn": "0",
+     "gp": "3",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "3",
+     "g": 1,
+     "a": 2,
+     "s": 0,
+     "pim": 0,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "29": {
+     "name": "2025/2026",
+     "team": "<a href=\"https://rhml.cz/team/ab-neratovice/\">AB Neratovice</a>",
+     "star": 0,
+     "pozn": "0",
+     "gp": "0",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "0",
+     "g": 0,
+     "a": 0,
+     "s": 0,
+     "pim": 0,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "-1": {
+     "name": "Celkem",
+     "team": "-",
+     "star": 0,
+     "pozn": 0,
+     "gp": 3,
+     "stopdo": 0,
+     "spercent": 0,
+     "svpercent": 0,
+     "p": 3,
+     "g": 1,
+     "a": 2,
+     "s": 0,
+     "pim": 0,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "0": {
+     "name": "Sezóna",
+     "team": "Tým",
+     "star": "All-Star",
+     "gp": "Z",
+     "g": "G",
+     "a": "A",
+     "pim": "TM",
+     "p": "B"
+    }
+   }
+  }
+ },
+ {
+  "id": 2556,
+  "slug": "bretislav-mairych",
+  "link": "https://rhml.cz/player/bretislav-mairych/",
+  "title": {
+   "rendered": "Mairych Břetislav"
+  },
+  "leagues": [
+   5
+  ],
+  "seasons": [
+   30
+  ],
+  "current_teams": [
+   3191
+  ],
+  "statistics": {
+   "5": {
+    "30": {
+     "name": "2026/2027",
+     "team": "<a href=\"https://rhml.cz/team/danzas/\">Danzas Hockey Team</a>",
+     "star": 0,
+     "pozn": "0",
+     "gp": "8",
+     "stopdo": "0",
+     "spercent": 0,
+     "svpercent": 0,
+     "p": "0",
+     "g": 0,
+     "a": 0,
+     "s": 0,
+     "pim": 10,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "-1": {
+     "name": "Celkem",
+     "team": "-",
+     "star": 0,
+     "pozn": 0,
+     "gp": 8,
+     "stopdo": 0,
+     "spercent": 0,
+     "svpercent": 0,
+     "p": 0,
+     "g": 0,
+     "a": 0,
+     "s": 0,
+     "pim": 10,
+     "penfive": 0,
+     "penten": 0,
+     "pentwozero": 0,
+     "ga": 0,
+     "sv": 0
+    },
+    "0": {
+     "name": "Sezóna",
+     "team": "Tým",
+     "gp": "Z",
+     "g": "G",
+     "a": "A",
+     "pim": "TM",
+     "p": "B"
+    }
+   }
+  }
+ }
+]

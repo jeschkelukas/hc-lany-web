@@ -1,0 +1,61 @@
+{
+  "_comment": "RHML (Regionální hokejová mělnická liga) — data for scripts/rhml/update.mjs (npm run rhml:update). rhml.cz runs WordPress + SportsPress; its public REST API {apiBase}/players?include=<ids>&per_page=100 returns each player's statistics by league and season, the same numbers as the player page (link). Only confirmed HC Lány players are listed under players (their RHML rows were checked by hand first, see the commits 'feat(players): RHML seasons …'). The updater rewrites only the current-season rows sourced from an RHML player page; rows counted from game reports (/event/…) and older seasons are never touched. League 5 is the one SportsPress counts the player pages under (named 'Základní část' in the API, the page calls it the season's RHML line); the other leagues (play-off rounds) carry no player lines so far; lines there would only be reported, not written.",
+  "site": "https://rhml.cz",
+  "apiBase": "https://rhml.cz/wp-json/sportspress/v2",
+  "leagues": {
+    "5": "RHML – Regionální hokejová mělnická liga"
+  },
+  "currentSeason": null,
+  "timeoutMs": 15000,
+  "minIntervalHours": 20,
+  "players": [
+    {
+      "slug": "michael-kohler",
+      "name": "Michael Köhler",
+      "rhmlId": 1828,
+      "url": "https://rhml.cz/player/kohler-michael/",
+      "watch": true,
+      "note": "AB Neratovice since 2022/23; on the HC Lány roster 2026/27."
+    },
+    {
+      "slug": "bretislav-mairych",
+      "name": "Břetislav Mairych",
+      "rhmlId": 2556,
+      "url": "https://rhml.cz/player/bretislav-mairych/",
+      "watch": true,
+      "note": "Danzas Hockey Team 2026/27; on the HC Lány roster 2026/27. His 2024/25 guest game for AB Neratovice is counted from a game report (/event/2526/) and is not touched."
+    },
+    {
+      "slug": "radek-pokorny",
+      "name": "Radek Pokorný",
+      "rhmlId": 2558,
+      "url": "https://rhml.cz/player/pokorny-radek/",
+      "watch": true,
+      "note": "AB Neratovice 2024/25 (registered for 2025/26 without a game); on the HC Lány roster 2026/27."
+    },
+    {
+      "slug": "vaclav-chysky",
+      "name": "Václav Chýský",
+      "rhmlId": 1831,
+      "url": "https://rhml.cz/player/chysky-vaclav/",
+      "watch": true,
+      "note": "AB Neratovice since 2022/23 (written Chysky on rhml.cz); former HC Lány player."
+    },
+    {
+      "slug": "jan-stastny",
+      "name": "Jan Šťastný",
+      "rhmlId": 734,
+      "url": "https://rhml.cz/player/stastny-jan/",
+      "watch": true,
+      "note": "AB Neratovice since 2022/23; former HC Lány player."
+    },
+    {
+      "slug": "jiri-suk",
+      "name": "Jiří Suk",
+      "rhmlId": 732,
+      "url": "https://rhml.cz/player/suk-jiri/",
+      "watch": true,
+      "note": "AB Neratovice since 2022/23; former HC Lány player."
+    }
+  ]
+}
