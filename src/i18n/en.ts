@@ -170,6 +170,7 @@ export const en: Dict = {
     title: "Stats",
     description: (s: string) => `Scoring and goalies of HC Lány, season ${s}.`,
     none: "There are no player stats for this season.",
+    onGamestats: "Stats of the whole league on GameStats",
     top: "Top scorers",
     withPoints: "Players with points",
     goals: "Goals",

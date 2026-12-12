@@ -4,6 +4,8 @@ import ScorerList from "../ScorerList.astro";
 import ScoringTable from "../ScoringTable.astro";
 import GoalieTable from "../GoalieTable.astro";
 import SeasonSwitcher from "../SeasonSwitcher.astro";
+import Icon from "../Icon.astro";
+import { GAMESTATS_URL } from "../../lib/current";
 import { playedSeasons, type SeasonView, seasonOptionLabel } from "../../lib/archive";
 import { sumBy } from "../../lib/format";
 import { useI18n, tx } from "../../i18n";
@@ -43,6 +45,7 @@ const comps = season.competitions.filter((c) => c.scoring.length || c.goalies.le
     )}
   </section>
 ))}
+{season.status === "current" && <p class="stats-gs"><a class="hl-btn hl-btn--ghost" href={`${GAMESTATS_URL}/stats`} target="_blank" rel="noopener">{t.stats.onGamestats}<Icon name="external" size={16} label={t.site.newTab} /></a></p>}
 <style>
   .stats-block { display: flex; flex-direction: column; gap: var(--space-5); margin-bottom: var(--space-7); }
   .stats-block__grid { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
@@ -52,5 +55,7 @@ const comps = season.competitions.filter((c) => c.scoring.length || c.goalies.le
   .totals div { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); }
   .totals dt { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
   .totals dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 26px; font-variant-numeric: tabular-nums; }
+  .stats-gs { margin: calc(-1 * var(--space-5)) 0 var(--space-6); }
+  .stats-gs a { padding-left: 0; }
   .goalies-title { margin-bottom: var(--space-3); }
 </style>

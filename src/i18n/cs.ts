@@ -166,6 +166,7 @@ export const cs = {
     title: "Statistiky",
     description: (s: string) => `Kanadské bodování a brankáři HC Lány, sezóna ${s}.`,
     none: "Pro tuto sezónu nemáme statistiky hráčů.",
+    onGamestats: "Statistiky celé soutěže na GameStats",
     top: "Nejproduktivnější",
     withPoints: "Hráčů s body",
     goals: "Góly",
