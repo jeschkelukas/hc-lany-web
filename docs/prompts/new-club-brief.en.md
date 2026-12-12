@@ -108,7 +108,17 @@ name, region or club link and period fit; I confirm every identity.
 
 PHASE 5 – BUILD (only with the design approved in Phase 2)
 Build exactly the approved design; check every page on a phone and a desktop, in light and dark
-theme, as you go. Follow the phases of docs/agentic-playbook.md: scaffold and data contract, the current league
+theme, as you go. Make it fast from the start:
+- every built asset (images, fonts, CSS, JS) has a content hash in its file name and is served with
+  `Cache-Control: public, max-age=31536000, immutable` (on Cloudflare Pages in public/_headers);
+  files that keep their name (favicon, touch icon, documents) get a day with
+  `stale-while-revalidate`; check the headers and `cf-cache-status: HIT` on the live site;
+- photos optimised at build time (AVIF/WebP, several widths, `sizes`), the hero photo eager with
+  `fetchpriority="high"`, photos further down lazy;
+- small images at the top of a view (club logos on match cards, career logos) load eagerly and
+  without a fade-in, and each logo is one file used at every size, so the browser downloads it
+  once and reuses it on every page – never a separate file per display size;
+- fonts self-hosted, the main display font preloaded, `font-display: swap`. Follow the phases of docs/agentic-playbook.md: scaffold and data contract, the current league
 data source, migration of the old website (articles verbatim, old URLs redirected), archive and
 placements, players and identities, careers outside the club, second language, automation
 (scheduled data update, photo and video feeds), deployment, QA. Commit after each logical step.

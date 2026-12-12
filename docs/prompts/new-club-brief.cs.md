@@ -107,7 +107,17 @@ nebo vazba na klub a období; každou identitu potvrzuju já.
 
 FÁZE 5 – STAVBA (jen se schváleným designem z fáze 2)
 Stav přesně schválený design; každou stránku průběžně kontroluj na telefonu i na počítači,
-ve světlém i tmavém režimu. Postupuj podle fází v docs/agentic-playbook.md: kostra a datový
+ve světlém i tmavém režimu. Od začátku dbej na rychlost:
+- každý sestavený soubor (obrázky, písma, CSS, JS) má v názvu otisk obsahu a posílá se
+  s `Cache-Control: public, max-age=31536000, immutable` (na Cloudflare Pages v public/_headers);
+  soubory se stálým názvem (favicon, ikona pro mobil, dokumenty) mají den
+  se `stale-while-revalidate`; na živém webu ověř hlavičky a `cf-cache-status: HIT`;
+- fotky optimalizované při buildu (AVIF/WebP, víc šířek, `sizes`), hlavní fotka nahoře hned
+  s `fetchpriority="high"`, fotky níž na stránce líně;
+- malé obrázky nahoře na stránce (loga klubů v kartách zápasů, loga v kariéře) se načítají hned
+  a bez prolínání a každé logo je jeden soubor pro všechny velikosti, takže ho prohlížeč stáhne
+  jednou a použije na všech stránkách – nikdy zvláštní soubor pro každou zobrazenou velikost;
+- písma hostovaná na vlastním webu, hlavní nadpisové písmo přednačtené, `font-display: swap`. Postupuj podle fází v docs/agentic-playbook.md: kostra a datový
 kontrakt, zdroj dat aktuální soutěže, migrace starého webu (články doslovně, staré adresy
 přesměrované), archiv a umístění, hráči a identity, kariéry mimo klub, druhý jazyk, automatizace
 (plánovaná aktualizace dat, fotky a videa z feedů), nasazení, kontrola kvality. Po každém
