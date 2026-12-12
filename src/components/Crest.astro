@@ -10,7 +10,11 @@ interface Props { team: string; size?: number; class?: string }
 const { team, size = 32, class: cls } = Astro.props;
 const ours = team === TEAM || /^HC Lány\b/.test(team);
 const logo = ours ? clubLogo : teamLogo(logoFileOf(team));
+// One 128 px file per team for every crest size (24–64 px, sharp up to 2×): a page loads each logo
+// once and the browser reuses it on every other page. Crests are small and sit at the top of match
+// cards, so they load right away, without the lazy-image fade-in.
+const LOGO_PX = 128;
 ---
 <span class:list={["hl-crest", { "hl-crest--initials": !logo }, cls]} style={`width:${size}px;height:${size}px;font-size:${Math.round(size * 0.4)}px`} aria-hidden="true">
-  {logo ? <Image src={logo} alt="" width={size * 2} height={Math.round((size * 2 * logo.height) / logo.width)} /> : initials(team)}
+  {logo ? <Image src={logo} alt="" width={Math.min(LOGO_PX, logo.width)} height={Math.round((Math.min(LOGO_PX, logo.width) * logo.height) / logo.width)} loading="eager" decoding="async" /> : initials(team)}
 </span>

@@ -11,6 +11,9 @@ import Icon from "../../components/Icon.astro";
 import SourceLinks from "../../components/SourceLinks.astro";
 import LeagueMoveBadge from "../../components/LeagueMoveBadge.astro";
 import { clubLogo, isNhl } from "../../lib/club-logos";
+// Club logos in the career: one file of at most 78 px (26 px shown, sharp up to 3×) per club,
+// loaded right away (small files), so the same logo is one request on every player page.
+const logoSize = (l: ImageMetadata) => { const w = Math.min(78, Math.round(l.width)); return { width: w, height: Math.round((w * l.height) / l.width) }; };
 import { people, type Person } from "../../lib/people";
 import { currentPlayers, CURRENT_SEASON_ID, CURRENT_SEASON_LABEL, GOALIE, LEAGUE_LABEL, playerGamestatsUrl } from "../../lib/current";
 import { playerPhoto, assetsIn } from "../../lib/images";
@@ -121,7 +124,7 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
                       <td class="hl-l" colspan={isGoalie ? 5 : 6}>
                         <span class="also__label">{P.concurrent}</span>
                         {also.map((e) => { const logo = clubLogo(e.club); return (
-                          <a class="also__item" href="#jinde">{logo && <Image src={logo} alt="" width={18} height={18} densities={[2, 3]} class="also__logo" />}<b>{e.club}</b><span class="hl-dim"> · {tx(e.league)}{shortLine(e) && ` · ${shortLine(e)}`}</span></a>
+                          <a class="also__item" href="#jinde">{logo && <Image src={logo} alt="" {...logoSize(logo)} class="also__logo" loading="eager" decoding="async" />}<b>{e.club}</b><span class="hl-dim"> · {tx(e.league)}{shortLine(e) && ` · ${shortLine(e)}`}</span></a>
                         ); })}
                       </td>
                     </tr>
@@ -147,7 +150,7 @@ const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.l
             <thead><tr><th scope="col" class="hl-l">{P.seasonCol}</th><th scope="col" class="hl-l">{P.club}</th><th scope="col" class="hl-l">{P.competition}</th><th scope="col">{t.table.cols.gp![0]}</th><th scope="col">G</th><th scope="col">A</th><th scope="col">{t.table.pts[0]}</th><th scope="col" class="hl-l">{P.source}</th></tr></thead>
             <tbody>
               {externalRows.map(({ r: e, first, cls }) => (
-                <tr class:list={[{ "is-nhl": isNhl(e.league), "has-honour": !!e.honours?.length }, cls]}><td class="hl-l season-cell">{first ? e.season : <span class="visually-hidden">{e.season}</span>}</td><td class="hl-l club-cell"><span class="club">{(() => { const logo = clubLogo(e.club); return logo ? <Image src={logo} alt="" width={26} height={26} densities={[1.5, 2, 3]} class="club__logo" /> : <span class="club__logo club__logo--none" aria-hidden="true" />; })()}<span>{e.club}</span></span></td><td class="hl-l league-cell">{isNhl(e.league) ? <><span class="nhl-badge">NHL</span>{tx(e.league).replace(/^NHL\s*[–-]?\s*/, "")}</> : tx(e.league)}{lanySeasons.has(e.season) && <span class="also-badge">{P.concurrentBadge}</span>}{e.honours?.map((h) => <span class="honour"><Icon name="trophy" size={14} />{locale === "en" ? h.en : h.cs}</span>)}</td><td class="num" data-label={t.table.cols.gp![0]}>{n(e.gp)}</td><td class="num" data-label="G">{n(e.g)}</td><td class="num" data-label="A">{n(e.a)}</td><td class="num hl-strong" data-label={t.table.pts[0]}>{n(e.pts)}</td>
+                <tr class:list={[{ "is-nhl": isNhl(e.league), "has-honour": !!e.honours?.length }, cls]}><td class="hl-l season-cell">{first ? e.season : <span class="visually-hidden">{e.season}</span>}</td><td class="hl-l club-cell"><span class="club">{(() => { const logo = clubLogo(e.club); return logo ? <Image src={logo} alt="" {...logoSize(logo)} class="club__logo" loading="eager" decoding="async" /> : <span class="club__logo club__logo--none" aria-hidden="true" />; })()}<span>{e.club}</span></span></td><td class="hl-l league-cell">{isNhl(e.league) ? <><span class="nhl-badge">NHL</span>{tx(e.league).replace(/^NHL\s*[–-]?\s*/, "")}</> : tx(e.league)}{lanySeasons.has(e.season) && <span class="also-badge">{P.concurrentBadge}</span>}{e.honours?.map((h) => <span class="honour"><Icon name="trophy" size={14} />{locale === "en" ? h.en : h.cs}</span>)}</td><td class="num" data-label={t.table.cols.gp![0]}>{n(e.gp)}</td><td class="num" data-label="G">{n(e.g)}</td><td class="num" data-label="A">{n(e.a)}</td><td class="num hl-strong" data-label={t.table.pts[0]}>{n(e.pts)}</td>
                   <td class="hl-l src-cell"><SourceLinks stack urls={[...(e.sources ?? [e.source]), ...(e.honours ?? []).flatMap((h) => h.sources ?? [])]} /></td></tr>
               ))}
             </tbody>
