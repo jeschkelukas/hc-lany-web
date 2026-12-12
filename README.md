@@ -61,6 +61,20 @@ GitHub Actions "Update data" (every 15 min) ── GameStats, Rajče/YouTube (ho
 push to main ──Git integration──▶ Cloudflare Pages: npm run build ──▶ static site + /api/live
 ```
 
+### Why Cloudflare Pages and not Netlify
+
+Both build the site on every push and serve it from a CDN. For this site Cloudflare Pages fits better:
+
+| | Cloudflare Pages | Netlify |
+| --- | --- | --- |
+| Network | one of the largest CDNs; pages come from the nearest location | own, smaller CDN |
+| Bandwidth on the free plan | no limit for static files | limited; accounts created since 2025 use monthly credits and a site is paused when they run out |
+| Builds on the free plan | 500 a month | use credits too |
+| Server functions | Pages Functions (Workers) at the edge: fast start, 100,000 requests a day free, 10 ms CPU per request | Netlify Functions (AWS Lambda): longer runs, background and scheduled functions, slower cold start |
+| Extras | DNS, domains, firewall and DDoS protection, cookieless Web Analytics, R2, KV | forms without a backend, user login, deploy previews per branch, build plugins, split testing |
+
+A photo-heavy static site with 460+ articles moves a lot of data, which costs nothing on Cloudflare; the one function (`/api/live`) is small and fits the Workers limits; and the domain's DNS is at Cloudflare too, so DNS, cache and hosting are in one place. Netlify would make sense for a site that needs forms, member login or long-running server jobs and fits its free credits. Prices and limits of both change; check them before choosing.
+
 ## Documentation
 
 - [`docs/architecture.md`](docs/architecture.md) – how the data update, hosting, live scores, TypeScript, tests, the two languages and the limits of the free plans work.

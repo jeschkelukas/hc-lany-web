@@ -32,7 +32,11 @@ The website of HC Lány is the model for structure, features, quality and data r
 Clone the repository to a separate folder as a read-only reference. Reuse its architecture
 (Astro static site, TypeScript, data in JSON, scheduled data updates in GitHub Actions,
 Cloudflare Pages, two languages, light and dark theme, accessibility checks) unless I decide
-otherwise. Do not copy HC Lány texts, photos, logos or design: the new club gets its own.
+otherwise. Hosting: Cloudflare Pages by default (unlimited bandwidth for static files on the free
+plan, a large CDN, edge functions for live scores, DNS and cache in one place). Propose Netlify
+only if the club needs what Cloudflare lacks (forms without a backend, member login, long server
+jobs) and the site fits Netlify's free credits; check the current prices and limits of both and
+let me decide. Do not copy HC Lány texts, photos, logos or design: the new club gets its own.
 
 PHASE 1 – DISCOVERY
 Read the domain (if a site already runs there), the old website(s) and my materials. Find:

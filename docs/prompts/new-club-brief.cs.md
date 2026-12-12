@@ -32,7 +32,11 @@ Web HC Lány je vzor pro strukturu, funkce, kvalitu i pravidla pro data:
 Naklonuj repozitář do samostatné složky jen jako referenci ke čtení. Převezmi jeho architekturu
 (statický web v Astru, TypeScript, data v JSON, plánovaná aktualizace dat v GitHub Actions,
 Cloudflare Pages, dva jazyky, světlý a tmavý režim, kontroly přístupnosti), pokud nerozhodnu
-jinak. Nekopíruj texty, fotky, loga ani design HC Lány: nový klub dostane vlastní.
+jinak. Hosting: výchozí je Cloudflare Pages (zdarma neomezený přenos statických souborů, velká
+CDN, funkce na hraně sítě pro živé skóre, DNS a cache na jednom místě). Netlify navrhni jen
+tehdy, když klub potřebuje, co Cloudflare nemá (formuláře bez backendu, přihlašování členů, dlouhé
+serverové úlohy) a web se vejde do jeho kreditů zdarma; ověř aktuální ceny a limity obou
+a rozhodnutí nech na mně. Nekopíruj texty, fotky, loga ani design HC Lány: nový klub dostane vlastní.
 
 FÁZE 1 – PRŮZKUM
 Projdi doménu (pokud na ní už nějaký web běží), staré weby a moje podklady. Zjisti: oficiální
