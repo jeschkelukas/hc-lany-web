@@ -31,6 +31,10 @@ export const DATA_EN: Record<string, string> = {
   "konečné pořadí po play-off": "final standings after the play-offs",
   "po play-off (amhl.info)": "after the play-offs (amhl.info)",
   "základní část, skupina A": "regular season, group A",
+  // Club events added by hand (data/gallery/club-events.json).
+  "Úklid okolí obce Lány 2026": "Clean-up around the village of Lány 2026",
+  "I náš oddíl se připojil k úklidu okolí obce Lány. Máme tu krásnou přírodu a je potřeba jí trochu pomoci. Nepořádku tu bylo víc, než dost. (Instagram HC Lány, 18. 4. 2026)": "Our club joined the clean-up around the village of Lány too. We have beautiful nature here and it needs a little help. There was more than enough litter. (HC Lány on Instagram, 18 April 2026)",
+  "Hráči HC Lány s pytli odpadků po úklidu okolí obce Lány, 18. 4. 2026": "HC Lány players with bags of litter after the clean-up around Lány, 18 April 2026",
   "Sezóna 2009/2010 – archiv klubu": "Season 2009/2010 – club archive",
   "Sezóna 2011/2012 – archiv klubu": "Season 2011/2012 – club archive",
   "Fotografie z prezentací sezóny HC Lány A a B, archiv klubu (předseda).": "Photos from the season presentations of HC Lány A and B, club archive (chairman).",

@@ -1,5 +1,5 @@
 // Photo gallery: albums downloaded from the old website (data/gallery/albums.json, photos in
-// src/assets/gallery/<slug>/), albums from the club archive (data/gallery/club-archive.json) and links to Rajče albums and YouTube playlists (data/gallery/external.json).
+// src/assets/gallery/<slug>/), albums from the club archive (data/gallery/club-archive.json), club events added by hand (data/gallery/club-events.json, e.g. a photo from the club's Instagram) and links to Rajče albums and YouTube playlists (data/gallery/external.json).
 import type { ImageMetadata } from "astro";
 import type { Album, ExternalAlbum, VideoItem } from "./schema";
 import { isHiddenMedia } from "./news";
@@ -18,7 +18,7 @@ export interface AlbumView extends Album {
 // Albums from the old website plus photos from the club archive kept by the chairman
 // (data/gallery/club-archive.json; the migration rewrites albums.json, so they live apart).
 const covers = read<Record<string, string>>("covers", {});
-const allAlbums = [...read<Album[]>("albums", []), ...read<Album[]>("club-archive", [])];
+const allAlbums = [...read<Album[]>("albums", []), ...read<Album[]>("club-archive", []), ...read<Album[]>("club-events", [])];
 const toView = (a: Album): AlbumView => {
   const images = a.photos.map((p) => ({ ...p, image: assetOrNull(`gallery/${a.slug}/${p.file}`) })).filter((p): p is AlbumView["images"][number] => !!p.image);
   const chosen = covers[a.slug] ? images.find((p) => p.file === covers[a.slug]) : undefined;
