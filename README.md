@@ -43,7 +43,7 @@ The website of **HC Lány**, an amateur ice hockey club from Lány near Rakovní
 
 - **[Astro](https://astro.build)** – static site, no UI framework; only small vanilla-JS islands (theme switch, menu, sortable tables, countdown, live score, photo viewer, hero animation).
 - **Type-checked everywhere, strict** (`noUncheckedIndexedAccess`): the site and the Pages Function are TypeScript; the Node scripts stay `.mjs` with `// @ts-check` and JSDoc types, because the data workflow runs some of them on plain Node without `npm ci`. `npm run typecheck` checks all three programs ([why and how](docs/architecture.md#typescript)).
-- **Unit tests** with [Vitest](https://vitest.dev) – 240 tests of the logic and of the GameStats parsers on saved real pages, V8 coverage with thresholds (about 95 % of lines of the covered set); see [Tests](#tests).
+- **Unit tests** with [Vitest](https://vitest.dev) – about 290 tests of the logic and of the GameStats parsers on saved real pages, V8 coverage with thresholds (about 95 % of lines of the covered set); see [Tests](#tests).
 - **[Cloudflare Pages](https://pages.cloudflare.com)** (project `hc-lany`) – connected to this repository through the Git integration: builds every push to `main` (`npm run build` → `dist/`) and serves the site on **[hclany.cz](https://hclany.cz)** (`www` and `http://` redirect there); one Pages Function (`/api/live`) for live scores; response headers in `public/_headers` (the `hc-lany.pages.dev` addresses stay reachable but `noindex`), old URLs in `public/_redirects`. Visitor statistics with **Cloudflare Web Analytics**, which uses no cookies.
 - **[GitHub Actions](https://docs.github.com/actions)** – the workflow **"CI"** (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm run test:coverage`, `npm run build` and the accessibility check `npm run test:a11y` for every code change; the workflow **"Update data"** (`.github/workflows/update.yml`) runs every 15 minutes (at :00, :15, :30 and :45, started by [cron-job.org](https://cron-job.org); an hourly GitHub schedule at :40 is the backup) and commits only real changes, so every state of the data is in git history:
   - **GameStats**, current season: a quick check of the public schedule, the full update only when something changed (and once a day for late corrections, rosters and player pages);
@@ -66,6 +66,7 @@ push to main ──Git integration──▶ Cloudflare Pages: npm run build ─�
 - [`docs/architecture.md`](docs/architecture.md) – how the data update, hosting, live scores, TypeScript, tests, the two languages and the limits of the free plans work.
 - [`design-system/README.md`](design-system/README.md) – brand book, design tokens and components (the site's components carry the same names).
 - [`docs/agentic-playbook.md`](docs/agentic-playbook.md) – how this website was built with AI coding agents, and a guide with a prompt kit for building the same kind of website for another club.
+- **Brief for a new club** – one prompt to start an AI agent on the website and chronicle of another hockey club: you give it the domain and any historical material (an old website, chronicles, photos), it proposes the club's identity for your approval (mobile first, light and dark theme, the club's crest and colours), researches the history in the same public sources as HC Lány and reuses the HC Lány data on shared competitions, clubs and players. Czech: [`docs/prompts/new-club-brief.cs.md`](docs/prompts/new-club-brief.cs.md), English: [`docs/prompts/new-club-brief.en.md`](docs/prompts/new-club-brief.en.md).
 
 ## Run it locally
 
@@ -172,6 +173,7 @@ public/               files served as they are (documents, redirects of old URLs
 - Current season statistics, player photos and team logos: [GameStats](https://mini.gamestats.cz/i/bnb-cup) (public pages, read politely every 15 minutes at most).
 - Seasons 2004/05 and 2005/06 and corrections of migrated seasons: the club archive kept by the chairman (not public, cited as "archiv klubu").
 - Past seasons, articles, documents and photos: the club's previous website `hclany.estranky.cz`, written by club members over many years.
+- Past tables and placements: vysledky.com (formerly vysledky.lidovky.cz), the AMHL Slaný websites (amhl.info, amhl.estranky.cz), rhml.cz, the Central Bohemian ČSLH statistics and EliteProspects, vanished pages through the [Internet Archive](https://web.archive.org); every table and placement links its sources, and web addresses in notes are links.
 - League tables 2024/25 and 2025/26: BNB Cup on LeagueRepublic (`https://bnbcup.leaguerepublic.com`).
 - Photos: HC Lány club albums (Rajče), Winter Classic 2026.
 - Careers in other clubs: public player pages of hokej.cz, EliteProspects, eurohockey.com, official league sites and the PHM Cup (its public stats API), linked on each row; club logos from the pages listed in `data/players/club-logos.json`.

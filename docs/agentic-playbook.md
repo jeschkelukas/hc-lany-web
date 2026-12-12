@@ -2,6 +2,8 @@
 
 A reusable guide and prompt kit for building a website like this one, for **another amateur ice hockey club** (or any small sports club), with AI coding agents such as [Claude Code](https://docs.anthropic.com/en/docs/claude-code). HC Lány is the worked example throughout: what was asked, what was built, and what went wrong on the way.
 
+**Short version:** a single brief that starts an agent on the whole job (identity proposal for approval, history research, reuse of the HC Lány data) is in [`prompts/new-club-brief.en.md`](prompts/new-club-brief.en.md) (Czech: [`prompts/new-club-brief.cs.md`](prompts/new-club-brief.cs.md)). This guide is the detailed version behind it.
+
 The guide assumes one human owner (a player or club volunteer who maintains the site) and one or more agents doing the work. The owner makes the decisions, creates the accounts and approves anything public. The agents do everything else.
 
 **Placeholders** used in the prompts. Replace them before pasting:
