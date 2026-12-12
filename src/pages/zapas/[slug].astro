@@ -28,6 +28,7 @@ const { t } = useI18n();
     <nav aria-label={t.article.crumbs}><ol class="hl-crumbs"><li><a href="/zapasy/">{t.nav.zapasy}</a></li>{m.source === "archive" && <li><a href={archiveHref}>{seasonLabel(m.seasonId)}</a></li>}<li aria-current="page">{m.home} – {m.away}</li></ol></nav>
     <h1 class="visually-hidden">{title}</h1>
     <Scoreboard match={m} />
+    {m.exhibition?.article && <p class="detail__event"><a class="hl-btn hl-btn--secondary" href={`/aktuality/${m.exhibition.article}/`}><Icon name="file" />{t.game.eventArticle}</a></p>}
     {m.notes.slice(0, 2).map((n) => <FactPanel note={n} />)}
 
     <div class="detail__cols">
@@ -68,5 +69,6 @@ const { t } = useI18n();
   .detail__cols section { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
   .detail__lineups { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 720px) { .detail__lineups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .detail__event { margin: 0; display: flex; justify-content: center; }
   .detail__links { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; }
 </style>
