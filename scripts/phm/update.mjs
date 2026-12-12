@@ -15,6 +15,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { errorMessage } from "../gamestats/util.mjs";
+import { mergeOwnedSeasonRows, withRowSources } from "../lib/external-rows.mjs";
 import { isMain } from "../lib/is-main.mjs";
 
 /** @typedef {string | number} PhmId GUIDs as the API returns them */
@@ -258,20 +259,7 @@ const isPhmRow = (e, cfg) =>
  * @param {PhmRow[]} rows
  * @returns {ExternalEntry[]}
  */
-export const mergeSeasonRows = (cfg, entries, season, rows) => {
-  if (!rows.length) return entries;
-  const old = entries.filter((e) => e.season === season && isPhmRow(e, cfg));
-  const withHonours = rows.map((r) => {
-    const prev = old.find((e) => e.club === r.club && e.league === r.league);
-    return prev?.honours ? { ...r, honours: prev.honours } : r;
-  });
-  const firstOld = entries.findIndex((e) => e.season === season && isPhmRow(e, cfg));
-  const rest = entries.filter((e) => !(e.season === season && isPhmRow(e, cfg)));
-  // where the old rows were; otherwise after the last row of the same or an earlier season
-  let at = firstOld >= 0 ? firstOld : rest.findIndex((e) => String(e.season) > season);
-  if (at < 0) at = rest.length;
-  return [...rest.slice(0, at), ...withHonours, ...rest.slice(at)];
-};
+export const mergeSeasonRows = (cfg, entries, season, rows) => mergeOwnedSeasonRows(entries, season, rows, (e) => isPhmRow(e, cfg));
 
 /**
  * The parsed JSON body; its shape is checked by the caller.
@@ -381,9 +369,7 @@ const main = async () => {
     let entries = person.entries ?? [];
     for (const [season, seasonRows] of bySeason) entries = mergeSeasonRows(cfg, entries, season, seasonRows);
     if (JSON.stringify(entries) === JSON.stringify(person.entries ?? [])) continue;
-    const sources = [...(person.sources ?? [])];
-    for (const e of entries) for (const u of e.sources ?? []) if (!sources.includes(u)) sources.push(u);
-    external[pl.slug] = { ...person, entries, sources, checkedAt: today };
+    external[pl.slug] = { ...person, entries, sources: withRowSources(person.sources ?? [], entries), checkedAt: today };
     changed++;
     console.log(`phm: ${pl.slug} — ${rows.map((r) => `${r.season} ${r.club} (${r.league}) ${r.gp} GP ${r.g ?? "-"}+${r.a ?? "-"}`).join("; ")}`);
   }
