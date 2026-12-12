@@ -3,6 +3,7 @@ title: "WINTER CLASSIC 2026"
 date: "2026-01-18"
 cover: "../../assets/news/winter-classic-2026/01.jpg"
 excerpt: "Saturday afternoon, 17 January, became a hockey celebration for fans of Lány hockey."
+coverAlt: "Group photo of the HC Lány and SK Viktoria Nové Strašecí players after the Winter Classic 2026 game at the ice rink in Dobříš"
 ---
 **Saturday afternoon, 17 January, became a hockey celebration for fans of Lány hockey.**
 
@@ -11,7 +12,5 @@ At the ice rink in Dobříš, an open-air game, the so-called Winter Classic, wa
 We wanted to organize a unique game on a weekend, which fans could attend who cannot see the Lány and also Strašecí players in the competitive games played late in the evening during the week. Another reason was to reminisce about the times when, as youth or junior players, we regularly set out for games by bus, often playing in distant towns, also in the open air, with fun on the way there and back.
 
 A bit immodestly, I dare say that all this succeeded. For that, great thanks go to everyone involved. To the players, who showed attractive hockey. To all the spectators, who supported their teams in large numbers. And last but not least to Klára Bláhová, for her excellent rendition of the national anthem, which gave the whole afternoon a dignified finish.
-
-![Group photo of the HC Lány and SK Viktoria Nové Strašecí players after the Winter Classic 2026 game at the ice rink in Dobříš](../../assets/news/winter-classic-2026/01.jpg)
 
 [PHOTO GALLERY](https://www.rajce.idnes.cz/hclany/album/winter-classic-2026)

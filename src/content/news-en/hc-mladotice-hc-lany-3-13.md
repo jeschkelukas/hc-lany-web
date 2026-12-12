@@ -3,6 +3,7 @@ title: "HC Mladotice - HC Lány 3:13"
 date: "2022-03-29"
 cover: "../../assets/news/hc-mladotice-hc-lany-3-13/01.jpg"
 excerpt: "Köhler, Köhler (Nedvěd), Köhler (Lomberský T.), Suk (Köhler), Nedvěd (Lomberský T.),"
+coverAlt: "Team photo of HC Lány after the 13:3 win in Mladotice"
 ---
 **HC Mladotice - HC Lány 3:13**
 
@@ -16,4 +17,3 @@ Suk (Švácha), Lomberský T. (Suk), Lomberský T. (Jirkovský D.), Köhler (Tar
 
 Penalties: 1:2
 
-![Team photo of HC Lány after the 13:3 win in Mladotice](../../assets/news/hc-mladotice-hc-lany-3-13/01.jpg)

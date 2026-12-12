@@ -5,6 +5,7 @@ category: "hc-lany"
 sourceUrl: "https://hclany.estranky.cz/clanky/hc-lany/winter-classic-2027.html"
 cover: "../../assets/news/winter-classic-2027/01.jpg"
 excerpt: "V sobotu 9. ledna 2027 se na zimním stadionu v Dobříši znovu odehraje Winter Classic, přátelské utkání pod otevřeným nebem mezi HC Lány a SK Viktoria Nové Strašecí. Led je zajištěný od 14 do 16 hodin, autobus z Lán odjíždí ve 12:00."
+coverAlt: "Utkání na Dobříši z výšky, Winter Classic 2026"
 ---
 V sobotu 9. ledna 2027 se na zimním stadionu v Dobříši znovu odehraje Winter Classic, přátelské utkání pod otevřeným nebem mezi HC Lány a SK Viktoria Nové Strašecí. Led je zajištěný od 14 do 16 hodin, autobus z Lán odjíždí ve 12:00. Do autobusu se není potřeba nikam hlásit, místa bude dost.
 
@@ -28,7 +29,7 @@ Akci najdete i v [rozpisu utkání](/zapasy/).
 
 ## Loňský ročník
 
-![Utkání na Dobříši z výšky, Winter Classic 2026](../../assets/news/winter-classic-2027/01.jpg)![Tým HC Lány, Winter Classic 2026](../../assets/news/winter-classic-2027/02.jpg)![Společné foto HC Lány a Nového Strašecí, Winter Classic 2026](../../assets/news/winter-classic-2027/03.jpg)
+![Tým HC Lány, Winter Classic 2026](../../assets/news/winter-classic-2027/02.jpg)![Společné foto HC Lány a Nového Strašecí, Winter Classic 2026](../../assets/news/winter-classic-2027/03.jpg)
 
 Článek: [Winter Classic 2026](/aktuality/winter-classic-2026/)\
 Fotky a videa: [Rajče](https://www.rajce.idnes.cz/hclany/album/winter-classic-2026)

@@ -1,4 +1,5 @@
 // News articles (content collection "news"), newest first, with excerpts for cards.
+import { readFileSync } from "node:fs";
 import { getCollection, type CollectionEntry } from "astro:content";
 import { dict, locale } from "../i18n";
 
@@ -17,6 +18,15 @@ export const CATEGORY_LABEL = new Proxy({} as Record<string, string>, { get: (_,
 export type NewsEnEntry = CollectionEntry<"newsEn">;
 const english = new Map((await getCollection("newsEn")).map((e) => [e.id, e]));
 export const englishOf = (id: string): NewsEnEntry | undefined => english.get(id);
+
+/** True when the article's text already shows its cover photo (the same file as `cover:` in the
+ *  front matter), so the article page leaves the cover out instead of showing the photo twice. */
+export const bodyShowsCover = (entry: { filePath?: string; body?: string }): boolean => {
+  if (!entry.filePath || !entry.body) return false;
+  const front = readFileSync(entry.filePath, "utf8").split(/^---$/m)[1] ?? "";
+  const cover = /^cover:\s*"?([^"\n]+?)"?\s*$/m.exec(front)?.[1];
+  return !!cover && entry.body.includes(`](${cover})`);
+};
 /** Title in the current language (Czech when there is no translation). */
 export const newsTitle = (n: NewsEntry): string => (locale() === "en" ? englishOf(n.id)?.data.title ?? n.data.title : n.data.title);
 /** True on an English page when the article has no English version. */

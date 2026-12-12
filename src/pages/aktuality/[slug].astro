@@ -7,7 +7,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import MatchReport from "../../components/MatchReport.astro";
 import ResultBadge from "../../components/ResultBadge.astro";
 import Icon from "../../components/Icon.astro";
-import { allNews, CATEGORY_LABEL, englishOf, excerptOf, newsTitle, type NewsEntry } from "../../lib/news";
+import { allNews, bodyShowsCover, CATEGORY_LABEL, englishOf, excerptOf, newsTitle, type NewsEntry } from "../../lib/news";
 import { useI18n } from "../../i18n";
 import { matchOfReport } from "../../lib/archive";
 import { allMatches } from "../../lib/matches";
@@ -26,14 +26,15 @@ const czechOnly = locale === "en" && !translated;
 const { Content } = await render(en ?? entry);
 const d = entry.data;
 const title = newsTitle(entry);
-const cover = en?.data.cover ?? d.cover;
+const cover = bodyShowsCover(en ?? entry) ? null : en?.data.cover ?? d.cover;
+const shareImage = en?.data.cover ?? d.cover;
 const coverAlt = en?.data.coverAlt ?? d.coverAlt;
 const L = t.article;
 const match = matchOfReport(entry.id) ?? (d.match ? allMatches.find((m) => m.slug === d.match) : undefined);
 // The body often repeats the title as its first line ("HC Lány - Team Kladno 4 : 5"); it stays,
 // the original text is kept verbatim.
 ---
-<BaseLayout title={title} description={reportMetaDescription(entry) || excerptOf(entry, 160) || firstImageAlt((en ?? entry).body) || title} image={cover?.src} type="article" translated={translated}>
+<BaseLayout title={title} description={reportMetaDescription(entry) || excerptOf(entry, 160) || firstImageAlt((en ?? entry).body) || title} image={shareImage?.src} type="article" translated={translated}>
   <article class="hl-container article">
     <nav aria-label={L.crumbs}><ol class="hl-crumbs"><li><a href="/aktuality/">{t.news.title}</a></li><li aria-current="page">{title}</li></ol></nav>
     <header class="head">

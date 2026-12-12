@@ -5,6 +5,7 @@ category: "hc-lany"
 sourceUrl: "https://hclany.estranky.cz/clanky/hc-lany/winter-classic-2026.html"
 cover: "../../assets/news/winter-classic-2026/01.jpg"
 excerpt: "Sobotní odpoledne 17.1. se stalo hokejovým svátkem pro příznivce Lánského hokeje."
+coverAlt: "Společné foto hráčů HC Lány a SK Viktoria Nové Strašecí po utkání Winter Classic 2026 na zimním stadionu v Dobříši"
 ---
 **Sobotní odpoledne 17.1. se stalo hokejovým svátkem pro příznivce Lánského hokeje.**
 
@@ -13,7 +14,5 @@ Na zimním stadionu v Dobříši se odehrálo utkání pod otevřeným nebem tzv
 Chtěli jsme uspořádat unikátní utkání o víkendu, na které budou moci přijet fanoušci, kteří lánské, ale i strašecké hráče nemohou vídat v soutěžních kláních, které se hrají v týdnu pozdě večer. Dalším důvodem bylo zavzpomínat na doby, kdy jsme jako žáci, nebo dorostenci vyráželi pravidelně na utkání autobusem a často hráli ve vzdáleným městech i pod otevřeným nebem a na legraci cestou tam i zpět.
 
 Trochu neskromně si troufám říci, že toto vše se povedlo. Za to patří velké díky všem zúčastněným. Hráčům, kteří předváděli pohledný hokej. Všem divákům, kteří podporovali svá mužstva ve velkém počtu. A v neposlední řadě také Kláře Bláhové, za skvělou interpretaci státní hymny, která celému odpoledni dodala důstojnou tečku.
-
-![Společné foto hráčů HC Lány a SK Viktoria Nové Strašecí po utkání Winter Classic 2026 na zimním stadionu v Dobříši](../../assets/news/winter-classic-2026/01.jpg)
 
 [FOTOGALERIE](https://www.rajce.idnes.cz/hclany/album/winter-classic-2026)

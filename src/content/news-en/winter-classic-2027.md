@@ -3,6 +3,7 @@ title: "WINTER CLASSIC 2027"
 date: "2026-11-27"
 cover: "../../assets/news/winter-classic-2027/01.jpg"
 excerpt: "On Saturday, 9 January 2027, the Winter Classic, an open-air friendly game between HC Lány and SK Viktoria Nové Strašecí, will be played again at the ice rink in Dobříš. Ice is secured from 2 to 4 p.m., and the bus leaves Lány at 12:00 noon."
+coverAlt: "Game in Dobříš from above, Winter Classic 2026"
 ---
 On Saturday, 9 January 2027, the Winter Classic, an open-air friendly game between HC Lány and SK Viktoria Nové Strašecí, will be played again at the ice rink in Dobříš. Ice is secured from 2 to 4 p.m., and the bus leaves Lány at 12:00 noon. No need to sign up for the bus, there will be plenty of seats.
 
@@ -26,7 +27,7 @@ You can also find the event in the [game schedule](/zapasy/).
 
 ## Last year's edition
 
-![Game in Dobříš from above, Winter Classic 2026](../../assets/news/winter-classic-2027/01.jpg)![HC Lány team, Winter Classic 2026](../../assets/news/winter-classic-2027/02.jpg)![Joint photo of HC Lány and Nové Strašecí, Winter Classic 2026](../../assets/news/winter-classic-2027/03.jpg)
+![HC Lány team, Winter Classic 2026](../../assets/news/winter-classic-2027/02.jpg)![Joint photo of HC Lány and Nové Strašecí, Winter Classic 2026](../../assets/news/winter-classic-2027/03.jpg)
 
 Article: [Winter Classic 2026](/aktuality/winter-classic-2026/)\
 Photos and videos: [Rajče](https://www.rajce.idnes.cz/hclany/album/winter-classic-2026)
