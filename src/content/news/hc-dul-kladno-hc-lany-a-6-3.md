@@ -16,4 +16,4 @@ Branky: 00:19 Husák (Hamouz), 26:55 Šafránek (Štross), 50:25 Karas Martin
 
 Vyloučení: 6:11
 
-Článek ze stránek [HC Důl Kladno](http://hcdulkladno.cz/match/detail/39)
+Článek ze stránek [HC Důl Kladno](https://hcdulkladno.cz/zapas/2014-12-07-hc-lany/)

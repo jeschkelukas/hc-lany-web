@@ -273,6 +273,7 @@ export const cs = {
     lineups: "Sestavy",
     allGames: "Všechny zápasy",
     onGamestats: "Zápas na GameStats",
+    onDulKladno: "Zápas na webu HC Důl Kladno",
     eventArticle: "Článek o akci",
     liveNote: "Obnovuje se automaticky · zdroj",
     liveScore: "Skóre",

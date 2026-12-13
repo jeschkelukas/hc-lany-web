@@ -11,4 +11,4 @@ Goals: 00:19 Husák (Hamouz), 26:55 Šafránek (Štross), 50:25 Karas Martin
 
 Penalties: 6:11
 
-Article from the [HC Důl Kladno](http://hcdulkladno.cz/match/detail/39) website
+Article from the [HC Důl Kladno](https://hcdulkladno.cz/en/game/2014-12-07-hc-lany/) website
