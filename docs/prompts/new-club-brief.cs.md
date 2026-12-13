@@ -1,6 +1,6 @@
 # Zadání: web a kronika amatérského hokejového klubu
 
-Jeden prompt pro AI agenta na vývoj (třeba [Claude Code](https://docs.anthropic.com/en/docs/claude-code)), který postaví web jako [hclany.cz](https://hclany.cz) pro jiný klub. Dáte mu doménu a cokoliv, co z historie klubu existuje. Agent navrhne vizuální identitu klubu, dohledá jeho historii ve stejných veřejných zdrojích, ze kterých vznikla kronika HC Lány, a využije, co už projekt HC Lány ví o společných soutěžích, klubech a hráčích.
+Jeden prompt pro AI agenta na vývoj (třeba [Claude Code](https://docs.anthropic.com/en/docs/claude-code)), který postaví web jako [hclany.cz](https://hclany.cz) pro jiný klub, hrající i zaniklý (pak archiv jako [hcdulkladno.cz](https://hcdulkladno.cz)). Dáte mu doménu a cokoliv, co z historie klubu existuje. Agent navrhne vizuální identitu klubu, dohledá jeho historii ve stejných veřejných zdrojích, ze kterých vznikla kronika HC Lány, a využije, co už projekt HC Lány ví o společných soutěžích, klubech a hráčích.
 
 Anglická verze: [`new-club-brief.en.md`](new-club-brief.en.md). Podrobný postup po fázích s prompty, úskalími a návodem na nasazení je v [`../agentic-playbook.md`](../agentic-playbook.md) (anglicky); toto zadání je krátký vstup do něj.
 
@@ -21,6 +21,8 @@ VSTUPY (prázdné = dohledej sám a nech si ode mě potvrdit)
   prezentace sezón, sociální sítě, lidé, kterých se lze zeptat)
 - Aktuální soutěž a její veřejná stránka s výsledky: <SOUTĚŽ> / <URL_SOUTĚŽE>
 - Jazyky: <JAZYKY>   (výchozí: čeština na /, angličtina na /en/)
+- Stav klubu: <STAV>   (hraje, nebo zanikl v roce <ROK>: pak je to archivní web bez živých dat)
+- Kdo umí odpovědět na otázky k historii klubu: <KONTAKTY>   (často já)
 - Správce webu (ten, s kým pracuješ): já
 
 VZOROVÁ IMPLEMENTACE
@@ -37,6 +39,10 @@ CDN, funkce na hraně sítě pro živé skóre, DNS a cache na jednom místě). 
 tehdy, když klub potřebuje, co Cloudflare nemá (formuláře bez backendu, přihlašování členů, dlouhé
 serverové úlohy) a web se vejde do jeho kreditů zdarma; ověř aktuální ceny a limity obou
 a rozhodnutí nech na mně. Nekopíruj texty, fotky, loga ani design HC Lány: nový klub dostane vlastní.
+U zaniklého klubu je druhým vzorem https://hcdulkladno.cz (HC Důl Kladno 1994–2016), postavený
+podle tohoto zadání: archiv bez živých dat, kde úvodní stránka vypráví příběh klubu (úvodní fotka,
+hlavní fakta, časová osa sezón, zápas k připomenutí s uvedeným důvodem), konec klubu má vlastní
+článek (noviny a rozlučkový příspěvek klubu) a je tu přehled toho, co pořád chybí.
 
 FÁZE 1 – PRŮZKUM
 Projdi doménu (pokud na ní už nějaký web běží), staré weby a moje podklady. Zjisti: oficiální
@@ -90,7 +96,24 @@ přihlašování, bez CAPTCHA:
 Pravidla: každá tabulka, umístění a výsledek má odkaz na zdroj (u neveřejných podkladů text
 „archiv klubu“, nikdy odkaz). Když se zdroje liší, zveřejni nejlépe doložený údaj s poznámkou
 a rozpor mi vypiš. Všechno nejisté jde do soukromého seznamu k ověření, ne na web. Veď si
-deník průzkumu.
+deník průzkumu. Dále:
+- Ruční opravy patří do vstupů importu (ruční JSON, patche, skript importu), nikdy jen do
+  vygenerovaných souborů: nové spuštění importu musí dát stejný web. Po každém importu projdi
+  diff, jestli se něco nevrátilo.
+- Sestava v zápisu není důkaz, že hráč nastoupil, když zápis neoznačuje, kdo chyběl. Jméno jen
+  z takových zápisů dostane profil, až zápas doloží jiný záznam (gól, asistence, trest) nebo až
+  to potvrdím; pak ukaž sezónu bez vymyšlených čísel. Zápasy s anulovanými výsledky hráči sezónu
+  dávají taky.
+- Sezóny se zvláštním koncem (klub odstoupil, soutěž se nedohrála, výsledky anulovány) jsou stav
+  v datech a ukazují se stejně v tabulce, grafu umístění, časové ose, seznamu sezón i v jejich
+  legendách.
+- Jmenovci: EliteProspects a hokej.cz často mají víc hráčů se stejným jménem ze stejného města.
+  Porovnej ročník, post, kariéru, spoluhráče a řádek našeho klubu, pokud ho zdroj sám uvádí;
+  ukaž mi kandidáty s odkazy a důkazy a jednoho doporuč (bývalý profesionál, který dohrává
+  v okresní soutěži, je častý).
+- Novinové články a výstřižky patří novinám: zeptej se mě. Když to schválím, ukaž výstřižek jednou
+  v galerii s uvedením zdroje (noviny, datum, autor) a jinde používej ten jeden obrázek.
+- Hráči soupeře jmenovaní u incidentu zůstávají anonymní, pokud nerozhodnu jinak.
 
 FÁZE 4 – VYUŽIJ, CO UŽ VÍ HC LÁNY
 Repozitář HC Lány už obsahuje ověřená data, která se můžou týkat i tohoto klubu. Projdi je
@@ -121,7 +144,30 @@ ve světlém i tmavém režimu. Od začátku dbej na rychlost:
 - malé obrázky nahoře na stránce (loga klubů v kartách zápasů, loga v kariéře) se načítají hned
   a bez prolínání a každé logo je jeden soubor pro všechny velikosti, takže ho prohlížeč stáhne
   jednou a použije na všech stránkách – nikdy zvláštní soubor pro každou zobrazenou velikost;
-- písma hostovaná na vlastním webu, hlavní nadpisové písmo přednačtené, `font-display: swap`. Postupuj podle fází v docs/agentic-playbook.md: kostra a datový
+- písma hostovaná na vlastním webu, hlavní nadpisové písmo přednačtené, `font-display: swap`.
+Detaily, které si správci obou klubových webů vyžádali až po spuštění, postav rovnou:
+- neznámý údaj se vynechá (žádné „–“, „neuvedeno“ ani „?“); hráč bez fotky má neutrální siluetu
+  v klubové barvě, ne číslo ani otazník;
+- výhra, remíza a prohra mají každá jednu barvu, všude (odznaky, zápasy hráče, graf, karty);
+- každá tabulka má hned pod sebou vlastní vysvětlivky zkratek, krátce a tlumeně, brankáři jsou
+  pod hráči v poli; graf má nadpis a legendu ke všem značkám, které používá;
+- jedno globální pravidlo pro každý vzor (mezera pod nadpisem sekce, rozestupy karet), ne
+  opravy na jednotlivých stránkách;
+- velké nadpisy verzálkami nechávají místo pro diakritiku (Ř, Č, Ů, Á): výška řádku aspoň 1,05
+  a místo nad nadpisem, vyzkoušené na nejdelších skutečných jménech;
+- hlavička se vejde na každou šířku od prvního desktopového zlomu po nejširší kontejner (změř
+  přetečení po 50 px, jeden screenshot nestačí); sociální sítě jsou viditelná tlačítka s ikonou
+  vedle menu, v mobilním menu textové odkazy;
+- náhledy při sdílení (og:image, 1200 × 630, vytvořené při buildu): u hráče karta s portrétem,
+  u zápasu a reportáže obálka alba, jinak týmová fotka oříznutá tak, aby nikdo nebyl uříznutý;
+- reportáže, zápasy a fotoalba na sebe odkazují oběma směry; karty reportáží ukazují výsledek
+  a obálku alba; videa jsou převedená do MP4 s náhledovým snímkem a jsou u zápasu i v galerii;
+- fotka, kterou správce nechce, se vynechá a zbytek alba zůstane; album s jediným obrázkem ho
+  ukáže celý s popiskem;
+- zápas nebo příběh k připomenutí na úvodní stránce má uvedený důvod a vybírám ho já;
+- fotka z webu vybraná k profilu má v repozitáři svůj oříznutý zdroj (aby ji nový import fotek
+  zachoval) a poznámku, odkud je.
+Postupuj podle fází v docs/agentic-playbook.md: kostra a datový
 kontrakt, zdroj dat aktuální soutěže, migrace starého webu (články doslovně, staré adresy
 přesměrované), archiv a umístění, hráči a identity, kariéry mimo klub, druhý jazyk, automatizace
 (plánovaná aktualizace dat, fotky a videa z feedů), nasazení, kontrola kvality. Po každém
@@ -134,9 +180,27 @@ sítě a doběhnutí přechodů, aby se líně načítané fotky měřily načte
 objeví a podruhé ne, ber jako skutečnou, dokud neznáš příčinu), screenshoty z mobilu
 i počítače. Kontrola obsahu: žádný článek neukazuje stejnou fotku dvakrát (jako úvodní obrázek
 a znovu v textu), ve viditelném textu nejsou holé webové adresy (adresy v poznámkách jsou
-odkazy pojmenované podle webu). Napiš pro klub přehled chybějících údajů (co hledat v šuplících a kronikách),
+odkazy pojmenované podle webu), žádný zástupný znak za chybějící údaj, každá změněná adresa
+přesměrovaná (301), každý typ stránky s vlastním náhledem při sdílení. Napiš pro klub přehled chybějících údajů (co hledat v šuplících a kronikách),
 README se screenshoty, zdroji dat a poděkováním a stránku o ochraně soukromí.
 ✋ Než cokoliv zveřejníš (repozitář, nasazení, DNS, oznámení), zeptej se mě.
+
+PO SPUŠTĚNÍ – ZPRACOVÁNÍ PŘIPOMÍNEK
+Budu posílat krátké poznámky, často se screenshoty a několik najednou. U každé:
+- najdi příčinu a oprav ji tam, kde vzniká (sdílená komponenta, globální pravidlo, import), pak
+  hledej stejný problém na dalších stránkách;
+- porovnej screenshoty před a po na telefonu i počítači, spusť kontroly, commituj po malých
+  krocích, pushni, počkej na nasazení a změnu ověř na živém webu (třeba curl na název třídy),
+  než mi řekneš, že je hotovo; když ještě není živě, řekni to;
+- každé rozhodnutí zapiš (notes/DECISIONS.md) a uplatni ho všude najednou: vyřešený rozpor
+  („pro data platí vysledky.com“) mění všechny stránky, import i web HC Lány, pokud data sdílí
+  (tam přes jeho patche, nikdy ve vygenerovaných datech), s přesměrováním 301 pro každou
+  změněnou adresu;
+- veď jednu stránku otevřených otázek, kterou můžu poslat klubu: co chybí, kde si zdroje
+  odporují, otázky k identitě s důkazy a konkrétními možnostmi. Po každém kole odpovědí přesuň
+  zodpovězené body do sekce „Vyřešeno“ s rozhodnutím a tím, co se na webu změnilo;
+- dlouhý průzkum (kariéry více hráčů, loga) může běžet v paralelním agentovi, který má vlastní
+  soubory; nikdy nespouštěj import, který přegeneruje soubory, na kterých ten agent pracuje.
 
 ZÁKLADNÍ PRAVIDLA
 - Nikdy nezadávej hesla, tokeny ani platby, neřeš CAPTCHA, nepřijímej podmínky ani OAuth

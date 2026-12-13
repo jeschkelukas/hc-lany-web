@@ -1,6 +1,6 @@
 # Brief: website and chronicle of an amateur hockey club
 
-A single prompt for an AI coding agent (for example [Claude Code](https://docs.anthropic.com/en/docs/claude-code)) that builds a website like [hclany.cz](https://hclany.cz) for another club. You give it a domain and whatever historical material exists. The agent proposes the club's visual identity, researches the club's history in the same public sources that were used for HC Lány, and reuses what the HC Lány project already knows about shared competitions, clubs and players.
+A single prompt for an AI coding agent (for example [Claude Code](https://docs.anthropic.com/en/docs/claude-code)) that builds a website like [hclany.cz](https://hclany.cz) for another club, active or defunct (then an archive like [hcdulkladno.cz](https://hcdulkladno.cz)). You give it a domain and whatever historical material exists. The agent proposes the club's visual identity, researches the club's history in the same public sources that were used for HC Lány, and reuses what the HC Lány project already knows about shared competitions, clubs and players.
 
 Czech version: [`new-club-brief.cs.md`](new-club-brief.cs.md). The phase-by-phase guide with detailed prompts, pitfalls and the deployment runbook is in [`../agentic-playbook.md`](../agentic-playbook.md); this brief is the short entry point to it.
 
@@ -21,6 +21,9 @@ INPUTS (empty = find it yourself and ask me to confirm)
   season presentations, social media pages, people to ask)
 - Current competition and its public results page: <LEAGUE> / <LEAGUE_SOURCE_URL>
 - Languages: <LANGS>   (default: the club's language at /, English at /en/)
+- Club status: <STATUS>   (active, or defunct since <YEAR>: then an archive website without live
+  data)
+- People who can answer questions about the club's history: <CONTACTS>   (often me)
 - Owner of the website (the person you work with): me
 
 REFERENCE IMPLEMENTATION
@@ -37,6 +40,10 @@ plan, a large CDN, edge functions for live scores, DNS and cache in one place). 
 only if the club needs what Cloudflare lacks (forms without a backend, member login, long server
 jobs) and the site fits Netlify's free credits; check the current prices and limits of both and
 let me decide. Do not copy HC Lány texts, photos, logos or design: the new club gets its own.
+For a defunct club the second model is https://hcdulkladno.cz (HC Důl Kladno 1994–2016), built
+from this brief: an archive without live data, whose home page tells the club's story (hero, key
+facts, season timeline, a featured game with a stated reason), with the end of the club as its
+own article (the press and the club's farewell post) and a list of what is still missing.
 
 PHASE 1 – DISCOVERY
 Read the domain (if a site already runs there), the old website(s) and my materials. Find:
@@ -91,7 +98,24 @@ logins, no CAPTCHAs:
 Rules: every table, placement and result keeps its source link (or "club archive" for
 non-public material, cited as text, never linked). When sources disagree, publish the best
 supported value with a note and list the conflict for me. Anything uncertain goes to a private
-needs-review list, not to the website. Keep a research log.
+needs-review list, not to the website. Keep a research log. Also:
+- Manual fixes live in the importer's inputs (manual JSON, patch files, the import script), never
+  only in generated files: running the import again must give the same site. After every import
+  read the diff for regressions.
+- A game sheet's line-up is not proof of play when the sheet does not mark who was absent. A
+  name only on such sheets gets a profile when another record proves the game (goal, assist,
+  penalty) or when I confirm it; then show the season without invented numbers. Games whose
+  results were annulled still give the player that season.
+- Seasons with a special end (the club withdrew, the league was not finished, results annulled)
+  are a status in the data, shown the same way in the table, the placement chart, the timeline,
+  the season list and their legends.
+- Namesakes: EliteProspects and hokej.cz often list several players with the same name from the
+  same town. Compare birth year, position, career path, teammates and any row of our club the
+  source itself lists; show me the candidates with links and evidence and recommend one (a
+  former professional finishing his career in a district league is common).
+- Newspaper articles and clippings belong to the newspaper: ask me. If I approve, show the clipping
+  once in the gallery with its credit (paper, date, author) and reuse that one image elsewhere.
+- Players of opponents named in an incident stay anonymous unless I decide otherwise.
 
 PHASE 4 – REUSE WHAT HC LÁNY ALREADY KNOWS
 The HC Lány repository already holds verified data that may concern this club. Check it first,
@@ -122,7 +146,30 @@ theme, as you go. Make it fast from the start:
 - small images at the top of a view (club logos on match cards, career logos) load eagerly and
   without a fade-in, and each logo is one file used at every size, so the browser downloads it
   once and reuses it on every page – never a separate file per display size;
-- fonts self-hosted, the main display font preloaded, `font-display: swap`. Follow the phases of docs/agentic-playbook.md: scaffold and data contract, the current league
+- fonts self-hosted, the main display font preloaded, `font-display: swap`.
+Details that the owners of both club websites asked for after launch, build them in from the start:
+- an unknown value is left out (no "–", "unknown" or "?"); a player without a photo gets a neutral
+  silhouette in the club colour, not a number or a question mark;
+- win, draw and loss have one colour each, everywhere (badges, game log, chart, cards);
+- every table has its own key of abbreviations right below it, short and muted, and goalies
+  follow skaters; a chart has a title and a legend for every mark it uses;
+- one global rule per pattern (the gap under a section heading, card spacing), not page fixes;
+- uppercase display headings leave room for diacritics (Ř, Č, Ů, Á): line height of at least 1.05
+  and space above, tested with the longest real names;
+- the header fits at every width from the first desktop breakpoint to the widest container
+  (measure the overflow in steps of 50 px, one screenshot is not enough); social links are visible
+  icon buttons next to the menu, text links in the mobile menu;
+- link previews (og:image, 1200 × 630, built at build time): a player's portrait card, the album
+  cover of a game or report, otherwise a team photo cropped so nobody is cut off;
+- reports, games and photo albums link to each other both ways; report cards show the result and
+  the album cover; videos are converted to MP4 with a poster frame and shown at the game and in
+  the gallery;
+- a photo the owner asks to leave out goes, the rest of the album stays; an album of one image
+  shows it whole with its caption;
+- a featured game or story on the home page has a stated reason, and I choose it;
+- a photo from the web chosen for a profile keeps its cropped source in the repository (so a
+  repeated photo import keeps it) with a note where it came from.
+Follow the phases of docs/agentic-playbook.md: scaffold and data contract, the current league
 data source, migration of the old website (articles verbatim, old URLs redirected), archive and
 placements, players and identities, careers outside the club, second language, automation
 (scheduled data update, photo and video feeds), deployment, QA. Commit after each logical step.
@@ -133,10 +180,28 @@ check (axe, WCAG 2.1 AA, both themes, both languages; run it only after the netw
 transitions have finished, so lazy photos are measured loaded, and treat a failure that comes and
 goes as a real bug until you know its cause), mobile and desktop screenshots. Content check: no
 article shows the same photo twice (as the cover and again in the text), no raw web address in
-visible text (addresses in notes are links labelled by site).
+visible text (addresses in notes are links labelled by site), no placeholder for a missing value,
+every changed URL redirected (301), every page type with its own link preview.
 Write a missing-data overview for the club (what to look for in drawers and chronicles), a
 README with screenshots, data sources and credits, and a privacy page.
 ✋ Before anything goes public (repository, deployment, DNS, announcements) ask me.
+
+AFTER LAUNCH – WORKING THROUGH FEEDBACK
+I will send short notes, often with screenshots and several at a time. For each one:
+- find the cause and fix it where it lives (the shared component, the global rule, the importer),
+  then look for the same problem on other pages;
+- compare screenshots before and after on a phone and a desktop, run the checks, commit in small
+  steps, push, wait for the deployment and check the change on the live site (for example curl
+  for a class name) before you tell me it is done; if it is not live yet, say so;
+- write each decision down (notes/DECISIONS.md) and apply it everywhere at once: a settled
+  conflict ("vysledky.com wins for dates") changes every page, the importer and the HC Lány website
+  too when the data is shared (there through its patch files, never in generated data), with a
+  301 redirect for every URL that changes;
+- keep one page of open questions I can share with the club: what is missing, where sources
+  disagree, identity questions with evidence and concrete options. After each round of answers
+  move the answered items to a "Resolved" section with the decision and what changed on the site;
+- long research (careers of several players, logos) can run in a parallel agent that owns its
+  own files; never run an importer that regenerates files the agent is editing.
 
 GROUND RULES
 - Never handle passwords, tokens, payments or CAPTCHAs and never accept terms or OAuth grants;
