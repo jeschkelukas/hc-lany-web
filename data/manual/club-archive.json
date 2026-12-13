@@ -3423,6 +3423,16 @@
    "matches": [
     {
      "find": {
+      "round": "2. kolo",
+      "home": "HC Důl Kladno"
+     },
+     "set": {
+      "date": "2011-11-06",
+      "note": "Datum podle vysledky.com (starý web klubu uváděl 5. 11. 2011)."
+     }
+    },
+    {
+     "find": {
       "round": "8. kolo",
       "home": "HC Dobřichovice"
      },
