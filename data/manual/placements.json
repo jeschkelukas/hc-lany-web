@@ -730,7 +730,6 @@
           "stage": null,
           "place": 1,
           "teams": 5,
-          "approx": true,
           "gp": 12,
           "w": 5,
           "d": 1,
@@ -742,7 +741,7 @@
             "https://hclany.estranky.cz/file/40/4.turnaj-zaku.pdf",
             "https://hclany.estranky.cz/clanky/rozpis-turnaje-zaku-08_09.html"
           ],
-          "note": "„Tabulka po 4. turnaji“ v hlášení o 4. turnaji (24. 1. 2009, ZS Hořovice): HC Lány 1. s 11 body před Žebrákem (také 11 b., o 3 zápasy méně). Podle rozpisu turnajů byl 4. turnaj poslední; konečná tabulka výslovně uvedena není, proto approx."
+          "note": "Konečná tabulka: „Tabulka po 4. turnaji“ v hlášení o 4., posledním turnaji (24. 1. 2009, ZS Hořovice); že je konečná, potvrzuje papírový originál hlášení v archivu klubu. HC Lány 1. s 11 body před Žebrákem (také 11 b., o 3 zápasy méně)."
         }
       ]
     },
