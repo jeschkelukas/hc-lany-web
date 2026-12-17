@@ -130,6 +130,7 @@ export const en: Dict = {
   scoring: {
     head: "# Player",
     league: ["League", "Rank in the scoring of the whole league"] as [string, string],
+    leagueLink: (rank: string, tab: string) => `${ordinal(Number(rank))} in the scoring of the whole league, opens GameStats (tab ${tab})`,
   },
   summary: {
     wdl: (w: number, d: number, l: number) => `W ${w} · T ${d} · L ${l}`,

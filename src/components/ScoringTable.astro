@@ -4,11 +4,14 @@
 // The legend right under the table explains only the columns this table actually shows.
 import PlayerFace from "./PlayerFace.astro";
 import type { ScoringRow } from "../lib/stats";
+import { CURRENT_LEAGUE_RAW, GAMESTATS_URL } from "../lib/current";
 import { useI18n } from "../i18n";
 const { t, intl } = useI18n();
 interface Props { rows: ScoringRow[]; caption: string; showLeague?: boolean; showPim?: boolean }
 const { rows, caption, showLeague = rows.some((r) => r.leagueRank), showPim = rows.some((r) => r.pim) } = Astro.props;
 const n = (v: number | null) => (v == null ? "–" : v);
+// League ranks come from the GameStats league-wide scoring; its page opens on the first league tab.
+const leagueTab = CURRENT_LEAGUE_RAW.replace(/\s+\d{4}\/\d{2}$/, "");
 const head: [string, string][] = [t.table.cols.gp!, t.lineup.g, t.lineup.a, t.table.pts, ...(showPim ? [t.lineup.pim] : [])];
 const lowerFirst = (s: string) => s.charAt(0).toLocaleLowerCase(intl) + s.slice(1);
 const legend = `${[...head, ...(showLeague ? [t.scoring.league] : [])].map(([c, title]) => `${c} ${lowerFirst(title)}`).join(", ")}.`;
@@ -34,7 +37,7 @@ const legend = `${[...head, ...(showLeague ? [t.scoring.league] : [])].map(([c, 
           </td>
           <td>{n(r.gp)}</td><td>{n(r.g)}</td><td>{n(r.a)}</td><td class="hl-strong">{n(r.pts)}</td>
           {showPim && <td>{n(r.pim)}</td>}
-          {showLeague && <td class="hl-dim" data-v={r.leagueRank ? -Number(r.leagueRank) : -999}>{r.leagueRank ? `${r.leagueRank}.` : "–"}</td>}
+          {showLeague && <td class="hl-dim" data-v={r.leagueRank ? -Number(r.leagueRank) : -999}>{r.leagueRank ? <a href={`${GAMESTATS_URL}/stats`} target="_blank" rel="noopener" title={t.scoring.leagueLink(r.leagueRank, leagueTab)}>{r.leagueRank}.</a> : "–"}</td>}
         </tr>
       ))}
     </tbody>

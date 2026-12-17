@@ -126,6 +126,7 @@ export const cs = {
   scoring: {
     head: "# Hráč",
     league: ["Liga", "Pořadí v kanadském bodování celé ligy"] as [string, string],
+    leagueLink: (rank: string, tab: string) => `${rank}. v kanadském bodování celé ligy, otevře GameStats (záložka ${tab})`,
   },
   summary: {
     wdl: (w: number, d: number, l: number) => `V ${w} · R ${d} · P ${l}`,
