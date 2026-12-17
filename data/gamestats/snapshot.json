@@ -1,6 +1,6 @@
 {
   "league": "2. liga 2026/27",
-  "updatedAt": "2026-12-12T03:01:12.915Z",
+  "updatedAt": "2026-12-17T03:01:23.362Z",
   "scoring": {
     "league": "2. liga 2026/27",
     "players": [
@@ -659,12 +659,6 @@
       "score": null
     },
     {
-      "kickoff": "2026-12-17 22:05",
-      "home": "Old Stars",
-      "away": "Lokomotiva",
-      "score": null
-    },
-    {
       "kickoff": "2026-12-18 20:15",
       "home": "HC Lány",
       "away": "Nové Strašecí",
@@ -686,6 +680,12 @@
       "kickoff": "2026-12-22 20:30",
       "home": "Rynholec",
       "away": "Old Stars",
+      "score": null
+    },
+    {
+      "kickoff": "2026-12-29 20:30",
+      "home": "Old Stars",
+      "away": "Lokomotiva",
       "score": null
     },
     {
@@ -4390,7 +4390,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-12T03:01:12.915Z"
+      "checkedAt": "2026-12-17T03:01:23.362Z"
     }
   },
   "images": {
