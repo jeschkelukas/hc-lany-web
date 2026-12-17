@@ -4,22 +4,32 @@ date: "2026-11-27"
 category: "hc-lany"
 sourceUrl: "https://hclany.estranky.cz/clanky/hc-lany/winter-classic-2027.html"
 cover: "../../assets/news/winter-classic-2027/01.jpg"
-excerpt: "V sobotu 9. ledna 2027 se na zimním stadionu v Dobříši znovu odehraje Winter Classic, přátelské utkání pod otevřeným nebem mezi HC Lány a SK Viktoria Nové Strašecí. Led je zajištěný od 14 do 16 hodin, autobus z Lán odjíždí ve 12:00."
+excerpt: "V sobotu 9. ledna 2027 se na zimním stadionu v Dobříši odehraje druhý ročník Winter Classic, přátelského derby pod otevřeným nebem mezi HC Lány a SK Viktoria Nové Strašecí. Začátek ve 14 hodin, autobus z Lán odjíždí ve 12:00."
 coverAlt: "Utkání na Dobříši z výšky, Winter Classic 2026"
 ---
-V sobotu 9. ledna 2027 se na zimním stadionu v Dobříši znovu odehraje Winter Classic, přátelské utkání pod otevřeným nebem mezi HC Lány a SK Viktoria Nové Strašecí. Led je zajištěný od 14 do 16 hodin, autobus z Lán odjíždí ve 12:00. Do autobusu se není potřeba nikam hlásit, místa bude dost.
+Rybníky už nezamrzají tak, jak bychom chtěli, ale hokeje venku se vzdát nechceme. V sobotu 9. ledna 2027 se proto na zimním stadionu v Dobříši odehraje druhý ročník Winter Classic, přátelského derby pod otevřeným nebem mezi HC Lány a SK Viktoria Nové Strašecí. Hrát se začne ve 14 hodin, led je zajištěný do 16 hodin. Autobus z Lán odjíždí ve 12:00. Do autobusu se není potřeba nikam hlásit, místa bude dost.
 
 Loni v lednu jsme tím založili novou tradici. Nápad Františka Kuny, který má vztah k oběma klubům, se ujal: z Lán jel autobus s fanoušky, další přijeli po vlastní ose a utkání skončilo naší výhrou 10:4. Letos v tradici pokračujeme.
 
 Zajímavost: s Novým Strašecím se potkáme už v pátek 18. 12. 2026 ve 20:15 v soutěžním zápase 7. kola. Winter Classic tak nebude jen odvetou za loňský ročník, ale podle výsledku možná i takovou malou odvetou za prosincový zápas.
 
-Čestné buly by letos měl vhazovat Martin Procházka. Zatím je to ale předběžné a nepotvrzené.
+## Program
+
+- Utkání začne českou hymnou.
+- Puk při slavnostním vhazování bude mít v ruce jeden z olympijských vítězů z Nagana. Podle předběžných informací by to měl být Martin Procházka, zatím to ale není potvrzené.
+- Hrát se bude o netradiční trofej. Jakou, zatím neprozradíme.
+- Na místě bude otevřený bufet.
+- Hraje se pod širým nebem, vyplatí se tedy sledovat předpověď počasí.
+- Rivalita stranou: večer si oba týmy zajdou společně na pivo.
 
 | Zápas | HC Lány – SK Viktoria Nové Strašecí (mimosoutěžní) |
 | --- | --- |
-| Kdy | sobota 9. 1. 2027, led od 14:00 do 16:00 |
+| Kdy | sobota 9. 1. 2027, začátek ve 14:00, led do 16:00 |
 | Kde | Zimní stadion Dobříš, Školní, 263 01 Dobříš (mapa) |
 | Autobus | odjezd z Lán ve 12:00, není potřeba se hlásit, místa bude dost |
+| Občerstvení | otevřený bufet na místě |
+
+Vidíme se na Dobříši!
 
 Akci najdete i v [rozpisu utkání](/zapasy/).
 

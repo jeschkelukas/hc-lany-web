@@ -2,22 +2,32 @@
 title: "WINTER CLASSIC 2027"
 date: "2026-11-27"
 cover: "../../assets/news/winter-classic-2027/01.jpg"
-excerpt: "On Saturday, 9 January 2027, the Winter Classic, an open-air friendly game between HC Lány and SK Viktoria Nové Strašecí, will be played again at the ice rink in Dobříš. Ice is secured from 2 to 4 p.m., and the bus leaves Lány at 12:00 noon."
+excerpt: "On Saturday, 9 January 2027, the second Winter Classic, an open-air friendly derby between HC Lány and SK Viktoria Nové Strašecí, will be played at the ice rink in Dobříš. Face-off at 2 p.m., and the bus leaves Lány at 12:00 noon."
 coverAlt: "Game in Dobříš from above, Winter Classic 2026"
 ---
-On Saturday, 9 January 2027, the Winter Classic, an open-air friendly game between HC Lány and SK Viktoria Nové Strašecí, will be played again at the ice rink in Dobříš. Ice is secured from 2 to 4 p.m., and the bus leaves Lány at 12:00 noon. No need to sign up for the bus, there will be plenty of seats.
+Ponds no longer freeze the way we would like, but we do not want to give up outdoor hockey. So on Saturday, 9 January 2027, the second Winter Classic, an open-air friendly derby between HC Lány and SK Viktoria Nové Strašecí, will be played at the ice rink in Dobříš. The game starts at 2 p.m., and the ice is secured until 4 p.m. The bus leaves Lány at 12:00 noon. No need to sign up for the bus, there will be plenty of seats.
 
 Last January we founded a new tradition with it. The idea of František Kuna, who has ties to both clubs, caught on: a bus with fans left from Lány, others came on their own, and the game ended with our 10:4 win. This year we are continuing the tradition.
 
 Fun fact: we will meet Nové Strašecí as early as Friday, 18 December 2026, at 8:15 p.m. in a competitive game of round 7. The Winter Classic will thus be not only a rematch for last year's edition but, depending on the result, perhaps also a small rematch for the December game.
 
-Martin Procházka is supposed to drop the ceremonial puck this year. For now, though, it is tentative and unconfirmed.
+## Programme
+
+- The game opens with the Czech national anthem.
+- The ceremonial puck will be dropped by one of the 1998 Nagano Olympic champions. According to preliminary information it should be Martin Procházka, but this is not confirmed yet.
+- The teams will play for an unusual trophy. Which one, we are not revealing yet.
+- A snack bar will be open on site.
+- The game is played under the open sky, so it is worth keeping an eye on the weather forecast.
+- Rivalry aside, both teams will go for a beer together in the evening.
 
 | Game | HC Lány – SK Viktoria Nové Strašecí (non-competitive) |
 | --- | --- |
-| When | Saturday, 9 January 2027, ice from 2:00 p.m. to 4:00 p.m. |
+| When | Saturday, 9 January 2027, start at 2:00 p.m., ice until 4:00 p.m. |
 | Where | Zimní stadion Dobříš, Školní, 263 01 Dobříš (map) |
 | Bus | departs from Lány at 12:00 noon, no need to sign up, there will be plenty of seats |
+| Refreshments | snack bar open on site |
+
+See you in Dobříš!
 
 You can also find the event in the [game schedule](/zapasy/).
 
