@@ -1,6 +1,6 @@
 {
   "league": "2. liga 2026/27",
-  "updatedAt": "2026-12-17T12:45:55.615Z",
+  "updatedAt": "2026-12-18T03:01:14.283Z",
   "scoring": {
     "league": "2. liga 2026/27",
     "players": [
@@ -64,7 +64,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c8b07125db3563c4d4798e0b.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e463366064b8b9938",
         "id": "1a18e463366064b8b9938",
-        "leagueRank": "30",
+        "leagueRank": "31",
         "gp": 4,
         "g": 4,
         "a": 1,
@@ -75,7 +75,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/ab3a1207a00454050aa63511.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e3e611103f3e7de14",
         "id": "1a18e3e611103f3e7de14",
-        "leagueRank": "41",
+        "leagueRank": "43",
         "gp": 2,
         "g": 2,
         "a": 2,
@@ -86,7 +86,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/48ca9a3aee75139a9b33dab7.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e44a97742ece74c5a",
         "id": "1a18e44a97742ece74c5a",
-        "leagueRank": "44",
+        "leagueRank": "47",
         "gp": 4,
         "g": 3,
         "a": 0,
@@ -97,7 +97,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/2c0c50f638593c99f1b28818.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2fbe066719930788",
         "id": "1a18e2fbe066719930788",
-        "leagueRank": "51",
+        "leagueRank": "54",
         "gp": 2,
         "g": 1,
         "a": 2,
@@ -108,7 +108,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/3484b20d4344a75a1172f5d6.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e3cbd21c9a6750517",
         "id": "1a18e3cbd21c9a6750517",
-        "leagueRank": "69",
+        "leagueRank": "75",
         "gp": 3,
         "g": 1,
         "a": 1,
@@ -119,7 +119,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/730040eaf3c025a1405a1b68.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18af6b0fa380219ae8e",
         "id": "1a18af6b0fa380219ae8e",
-        "leagueRank": "83",
+        "leagueRank": "90",
         "gp": 5,
         "g": 0,
         "a": 2,
@@ -130,7 +130,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/13e63f41a02ef41f373db406.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e28c22278ef5bbc58",
         "id": "1a18e28c22278ef5bbc58",
-        "leagueRank": "96",
+        "leagueRank": "99",
         "gp": 3,
         "g": 1,
         "a": 0,
@@ -141,7 +141,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c969dc5ece39f11d30eb873e.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e45b6d5a63e6f0d1b",
         "id": "1a18e45b6d5a63e6f0d1b",
-        "leagueRank": "111",
+        "leagueRank": "116",
         "gp": 4,
         "g": 0,
         "a": 1,
@@ -192,8 +192,21 @@
         "pts": 7
       },
       {
-        "logoUrl": "https://mini.gamestats.cz/uploads/teams/fb4e866d32b1da70b3c31c0d.jpg",
+        "logoUrl": null,
         "rank": "4",
+        "name": "Sýkořice",
+        "gp": 6,
+        "w": 3,
+        "otw": 0,
+        "d": 1,
+        "otl": 0,
+        "l": 2,
+        "score": "28:23",
+        "pts": 7
+      },
+      {
+        "logoUrl": "https://mini.gamestats.cz/uploads/teams/fb4e866d32b1da70b3c31c0d.jpg",
+        "rank": "5",
         "name": "Old Stars",
         "gp": 5,
         "w": 3,
@@ -206,7 +219,7 @@
       },
       {
         "logoUrl": "https://mini.gamestats.cz/uploads/teams/2b6d980b59d6e8eee30fa02b.jpg",
-        "rank": "5",
+        "rank": "6",
         "name": "HC Lány",
         "gp": 5,
         "w": 3,
@@ -216,19 +229,6 @@
         "l": 2,
         "score": "34:19",
         "pts": 6
-      },
-      {
-        "logoUrl": null,
-        "rank": "6",
-        "name": "Sýkořice",
-        "gp": 5,
-        "w": 2,
-        "otw": 0,
-        "d": 1,
-        "otl": 0,
-        "l": 2,
-        "score": "21:19",
-        "pts": 5
       },
       {
         "logoUrl": null,
@@ -260,13 +260,13 @@
         "logoUrl": "https://mini.gamestats.cz/uploads/teams/37a4e02825ba79fdca1c8954.png",
         "rank": "9",
         "name": "Mladotice",
-        "gp": 6,
+        "gp": 7,
         "w": 1,
         "otw": 0,
         "d": 0,
         "otl": 0,
-        "l": 5,
-        "score": "16:46",
+        "l": 6,
+        "score": "20:53",
         "pts": 2
       }
     ]
@@ -656,7 +656,10 @@
       "kickoff": "2026-12-17 20:30",
       "home": "Mladotice",
       "away": "Sýkořice",
-      "score": null
+      "score": [
+        4,
+        7
+      ]
     },
     {
       "kickoff": "2026-12-18 20:15",
@@ -4390,7 +4393,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-17T12:45:55.615Z"
+      "checkedAt": "2026-12-18T03:01:14.283Z"
     }
   },
   "images": {
