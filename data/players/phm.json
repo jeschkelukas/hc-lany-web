@@ -732,6 +732,19 @@
       ],
       "watch": true,
       "note": "Lány roster name on HC Sršni Praha (one game in goal, 2021/22) → ours per the user."
+    },
+    {
+      "slug": "martin-jansky",
+      "name": "Martin Janský",
+      "phmNames": [],
+      "phmPlayerIds": [
+        "6FC46260-7C5D-11F1-9CD5-5B5ABDE7F044"
+      ],
+      "teams": [
+        "PUK PAK PIVO"
+      ],
+      "watch": true,
+      "note": "Confirmed by the user 2026-12-18: PUK PAK PIVO (#97, Power Player), registered only for 2026/27."
     }
   ]
 }

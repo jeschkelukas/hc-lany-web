@@ -228,6 +228,26 @@
     "Danzas Hockey Team": {
       "file": "danzas-hockey-team.png",
       "source": "https://rhml.cz/team/danzas/"
+    },
+    "HC Hvězda Praha – dorost": {
+      "file": "hc-hvezda-praha.png",
+      "source": "https://www.hokejhvezda.cz/"
+    },
+    "HC Hvězda Praha – junioři": {
+      "file": "hc-hvezda-praha.png",
+      "source": "https://www.hokejhvezda.cz/"
+    },
+    "HC Havířov Panthers – junioři": {
+      "file": "hc-havirov-panthers.png",
+      "source": "https://www.eliteprospects.com/team/9551/hc-havi%C5%99ov-panthers/2008-2009"
+    },
+    "HC Slovan Ústečtí Lvi – junioři": {
+      "file": "hc-slovan-usti.svg",
+      "source": "https://en.wikipedia.org/wiki/File:HC_Slovan_%C3%9Ast%C3%AD_nad_Labem_logo.svg"
+    },
+    "PUK PAK PIVO": {
+      "file": "puk-pak-pivo.jpg",
+      "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&teamId=9039B940-3CB3-11F0-B991-9FDE3B856598"
     }
   }
 }

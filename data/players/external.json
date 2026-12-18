@@ -5187,11 +5187,28 @@
         "sources": [
           "https://www.eliteprospects.com/player/202313/martin-jansky"
         ]
+      },
+      {
+        "season": "2026/27",
+        "club": "PUK PAK PIVO",
+        "league": "PHM Cup – Super divize",
+        "gp": 5,
+        "g": 3,
+        "a": 3,
+        "pts": 6,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&groupId=4A4E9670-47D0-11F1-A223-BFDFBDD3A64B&phaseId=C800E560-869F-11F1-BDD5-8958B510B6A2"
+        ]
       }
     ],
     "sources": [
       "https://www.hokej.cz/hrac/martin-jansky/10798/career",
-      "https://www.eliteprospects.com/player/202313/martin-jansky"
-    ]
+      "https://www.eliteprospects.com/player/202313/martin-jansky",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&groupId=4A4E9670-47D0-11F1-A223-BFDFBDD3A64B&phaseId=C800E560-869F-11F1-BDD5-8958B510B6A2"
+    ],
+    "checkedAt": "2026-12-18"
   }
 }
