@@ -231,11 +231,11 @@
     },
     "HC Hvězda Praha – dorost": {
       "file": "hc-hvezda-praha.png",
-      "source": "https://www.hokejhvezda.cz/"
+      "source": "https://en.wikipedia.org/wiki/HC_Hv%C4%9Bzda_Praha"
     },
     "HC Hvězda Praha – junioři": {
       "file": "hc-hvezda-praha.png",
-      "source": "https://www.hokejhvezda.cz/"
+      "source": "https://en.wikipedia.org/wiki/HC_Hv%C4%9Bzda_Praha"
     },
     "HC Havířov Panthers – junioři": {
       "file": "hc-havirov-panthers.png",
@@ -252,6 +252,18 @@
     "HC Apollo": {
       "file": "hc-apollo.png",
       "source": "https://www.eliteprospects.com/team/11597/hc-apollo"
+    },
+    "KLH Jindřichův Hradec – junioři": {
+      "file": "klh-vajgar-jindrichuv-hradec.png",
+      "source": "https://en.wikipedia.org/wiki/KLH_Vajgar_Jind%C5%99ich%C5%AFv_Hradec"
+    },
+    "HC TNP Praha": {
+      "file": "hc-tnp-praha.png",
+      "source": "https://www.eliteprospects.com/team/24639/hc-tnp-praha"
+    },
+    "HC Bohemians Praha": {
+      "file": "hc-bohemians-praha.png",
+      "source": "https://internationalhockeywiki.com/ihw/index.php/AFK_Bohemians"
     }
   }
 }
