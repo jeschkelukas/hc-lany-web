@@ -4961,5 +4961,237 @@
       "https://rhml.cz/calendar/rhml-play-off-2025-2/"
     ],
     "checkedAt": "2026-12-07"
+  },
+  "martin-jansky": {
+    "name": "Martin Janský",
+    "born": 1987,
+    "hand": "L",
+    "handType": "shoots",
+    "height": 187,
+    "bioSources": [
+      "https://www.hokej.cz/hrac/martin-jansky/10798/career",
+      "https://www.eliteprospects.com/player/202313/martin-jansky"
+    ],
+    "entries": [
+      {
+        "season": "2002/03",
+        "club": "HC Hvězda Praha – dorost",
+        "league": "dorost – 2. liga (EP: Czechia U18 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/202313/martin-jansky"
+        ]
+      },
+      {
+        "season": "2003/04",
+        "club": "HC Hvězda Praha – dorost",
+        "league": "dorost – 2. liga (EP: Czechia U18 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/202313/martin-jansky"
+        ]
+      },
+      {
+        "season": "2004/05",
+        "club": "HC Hvězda Praha – junioři",
+        "league": "junioři – 2. liga (EP: Czechia U20 2)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/202313/martin-jansky"
+        ]
+      },
+      {
+        "season": "2005/06",
+        "club": "HC Havířov Panthers – junioři",
+        "league": "Extraliga juniorů",
+        "gp": 7,
+        "g": 1,
+        "a": 0,
+        "pts": 1,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/martin-jansky/10798/career",
+          "https://www.eliteprospects.com/player/202313/martin-jansky"
+        ]
+      },
+      {
+        "season": "2006/07",
+        "club": "HC Slovan Ústečtí Lvi – junioři",
+        "league": "Extraliga juniorů",
+        "gp": 13,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 16,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/martin-jansky/10798/career",
+          "https://www.eliteprospects.com/player/202313/martin-jansky"
+        ]
+      },
+      {
+        "season": "2006/07",
+        "club": "KLH Jindřichův Hradec – junioři",
+        "league": "Extraliga juniorů",
+        "gp": 16,
+        "g": 1,
+        "a": 2,
+        "pts": 3,
+        "pim": 16,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/martin-jansky/10798/career",
+          "https://www.eliteprospects.com/player/202313/martin-jansky"
+        ]
+      },
+      {
+        "season": "2007/08",
+        "club": "HK Lev Slaný",
+        "league": "2. liga – Západ",
+        "gp": 17,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/martin-jansky/10798/career",
+          "https://www.eliteprospects.com/player/202313/martin-jansky"
+        ]
+      },
+      {
+        "season": "2009/10",
+        "club": "HC Roudnice nad Labem",
+        "league": "2. liga – Západ",
+        "gp": 12,
+        "g": 1,
+        "a": 0,
+        "pts": 1,
+        "pim": 6,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.hokej.cz/hrac/martin-jansky/10798/career",
+          "https://www.eliteprospects.com/player/202313/martin-jansky"
+        ]
+      },
+      {
+        "season": "2010/11",
+        "club": "HC Bohemians Praha",
+        "league": "krajská liga (EP: Czechia4)",
+        "gp": null,
+        "g": null,
+        "a": null,
+        "pts": null,
+        "pim": null,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/202313/martin-jansky"
+        ]
+      },
+      {
+        "season": "2017/18",
+        "club": "HC TNP Praha",
+        "league": "krajská liga (EP: Czechia4)",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/202313/martin-jansky"
+        ]
+      },
+      {
+        "season": "2019/20",
+        "club": "HC TNP Praha",
+        "league": "krajská liga (EP: Czechia4)",
+        "gp": 1,
+        "g": 0,
+        "a": 0,
+        "pts": 0,
+        "pim": 0,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/202313/martin-jansky"
+        ]
+      },
+      {
+        "season": "2022/23",
+        "club": "HC TNP Praha",
+        "league": "nižší soutěž (EP: Czechia5)",
+        "gp": 1,
+        "g": 1,
+        "a": 0,
+        "pts": 1,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/202313/martin-jansky"
+        ]
+      },
+      {
+        "season": "2025/26",
+        "club": "HC Apollo",
+        "league": "krajská liga (EP: Czechia4)",
+        "gp": 7,
+        "g": 0,
+        "a": 1,
+        "pts": 1,
+        "pim": 2,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/202313/martin-jansky"
+        ]
+      },
+      {
+        "season": "2026/27",
+        "club": "HC Apollo",
+        "league": "krajská liga (EP: Czechia4)",
+        "gp": 5,
+        "g": 1,
+        "a": 2,
+        "pts": 3,
+        "pim": 4,
+        "gaa": null,
+        "svp": null,
+        "sources": [
+          "https://www.eliteprospects.com/player/202313/martin-jansky"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.hokej.cz/hrac/martin-jansky/10798/career",
+      "https://www.eliteprospects.com/player/202313/martin-jansky"
+    ]
   }
 }
