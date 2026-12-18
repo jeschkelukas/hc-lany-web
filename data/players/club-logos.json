@@ -248,6 +248,10 @@
     "PUK PAK PIVO": {
       "file": "puk-pak-pivo.jpg",
       "source": "https://prod.hms.wootera.net/embed/games?lang=cs&seasonId=E6134160-47CF-11F1-A223-BFDFBDD3A64B&teamId=9039B940-3CB3-11F0-B991-9FDE3B856598"
+    },
+    "HC Apollo": {
+      "file": "hc-apollo.png",
+      "source": "https://www.eliteprospects.com/team/11597/hc-apollo"
     }
   }
 }
