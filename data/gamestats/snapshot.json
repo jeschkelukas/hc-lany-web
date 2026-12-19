@@ -1,6 +1,6 @@
 {
   "league": "2. liga 2026/27",
-  "updatedAt": "2026-12-18T20:31:13.017Z",
+  "updatedAt": "2026-12-19T03:01:25.296Z",
   "scoring": {
     "league": "2. liga 2026/27",
     "players": [
@@ -20,7 +20,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/b64842c7737b36df78c64930.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2da1cda414b97eac",
         "id": "1a18e2da1cda414b97eac",
-        "leagueRank": "6",
+        "leagueRank": "7",
         "gp": 5,
         "g": 5,
         "a": 8,
@@ -31,7 +31,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/f4ba2b9fe6ed1bfd16fb0296.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e38acc0caa306e056",
         "id": "1a18e38acc0caa306e056",
-        "leagueRank": "12",
+        "leagueRank": "13",
         "gp": 1,
         "g": 7,
         "a": 1,
@@ -42,7 +42,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c8b07125db3563c4d4798e0b.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e463366064b8b9938",
         "id": "1a18e463366064b8b9938",
-        "leagueRank": "19",
+        "leagueRank": "20",
         "gp": 5,
         "g": 5,
         "a": 1,
@@ -53,7 +53,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/17381d6d1cc270670bf4be98.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e308224bf7a2f7da3",
         "id": "1a18e308224bf7a2f7da3",
-        "leagueRank": "21",
+        "leagueRank": "22",
         "gp": 5,
         "g": 4,
         "a": 2,
@@ -64,7 +64,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/6c6b332f3b13794126c80bb4.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e4530856333f3b87b",
         "id": "1a18e4530856333f3b87b",
-        "leagueRank": "32",
+        "leagueRank": "33",
         "gp": 4,
         "g": 4,
         "a": 1,
@@ -86,7 +86,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/48ca9a3aee75139a9b33dab7.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e44a97742ece74c5a",
         "id": "1a18e44a97742ece74c5a",
-        "leagueRank": "49",
+        "leagueRank": "50",
         "gp": 5,
         "g": 3,
         "a": 0,
@@ -97,7 +97,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/2c0c50f638593c99f1b28818.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2fbe066719930788",
         "id": "1a18e2fbe066719930788",
-        "leagueRank": "55",
+        "leagueRank": "56",
         "gp": 2,
         "g": 1,
         "a": 2,
@@ -108,7 +108,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/3484b20d4344a75a1172f5d6.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e3cbd21c9a6750517",
         "id": "1a18e3cbd21c9a6750517",
-        "leagueRank": "77",
+        "leagueRank": "79",
         "gp": 3,
         "g": 1,
         "a": 1,
@@ -152,7 +152,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/c969dc5ece39f11d30eb873e.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e45b6d5a63e6f0d1b",
         "id": "1a18e45b6d5a63e6f0d1b",
-        "leagueRank": "119",
+        "leagueRank": "121",
         "gp": 4,
         "g": 0,
         "a": 1,
@@ -177,8 +177,21 @@
         "pts": 11
       },
       {
-        "logoUrl": null,
+        "logoUrl": "https://mini.gamestats.cz/uploads/teams/88f3942d0efd42267a21157b.webp",
         "rank": "2",
+        "name": "Delfins Zátiší",
+        "gp": 6,
+        "w": 4,
+        "otw": 0,
+        "d": 1,
+        "otl": 0,
+        "l": 1,
+        "score": "30:20",
+        "pts": 9
+      },
+      {
+        "logoUrl": null,
+        "rank": "3",
         "name": "Kralovice 1944",
         "gp": 6,
         "w": 3,
@@ -188,19 +201,6 @@
         "l": 1,
         "score": "33:22",
         "pts": 8
-      },
-      {
-        "logoUrl": "https://mini.gamestats.cz/uploads/teams/88f3942d0efd42267a21157b.webp",
-        "rank": "3",
-        "name": "Delfins Zátiší",
-        "gp": 5,
-        "w": 3,
-        "otw": 0,
-        "d": 1,
-        "otl": 0,
-        "l": 1,
-        "score": "25:18",
-        "pts": 7
       },
       {
         "logoUrl": null,
@@ -258,13 +258,13 @@
         "logoUrl": null,
         "rank": "8",
         "name": "Rynholec",
-        "gp": 5,
+        "gp": 6,
         "w": 1,
         "otw": 0,
         "d": 0,
         "otl": 0,
-        "l": 4,
-        "score": "23:34",
+        "l": 5,
+        "score": "25:39",
         "pts": 2
       },
       {
@@ -688,7 +688,10 @@
       "kickoff": "2026-12-18 21:50",
       "home": "Rynholec",
       "away": "Delfins Zátiší",
-      "score": null
+      "score": [
+        2,
+        5
+      ]
     },
     {
       "kickoff": "2026-12-21 21:45",
@@ -4958,7 +4961,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-18T20:31:13.017Z"
+      "checkedAt": "2026-12-19T03:01:25.296Z"
     }
   },
   "images": {
