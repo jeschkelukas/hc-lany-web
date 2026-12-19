@@ -2,7 +2,8 @@
 // When the data update runs (scripts/gate.mjs → gateReason, gateOutputs).
 import { describe, expect, it } from "vitest";
 import { fixture } from "./__fixtures__/index.mjs";
-import { DAILY_HOUR, GAME_REFRESH_DAYS, gameDue, gateOutputs, gateReason, isDailyWindow, kickoffDate } from "./plan.mjs";
+import { DAILY_HOUR, GAME_REFRESH_DAYS, GAME_WATCH_DAYS, gameDue, gamePageChanged, gamesToWatch, gateOutputs, gateReason, isDailyWindow, isHourlyWindow, kickoffDate } from "./plan.mjs";
+import { parseGame } from "./game.mjs";
 import { leanSchedule } from "./lean.mjs";
 import { TEAM } from "./util.mjs";
 
@@ -91,6 +92,58 @@ describe("gameDue", () => {
     expect(gameDue(m, null, new Date("2027-03-01T00:00:00Z"))).toBe(true);
     expect(gameDue(m, {}, new Date("2026-12-18T20:50:00Z"))).toBe(true);
     expect(gameDue(m, {}, new Date("2026-12-18T20:51:00Z"))).toBe(false);
+  });
+});
+
+describe("gamesToWatch", () => {
+  // Rynholec – HC Lány 3:13 kicked off on 2026-12-04 at 21:50 Prague time (20:50 UTC).
+  /** @param {string} iso */
+  const watched = (iso) => gamesToWatch({ fresh, now: new Date(iso) }).map((m) => `${m.home} – ${m.away}`);
+
+  it("reads the pages of finished games up to three days old on the first run of an hour", () => {
+    expect(GAME_WATCH_DAYS).toBe(3);
+    expect(watched("2026-12-05T10:00:00Z")).toEqual(["Rynholec – HC Lány"]);
+    expect(watched("2026-12-07T20:00:00Z")).toEqual(["Rynholec – HC Lány"]);
+    expect(watched("2026-12-07T21:00:00Z")).toEqual([]);
+    expect(watched("2026-12-04T20:00:00Z")).toEqual([]);
+  });
+
+  it("reads nothing on the other runs of the hour or for a live game", () => {
+    expect(isHourlyWindow(new Date("2026-12-05T10:14:59Z"))).toBe(true);
+    expect(isHourlyWindow(new Date("2026-12-05T10:15:00Z"))).toBe(false);
+    expect(watched("2026-12-05T10:30:00Z")).toEqual([]);
+    const live = copy();
+    live.matches = live.matches.map((m) => ({ ...m, live: true }));
+    expect(gamesToWatch({ fresh: live, now: new Date("2026-12-05T10:00:00Z") })).toEqual([]);
+  });
+});
+
+describe("gamePageChanged", () => {
+  const page = parseGame(fixture("game"));
+  /** @type {[number, number]} */
+  const score = [3, 13];
+  const stored = () => ({ url: "https://mini.gamestats.cz/i/bnb-cup/matches/x", checkedAt: "2026-12-05T10:00:00Z", ...structuredClone(page) });
+
+  it("ignores an unchanged page and the stored url and check time", () => {
+    expect(gamePageChanged(stored(), page, score)).toBe(false);
+  });
+
+  it("sees a corrected scorer, assist or line-up and a game that is not stored yet", () => {
+    const scorer = stored();
+    scorer.events = scorer.events.map((e, i) => (i === 0 ? { ...e, scorer: "Someone Else" } : e));
+    expect(gamePageChanged(scorer, page, score)).toBe(true);
+    const assist = stored();
+    assist.events = assist.events.map((e, i) => (i === 0 ? { ...e, assists: [] } : e));
+    expect(gamePageChanged(assist, page, score)).toBe(true);
+    const lineup = stored();
+    lineup.lineups = lineup.lineups.map((l, i) => (i === 0 ? { ...l, players: l.players.map((p, j) => (j === 0 ? { ...p, g: p.g + 1 } : p)) } : l));
+    expect(gamePageChanged(lineup, page, score)).toBe(true);
+    expect(gamePageChanged(null, page, score)).toBe(true);
+  });
+
+  it("takes a page with missing goals as a glitch", () => {
+    const thin = { ...page, events: page.events.slice(0, 5) };
+    expect(gamePageChanged(stored(), thin, score)).toBe(false);
   });
 });
 

@@ -5,6 +5,8 @@
 // committed in git) and runs the full update (npm run data:update) only when
 //   - a result is new or changed (also a game that was live in the snapshot and is final now),
 //   - a game of ours was added, moved or removed, or a new season started,
+//   - a recent game's public match page changed (scorers, assists, line-ups corrected after the
+//     game; checked on the first run of every hour for games up to GAME_WATCH_DAYS old),
 //   - it is the daily refresh (first run after 04:00 Prague time: late corrections, rosters,
 //     player pages),
 //   - or the run is forced.
@@ -32,6 +34,43 @@ export const GAME_REFRESH_DAYS = 14;
  * @param {Date} now
  */
 export const gameDue = (m, entry, now) => !entry || now.getTime() - kickoffDate(m).getTime() <= GAME_REFRESH_DAYS * DAY;
+
+// After a game its match page is often corrected (scorer, assists) without the score changing, which
+// the schedule check cannot see. So on the first run of every hour the gate also reads the pages of
+// games played in the last few days and compares them with the snapshot.
+export const GAME_WATCH_DAYS = 3;
+/** The first run of an hour (the :00 run). @param {Date} now */
+export const isHourlyWindow = (now) => now.getUTCMinutes() < 15;
+
+/**
+ * Finished games of ours whose match page the gate reads on this run.
+ * @param {{ fresh: Schedule, now: Date }} input
+ * @returns {(ScheduleMatch & { kickoff: string, score: [number, number], url: string })[]}
+ */
+export const gamesToWatch = ({ fresh, now }) => isHourlyWindow(now)
+  ? fresh.matches.flatMap((m) => {
+    if (!m.kickoff || !m.score || !m.url || m.live) return [];
+    const age = now.getTime() - kickoffDate({ kickoff: m.kickoff }).getTime();
+    return age >= 0 && age <= GAME_WATCH_DAYS * DAY ? [{ ...m, kickoff: m.kickoff, score: m.score, url: m.url }] : [];
+  })
+  : [];
+
+/**
+ * Whether a re-read match page differs from the stored game (periods, timeline, line-ups). A page
+ * with fewer goals than both the score and the stored timeline counts as a glitch, as in the update.
+ * @param {{ periods: unknown, events: { type: string }[], lineups: unknown } | null | undefined} stored
+ * @param {{ periods: unknown, events: { type: string }[], lineups: unknown }} page
+ * @param {[number, number]} score
+ */
+export const gamePageChanged = (stored, page, score) => {
+  if (!stored) return true;
+  /** @param {{ events: { type: string }[] }} g */
+  const goals = (g) => g.events.filter((e) => e.type === "goal").length;
+  if (goals(page) < score[0] + score[1] && goals(page) < goals(stored)) return false;
+  /** @param {{ periods: unknown, events: unknown, lineups: unknown }} g */
+  const facts = (g) => JSON.stringify([g.periods, g.events, g.lineups]);
+  return facts(page) !== facts(stored);
+};
 
 /** Daily refresh window: the run that starts between 04:00 and 04:14 Prague time (the :00 run). */
 export const DAILY_HOUR = 4;

@@ -52,8 +52,10 @@ Browser on match day ──polls──▶ /api/live (Pages Function, cached 30 s
   hook, no Cloudflare token on GitHub, no cron worker, no KV. The data commits are named
   `chore(data): update <UTC time>` – pull (`git pull --rebase`) before pushing to `main`.
 - **Gate** (`scripts/gate.mjs`, rules in `scripts/gamestats/plan.mjs`): the full update runs when a
-  result is new or changed, a game of ours was added / moved / removed, a new season started, at the
-  daily refresh (first run after 04:00 Prague time: late corrections, rosters, player pages) or when
+  result is new or changed, a game of ours was added / moved / removed, a new season started, a
+  recent game's match page changed (on the first run of every hour the gate also reads the pages of
+  games up to three days old: scorers and assists are often corrected after the game without the
+  score changing), at the daily refresh (first run after 04:00 Prague time: late corrections, rosters, player pages) or when
   forced (workflow inputs `force`, `refresh_games`). Any error in the gate means "update".
 - **Commit only on change** (`scripts/data-changed.mjs`, rules in `scripts/lib/changes.mjs`): every
   update stamps a new `updatedAt`, and every re-read match page a new `checkedAt`; if nothing else
