@@ -9,7 +9,7 @@ Ponds no longer freeze the way we would like, but we do not want to give up outd
 
 Last January we founded a new tradition with it. The idea of František Kuna, who has ties to both clubs, caught on: a bus with fans left from Lány, others came on their own, and the game ended with our 10:4 win. This year we are continuing the tradition.
 
-Fun fact: we will meet Nové Strašecí as early as Friday, 18 December 2026, at 8:15 p.m. in a competitive game of round 7. The Winter Classic will thus be not only a rematch for last year's edition but, depending on the result, perhaps also a small rematch for the December game.
+Fun fact: we already met Nové Strašecí on Friday, 18 December 2026, in a competitive game of round 7, and this time they were the better team: we lost [3:7](/zapas/2026-12-18-nove-straseci/). So for us the Winter Classic will not only be about defending last year's 10:4 win, but above all a chance to pay Nové Strašecí back for the December defeat.
 
 ## Programme
 

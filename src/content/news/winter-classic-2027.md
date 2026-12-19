@@ -11,7 +11,7 @@ Rybníky už nezamrzají tak, jak bychom chtěli, ale hokeje venku se vzdát nec
 
 Loni v lednu jsme tím založili novou tradici. Nápad Františka Kuny, který má vztah k oběma klubům, se ujal: z Lán jel autobus s fanoušky, další přijeli po vlastní ose a utkání skončilo naší výhrou 10:4. Letos v tradici pokračujeme.
 
-Zajímavost: s Novým Strašecím se potkáme už v pátek 18. 12. 2026 ve 20:15 v soutěžním zápase 7. kola. Winter Classic tak nebude jen odvetou za loňský ročník, ale podle výsledku možná i takovou malou odvetou za prosincový zápas.
+Zajímavost: s Novým Strašecím jsme se potkali už v pátek 18. 12. 2026 v soutěžním zápase 7. kola a tentokrát byl lepší soupeř, prohráli jsme [3:7](/zapas/2026-12-18-nove-straseci/). Winter Classic tak pro nás nebude jen obhajobou loňské výhry 10:4, ale hlavně příležitostí oplatit Strašecí prosincovou porážku.
 
 ## Program
 
