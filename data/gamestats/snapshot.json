@@ -1,6 +1,6 @@
 {
   "league": "2. liga 2026/27",
-  "updatedAt": "2026-12-19T03:01:25.296Z",
+  "updatedAt": "2026-12-19T10:46:12.116Z",
   "scoring": {
     "league": "2. liga 2026/27",
     "players": [
@@ -367,18 +367,18 @@
         "url": null
       },
       {
-        "kickoff": "2027-01-04 21:45",
-        "home": "Delfins Zátiší",
-        "away": "HC Lány",
+        "kickoff": "2027-01-14 22:05",
+        "home": "HC Lány",
+        "away": "Lokomotiva",
         "score": null,
         "live": false,
         "note": "",
         "url": null
       },
       {
-        "kickoff": "2027-01-14 22:05",
-        "home": "HC Lány",
-        "away": "Lokomotiva",
+        "kickoff": "2027-01-18 21:45",
+        "home": "Delfins Zátiší",
+        "away": "HC Lány",
         "score": null,
         "live": false,
         "note": "",
@@ -712,12 +712,6 @@
       "score": null
     },
     {
-      "kickoff": "2027-01-04 21:45",
-      "home": "Delfins Zátiší",
-      "away": "HC Lány",
-      "score": null
-    },
-    {
       "kickoff": "2027-01-07 22:05",
       "home": "Kralovice 1944",
       "away": "Mladotice",
@@ -757,6 +751,12 @@
       "kickoff": "2027-01-15 21:50",
       "home": "Nové Strašecí",
       "away": "Delfins Zátiší",
+      "score": null
+    },
+    {
+      "kickoff": "2027-01-18 21:45",
+      "home": "Delfins Zátiší",
+      "away": "HC Lány",
       "score": null
     },
     {
@@ -4961,7 +4961,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-19T03:01:25.296Z"
+      "checkedAt": "2026-12-19T10:46:12.116Z"
     }
   },
   "images": {
