@@ -1,12 +1,12 @@
 {
   "league": "2. liga 2026/27",
-  "updatedAt": "2026-12-19T11:07:20.276Z",
+  "updatedAt": "2026-12-20T03:01:23.458Z",
   "scoring": {
     "league": "2. liga 2026/27",
     "players": [
       {
         "name": "Jeschke Lukáš",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/2855ef0bd525311f936b72d2.jpg",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/79f7346836139bef0b9b8c14.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e329c0a2202977231",
         "id": "1a18e329c0a2202977231",
         "leagueRank": "4",
@@ -17,7 +17,7 @@
       },
       {
         "name": "Hauf Ivan",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/b64842c7737b36df78c64930.jpg",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/6b858793330d01d0c3c1527d.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2da1cda414b97eac",
         "id": "1a18e2da1cda414b97eac",
         "leagueRank": "7",
@@ -39,7 +39,7 @@
       },
       {
         "name": "Ungrman Petr",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/c8b07125db3563c4d4798e0b.jpg",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/de91c6d97eadb530b5d68bcf.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e463366064b8b9938",
         "id": "1a18e463366064b8b9938",
         "leagueRank": "17",
@@ -50,7 +50,7 @@
       },
       {
         "name": "Hořejší Milan",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/17381d6d1cc270670bf4be98.jpg",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/7d252f22dc5a2a7845da308a.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e308224bf7a2f7da3",
         "id": "1a18e308224bf7a2f7da3",
         "leagueRank": "22",
@@ -61,7 +61,7 @@
       },
       {
         "name": "Švácha Jiří",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/6c6b332f3b13794126c80bb4.jpg",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/2cdf56be0349b5c7659a8ed7.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e4530856333f3b87b",
         "id": "1a18e4530856333f3b87b",
         "leagueRank": "33",
@@ -83,7 +83,7 @@
       },
       {
         "name": "Štechmiler Jaroslav",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/48ca9a3aee75139a9b33dab7.jpg",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/a7c1737f0e55552ee3ee5fc1.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e44a97742ece74c5a",
         "id": "1a18e44a97742ece74c5a",
         "leagueRank": "50",
@@ -116,7 +116,7 @@
       },
       {
         "name": "Kestner Jan",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/11fca4158fae7fd3009aeb4b.jpg",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/6f08108adc48ff4e71bd4669.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e380430706c511dd4",
         "id": "1a18e380430706c511dd4",
         "leagueRank": "91",
@@ -127,7 +127,7 @@
       },
       {
         "name": "Lomberský Aleš",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/730040eaf3c025a1405a1b68.jpg",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/83b1957ad5a5172e57e881be.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18af6b0fa380219ae8e",
         "id": "1a18af6b0fa380219ae8e",
         "leagueRank": "93",
@@ -138,7 +138,7 @@
       },
       {
         "name": "Brejník Petr",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/13e63f41a02ef41f373db406.jpg",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/1b3797dc1c9f8776c318a703.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e28c22278ef5bbc58",
         "id": "1a18e28c22278ef5bbc58",
         "leagueRank": "103",
@@ -1088,7 +1088,7 @@
       "a": 0,
       "pts": 0,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/fc6536396ebe7d2ead7eda03.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/858ee734461b8a767a04dff7.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -1138,7 +1138,7 @@
       "a": 0,
       "pts": 1,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/13e63f41a02ef41f373db406.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/1b3797dc1c9f8776c318a703.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -1196,7 +1196,7 @@
       "a": 0,
       "pts": 0,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/1eca65dd8bd15cdce542f5cc.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/ff4c7e0293cfcf0c16cf94f3.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -1278,7 +1278,7 @@
       "a": 0,
       "pts": 0,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/8d8fbeb11fa69ffe49ab8601.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/adf1b980407ded8a58439923.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -1344,7 +1344,7 @@
       "a": 8,
       "pts": 13,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/b64842c7737b36df78c64930.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/6b858793330d01d0c3c1527d.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -1452,7 +1452,7 @@
       "a": 2,
       "pts": 6,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/17381d6d1cc270670bf4be98.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/7d252f22dc5a2a7845da308a.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -1518,7 +1518,7 @@
       "a": 0,
       "pts": 0,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/f9676d1265c30a454f1d6def.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/a01a6dd71b7a310035ab58fa.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -1552,7 +1552,7 @@
       "a": 12,
       "pts": 15,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/2855ef0bd525311f936b72d2.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/79f7346836139bef0b9b8c14.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -1643,7 +1643,7 @@
       "a": 0,
       "pts": 0,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/d4cf04b76ab9a72d50d18690.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/2e7149e988099d5ba6d46483.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -1677,7 +1677,7 @@
       "a": 2,
       "pts": 2,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/11fca4158fae7fd3009aeb4b.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/6f08108adc48ff4e71bd4669.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -1803,7 +1803,7 @@
       "a": 2,
       "pts": 2,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/730040eaf3c025a1405a1b68.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/83b1957ad5a5172e57e881be.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -2162,7 +2162,7 @@
       "a": 0,
       "pts": 3,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/48ca9a3aee75139a9b33dab7.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/a7c1737f0e55552ee3ee5fc1.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -2228,7 +2228,7 @@
       "a": 1,
       "pts": 5,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/6c6b332f3b13794126c80bb4.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/2cdf56be0349b5c7659a8ed7.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -2344,7 +2344,7 @@
       "a": 1,
       "pts": 7,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/c8b07125db3563c4d4798e0b.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/de91c6d97eadb530b5d68bcf.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -4961,26 +4961,26 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-19T11:07:20.276Z"
+      "checkedAt": "2026-12-20T03:01:23.458Z"
     }
   },
   "images": {
     "photos": {
-      "Braun Jan": "fc6536396ebe7d2ead7eda03.webp",
-      "Brejník Petr": "13e63f41a02ef41f373db406.webp",
-      "Cepák Tomáš": "1eca65dd8bd15cdce542f5cc.webp",
-      "Černý Josef": "8d8fbeb11fa69ffe49ab8601.webp",
-      "Hauf Ivan": "b64842c7737b36df78c64930.webp",
+      "Braun Jan": "858ee734461b8a767a04dff7.webp",
+      "Brejník Petr": "1b3797dc1c9f8776c318a703.webp",
+      "Cepák Tomáš": "ff4c7e0293cfcf0c16cf94f3.webp",
+      "Černý Josef": "adf1b980407ded8a58439923.webp",
+      "Hauf Ivan": "6b858793330d01d0c3c1527d.webp",
       "Hoffmann Marek": "2c0c50f638593c99f1b28818.webp",
-      "Hořejší Milan": "17381d6d1cc270670bf4be98.webp",
-      "Janský Martin": "f9676d1265c30a454f1d6def.webp",
-      "Jeschke Lukáš": "2855ef0bd525311f936b72d2.webp",
+      "Hořejší Milan": "7d252f22dc5a2a7845da308a.webp",
+      "Janský Martin": "a01a6dd71b7a310035ab58fa.webp",
+      "Jeschke Lukáš": "79f7346836139bef0b9b8c14.webp",
       "Jirásek Jan": "6ce1e186d29948579de8f171.webp",
-      "Jirkovský Radek": "d4cf04b76ab9a72d50d18690.webp",
-      "Kestner Jan": "11fca4158fae7fd3009aeb4b.webp",
+      "Jirkovský Radek": "2e7149e988099d5ba6d46483.webp",
+      "Kestner Jan": "6f08108adc48ff4e71bd4669.webp",
       "Köhler Michael": "f4ba2b9fe6ed1bfd16fb0296.webp",
       "Laga Martin": "acd9be92d7453709543bf064.webp",
-      "Lomberský Aleš": "730040eaf3c025a1405a1b68.webp",
+      "Lomberský Aleš": "83b1957ad5a5172e57e881be.webp",
       "Lomberský Tomáš": "0a806a37c1ba1d68ee2e56c7.webp",
       "Mairych Břetislav": "c42eba4c75b7671ba9ca7143.webp",
       "Náprstek Martin": "3484b20d4344a75a1172f5d6.webp",
@@ -4990,10 +4990,10 @@
       "Prokop Michal": "0a1a98577f308b542f57395b.webp",
       "Prokop Miloslav": "b99e38785c60f19511524554.webp",
       "Soukup Radek": "efe96e9e8febb1ca8fb31442.webp",
-      "Štechmiler Jaroslav": "48ca9a3aee75139a9b33dab7.webp",
-      "Švácha Jiří": "6c6b332f3b13794126c80bb4.webp",
+      "Štechmiler Jaroslav": "a7c1737f0e55552ee3ee5fc1.webp",
+      "Švácha Jiří": "2cdf56be0349b5c7659a8ed7.webp",
       "Taraba Martin": "c969dc5ece39f11d30eb873e.webp",
-      "Ungrman Petr": "c8b07125db3563c4d4798e0b.webp"
+      "Ungrman Petr": "de91c6d97eadb530b5d68bcf.webp"
     },
     "logos": {
       "Nové Strašecí": "97713e9bc08ec8e44adf4c59.webp",

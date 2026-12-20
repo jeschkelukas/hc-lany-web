@@ -4377,11 +4377,11 @@
         "season": "2026/27",
         "club": "Danzas Hockey Team",
         "league": "RHML – Regionální hokejová mělnická liga",
-        "gp": 8,
+        "gp": 9,
         "g": 0,
         "a": 0,
         "pts": 0,
-        "pim": 10,
+        "pim": 12,
         "gaa": null,
         "svp": null,
         "sources": [
@@ -4408,7 +4408,7 @@
       "https://rhml.cz/event/2526/",
       "https://rhml.cz/player/bretislav-mairych/"
     ],
-    "checkedAt": "2026-12-07"
+    "checkedAt": "2026-12-20"
   },
   "jan-skripko": {
     "name": "Jan Škripko",
