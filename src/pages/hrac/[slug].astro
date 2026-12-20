@@ -5,7 +5,7 @@
 import { Image } from "astro:assets";
 import PlayerFace from "../../components/PlayerFace.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { portraitPath } from "../../lib/share-card";
+import { shareCardUrl } from "../../lib/share-card";
 import ResultBadge from "../../components/ResultBadge.astro";
 import Icon from "../../components/Icon.astro";
 import SourceLinks from "../../components/SourceLinks.astro";
@@ -32,9 +32,10 @@ const isGoalie = cur ? cur.position === GOALIE : person.positions.includes("Bran
 const position = cur?.position ?? person.positions.find((p) => p) ?? null;
 const number = cur?.number ?? person.numbers.filter((x) => /^\d+$/.test(String(x))).at(-1) ?? null;
 
-// Portrait: a club photo from src/assets/hraci/<surname>-<first>.jpg, else the GameStats photo.
+// Portrait: the GameStats photo (the team's current photos, the same as in lists and line-ups), else
+// a club photo from src/assets/hraci/<surname>-<first>.jpg (older photos from the old site).
 const portraits = assetsIn("hraci");
-const portrait = portraits.find((p) => p.file.replace(/\.\w+$/, "") === slugify(`${last} ${first}`))?.image ?? playerPhoto(cur?.photo);
+const portrait = playerPhoto(cur?.photo) ?? portraits.find((p) => p.file.replace(/\.\w+$/, "") === slugify(`${last} ${first}`))?.image;
 
 // Career: current season from GameStats on top, then the archive (newest first).
 const career = [
@@ -74,7 +75,7 @@ const lastOfSeason = (i: number) => i === careerRows.length - 1 || careerRows[i 
 const shortLine = (e: (typeof person.external)[number]) => [e.gp != null ? `${e.gp} ${P.gpShort}` : null, e.g != null || e.a != null ? `${e.g ?? 0}+${e.a ?? 0}` : null].filter(Boolean).join(" · ");
 const externalRows = seasonBlocks([...person.external].sort((a, b) => b.season.localeCompare(a.season)), (e) => e.season);
 ---
-<BaseLayout title={person.name} description={P.description(person.name, tx(position), !!cur)} image={portraitPath(person) ? `/og/hrac/${person.slug}.jpg` : undefined}>
+<BaseLayout title={person.name} description={P.description(person.name, tx(position), !!cur)} image={shareCardUrl(person)}>
   <div class="hl-container player">
     <nav aria-label={t.article.crumbs}><ol class="hl-crumbs"><li><a href="/soupiska/">{t.roster.title}</a></li><li aria-current="page">{person.name}</li></ol></nav>
     <header class="hl-profile">
