@@ -55,8 +55,16 @@ Browser on match day ──polls──▶ /api/live (Pages Function, cached 30 s
   result is new or changed, a game of ours was added / moved / removed, a new season started, a
   recent game's match page changed (on the first run of every hour the gate also reads the pages of
   games up to three days old: scorers and assists are often corrected after the game without the
-  score changing), at the daily refresh (first run after 04:00 Prague time: late corrections, rosters, player pages) or when
-  forced (workflow inputs `force`, `refresh_games`). Any error in the gate means "update".
+  score changing), a player's photo changed (the same hourly run reads the roster's player pages; a
+  new upload has a new URL, and the update then reads every player page and downloads it), at the
+  daily refresh (first run after 04:00 Prague time: late corrections, rosters, player pages, every
+  photo and logo downloaded again in case one was replaced under the same URL) or when forced
+  (workflow inputs `force`, `refresh_games`). Any error in the gate means "update".
+- **Image versions.** Photos and logos go through astro:assets, whose `/_astro/` URLs carry a hash of
+  the file content (cached for a year, `immutable`), so a new photo always has a new URL in browsers
+  and at Cloudflare. Link-preview images keep their names (`/og/hrac/<slug>.jpg`,
+  `/og/zapas/<slug>.jpg`), so pages link them with `?v=<hash of what the card shows>`
+  (`src/lib/version.ts`): WhatsApp, Messenger and Facebook cache previews per URL.
 - **Commit only on change** (`scripts/data-changed.mjs`, rules in `scripts/lib/changes.mjs`): every
   update stamps a new `updatedAt`, and every re-read match page a new `checkedAt`; if nothing else
   changed the committed snapshot is restored and nothing is pushed. So Cloudflare builds only when the

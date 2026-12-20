@@ -2,7 +2,7 @@
 // When the data update runs (scripts/gate.mjs → gateReason, gateOutputs).
 import { describe, expect, it } from "vitest";
 import { fixture } from "./__fixtures__/index.mjs";
-import { DAILY_HOUR, GAME_REFRESH_DAYS, GAME_WATCH_DAYS, gameDue, gamePageChanged, gamesToWatch, gateOutputs, gateReason, isDailyWindow, isHourlyWindow, kickoffDate } from "./plan.mjs";
+import { DAILY_HOUR, GAME_REFRESH_DAYS, GAME_WATCH_DAYS, gameDue, gamePageChanged, gamesToWatch, gateOutputs, gateReason, isDailyWindow, isHourlyWindow, kickoffDate, photoChanged, PHOTO_REASON } from "./plan.mjs";
 import { parseGame } from "./game.mjs";
 import { leanSchedule } from "./lean.mjs";
 import { TEAM } from "./util.mjs";
@@ -147,6 +147,20 @@ describe("gamePageChanged", () => {
   });
 });
 
+describe("photoChanged", () => {
+  /** @param {string} id */
+  const url = (id) => `https://mini.gamestats.cz/uploads/players/${id}.jpg`;
+  const stored = { "Braun Jan": { photoUrl: url("old") }, "Cepák Tomáš": { photoUrl: url("c") } };
+
+  it("names the first player with a new photo and ignores unread, missing and unknown players", () => {
+    expect(photoChanged(stored, new Map([["Cepák Tomáš", { photoUrl: url("c") }]]))).toBeNull();
+    expect(photoChanged(stored, new Map([["Braun Jan", { photoUrl: null }], ["Nový Hráč", { photoUrl: url("n") }]]))).toBeNull();
+    expect(photoChanged(stored, new Map([["Cepák Tomáš", { photoUrl: url("c") }], ["Braun Jan", { photoUrl: url("new") }]]))).toBe("Braun Jan");
+    expect(photoChanged({ "Braun Jan": { photoUrl: null } }, new Map([["Braun Jan", { photoUrl: url("first") }]]))).toBe("Braun Jan");
+    expect(photoChanged(null, new Map([["Braun Jan", { photoUrl: url("x") }]]))).toBeNull();
+  });
+});
+
 describe("gateOutputs", () => {
   it("runs the update for any reason and reads player pages on daily, forced and new-season runs", () => {
     expect(gateOutputs({ reason: null, force: false, now: NOON })).toEqual({ full: false, daily: false });
@@ -156,5 +170,6 @@ describe("gateOutputs", () => {
     expect(gateOutputs({ reason: "no snapshot", force: false, now: NOON })).toEqual({ full: true, daily: true });
     expect(gateOutputs({ reason: "new season", force: false, now: NOON })).toEqual({ full: true, daily: true });
     expect(gateOutputs({ reason: "daily refresh", force: false, now: new Date("2026-12-07T03:05:00Z") })).toEqual({ full: true, daily: true });
+    expect(gateOutputs({ reason: `${PHOTO_REASON} (Braun Jan)`, force: false, now: NOON })).toEqual({ full: true, daily: true });
   });
 });

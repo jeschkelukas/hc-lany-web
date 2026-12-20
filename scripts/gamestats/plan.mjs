@@ -7,6 +7,8 @@
 //   - a game of ours was added, moved or removed, or a new season started,
 //   - a recent game's public match page changed (scorers, assists, line-ups corrected after the
 //     game; checked on the first run of every hour for games up to GAME_WATCH_DAYS old),
+//   - a player's photo changed on GameStats (player pages, also checked on the first run of every
+//     hour; the update then reads every player page and downloads the new photos),
 //   - it is the daily refresh (first run after 04:00 Prague time: late corrections, rosters,
 //     player pages),
 //   - or the run is forced.
@@ -72,6 +74,21 @@ export const gamePageChanged = (stored, page, score) => {
   return facts(page) !== facts(stored);
 };
 
+/**
+ * The first roster player whose GameStats photo differs from the stored one (a new upload gets a new
+ * URL), or null. Players whose page was not read are skipped.
+ * @param {Record<string, { photoUrl?: string | null }> | null | undefined} stored snapshot.roster
+ * @param {Map<string, { photoUrl: string | null }>} pages freshly read player pages by name
+ * @returns {string | null}
+ */
+export const photoChanged = (stored, pages) => {
+  for (const [name, page] of pages) {
+    if (!stored?.[name] || !page.photoUrl) continue;
+    if (page.photoUrl !== (stored[name].photoUrl ?? null)) return name;
+  }
+  return null;
+};
+
 /** Daily refresh window: the run that starts between 04:00 and 04:14 Prague time (the :00 run). */
 export const DAILY_HOUR = 4;
 /** @param {Date} now */
@@ -109,13 +126,17 @@ export const gateReason = ({ fresh, snapshot, now, force = false }) => {
   return null;
 };
 
+/** Gate reason of a changed player photo (the update then reads every player page). */
+export const PHOTO_REASON = "player photo changed";
+
 /**
- * The gate's step outputs: `full` runs the update, `daily` also reads every player page (daily
- * refresh, forced run, first snapshot or a new season).
+ * The gate's step outputs: `full` runs the update, `daily` also reads every player page and checks
+ * every image again (daily refresh, forced run, first snapshot, a new season or a new photo).
  * @param {{ reason: string | null, force: boolean, now: Date }} input
  * @returns {{ full: boolean, daily: boolean }}
  */
 export const gateOutputs = ({ reason, force, now }) => ({
   full: Boolean(reason),
-  daily: force || isDailyWindow(now) || (reason ?? "").startsWith("no snapshot") || (reason ?? "").startsWith("new season"),
+  daily: force || isDailyWindow(now) || (reason ?? "").startsWith("no snapshot") || (reason ?? "").startsWith("new season")
+    || (reason ?? "").startsWith(PHOTO_REASON),
 });

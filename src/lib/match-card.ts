@@ -9,6 +9,7 @@ import sharp from "sharp";
 import { logoFileOf } from "./current";
 import { TEAM, initials } from "./format";
 import type { MatchView } from "./model";
+import { versionOf } from "./version";
 
 const W = 1200;
 const H = 630;
@@ -96,6 +97,15 @@ const dateLabel = (m: MatchView) => {
 
 /** Whether the card shows a score (played or running game). */
 const hasScore = (m: MatchView) => Boolean(m.score && (m.status === "played" || m.status === "live"));
+
+/** Everything the card shows, so its URL changes whenever the picture would. */
+const cardFacts = (m: MatchView) => {
+  const logos = [m.home, m.away].map(logoFile);
+  return [JSON.stringify([m.competition, m.round, m.home, m.away, m.score, m.status, m.result, m.periods, m.date, m.time, m.venue]),
+    ...logos.map((file) => (file ? { file } : null))];
+};
+/** The card's URL for og:image, versioned by its content (link previews are cached per URL). */
+export const matchCardUrl = (m: MatchView) => `/og/zapas/${m.slug}.jpg?v=${versionOf(...cardFacts(m))}`;
 
 export const matchCard = async (m: MatchView): Promise<Buffer> => {
   const f = loadFonts();

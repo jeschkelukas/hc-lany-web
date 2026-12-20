@@ -9,6 +9,7 @@ import Lineup from "../../components/Lineup.astro";
 import MatchReport from "../../components/MatchReport.astro";
 import Icon from "../../components/Icon.astro";
 import { detailMatches } from "../../lib/matches";
+import { matchCardUrl } from "../../lib/match-card";
 import { formatDate, seasonLabel } from "../../lib/format";
 import { playerHref, playerName } from "../../lib/players";
 import { GAMESTATS_URL } from "../../lib/current";
@@ -25,7 +26,7 @@ import { useI18n, tx } from "../../i18n";
 const { t, locale } = useI18n();
 const dulKladnoUrl = m.source === "archive" ? dulKladnoGameUrl(m.date, m.opponent, locale) : null;
 ---
-<BaseLayout title={title} description={`${title}${m.date ? `, ${formatDate(m.date)}` : ""}. ${tx(m.competition)}.`} image={`/og/zapas/${m.slug}.jpg`}>
+<BaseLayout title={title} description={`${title}${m.date ? `, ${formatDate(m.date)}` : ""}. ${tx(m.competition)}.`} image={matchCardUrl(m)}>
   <div class="hl-container detail">
     <nav aria-label={t.article.crumbs}><ol class="hl-crumbs"><li><a href="/zapasy/">{t.nav.zapasy}</a></li>{m.source === "archive" && <li><a href={archiveHref}>{seasonLabel(m.seasonId)}</a></li>}<li aria-current="page">{m.home} – {m.away}</li></ol></nav>
     <h1 class="visually-hidden">{title}</h1>

@@ -1,7 +1,7 @@
 // Link-preview card of a match detail (src/lib/match-card.ts).
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { loadFonts, matchCard, textPath } from "./match-card";
+import { loadFonts, matchCard, matchCardUrl, textPath } from "./match-card";
 import type { MatchView } from "./model";
 
 describe("match card", () => {
@@ -24,5 +24,13 @@ describe("match card", () => {
       const meta = await sharp(await matchCard(m)).metadata();
       expect([meta.format, meta.width, meta.height]).toEqual(["jpeg", 1200, 630]);
     }
+  });
+
+  it("versions the card URL by what it shows", () => {
+    const m = { slug: "2026-12-18-nove-straseci", home: "HC Lány", away: "Nové Strašecí", status: "played", score: [3, 7], periods: [[1, 3], [0, 3], [2, 1]] } as unknown as MatchView;
+    const url = matchCardUrl(m);
+    expect(url).toMatch(/^\/og\/zapas\/2026-12-18-nove-straseci\.jpg\?v=[0-9a-f]{10}$/);
+    expect(matchCardUrl({ ...m })).toBe(url);
+    expect(matchCardUrl({ ...m, score: [4, 7] } as MatchView)).not.toBe(url);
   });
 });

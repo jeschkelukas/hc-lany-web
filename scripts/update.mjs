@@ -158,18 +158,18 @@ const main = async () => {
   ];
   const scorers = mergeMatchScorers(scorersByMatch(playerMatches), archive?.matchScorers, sameSeason);
 
-  // Images: player photos and team logos (cached by GameStats upload hash).
+  // Images: player photos and team logos (cached by GameStats upload URL, checked again daily).
   /** @type {Record<string, string>} */
   const photos = {};
   for (const r of roster) {
     const url = rosterStats[r.name]?.photoUrl ?? scoring.players.find((p) => p.name === r.name)?.photoUrl;
-    const file = await saveImage("players", url);
+    const file = await saveImage("players", url, { recheck: daily });
     if (file) photos[r.name] = file;
   }
   /** @type {Record<string, string>} */
   const logos = {};
   for (const t of standings.teams) {
-    const file = await saveImage("logos", t.logoUrl);
+    const file = await saveImage("logos", t.logoUrl, { recheck: daily });
     if (file) logos[t.name] = file;
   }
 
