@@ -280,6 +280,7 @@ export const en: Dict = {
     onGamestats: "Game on GameStats",
     onDulKladno: "Game on the HC Důl Kladno website",
     eventArticle: "Article about the event",
+    article: "Article",
     liveNote: "Updates automatically · source",
     liveScore: "Score",
     liveGoal: "Goal",

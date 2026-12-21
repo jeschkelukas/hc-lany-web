@@ -276,6 +276,7 @@ export const cs = {
     onGamestats: "Zápas na GameStats",
     onDulKladno: "Zápas na webu HC Důl Kladno",
     eventArticle: "Článek o akci",
+    article: "Článek",
     liveNote: "Obnovuje se automaticky · zdroj",
     liveScore: "Skóre",
     liveGoal: "Gól",

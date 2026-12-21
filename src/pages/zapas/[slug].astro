@@ -10,6 +10,9 @@ import MatchReport from "../../components/MatchReport.astro";
 import Icon from "../../components/Icon.astro";
 import { detailMatches } from "../../lib/matches";
 import { matchCardUrl } from "../../lib/match-card";
+import Card from "../../components/Card.astro";
+import { allNews, CATEGORY_LABEL, newsTitle } from "../../lib/news";
+import { cardText, newsPreview } from "../../lib/news-preview";
 import { formatDate, seasonLabel } from "../../lib/format";
 import { playerHref, playerName } from "../../lib/players";
 import { GAMESTATS_URL } from "../../lib/current";
@@ -24,6 +27,8 @@ const archiveHref = m.source === "archive" ? `/zapasy/${m.seasonId}/` : "/zapasy
 const followLive = m.source === "gamestats" && !m.exhibition && (m.status === "live" || m.status === "upcoming" || m.status === "played");
 import { useI18n, tx } from "../../i18n";
 const { t, locale } = useI18n();
+// A linked article without report details (e.g. a photo story about the game) is shown as a card.
+const article = m.reportSlug && !m.report ? allNews.find((n) => n.id === m.reportSlug) ?? null : null;
 const dulKladnoUrl = m.source === "archive" ? dulKladnoGameUrl(m.date, m.opponent, locale) : null;
 ---
 <BaseLayout title={title} description={`${title}${m.date ? `, ${formatDate(m.date)}` : ""}. ${tx(m.competition)}.`} image={matchCardUrl(m)}>
@@ -57,7 +62,12 @@ const dulKladnoUrl = m.source === "archive" ? dulKladnoGameUrl(m.date, m.opponen
       )}
     </div>
 
-    <MatchReport match={m} />
+    {article ? (
+      <section class="detail__article" aria-labelledby="clanek">
+        <h2 class="hl-h2" id="clanek">{t.game.article}</h2>
+        <Card href={`/aktuality/${article.id}/`} title={newsTitle(article)} eyebrow={`${CATEGORY_LABEL[article.data.category]} · ${formatDate(article.data.date, { weekday: false })}`} text={cardText(article)} image={article.data.cover} imageAlt={article.data.coverAlt ?? ""} preview={newsPreview(article)} />
+      </section>
+    ) : <MatchReport match={m} />}
 
     <p class="detail__links">
       <a class="hl-btn hl-btn--ghost" href={archiveHref}><Icon name="back" />{t.game.allGames}</a>
@@ -73,6 +83,7 @@ const dulKladnoUrl = m.source === "archive" ? dulKladnoGameUrl(m.date, m.opponen
   .detail__cols section { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
   .detail__lineups { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 720px) { .detail__lineups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .detail__article { display: flex; flex-direction: column; gap: var(--space-3); max-width: 420px; }
   .detail__event { margin: 0; display: flex; justify-content: center; }
   .detail__links { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; }
 </style>

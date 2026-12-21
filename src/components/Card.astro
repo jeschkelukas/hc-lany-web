@@ -1,6 +1,6 @@
 ---
 // Content card: news, match report, photo album, video. Image 16:10 on top, eyebrow (type · date),
-// title, up to two lines of text. Albums and videos link out (Rajče, YouTube) in a new tab.
+// title, up to two lines of text. Portrait photos are cropped from their upper part (faces). Albums and videos link out (Rajče, YouTube) in a new tab.
 // Without an image the card never shows an empty placeholder: `preview` (src/lib/news-preview.ts)
 // gives a mini scoreboard, a typographic date card or a topical photo, or the card is text only.
 import { Image } from "astro:assets";
@@ -28,7 +28,7 @@ const H: "h2" | "h3" = headingLevel === 2 ? "h2" : "h3";
 <a class:list={["hl-card", `hl-card--${pv.kind}`, { "hl-card--wide": wide }]} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}>
   {pv.kind !== "text" && (
     <div class="hl-card__media">
-      {img && <Image src={img} alt={alt} widths={[400, 640, 960]} sizes={wide ? "(min-width: 900px) 760px, 100vw" : "(min-width: 900px) 380px, (min-width: 600px) 50vw, 100vw"} class="hl-card__img" loading="lazy" />}
+      {img && <Image src={img} alt={alt} style={img.height > img.width ? "object-position: 50% 25%" : undefined} widths={[400, 640, 960]} sizes={wide ? "(min-width: 900px) 760px, 100vw" : "(min-width: 900px) 380px, (min-width: 600px) 50vw, 100vw"} class="hl-card__img" loading="lazy" />}
       {pv.kind === "match" && (
         <div class="hl-card__img pv pv--match" aria-hidden="true">
           <img class="pv__mark" src={clubLogo.src} alt="" width="160" height="160" loading="lazy" decoding="async" />
