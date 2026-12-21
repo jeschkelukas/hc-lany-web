@@ -4756,10 +4756,10 @@
         "season": "2026/27",
         "club": "AB Neratovice",
         "league": "RHML – Regionální hokejová mělnická liga",
-        "gp": 11,
-        "g": 22,
+        "gp": 12,
+        "g": 23,
         "a": 8,
-        "pts": 30,
+        "pts": 31,
         "pim": 6,
         "gaa": null,
         "svp": null,
@@ -4767,7 +4767,13 @@
           "https://rhml.cz/player/kohler-michael/"
         ]
       }
-    ]
+    ],
+    "sources": [
+      "https://rhml.cz/player/kohler-michael/",
+      "https://stredocesky.ceskyhokej.cz/player/detail/49683",
+      "https://prod.hms.wootera.net/embed/players_stats?lang=cs&competitionIds=C7C0BB15-5D29-415D-851E-5D777C6CC621&seasonId=A85DB200-066D-11F0-B72E-0B0A1745243B&groupId=28B1DE40-066E-11F0-B72E-0B0A1745243B&phaseId=81EE66B0-4235-11F0-AC6B-B1F8CB1DBB0B"
+    ],
+    "checkedAt": "2026-12-21"
   },
   "jiri-suk": {
     "name": "Jiří Suk",
@@ -4943,10 +4949,10 @@
         "season": "2026/27",
         "club": "AB Neratovice",
         "league": "RHML – Regionální hokejová mělnická liga",
-        "gp": 8,
+        "gp": 9,
         "g": 8,
-        "a": 12,
-        "pts": 20,
+        "a": 14,
+        "pts": 22,
         "pim": 4,
         "gaa": null,
         "svp": null,
@@ -4960,7 +4966,7 @@
       "https://rhml.cz/calendar/rhml-play-off-2023/",
       "https://rhml.cz/calendar/rhml-play-off-2025-2/"
     ],
-    "checkedAt": "2026-12-07"
+    "checkedAt": "2026-12-21"
   },
   "martin-jansky": {
     "name": "Martin Janský",
