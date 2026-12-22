@@ -1,6 +1,6 @@
 {
   "league": "2. liga 2026/27",
-  "updatedAt": "2026-12-21T22:01:21.012Z",
+  "updatedAt": "2026-12-22T00:01:53.303Z",
   "scoring": {
     "league": "2. liga 2026/27",
     "players": [
@@ -17,7 +17,7 @@
       },
       {
         "name": "Jeschke Lukáš",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/79f7346836139bef0b9b8c14.jpg",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/e70e24e4c90b4c9837f3e310.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e329c0a2202977231",
         "id": "1a18e329c0a2202977231",
         "leagueRank": "4",
@@ -28,7 +28,7 @@
       },
       {
         "name": "Köhler Michael",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/f4ba2b9fe6ed1bfd16fb0296.jpg",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/0b23add455ac08638c737d40.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e38acc0caa306e056",
         "id": "1a18e38acc0caa306e056",
         "leagueRank": "8",
@@ -72,7 +72,7 @@
       },
       {
         "name": "Hoffmann Marek",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/2c0c50f638593c99f1b28818.jpg",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/3c68fae128cfa593db13f8e8.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2fbe066719930788",
         "id": "1a18e2fbe066719930788",
         "leagueRank": "24",
@@ -127,7 +127,7 @@
       },
       {
         "name": "Taraba Martin",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/c969dc5ece39f11d30eb873e.jpg",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/0fba93c6422cf3599b4648ef.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e45b6d5a63e6f0d1b",
         "id": "1a18e45b6d5a63e6f0d1b",
         "leagueRank": "89",
@@ -1457,7 +1457,7 @@
       "a": 2,
       "pts": 6,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/2c0c50f638593c99f1b28818.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/3c68fae128cfa593db13f8e8.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -1607,7 +1607,7 @@
       "a": 12,
       "pts": 16,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/79f7346836139bef0b9b8c14.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/e70e24e4c90b4c9837f3e310.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -1806,7 +1806,7 @@
       "a": 3,
       "pts": 12,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/f4ba2b9fe6ed1bfd16fb0296.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/0b23add455ac08638c737d40.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -2381,7 +2381,7 @@
       "a": 1,
       "pts": 2,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/c969dc5ece39f11d30eb873e.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/0fba93c6422cf3599b4648ef.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -5122,7 +5122,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-21T22:01:21.012Z"
+      "checkedAt": "2026-12-22T00:01:53.303Z"
     },
     "2026-12-21-mladotice": {
       "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeeca3c4aa5626",
@@ -5618,7 +5618,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-21T22:01:21.012Z"
+      "checkedAt": "2026-12-22T00:01:53.303Z"
     }
   },
   "images": {
@@ -5628,14 +5628,14 @@
       "Cepák Tomáš": "ff4c7e0293cfcf0c16cf94f3.webp",
       "Černý Josef": "adf1b980407ded8a58439923.webp",
       "Hauf Ivan": "6b858793330d01d0c3c1527d.webp",
-      "Hoffmann Marek": "2c0c50f638593c99f1b28818.webp",
+      "Hoffmann Marek": "3c68fae128cfa593db13f8e8.webp",
       "Hořejší Milan": "7d252f22dc5a2a7845da308a.webp",
       "Janský Martin": "a01a6dd71b7a310035ab58fa.webp",
-      "Jeschke Lukáš": "79f7346836139bef0b9b8c14.webp",
+      "Jeschke Lukáš": "e70e24e4c90b4c9837f3e310.webp",
       "Jirásek Jan": "6ce1e186d29948579de8f171.webp",
       "Jirkovský Radek": "2e7149e988099d5ba6d46483.webp",
       "Kestner Jan": "6f08108adc48ff4e71bd4669.webp",
-      "Köhler Michael": "f4ba2b9fe6ed1bfd16fb0296.webp",
+      "Köhler Michael": "0b23add455ac08638c737d40.webp",
       "Laga Martin": "acd9be92d7453709543bf064.webp",
       "Lomberský Aleš": "83b1957ad5a5172e57e881be.webp",
       "Lomberský Tomáš": "0a806a37c1ba1d68ee2e56c7.webp",
@@ -5649,7 +5649,7 @@
       "Soukup Radek": "efe96e9e8febb1ca8fb31442.webp",
       "Štechmiler Jaroslav": "a7c1737f0e55552ee3ee5fc1.webp",
       "Švácha Jiří": "2cdf56be0349b5c7659a8ed7.webp",
-      "Taraba Martin": "c969dc5ece39f11d30eb873e.webp",
+      "Taraba Martin": "0fba93c6422cf3599b4648ef.webp",
       "Ungrman Petr": "de91c6d97eadb530b5d68bcf.webp"
     },
     "logos": {
