@@ -1,29 +1,29 @@
 {
   "league": "2. liga 2026/27",
-  "updatedAt": "2026-12-22T00:01:53.303Z",
+  "updatedAt": "2026-12-22T07:01:51.653Z",
   "scoring": {
     "league": "2. liga 2026/27",
     "players": [
-      {
-        "name": "Hauf Ivan",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/6b858793330d01d0c3c1527d.jpg",
-        "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2da1cda414b97eac",
-        "id": "1a18e2da1cda414b97eac",
-        "leagueRank": "1",
-        "gp": 6,
-        "g": 5,
-        "a": 12,
-        "pts": 17
-      },
       {
         "name": "Jeschke Lukáš",
         "photoUrl": "https://mini.gamestats.cz/uploads/players/e70e24e4c90b4c9837f3e310.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e329c0a2202977231",
         "id": "1a18e329c0a2202977231",
-        "leagueRank": "4",
+        "leagueRank": "1",
         "gp": 6,
         "g": 4,
-        "a": 12,
+        "a": 13,
+        "pts": 17
+      },
+      {
+        "name": "Hauf Ivan",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/6b858793330d01d0c3c1527d.jpg",
+        "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2da1cda414b97eac",
+        "id": "1a18e2da1cda414b97eac",
+        "leagueRank": "4",
+        "gp": 6,
+        "g": 5,
+        "a": 11,
         "pts": 16
       },
       {
@@ -1380,8 +1380,8 @@
       "position": "Obránce",
       "gp": 6,
       "g": 5,
-      "a": 12,
-      "pts": 17,
+      "a": 11,
+      "pts": 16,
       "pim": 0,
       "photoUrl": "https://mini.gamestats.cz/uploads/players/6b858793330d01d0c3c1527d.jpg",
       "seasons": [
@@ -1392,8 +1392,8 @@
           "number": 4,
           "gp": 6,
           "g": 5,
-          "a": 12,
-          "pts": 17,
+          "a": 11,
+          "pts": 16,
           "pim": 0
         }
       ],
@@ -1402,8 +1402,8 @@
           "kickoff": "2026-12-21 21:45",
           "opponent": "Mladotice",
           "g": 0,
-          "a": 4,
-          "pts": 4,
+          "a": 3,
+          "pts": 3,
           "pim": 0
         },
         {
@@ -1604,8 +1604,8 @@
       "position": "Útočník",
       "gp": 6,
       "g": 4,
-      "a": 12,
-      "pts": 16,
+      "a": 13,
+      "pts": 17,
       "pim": 0,
       "photoUrl": "https://mini.gamestats.cz/uploads/players/e70e24e4c90b4c9837f3e310.jpg",
       "seasons": [
@@ -1616,8 +1616,8 @@
           "number": 18,
           "gp": 6,
           "g": 4,
-          "a": 12,
-          "pts": 16,
+          "a": 13,
+          "pts": 17,
           "pim": 0
         }
       ],
@@ -1626,8 +1626,8 @@
           "kickoff": "2026-12-21 21:45",
           "opponent": "Mladotice",
           "g": 1,
-          "a": 0,
-          "pts": 1,
+          "a": 1,
+          "pts": 2,
           "pim": 0
         },
         {
@@ -2726,16 +2726,22 @@
         "pts": 4
       },
       {
-        "name": "Hauf Ivan",
-        "g": 0,
-        "a": 4,
-        "pts": 4
-      },
-      {
         "name": "Hoffmann Marek",
         "g": 3,
         "a": 0,
         "pts": 3
+      },
+      {
+        "name": "Hauf Ivan",
+        "g": 0,
+        "a": 3,
+        "pts": 3
+      },
+      {
+        "name": "Jeschke Lukáš",
+        "g": 1,
+        "a": 1,
+        "pts": 2
       },
       {
         "name": "Švácha Jiří",
@@ -2745,12 +2751,6 @@
       },
       {
         "name": "Brejník Petr",
-        "g": 1,
-        "a": 0,
-        "pts": 1
-      },
-      {
-        "name": "Jeschke Lukáš",
         "g": 1,
         "a": 0,
         "pts": 1
@@ -5122,7 +5122,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-22T00:01:53.303Z"
+      "checkedAt": "2026-12-22T07:01:51.653Z"
     },
     "2026-12-21-mladotice": {
       "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeeca3c4aa5626",
@@ -5183,7 +5183,7 @@
           ],
           "scorer": "Brejník Petr",
           "assists": [
-            "Hauf Ivan"
+            "Jeschke Lukáš"
           ]
         },
         {
@@ -5382,7 +5382,7 @@
               "id": "1a18e2da1cda414b97eac",
               "position": "Obránce",
               "g": 0,
-              "a": 4,
+              "a": 3,
               "pim": 0
             },
             {
@@ -5481,7 +5481,7 @@
               "id": "1a18e329c0a2202977231",
               "position": "Útočník",
               "g": 1,
-              "a": 0,
+              "a": 1,
               "pim": 0
             }
           ]
@@ -5618,7 +5618,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-22T00:01:53.303Z"
+      "checkedAt": "2026-12-22T07:01:51.653Z"
     }
   },
   "images": {
