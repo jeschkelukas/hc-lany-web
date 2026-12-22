@@ -1,6 +1,6 @@
 {
   "league": "2. liga 2026/27",
-  "updatedAt": "2026-12-22T07:01:51.653Z",
+  "updatedAt": "2026-12-22T12:01:41.999Z",
   "scoring": {
     "league": "2. liga 2026/27",
     "players": [
@@ -17,7 +17,7 @@
       },
       {
         "name": "Hauf Ivan",
-        "photoUrl": "https://mini.gamestats.cz/uploads/players/6b858793330d01d0c3c1527d.jpg",
+        "photoUrl": "https://mini.gamestats.cz/uploads/players/13a306f0fb8d02735b4dccd8.png",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e2da1cda414b97eac",
         "id": "1a18e2da1cda414b97eac",
         "leagueRank": "4",
@@ -1218,7 +1218,7 @@
       "a": 0,
       "pts": 0,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/ff4c7e0293cfcf0c16cf94f3.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/906216a5854dfe240eb85558.jpg",
       "seasons": [
         {
           "season": "2026/27",
@@ -1383,7 +1383,7 @@
       "a": 11,
       "pts": 16,
       "pim": 0,
-      "photoUrl": "https://mini.gamestats.cz/uploads/players/6b858793330d01d0c3c1527d.jpg",
+      "photoUrl": "https://mini.gamestats.cz/uploads/players/13a306f0fb8d02735b4dccd8.png",
       "seasons": [
         {
           "season": "2026/27",
@@ -5122,7 +5122,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-22T07:01:51.653Z"
+      "checkedAt": "2026-12-22T12:01:41.999Z"
     },
     "2026-12-21-mladotice": {
       "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeeca3c4aa5626",
@@ -5618,16 +5618,16 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-22T07:01:51.653Z"
+      "checkedAt": "2026-12-22T12:01:41.999Z"
     }
   },
   "images": {
     "photos": {
       "Braun Jan": "858ee734461b8a767a04dff7.webp",
       "Brejník Petr": "1b3797dc1c9f8776c318a703.webp",
-      "Cepák Tomáš": "ff4c7e0293cfcf0c16cf94f3.webp",
+      "Cepák Tomáš": "906216a5854dfe240eb85558.webp",
       "Černý Josef": "adf1b980407ded8a58439923.webp",
-      "Hauf Ivan": "6b858793330d01d0c3c1527d.webp",
+      "Hauf Ivan": "13a306f0fb8d02735b4dccd8.webp",
       "Hoffmann Marek": "3c68fae128cfa593db13f8e8.webp",
       "Hořejší Milan": "7d252f22dc5a2a7845da308a.webp",
       "Janský Martin": "a01a6dd71b7a310035ab58fa.webp",
