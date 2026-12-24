@@ -29,7 +29,7 @@ Fun fact: we already met Nové Strašecí on Friday, 18 December 2026, in a comp
 
 See you in Dobříš!
 
-You can also find the event in the [game schedule](/zapasy/).
+You can also find the event in the [game schedule](/zapasy/) and in the [Lány village calendar](https://www.obec-lany.cz/cz/kalendar/2098.winter-classic-na-dobrisi).
 
 ## Map
 

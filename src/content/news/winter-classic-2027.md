@@ -31,7 +31,7 @@ Zajímavost: s Novým Strašecím jsme se potkali už v pátek 18. 12. 2026 v so
 
 Vidíme se na Dobříši!
 
-Akci najdete i v [rozpisu utkání](/zapasy/).
+Akci najdete i v [rozpisu utkání](/zapasy/) a v [kalendáři obce Lány](https://www.obec-lany.cz/cz/kalendar/2098.winter-classic-na-dobrisi).
 
 ## Mapa
 

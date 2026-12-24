@@ -55,6 +55,7 @@ export interface Exhibition {
   ice?: string;
   bus?: string; // departure of the club bus from Lány
   article?: string;
+  calendar?: string; // the event in the Lány village calendar (obec-lany.cz)
 }
 
 export interface MatchView {
