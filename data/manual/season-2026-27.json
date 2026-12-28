@@ -26,6 +26,18 @@
   ],
   "exhibitions": [
     {
+      "label": "Utkání starých gard",
+      "venue": "Zimní stadion Rakovník",
+      "place": "Rakovník",
+      "map": "https://maps.google.com/maps?q=Zimn%C3%AD%20stadion%20Rakovn%C3%ADk",
+      "home": "HC Lány",
+      "away": "Rynholec",
+      "date": "2027-01-02 16:45",
+      "ice": "16:45–18:00",
+      "score": null,
+      "article": "utkani-starych-gard-2027"
+    },
+    {
       "label": "Winter Classic",
       "edition": 2,
       "venue": "Zimní stadion Dobříš",
@@ -34,7 +46,7 @@
       "home": "HC Lány",
       "away": "Nové Strašecí",
       "date": "2027-01-09",
-      "ice": "14:00–16:00",
+      "ice": "14:00–16:30",
       "bus": "12:00",
       "score": null,
       "article": "winter-classic-2027",

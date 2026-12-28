@@ -18,6 +18,8 @@ const news = defineCollection({
     sourceUrl: z.string().optional(),
     cover: image().optional(),
     coverAlt: z.string().optional(),
+    /** CSS object-position of the cover in cards (16:10 crop), e.g. "50% 0%" for a poster with logos at the top. */
+    coverPosition: z.string().optional(),
     excerpt: z.string().optional(),
     /** Slug of the game this article belongs to (new articles); migrated reports are matched automatically. */
     match: z.string().optional(),

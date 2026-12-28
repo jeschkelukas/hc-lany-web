@@ -5,7 +5,7 @@ cover: "../../assets/news/winter-classic-2027/01.jpg"
 excerpt: "On Saturday, 9 January 2027, the second Winter Classic, an open-air friendly derby between HC Lány and SK Viktoria Nové Strašecí, will be played at the ice rink in Dobříš. Face-off at 2 p.m., and the bus leaves Lány at 12:00 noon."
 coverAlt: "Game in Dobříš from above, Winter Classic 2026"
 ---
-Ponds no longer freeze the way we would like, but we do not want to give up outdoor hockey. So on Saturday, 9 January 2027, the second Winter Classic, an open-air friendly derby between HC Lány and SK Viktoria Nové Strašecí, will be played at the ice rink in Dobříš. The game starts at 2 p.m., and the ice is secured until 4 p.m. The bus leaves Lány at 12:00 noon. No need to sign up for the bus, there will be plenty of seats.
+Ponds no longer freeze the way we would like, but we do not want to give up outdoor hockey. So on Saturday, 9 January 2027, the second Winter Classic, an open-air friendly derby between HC Lány and SK Viktoria Nové Strašecí, will be played at the ice rink in Dobříš. The game starts at 2 p.m., and the ice is secured until 4:30 p.m. The bus leaves Lány at 12:00 noon. No need to sign up for the bus, there will be plenty of seats.
 
 Last January we founded a new tradition with it. The idea of František Kuna, who has ties to both clubs, caught on: a bus with fans left from Lány, others came on their own, and the game ended with our 10:4 win. This year we are continuing the tradition.
 
@@ -22,7 +22,7 @@ Fun fact: we already met Nové Strašecí on Friday, 18 December 2026, in a comp
 
 | Game | HC Lány – SK Viktoria Nové Strašecí (non-competitive) |
 | --- | --- |
-| When | Saturday, 9 January 2027, start at 2:00 p.m., ice until 4:00 p.m. |
+| When | Saturday, 9 January 2027, start at 2:00 p.m., ice until 4:30 p.m. |
 | Where | Zimní stadion Dobříš, Školní, 263 01 Dobříš (map) |
 | Bus | departs from Lány at 12:00 noon, no need to sign up, there will be plenty of seats |
 | Refreshments | snack bar open on site |

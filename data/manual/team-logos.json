@@ -1,5 +1,5 @@
 {
-  "_comment": "Team logos for teams outside the current HC Lány league, so past seasons show crests too. Files live in src/assets/gamestats/logos/: GameStats crests of BNB Cup 1. liga teams (downloaded with scripts/gamestats/images.mjs from https://mini.gamestats.cz/i/bnb-cup) and crests of Meziokresní přebor teams from vysledky.com (140 px originals, converted to WebP like images.mjs saveImage does; HC Důl Kladno reuses the crest of data/players/club-logos.json). `sources` gives the original URL where it is not GameStats. aliases maps other spellings used in season files to these names. The current league's logos come from data/gamestats/snapshot.json and win over this file.",
+  "_comment": "Team logos for teams outside the current HC Lány league, so past seasons show crests too. Files live in src/assets/gamestats/logos/: GameStats crests of BNB Cup 1. liga teams (downloaded with scripts/gamestats/images.mjs from https://mini.gamestats.cz/i/bnb-cup) and crests of Meziokresní přebor teams from vysledky.com (140 px originals, converted to WebP like images.mjs saveImage does; HC Důl Kladno reuses the crest of data/players/club-logos.json). `sources` gives the original URL where it is not GameStats. aliases maps other spellings used in season files to these names. The current league's logos come from data/gamestats/snapshot.json and win over this file. A current-league team without a GameStats logo can get one here too (Rynholec: cropped from the poster of the old-timers game HC Lány – Rynholec, 2 Jan 2027).",
   "logos": {
     "BNB": "e4274ca8cc2c1d65db1f00e4.webp",
     "Gladiators": "0d03d6f096a928df140f949b.webp",
@@ -15,7 +15,8 @@
     "HC Spartak Žebrák": "vysledky-zebrak.webp",
     "HK Příbram 99": "vysledky-pribram-99.webp",
     "SK Viktorie 1935 Nové Strašecí": "vysledky-nove-straseci.webp",
-    "HC Důl Kladno": "hc-dul-kladno.webp"
+    "HC Důl Kladno": "hc-dul-kladno.webp",
+    "Rynholec": "rynholec-plakat.webp"
   },
   "aliases": {
     "HT 99": "HT99",
@@ -71,6 +72,7 @@
     "HC Spartak Žebrák": "https://vysledky.com/znak/znak_2-----5753---.png",
     "HK Příbram 99": "https://vysledky.com/znak/znak_2-----5756---.png",
     "SK Viktorie 1935 Nové Strašecí": "https://vysledky.com/znak/znak_2-----8806---.png",
-    "HC Důl Kladno": "https://www.facebook.com/pages/HC-D%C5%AEL-KLADNO/193634180488"
+    "HC Důl Kladno": "https://www.facebook.com/pages/HC-D%C5%AEL-KLADNO/193634180488",
+    "Rynholec": "plakát utkání starých gard HC Lány – Rynholec, 2. 1. 2027 (od HC Lány)"
   }
 }

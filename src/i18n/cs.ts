@@ -209,6 +209,7 @@ export const cs = {
     season: (s: string) => `Sezóna ${s}`,
     heroTitle: "Hokej v Lánech od roku 1934",
     openAir: (edition: number | null) => (edition ? `${edition}. ročník zápasu pod širým nebem` : "Zápas pod širým nebem"),
+    friendly: "Mimosoutěžní zápas",
     ice: (t: string) => `led ${t}`,
     seasonOver: "Sezóna skončila. Výsledky, tabulky a statistiky najdete v minulých sezónách.",
     heroAlt: "Hráči HC Lány ve žlutých dresech s dětmi a vlajkou Lán na ledě po Winter Classic 2026",

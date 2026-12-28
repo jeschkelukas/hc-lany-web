@@ -213,6 +213,7 @@ export const en: Dict = {
     season: (s: string) => `Season ${s}`,
     heroTitle: "Ice hockey in Lány since 1934",
     openAir: (edition: number | null) => (edition ? `The ${ordinal(edition)} open-air game` : "An open-air game"),
+    friendly: "Friendly game",
     ice: (t: string) => `ice ${t}`,
     seasonOver: "The season is over. Results, tables and stats are in the past seasons.",
     heroAlt: "HC Lány players in yellow jerseys with children and the Lány flag on the ice after the Winter Classic 2026",

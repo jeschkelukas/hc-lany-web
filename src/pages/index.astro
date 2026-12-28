@@ -37,7 +37,9 @@ const main = live ?? last;
 const upcoming = upcomingMatches(4);
 const featured = upcoming[0] ?? null;
 const later = upcoming.slice(1, 4);
-const winterClassic = currentMatches.find((m) => m.exhibition);
+// The Winter Classic block is about the open-air game only, not other friendlies (e.g. the old-timers game).
+const isWinterClassic = (m: { exhibition: { label: string } | null }) => m.exhibition?.label === "Winter Classic";
+const winterClassic = currentMatches.find(isWinterClassic);
 
 const eyebrow = next
   ? [next.exhibition ? tx(next.exhibition.label) : CURRENT_LEAGUE, tx(next.round), next.date && formatDate(next.date), next.time].filter(Boolean).join(" · ")
@@ -45,7 +47,7 @@ const eyebrow = next
 const heroTitle = next ? `${next.home} – ${next.away}` : H.heroTitle;
 const heroText = next
   ? next.exhibition
-    ? `${H.openAir(next.exhibition.edition ?? null)}, ${tx(next.exhibition.venue)}${next.exhibition.ice ? `, ${H.ice(next.exhibition.ice)}` : ""}${next.exhibition.bus ? `, ${t.match.bus(next.exhibition.bus)}` : ""}.`
+    ? `${isWinterClassic(next) ? H.openAir(next.exhibition.edition ?? null) : H.friendly}, ${tx(next.exhibition.venue)}${next.exhibition.ice ? `, ${H.ice(next.exhibition.ice)}` : ""}${next.exhibition.bus ? `, ${t.match.bus(next.exhibition.bus)}` : ""}.`
     : `${tx(next.venue ?? "Zimní stadion Rakovník")}.`
   : H.seasonOver;
 
@@ -114,7 +116,7 @@ const wcArticle = allNews.find((n) => n.id.startsWith("winter-classic"));
       <section class="hl-section" aria-labelledby="aktuality-title">
         <div class="hl-section-head"><h2 class="hl-h2" id="aktuality-title">{H.news}</h2><a class="hl-btn hl-btn--ghost" href="/aktuality/">{H.allNews}<Icon name="arrow" size={18} /></a></div>
         <div class="hl-grid home__news">
-          {news.map((n, i) => <Card href={`/aktuality/${n.id}/`} title={newsTitle(n)} eyebrow={`${CATEGORY_LABEL[n.data.category]} · ${formatDate(n.data.date, { weekday: false })}`} text={cardText(n)} image={n.data.cover} imageAlt={n.data.coverAlt ?? ""} preview={newsPreview(n)} wide={i === 0} />)}
+          {news.map((n, i) => <Card href={`/aktuality/${n.id}/`} title={newsTitle(n)} eyebrow={`${CATEGORY_LABEL[n.data.category]} · ${formatDate(n.data.date, { weekday: false })}`} text={cardText(n)} image={n.data.cover} imageAlt={n.data.coverAlt ?? ""} imagePosition={n.data.coverPosition} preview={newsPreview(n)} wide={i === 0} />)}
         </div>
       </section>
     )}

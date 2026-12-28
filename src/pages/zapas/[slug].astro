@@ -70,7 +70,7 @@ const dulKladnoUrl = m.source === "archive" ? dulKladnoGameUrl(m.date, m.opponen
     {article ? (
       <section class="detail__article" aria-labelledby="clanek">
         <h2 class="hl-h2" id="clanek">{t.game.article}</h2>
-        <Card href={`/aktuality/${article.id}/`} title={newsTitle(article)} eyebrow={`${CATEGORY_LABEL[article.data.category]} · ${formatDate(article.data.date, { weekday: false })}`} text={cardText(article)} image={article.data.cover} imageAlt={article.data.coverAlt ?? ""} preview={newsPreview(article)} />
+        <Card href={`/aktuality/${article.id}/`} title={newsTitle(article)} eyebrow={`${CATEGORY_LABEL[article.data.category]} · ${formatDate(article.data.date, { weekday: false })}`} text={cardText(article)} image={article.data.cover} imageAlt={article.data.coverAlt ?? ""} imagePosition={article.data.coverPosition} preview={newsPreview(article)} />
       </section>
     ) : <MatchReport match={m} />}
 

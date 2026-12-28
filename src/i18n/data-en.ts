@@ -20,6 +20,7 @@ export const DATA_EN: Record<string, string> = {
   "Exhibice": "Exhibition",
   "Mimosoutěžní": "Friendly",
   "Přátelské utkání": "Friendly game",
+  "Utkání starých gard": "Old-timers game",
   "kont.": "forf.",
   "pp": "OT",
   "sn": "SO",
