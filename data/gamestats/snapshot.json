@@ -1,6 +1,6 @@
 {
   "league": "2. liga 2026/27",
-  "updatedAt": "2026-12-23T09:01:37.289Z",
+  "updatedAt": "2026-12-30T03:01:29.526Z",
   "scoring": {
     "league": "2. liga 2026/27",
     "players": [
@@ -108,7 +108,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/95452c40cb5aea07d8cecf0a.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e28c22278ef5bbc58",
         "id": "1a18e28c22278ef5bbc58",
-        "leagueRank": "75",
+        "leagueRank": "76",
         "gp": 5,
         "g": 2,
         "a": 0,
@@ -130,7 +130,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/0fba93c6422cf3599b4648ef.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e45b6d5a63e6f0d1b",
         "id": "1a18e45b6d5a63e6f0d1b",
-        "leagueRank": "91",
+        "leagueRank": "90",
         "gp": 5,
         "g": 1,
         "a": 1,
@@ -141,7 +141,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/670882849007faf408d8bc44.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18e380430706c511dd4",
         "id": "1a18e380430706c511dd4",
-        "leagueRank": "97",
+        "leagueRank": "98",
         "gp": 5,
         "g": 0,
         "a": 2,
@@ -152,7 +152,7 @@
         "photoUrl": "https://mini.gamestats.cz/uploads/players/59cf0a3009992cf1dd672b8b.jpg",
         "url": "https://mini.gamestats.cz/i/bnb-cup/players/1a18af6b0fa380219ae8e",
         "id": "1a18af6b0fa380219ae8e",
-        "leagueRank": "99",
+        "leagueRank": "100",
         "gp": 7,
         "g": 0,
         "a": 2,
@@ -177,8 +177,21 @@
         "pts": 11
       },
       {
-        "logoUrl": "https://mini.gamestats.cz/uploads/teams/88f3942d0efd42267a21157b.webp",
+        "logoUrl": "https://mini.gamestats.cz/uploads/teams/fb4e866d32b1da70b3c31c0d.jpg",
         "rank": "2",
+        "name": "Old Stars",
+        "gp": 7,
+        "w": 5,
+        "otw": 0,
+        "d": 0,
+        "otl": 0,
+        "l": 2,
+        "score": "52:25",
+        "pts": 10
+      },
+      {
+        "logoUrl": "https://mini.gamestats.cz/uploads/teams/88f3942d0efd42267a21157b.webp",
+        "rank": "3",
         "name": "Delfins Zátiší",
         "gp": 6,
         "w": 4,
@@ -188,19 +201,6 @@
         "l": 1,
         "score": "30:20",
         "pts": 9
-      },
-      {
-        "logoUrl": "https://mini.gamestats.cz/uploads/teams/fb4e866d32b1da70b3c31c0d.jpg",
-        "rank": "3",
-        "name": "Old Stars",
-        "gp": 6,
-        "w": 4,
-        "otw": 0,
-        "d": 0,
-        "otl": 0,
-        "l": 2,
-        "score": "49:24",
-        "pts": 8
       },
       {
         "logoUrl": "https://mini.gamestats.cz/uploads/teams/2b6d980b59d6e8eee30fa02b.jpg",
@@ -245,13 +245,13 @@
         "logoUrl": null,
         "rank": "7",
         "name": "Lokomotiva",
-        "gp": 5,
+        "gp": 6,
         "w": 1,
         "otw": 0,
         "d": 1,
         "otl": 0,
-        "l": 3,
-        "score": "18:31",
+        "l": 4,
+        "score": "19:34",
         "pts": 3
       },
       {
@@ -718,7 +718,10 @@
       "kickoff": "2026-12-29 20:30",
       "home": "Old Stars",
       "away": "Lokomotiva",
-      "score": null
+      "score": [
+        3,
+        1
+      ]
     },
     {
       "kickoff": "2027-01-07 22:05",
@@ -5125,7 +5128,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-23T09:01:37.289Z"
+      "checkedAt": "2026-12-30T03:01:29.526Z"
     },
     "2026-12-21-mladotice": {
       "url": "https://mini.gamestats.cz/i/bnb-cup/matches/1a18cf2aeeca3c4aa5626",
@@ -5621,7 +5624,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-23T09:01:37.289Z"
+      "checkedAt": "2026-12-30T03:01:29.526Z"
     }
   },
   "images": {
@@ -5657,8 +5660,8 @@
     },
     "logos": {
       "Nové Strašecí": "97713e9bc08ec8e44adf4c59.webp",
-      "Delfins Zátiší": "88f3942d0efd42267a21157b.webp",
       "Old Stars": "fb4e866d32b1da70b3c31c0d.webp",
+      "Delfins Zátiší": "88f3942d0efd42267a21157b.webp",
       "HC Lány": "2b6d980b59d6e8eee30fa02b.webp",
       "Mladotice": "37a4e02825ba79fdca1c8954.webp"
     }
